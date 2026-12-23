@@ -10,3 +10,5 @@ export const SITE_URL = host ? `https://${host}` : 'http://localhost:3000';
 export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
 export const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_KEY ?? '';
 export const ACCOUNTS = Boolean(SUPABASE_URL && SUPABASE_KEY);
+/** Email sign-in also needs a mail server set up in Supabase, so it has its own switch. */
+export const EMAIL_LOGIN = ACCOUNTS && process.env.NEXT_PUBLIC_EMAIL_LOGIN === '1';

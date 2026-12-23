@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
-import { ACCOUNTS, REPO_URL } from '@/lib/site';
+import { ACCOUNTS, EMAIL_LOGIN, REPO_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Privacy',
@@ -29,17 +29,24 @@ export default function PrivacyPage() {
               <p>
                 You sign in through Discord or GitHub. They pass on your account id, name, picture
                 and email address, and our database at Supabase keeps them as part of the sign-in.
-                We never show them to anyone and we don’t send email.
+                We never show them to anyone.
               </p>
+              {EMAIL_LOGIN && (
+                <p>
+                  You can also use an email address and a password. Supabase stores the password
+                  only as a hash, so we can’t read it. We email you to confirm the address or to
+                  reset the password, and for nothing else.
+                </p>
+              )}
               <p>
                 We also store your progress, and the league name you choose. That name, your XP and
                 your place are public. If you don’t choose a name, you aren’t listed.
               </p>
               <h2>Deleting it</h2>
               <p>
-                “Delete my account” on the account page removes the sign-in, your progress and your
-                place in the league right away. A copy of your progress stays in your browser until
-                you reset it.
+                “Delete my account” on the account page removes your sign-in, email address,
+                progress, league name and place in the league right away, and clears this browser
+                too. Another device keeps its own copy until you reset it there.
               </p>
             </>
           )}

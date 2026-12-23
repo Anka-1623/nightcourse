@@ -875,6 +875,21 @@ mark {
   color: #fff;
   font: inherit;
 }
+.nameform .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 4px 0 0;
+}
+.nameform .field {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+.nameform p[role='status'] {
+  min-height: 24px;
+  margin-top: 10px;
+}
 .nameform p {
   font-size: 16px;
 }

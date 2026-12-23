@@ -82,12 +82,38 @@ Every lesson sits on the clock. Start at 01:00 or jump to what you came for.
 </tr>
 </table>
 
+## After midnight: Compact
+
+Six lessons on Midnight's contract language, from [`00:10`](https://nightcourse.vercel.app/compact/1)
+to [`01:00`](https://nightcourse.vercel.app/compact/6). This one doesn't compile. Can you see why?
+
+```ts
+export circuit storeMessage(newMessage: Opaque<"string">): [] {
+  message = newMessage;
+}
+```
+
+<details>
+<summary>Show the answer</summary>
+<br>
+
+Circuit arguments count as private, and `message` is on the public ledger. The compiler wants you to
+say you mean it: `message = disclose(newMessage);`
+
+</details>
+
+The contracts behind the lessons are in [`contracts`](contracts). They were compiled with toolchain
+0.37.0, and the ones in `contracts/rejected` are meant to fail.
+
 ## What's inside
 
+- **The Daily Five.** New questions every midnight, and the ones you missed come back
+- **A weekly league**, if you want one. Sign in, pick a name, and delete it all whenever you like
+- **Cards to share** when you pass an exam or finish the Daily Five
 - **You answer, not just read.** Quizzes, sorting, ordering, a DUST calculator and a little Compact
 - **Two practice exams and a final**, with questions drawn at random
 - **A 3D scene made of characters**, in plain WebGL2 without a 3D library. Drag it
-- **Private by default.** No accounts, no tracking. Progress stays in your browser
+- **Private by default.** No tracking, and no account needed. Without one, progress stays in your browser
 - **Keyboard friendly.** <kbd>A</kbd> to <kbd>D</kbd> picks, <kbd>Enter</kbd> checks and continues
 
 XP and DUST are points inside the site. They have no value and can't be exchanged.
@@ -103,10 +129,29 @@ npm install
 npm run dev      # http://localhost:3000
 ```
 
+<details>
+<summary><b>Optional: accounts and the weekly league</b></summary>
+<br>
+
+Without a database the site hides sign-in and the league, and everything else works. To turn them on:
+
+1. Create a Supabase project and run the SQL in [`supabase/migrations`](supabase/migrations).
+2. In Supabase, enable Discord or GitHub sign-in and add `<your site>/account` as a redirect URL.
+3. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_KEY` (the publishable key, never the
+   secret one) and build again.
+4. For email and password, set up custom SMTP in Supabase first, then set
+   `NEXT_PUBLIC_EMAIL_LOGIN=1`. Supabase's own mail server only writes to your team.
+
+Browsers can't write to the tables. Database functions decide how much XP a lesson pays, and each one
+pays once. Answers are checked in the browser, so treat the league as a game, not as proof.
+
+</details>
+
 ## Improve a lesson
 
 Spotted a mistake or have a better question? Each lesson is one plain file in
-[`src/content/lessons`](src/content/lessons), so you don't need to know React.
+[`src/content/lessons`](src/content/lessons) or
+[`src/content/compact`](src/content/compact), so you don't need to know React.
 
 ```ts
 {
@@ -118,7 +163,8 @@ Spotted a mistake or have a better question? Each lesson is one plain file in
 ```
 
 Diagrams are at most 36 characters wide, and `«text»` is highlighted. Run `npm run check` before you
-open a pull request: it makes sure every lesson can be finished and every diagram fits. Please link a
+open a pull request: it makes sure every lesson can be finished, every diagram fits and all Compact
+code comes from a file in `contracts`. Please link a
 source for technical claims, preferably [docs.midnight.network](https://docs.midnight.network).
 
 <details>
@@ -132,9 +178,12 @@ Next.js (App Router), React, TypeScript and [Motion](https://motion.dev). Every 
 | `src/content`         | Lessons, modules, exams and their types. Plain data |
 | `src/lib/session.ts`  | The quiz engine: pure functions, no React           |
 | `src/lib/progress.ts` | XP, streak and DUST rules                           |
+| `src/lib/daily.ts`    | Picks the five questions of the day                 |
+| `src/lib/account.ts`  | Sign-in, saving and the league                      |
+| `supabase/migrations` | Tables and the functions browsers may call          |
 | `src/lib/scene.ts`    | The WebGL2 scene                                    |
 | `src/components`      | The interface                                       |
-| `tests`               | Content, quiz engine and progress                   |
+| `tests`               | Content, quiz engine, progress and database rules   |
 
 </details>
 

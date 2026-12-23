@@ -140,7 +140,7 @@ export function CourseView({ lessons, compact }: Props) {
           <div>
             <h2>After midnight: Compact</h2>
             <p>
-              {COMPACT_COUNT} lessons on Midnight’s contract language. Every contract in them passes
+              {COMPACT_COUNT} lessons on Midnight’s contract language. All the code was checked with
               the real compiler.
             </p>
           </div>

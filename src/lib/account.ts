@@ -13,6 +13,8 @@ export type Account = {
   xp: number;
   /** The last save failed. It is tried again with the next change. */
   unsaved: boolean;
+  /** Came back from a password reset email and has to choose a new password. */
+  recovering: boolean;
 };
 export type BoardRow = {
   place: number;
@@ -27,7 +29,13 @@ export type Provider = keyof typeof PROVIDERS;
 
 const STORAGE_KEY = 'nightcourse-auth';
 const SAVE_AFTER_MS = 1500;
-const LOADING: Account = { status: 'loading', name: null, xp: 0, unsaved: false };
+const LOADING: Account = {
+  status: 'loading',
+  name: null,
+  xp: 0,
+  unsaved: false,
+  recovering: false,
+};
 const OUT: Account = { ...LOADING, status: 'out' };
 
 let account = LOADING;
@@ -78,7 +86,7 @@ async function save() {
   try {
     const { name, xp } = await call(p);
     saved = now;
-    if (account.status === 'in') set({ status: 'in', name, xp, unsaved: false });
+    if (account.status === 'in') set({ ...account, name, xp, unsaved: false });
   } catch (e) {
     if (account.status === 'in') set({ ...account, unsaved: true });
     throw e;
@@ -98,7 +106,7 @@ async function enter() {
   try {
     const { name, progress, xp } = await call(null);
     updateProgress((p) => merge(p, clean(progress)));
-    set({ status: 'in', name, xp, unsaved: false });
+    set({ ...account, status: 'in', name, xp, unsaved: false });
     await save();
   } catch {
     set({ ...account, status: 'in', unsaved: true });
@@ -116,7 +124,14 @@ export async function startAccount() {
     known = localStorage.getItem(STORAGE_KEY) !== null;
   } catch {}
   if (!known && !new URLSearchParams(location.search).has('code')) return set(OUT);
+  await connect();
+}
 
+/** Starts listening for sign-ins. Runs once, on the first page that needs it. */
+let connected = false;
+async function connect() {
+  if (connected) return;
+  connected = true;
   onProgress(saveSoon);
   addEventListener('online', saveSoon);
   const sb = await client();
@@ -125,9 +140,9 @@ export async function startAccount() {
       saved = '';
       return set(OUT);
     }
+    if (event === 'PASSWORD_RECOVERY') set({ ...account, recovering: true });
     /* the client is locked inside this callback, so the calls wait until it returns */
-    if (account.status !== 'in' && (event === 'INITIAL_SESSION' || event === 'SIGNED_IN'))
-      setTimeout(() => void enter(), 0);
+    if (account.status !== 'in' && event !== 'TOKEN_REFRESHED') setTimeout(() => void enter(), 0);
   });
 }
 
@@ -143,9 +158,53 @@ export async function getProviders(): Promise<Provider[]> {
 
 export async function signIn(provider: Provider) {
   const sb = await client();
-  const redirectTo = `${location.origin}/account`;
-  const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo } });
+  const { error } = await sb.auth.signInWithOAuth({
+    provider,
+    options: { redirectTo: accountPage() },
+  });
   if (error) throw error;
+}
+
+const EMAIL_ERRORS: Record<string, string> = {
+  invalid_credentials: 'That email and password don’t match.',
+  email_not_confirmed: 'Open the link we emailed you first, then sign in.',
+  email_address_invalid: 'That doesn’t look like an email address we can use.',
+  weak_password: 'That password is too easy to guess. Try a longer one.',
+  same_password: 'That is your current password. Pick a new one.',
+  over_email_send_rate_limit: 'Too many emails right now. Try again in an hour.',
+  over_request_rate_limit: 'Too many tries. Wait a few minutes.',
+};
+/** What went wrong, or null. */
+const explain = (error: { code?: string } | null) =>
+  error && (EMAIL_ERRORS[error.code ?? ''] ?? 'That didn’t work. Try again.');
+const accountPage = () => `${location.origin}/account`;
+
+export async function signInWithEmail(email: string, password: string) {
+  await connect();
+  const { error } = await (await client()).auth.signInWithPassword({ email, password });
+  return explain(error);
+}
+
+/** The answer is the same for a taken address, so nobody can test who has an account. */
+export async function signUpWithEmail(email: string, password: string) {
+  await connect();
+  const { error } = await (
+    await client()
+  ).auth.signUp({ email, password, options: { emailRedirectTo: accountPage() } });
+  return error?.code === 'user_already_exists' ? null : explain(error);
+}
+
+export async function sendReset(email: string) {
+  const { error } = await (
+    await client()
+  ).auth.resetPasswordForEmail(email, { redirectTo: accountPage() });
+  return explain(error);
+}
+
+export async function setPassword(password: string) {
+  const { error } = await (await client()).auth.updateUser({ password });
+  if (!error) set({ ...account, recovering: false });
+  return explain(error);
 }
 
 /** Progress is saved first and then cleared here, so the next person starts fresh. */
@@ -155,11 +214,13 @@ export async function signOut() {
   updateProgress(() => FRESH);
 }
 
+/** Removes the account from the database, then the copy in this browser. */
 export async function deleteAccount() {
   const sb = await client();
   const { error } = await sb.rpc('delete_account');
   if (error) throw error;
   await sb.auth.signOut({ scope: 'local' });
+  updateProgress(() => FRESH);
 }
 
 const NAME_ERRORS: Record<string, string> = {

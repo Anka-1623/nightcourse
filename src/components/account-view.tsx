@@ -13,17 +13,25 @@ import {
   type Provider,
 } from '@/lib/account';
 import { leagueOf } from '@/lib/league';
+import { EMAIL_LOGIN } from '@/lib/site';
+import { EmailForm, NewPassword } from './email-form';
 import { PillButton, PillLink } from './motion';
 
 export function AccountView() {
-  const { status } = useAccount();
+  const { status, recovering } = useAccount();
   if (status === 'loading') return <section className="panel" />;
-  return <section className="panel">{status === 'in' ? <SignedIn /> : <SignedOut />}</section>;
+  return (
+    <section className="panel">
+      {status !== 'in' ? <SignedOut /> : recovering ? <NewPassword /> : <SignedIn />}
+    </section>
+  );
 }
 
 function SignedOut() {
   const [providers, setProviders] = useState<Provider[] | null>(null);
   const [failed, setFailed] = useState(false);
+  /* a cancelled sign-in or an expired link comes back with ?error */
+  const [returned] = useState(() => new URLSearchParams(location.search).has('error'));
   useEffect(() => {
     getProviders().then(setProviders, () => setFailed(true));
   }, []);
@@ -35,6 +43,9 @@ function SignedOut() {
         Keep your progress on every device and join the weekly league. You don’t need an account to
         learn here.
       </p>
+      {returned && (
+        <p role="alert">That sign-in was cancelled or the link has expired. Try again.</p>
+      )}
       <div className="ctas">
         {providers?.map((id) => (
           <PillButton key={id} onClick={() => signIn(id).catch(() => setFailed(true))}>
@@ -42,7 +53,10 @@ function SignedOut() {
           </PillButton>
         ))}
       </div>
-      {providers?.length === 0 && <p role="status">Sign-in isn’t open yet. Check back soon.</p>}
+      {EMAIL_LOGIN && <EmailForm />}
+      {!EMAIL_LOGIN && providers?.length === 0 && (
+        <p role="status">Sign-in isn’t open yet. Check back soon.</p>
+      )}
       {failed && <p role="alert">Sign-in didn’t load. Refresh the page to try again.</p>}
       <p className="src">
         What we store and how to delete it: <Link href="/privacy">Privacy</Link>
@@ -88,7 +102,7 @@ function SignedIn() {
           deleteAccount().catch(() => setError('The account wasn’t deleted. Try again.'));
         }}
       >
-        {sure ? 'Tap again to delete it for good' : 'Delete my account'}
+        {sure ? 'Tap again to delete your account and progress for good' : 'Delete my account'}
       </button>
     </>
   );
