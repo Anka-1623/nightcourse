@@ -3,6 +3,8 @@
 Learn how the [Midnight](https://midnight.network) blockchain works in 23 short interactive lessons.
 Every lesson is an hour on the clock, and the final exam is at 00:00.
 
+**Live: [nightforce-learning-center.vercel.app](https://nightforce-learning-center.vercel.app)**
+
 > An unofficial community concept. Not affiliated with or endorsed by the Midnight Foundation,
 > Shielded Technologies or the team behind midnightlife.net.
 
