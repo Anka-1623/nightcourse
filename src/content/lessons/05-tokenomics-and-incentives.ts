@@ -1,0 +1,62 @@
+import { defineLesson } from '../types';
+
+export default defineLesson({
+  id: 5,
+  title: 'Tokenomics and incentives',
+  summary: 'Ask what is scarce, who pays, who earns, and who can change the rules.',
+  steps: [
+    {
+      kind: 'read',
+      heading: 'Four questions for any token',
+      body: [
+        'Fees ration limited space. Rewards pay the people who run the network. Governance decides who may change either.',
+      ],
+      art: String.raw`
+ what is scarce?     block space
+ who pays?           users, sponsors
+ who earns?          producers
+ «who changes it?»     governance`,
+    },
+    {
+      kind: 'choice',
+      prompt: 'A network has 10,000 units, issues 100 and burns 30. Total supply?',
+      options: ['10,070', '10,130', '9,970', '10,100'],
+      explain: 'Issuance adds, burning removes.',
+      art: String.raw`
+   10,000   start
+ +    100   rewards issued
+ -     30   fees burned
+ ---------
+   «??????»`,
+    },
+    {
+      kind: 'choice',
+      prompt: 'Someone locks 200 units for a month. Total supply?',
+      options: ['Stays the same', 'Falls by 200', 'Rises by 200', 'Drops to zero'],
+      explain: 'Locked units still exist and may become available later.',
+    },
+    {
+      kind: 'choice',
+      prompt: 'A vote passes. Does the change happen right away?',
+      options: [
+        'It depends on whether the rules execute votes automatically',
+        'Always',
+        'Never',
+        'Only if the price rises',
+      ],
+      explain: 'Some systems need a separate approval or transaction.',
+    },
+    {
+      kind: 'sort',
+      prompt: 'Does it change total supply?',
+      labels: ['Yes', 'No'],
+      items: [
+        ['Burning fees', 0],
+        ['Locking tokens', 1],
+        ['Issuing rewards', 0],
+        ['A treasury grant of existing units', 1],
+      ],
+      explain: 'Moving or locking units changes circulation, not the total.',
+    },
+  ],
+});

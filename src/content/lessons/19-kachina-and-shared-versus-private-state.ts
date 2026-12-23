@@ -1,0 +1,69 @@
+import { defineLesson } from '../types';
+
+export default defineLesson({
+  id: 19,
+  title: 'Kachina and shared versus private state',
+  summary: 'Private inputs can justify a public change, if the shared state allows it.',
+  steps: [
+    {
+      kind: 'read',
+      heading: 'Two states, one contract',
+      body: [
+        'In the Kachina model, a contract uses your private data to propose a change that everyone can check.',
+      ],
+      art: String.raw`
+ YOUR DEVICE      SHARED LEDGER
+ +-----------+    +-----------+
+ | ######### |    | seats: 1  |
+ | ######### |    |           |
+ +-----------+    +-----------+
+       |                ^
+       +--- «proof» ------+`,
+    },
+    {
+      kind: 'choice',
+      prompt: 'Two people have valid proofs, but one seat is left. What happens?',
+      options: [
+        'The first success takes it; the second fails the seat check',
+        'Both get in',
+        'Neither gets in',
+        'The seat is split',
+      ],
+      explain: 'Each action is checked against the state it meets.',
+    },
+    {
+      kind: 'choice',
+      prompt: 'Does the person who missed out still qualify as a member?',
+      options: [
+        'Yes. Eligibility and seat availability are separate',
+        'No, the proof is destroyed',
+        'No, they lose membership',
+        'Only if they pay again',
+      ],
+      explain: 'Their credential is fine. The room is full.',
+    },
+    {
+      kind: 'choice',
+      prompt: 'When must a proposed change satisfy the rules?',
+      options: [
+        'When it is accepted, against the relevant shared state',
+        'Only when it is written',
+        'Only when the user signs in',
+        'Never, if there is a proof',
+      ],
+      explain: 'State may have moved since you prepared it.',
+    },
+    {
+      kind: 'sort',
+      prompt: 'Where does it live?',
+      labels: ['Shared state', 'Private state'],
+      items: [
+        ['Seat counter', 0],
+        ['Membership credential', 1],
+        ['Registration open or closed', 0],
+        ['Your birth date', 1],
+      ],
+      explain: 'Everyone needs the counter. Nobody needs your birth date.',
+    },
+  ],
+});

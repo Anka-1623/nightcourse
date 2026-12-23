@@ -1,0 +1,174 @@
+'use client';
+
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useAnimate, useReducedMotion } from 'motion/react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import type { Step } from '@/content/types';
+import { bigTime, flatMoon } from '@/lib/ascii';
+import { spendDust } from '@/lib/progress';
+import * as quiz from '@/lib/session';
+import type { Session } from '@/lib/session';
+import { updateProgress, useProgress } from '@/lib/use-progress';
+import { AsciiArt } from './ascii-art';
+import { PillButton } from './motion';
+import { StepView } from './step-view';
+
+const BAR = 20;
+const headingOf = (step: Step) => (step.kind === 'read' ? step.heading : step.prompt);
+
+type Props = {
+  title: string;
+  /** Shown as large digits. */
+  time: string;
+  /** Lit share of the moon that fills in when a step has no diagram. */
+  moonShare: number;
+  session: Session;
+  onChange: (next: Session) => void;
+  /** What the last screen shows and where it leads. */
+  end: { content: ReactNode; label: string; href: string };
+};
+
+export function Player({ title, time, moonShare, session: s, onChange, end }: Props) {
+  const router = useRouter();
+  const { dust } = useProgress();
+  const step = quiz.stepOf(s);
+  const total = s.steps.length;
+  const filled = Math.round((s.index / total) * BAR);
+
+  /* lessons keep the last diagram on screen; exams and the end fall back to the moon */
+  const shown = s.exam || !step ? step : s.steps.slice(0, s.index + 1).findLast((x) => x.art);
+
+  function advance() {
+    if (!step) return router.push(end.href);
+    onChange(step.kind === 'read' || s.solved ? quiz.next(s) : quiz.check(s));
+  }
+  function takeHint() {
+    if (!dust) return;
+    const next = quiz.hint(s);
+    if (next === s) return;
+    updateProgress((p) => spendDust(p, Date.now()));
+    onChange(next);
+  }
+
+  const canAdvance = !step || s.solved || quiz.isReady(s);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      const target = e.target as Element;
+      if (e.key === 'Enter') {
+        if (!canAdvance || target.closest('a, .btns')) return;
+        e.preventDefault();
+        advance();
+        return;
+      }
+      if (!step || !quiz.isPick(step) || target.matches('input') || e.key.length !== 1) return;
+      const slot = Math.max('1234'.indexOf(e.key), 'abcd'.indexOf(e.key.toLowerCase()));
+      if (slot >= 0 && slot < s.view.length) onChange(quiz.pick(s, s.view[slot]));
+    }
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  });
+
+  /* a new step starts at the top, with focus on it */
+  const work = useRef<HTMLElement>(null);
+  const [stage, animate] = useAnimate<HTMLDivElement>();
+  const lastIndex = useRef(s.index);
+  useEffect(() => {
+    if (lastIndex.current === s.index) return;
+    lastIndex.current = s.index;
+    stage.current.focus({ preventScroll: true });
+    work.current!.scrollTop = 0;
+    scrollTo(0, 0);
+  }, [s.index, stage]);
+
+  /* right answers pop, wrong ones shake */
+  const still = useReducedMotion();
+  const last = useRef(s);
+  useEffect(() => {
+    const before = last.current;
+    last.current = s;
+    if (still || before.index !== s.index) return;
+    if (s.solved && !before.solved) {
+      const good = stage.current.querySelectorAll('.opt.ok, .done .tag.sel');
+      if (good.length)
+        animate(good, { scale: [0.96, 1] }, { type: 'spring', stiffness: 480, damping: 12 });
+    } else if (s.tries > before.tries && s.feedback?.lead) {
+      animate(stage.current, { x: [0, -9, 8, -5, 3, 0] }, { duration: 0.36 });
+    }
+  }, [s, still, animate, stage]);
+
+  return (
+    <div className="player">
+      <section className={`side ${step && !step.art ? 'slim' : ''}`}>
+        <pre className="clock" aria-hidden="true">
+          {bigTime(time)}
+        </pre>
+        <h1>{title}</h1>
+        {shown?.art ? (
+          <AsciiArt
+            key={shown.art}
+            className="art"
+            art={shown.art}
+            scramble
+            label={`Diagram: ${headingOf(shown)}`}
+          />
+        ) : (
+          <pre key="moon" className="art moonart" aria-hidden="true">
+            {flatMoon(50, moonShare)}
+          </pre>
+        )}
+      </section>
+      <section className="work" ref={work}>
+        <div className="prog">
+          <Link href="/course" className="leave">
+            Leave
+          </Link>
+          <pre aria-hidden="true">
+            [{'='.repeat(filled)}
+            {step ? '>' : '='}
+            {'.'.repeat(BAR - filled)}]
+          </pre>
+          <span>{step && `${s.index + 1} of ${total}`}</span>
+        </div>
+        <div className="stage" key={s.index} ref={stage} tabIndex={-1}>
+          {step ? (
+            <>
+              <h2>{headingOf(step)}</h2>
+              <StepView step={step} session={s} onChange={onChange} />
+            </>
+          ) : (
+            end.content
+          )}
+        </div>
+        <div className="act">
+          <p className="fb" role="status">
+            {s.feedback && (
+              <>
+                {s.feedback.lead && <b>{s.feedback.lead} </b>}
+                {s.feedback.text}
+              </>
+            )}
+          </p>
+          <div className="btns">
+            {step && step.kind !== 'read' && !s.exam && !s.solved && (
+              <PillButton ghost disabled={!dust} onClick={takeHint}>
+                {dust ? 'Hint, 1 DUST' : 'DUST refilling'}
+              </PillButton>
+            )}
+            <PillButton className="go" disabled={!canAdvance} onClick={advance}>
+              {!step
+                ? end.label
+                : step.kind === 'read' || s.solved
+                  ? 'Continue'
+                  : s.exam
+                    ? 'Answer'
+                    : 'Check'}
+            </PillButton>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

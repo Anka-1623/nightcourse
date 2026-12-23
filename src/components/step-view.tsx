@@ -1,0 +1,110 @@
+import type { OrderStep, PickStep, SortStep, Step } from '@/content/types';
+import { isPick, pick, place, tapLine, type Session } from '@/lib/session';
+import { DustCalculator } from './dust-calculator';
+
+type Props<S> = { step: S; session: Session; onChange: (next: Session) => void };
+
+export function StepView({ step, ...rest }: Props<Step>) {
+  if (step.kind === 'read') return step.body.map((p) => <p key={p}>{p}</p>);
+  if (isPick(step)) return <Pick step={step} {...rest} />;
+  if (step.kind === 'sort') return <Sort step={step} {...rest} />;
+  return <Order step={step} {...rest} />;
+}
+
+function Pick({ step, session: s, onChange }: Props<PickStep>) {
+  return (
+    <>
+      {step.kind === 'fill' && (
+        <Code code={step.code} value={s.pick !== null && step.options[s.pick]} />
+      )}
+      {step.kind === 'calc' && <DustCalculator />}
+      <div>
+        {s.view.map((option, slot) => {
+          const out = s.wrong.includes(option);
+          const state = out
+            ? 'no'
+            : s.solved && option === 0
+              ? 'ok'
+              : s.pick === option
+                ? 'sel'
+                : '';
+          return (
+            <button
+              key={option}
+              className={`opt ${state}`}
+              disabled={s.solved || out}
+              aria-pressed={s.pick === option}
+              onClick={() => onChange(pick(s, option))}
+            >
+              <span>{'ABCD'[slot]}</span>
+              {step.options[option]}
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function Code({ code, value }: { code: string; value: string | false }) {
+  const [before, after] = code.split('____');
+  return (
+    <pre className="codebox">
+      {before}
+      <mark>{value || '        '}</mark>
+      {after}
+    </pre>
+  );
+}
+
+function Sort({ step, session: s, onChange }: Props<SortStep>) {
+  return (
+    <div className={s.solved ? 'done' : ''}>
+      {step.items.map(([text, answer], i) => {
+        const bad = s.showBad && s.sorted[i] !== undefined && s.sorted[i] !== answer;
+        return (
+          <div key={text} className={`srow ${bad ? 'bad' : ''}`}>
+            <span>{text}</span>
+            <div role="group" aria-label={text}>
+              {step.labels.map((label, l) => (
+                <button
+                  key={label}
+                  className={`tag ${s.sorted[i] === l ? 'sel' : ''}`}
+                  aria-pressed={s.sorted[i] === l}
+                  disabled={s.solved}
+                  onClick={() => onChange(place(s, i, l))}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Order({ step, session: s, onChange }: Props<OrderStep>) {
+  return (
+    <>
+      <p>Tap them in order.</p>
+      <div>
+        {s.view.map((line) => {
+          const at = s.order.indexOf(line);
+          return (
+            <button
+              key={line}
+              className={`opt ${at < 0 ? '' : s.solved ? 'ok' : 'sel'}`}
+              disabled={s.solved}
+              onClick={() => onChange(tapLine(s, line))}
+            >
+              <span>{at < 0 ? '-' : at + 1}</span>
+              {step.lines[line]}
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}

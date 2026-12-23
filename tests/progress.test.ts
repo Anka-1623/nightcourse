@@ -1,0 +1,73 @@
+import { describe, expect, it } from 'vitest';
+import { dustFor } from '../src/lib/dust';
+import * as p from '../src/lib/progress';
+
+const day = (n: number) => new Date(2026, 11, n, 12);
+
+describe('saved data', () => {
+  it('survives a round trip', () => {
+    const saved = p.finishExam(p.finishLesson(p.FRESH, 1, 50, day(1)), 'e1', 80, day(1));
+    expect(p.parse(JSON.stringify(saved))).toEqual(saved);
+  });
+  it.each([null, '', 'nope', 'null', '[]', '{"done":"x","dust":"y"}'])(
+    'falls back on %s',
+    (raw) => {
+      expect(p.parse(raw)).toEqual(p.FRESH);
+    },
+  );
+  it('drops impossible values', () => {
+    const got = p.parse('{"done":[1,1,99,"2"],"dust":50,"xp":-5,"exams":{"e1":900,"zz":1}}');
+    expect(got).toMatchObject({ done: [1], dust: p.MAX_DUST, xp: 0, exams: { e1: 100 } });
+  });
+});
+
+describe('streak', () => {
+  it('grows daily, ignores the same day and resets after a gap', () => {
+    let s = p.finishLesson(p.FRESH, 1, 10, day(1));
+    s = p.finishLesson(s, 2, 10, day(1));
+    expect(s.streak).toBe(1);
+    s = p.finishLesson(s, 3, 10, day(2));
+    expect(p.currentStreak(s, day(3))).toBe(2);
+    expect(p.currentStreak(s, day(4))).toBe(0);
+    expect(p.finishLesson(s, 4, 10, day(4)).streak).toBe(1);
+  });
+  it('crosses month boundaries', () => {
+    const s = p.finishLesson(p.FRESH, 1, 10, new Date(2026, 11, 31, 23));
+    expect(p.currentStreak(s, new Date(2027, 0, 1, 1))).toBe(1);
+  });
+});
+
+describe('DUST', () => {
+  it('refills one per minute up to the cap', () => {
+    let s = p.spendDust(p.spendDust(p.FRESH, 1000), 1000);
+    expect(s.dust).toBe(3);
+    expect(p.refill(s, 60_999).dust).toBe(3);
+    s = p.refill(s, 61_000);
+    expect(s.dust).toBe(4);
+    expect(p.refill(s, 10_000_000).dust).toBe(p.MAX_DUST);
+  });
+  it('cannot go below zero', () => {
+    let s = p.FRESH;
+    for (let i = 0; i < 7; i++) s = p.spendDust(s, 1000);
+    expect(s.dust).toBe(0);
+  });
+  it('fills in about a week, whatever you hold', () => {
+    expect(dustFor(100).daysToFull).toBeCloseTo(7, 1);
+    expect(dustFor(2000).daysToFull).toBeCloseTo(dustFor(100).daysToFull);
+  });
+});
+
+describe('what comes next', () => {
+  it('goes forward, wraps to skipped lessons, then ends', () => {
+    const done = (list: number[]) => ({ ...p.FRESH, done: list });
+    expect(p.nextLesson(p.FRESH)).toBe(1);
+    expect(p.nextLesson(done([5]), 5)).toBe(6);
+    expect(p.nextLesson(done([23]), 23)).toBe(1);
+    expect(p.nextLesson(done(Array.from({ length: 23 }, (_, i) => i + 1)))).toBeNull();
+  });
+  it('limits XP for replays and keeps the best exam score', () => {
+    const s = p.finishLesson(p.FRESH, 1, 50, day(1));
+    expect(p.finishLesson(s, 1, 50, day(1)).xp).toBe(60);
+    expect(p.finishExam(p.finishExam(s, 'e1', 90, day(1)), 'e1', 40, day(1)).exams.e1).toBe(90);
+  });
+});
