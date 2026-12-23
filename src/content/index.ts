@@ -21,8 +21,14 @@ import l20 from './lessons/20-shielded-and-unshielded-operations';
 import l21 from './lessons/21-from-an-action-to-an-accepted-transaction';
 import l22 from './lessons/22-night-and-dust';
 import l23 from './lessons/23-zswap-and-all-or-nothing-exchanges';
+import c01 from './compact/01-read-your-first-contract';
+import c02 from './compact/02-private-unless-you-say-so';
+import c03 from './compact/03-ask-the-device';
+import c04 from './compact/04-seal-it-now-prove-it-later';
+import c05 from './compact/05-what-does-this-leak';
+import c06 from './compact/06-build-a-lock';
 import type { ChoiceStep, ExamId, ExamQuestion, Lesson, LessonLink } from './types';
-import { EXAMS } from './course';
+import { COMPACT_BASE, EXAMS } from './course';
 
 export const LESSONS: Lesson[] = [
   l01,
@@ -50,14 +56,30 @@ export const LESSONS: Lesson[] = [
   l23,
 ];
 
-export const LESSON_LINKS: LessonLink[] = LESSONS.map(({ id, title }) => ({ id, title }));
+/** The Compact track. It starts where the clock ends, at midnight. */
+export const COMPACT_LESSONS: Lesson[] = [c01, c02, c03, c04, c05, c06];
+
+const link = ({ id, title }: Lesson): LessonLink => ({ id, title });
+export const LESSON_LINKS = LESSONS.map(link);
+export const COMPACT_LINKS = COMPACT_LESSONS.map(link);
 
 export const getLesson = (id: string) => LESSONS.find((l) => String(l.id) === id);
+export const getCompactLesson = (n: string) =>
+  COMPACT_LESSONS.find((l) => String(l.id - COMPACT_BASE) === n);
+
+const questionsOf = (lesson: Lesson): ExamQuestion[] =>
+  lesson.steps.flatMap((s, i) =>
+    s.kind === 'choice'
+      ? [{ ...(s as ChoiceStep), from: lesson.id, key: `${lesson.id}:${i}` }]
+      : [],
+  );
 
 /** Every multiple-choice question an exam can draw from. */
 export function examPool(id: ExamId): ExamQuestion[] {
   const { from, to } = EXAMS[id];
-  return LESSONS.filter((l) => l.id >= from && l.id <= to).flatMap((l) =>
-    l.steps.filter((s): s is ChoiceStep => s.kind === 'choice').map((s) => ({ ...s, from: l.id })),
-  );
+  return LESSONS.filter((l) => l.id >= from && l.id <= to).flatMap(questionsOf);
 }
+
+/** Everything the Daily Five can draw from. */
+export const dailyPool = (): ExamQuestion[] =>
+  [...LESSONS, ...COMPACT_LESSONS].flatMap(questionsOf);

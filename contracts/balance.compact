@@ -1,0 +1,9 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+witness getBalance(): Uint<64>;
+
+export circuit balanceExceeds(n: Uint<64>): Boolean {
+  return disclose(getBalance() > n);
+}

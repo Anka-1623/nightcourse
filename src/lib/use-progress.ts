@@ -37,6 +37,9 @@ function onStorage(e: StorageEvent) {
   if (e.key === KEY || e.key === null) emit(refill(read(), Date.now()));
 }
 
+export const getProgress = () => snapshot();
+export const onProgress = (listener: () => void) => subscribe(listener);
+
 function subscribe(listener: () => void) {
   if (!listeners.size) {
     addEventListener('storage', onStorage);

@@ -1,6 +1,10 @@
 import type { Exam, ExamId } from './types';
 
 export const LESSON_COUNT = 23;
+/** Compact lessons have ids 101 to 106. */
+export const COMPACT_BASE = 100;
+export const COMPACT_COUNT = 6;
+export const isCompact = (id: number) => id > COMPACT_BASE;
 export const PASS_MARK = 80;
 
 export const MODULES: { title: string; lessons: number[]; exam?: ExamId }[] = [
@@ -21,5 +25,14 @@ export const EXAMS: Record<ExamId, Exam> = {
 
 /** Lesson n sits at n o'clock. The final exam is 24, midnight. */
 export const hourOf = (n: number) => String(n % 24).padStart(2, '0') + ':00';
-export const lessonHref = (id: number) => `/learn/${id}`;
+
+/** Compact lessons sit in the hour after midnight, ten minutes apart. */
+export function timeOf(id: number): string {
+  if (!isCompact(id)) return hourOf(id);
+  const minutes = (id - COMPACT_BASE) * 10;
+  return `0${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
+}
+
+export const lessonHref = (id: number) =>
+  isCompact(id) ? `/compact/${id - COMPACT_BASE}` : `/learn/${id}`;
 export const examHref = (id: ExamId) => `/exam/${id}`;

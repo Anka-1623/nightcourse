@@ -91,11 +91,18 @@ pre {
   font-weight: 400;
   color: var(--mut);
 }
-.toplink {
+.toplinks {
+  display: flex;
+  gap: 24px;
+}
+.toplinks a,
+.acct {
   text-decoration: none;
   padding: 10px 0;
+  white-space: nowrap;
 }
-.toplink:hover {
+.toplinks a:hover,
+.acct:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
@@ -725,6 +732,153 @@ mark {
   color: var(--mut);
 }
 
+.opt code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  font-variant-ligatures: none;
+  overflow-wrap: anywhere;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* daily */
+.week {
+  display: flex;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  color: var(--mut);
+  font-size: 14px;
+}
+.week pre {
+  font-size: 13px;
+  line-height: 1.1;
+  color: #555;
+}
+.week .on,
+.week .on pre {
+  color: #fff;
+}
+.side.countdown {
+  display: grid;
+  grid-template-rows: none;
+  align-content: center;
+  justify-items: center;
+}
+.side.countdown pre {
+  font-size: min(30px, calc(100cqi / 24));
+  line-height: 1.1;
+}
+
+/* share card */
+.share {
+  margin: 8px 0 24px;
+}
+.share canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 14px;
+  font-family: var(--mono);
+}
+.share .pill {
+  flex: 1;
+}
+
+/* league, account, privacy */
+.lhead {
+  container-type: inline-size;
+}
+.leaguemoon {
+  justify-self: center;
+  font-size: min(15px, calc(48cqi / 34));
+  line-height: 1.1;
+}
+.mod p {
+  color: var(--mut);
+  margin-top: 12px;
+  max-width: 26em;
+}
+.mod .note {
+  margin: 0;
+  padding: 17px 0;
+  max-width: none;
+}
+.mod.after {
+  padding-top: clamp(56px, 8vw, 120px);
+}
+.row.flat:not(.at):hover {
+  background: none;
+  color: inherit;
+  padding-inline: 0;
+}
+.row.flat:not(.at):hover :is(time, i) {
+  color: var(--mut);
+}
+.row.flat.at:hover {
+  background: var(--bl);
+}
+.row.flat.at:hover :is(time, i) {
+  color: #fff;
+}
+.row small {
+  margin-left: 8px;
+  font-size: 15px;
+  color: var(--mut);
+}
+.row.at small {
+  color: #fff;
+}
+.panel {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+  align-content: start;
+  min-height: 70svh;
+  max-width: 760px;
+  padding: clamp(40px, 7vw, 100px) var(--pad);
+}
+.panel h1 {
+  font-size: clamp(44px, 6vw, 88px);
+  overflow-wrap: anywhere;
+}
+.panel h2 {
+  margin-top: 18px;
+  font-size: 28px;
+}
+.panel p {
+  max-width: 34em;
+  font-size: 19px;
+  color: #d0d0d0;
+}
+.nameform {
+  width: 100%;
+  max-width: 480px;
+}
+.nameform > div {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0;
+}
+.nameform input {
+  flex: 1;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid #555;
+  background: none;
+  color: #fff;
+  font: inherit;
+}
+.nameform p {
+  font-size: 16px;
+}
+
 footer {
   display: grid;
   gap: 12px;
@@ -852,21 +1006,25 @@ footer p {
 }
 @media (max-width: 560px) {
   .top {
-    gap: 16px;
+    gap: 12px;
+  }
+  .acct {
+    font-size: 14px;
   }
   .brand {
     font-size: 15px;
   }
   .brand small {
-    font-size: 12px;
+    font-size: 11px;
   }
   .top[data-page='lesson'] .mid,
   .top[data-page='course'] .stats,
-  .toplink {
+  .top[data-page='home'] .acct,
+  .toplinks {
     display: none;
   }
   .mid svg {
-    height: 17px;
+    height: 15px;
   }
   .stats {
     gap: 9px;
@@ -881,6 +1039,17 @@ footer p {
   .row i {
     grid-column: 2;
     margin-top: -8px;
+  }
+  .row.flat {
+    grid-template-columns: 3.6em 1fr auto;
+  }
+  .row.flat i {
+    grid-column: 3;
+    margin: 0;
+  }
+  .codebox {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
   .hr {
     font-size: 13px;

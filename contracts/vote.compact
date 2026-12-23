@@ -1,0 +1,14 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export ledger yes: Counter;
+export ledger no: Counter;
+
+export circuit vote(choice: Boolean): [] {
+  if (disclose(choice)) {
+    yes.increment(1);
+  } else {
+    no.increment(1);
+  }
+}

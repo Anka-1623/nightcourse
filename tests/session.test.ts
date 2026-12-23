@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { examPool, LESSONS } from '../src/content';
+import { COMPACT_LESSONS, examPool, LESSONS } from '../src/content';
 import type { Step } from '../src/content/types';
 import * as quiz from '../src/lib/session';
 import type { Session } from '../src/lib/session';
@@ -29,16 +29,19 @@ function solve(s: Session): Session {
 }
 
 describe('lessons', () => {
-  it.each(LESSONS.map((l) => [l.id, l] as const))('lesson %i can be finished', (_, lesson) => {
-    let s = quiz.startLesson(lesson.steps);
-    while (!quiz.isDone(s)) {
-      const before = s.index;
-      s = solve(s);
-      expect(s.index).toBe(before + 1);
-    }
-    const questions = lesson.steps.filter((x) => x.kind !== 'read').length;
-    expect(s.earned).toBe(questions * quiz.FIRST_TRY_XP);
-  });
+  it.each([...LESSONS, ...COMPACT_LESSONS].map((l) => [l.id, l] as const))(
+    'lesson %i can be finished',
+    (_, lesson) => {
+      let s = quiz.startLesson(lesson.steps);
+      while (!quiz.isDone(s)) {
+        const before = s.index;
+        s = solve(s);
+        expect(s.index).toBe(before + 1);
+      }
+      const questions = lesson.steps.filter((x) => x.kind !== 'read').length;
+      expect(s.earned).toBe(questions * quiz.FIRST_TRY_XP);
+    },
+  );
 
   it('removes a wrong option and pays less afterwards', () => {
     let s = quiz.check(quiz.pick(quiz.startLesson([choice]), 2));

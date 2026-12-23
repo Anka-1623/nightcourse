@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { examPool, LESSONS } from '../src/content';
+import { COMPACT_LESSONS, examPool, LESSONS } from '../src/content';
 import { EXAMS, LESSON_COUNT, MODULES } from '../src/content/course';
 import { EXAM_IDS, type Step } from '../src/content/types';
 import { plainArt } from '../src/lib/ascii';
 
-const steps = LESSONS.flatMap((l) =>
+const steps = [...LESSONS, ...COMPACT_LESSONS].flatMap((l) =>
   l.steps.map((s, i): [string, Step] => [`${l.id}.${i + 1}`, s]),
 );
 

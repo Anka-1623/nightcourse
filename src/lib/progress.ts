@@ -1,14 +1,23 @@
+import { COMPACT_BASE, COMPACT_COUNT, LESSON_COUNT } from '../content/course';
 import { EXAM_IDS, type ExamId } from '../content/types';
-import { LESSON_COUNT } from '../content/course';
 
-/** Everything the site remembers. It never leaves the browser. */
+/** Everything the site remembers about a learner. */
 export type Progress = {
   done: number[];
   exams: Partial<Record<ExamId, number>>;
   xp: number;
+  /** XP earned per lesson, so an account can be credited for it later. */
+  earned: Record<string, number>;
   streak: number;
-  /** Local date of the last finished lesson or exam, YYYY-MM-DD. */
+  /** Each one covers a missed day. */
+  freezes: number;
+  /** Local date of the last finished lesson, exam or Daily Five, YYYY-MM-DD. */
   lastDay: string;
+  /** The most recent active days. */
+  days: string[];
+  daily: { day: string; right: number; xp: number } | null;
+  /** Questions to bring back in the Daily Five, oldest first. */
+  missed: string[];
   dust: number;
   /** When the current refill minute started, in ms. */
   dustAt: number;
@@ -17,19 +26,30 @@ export type Progress = {
 };
 
 export const MAX_DUST = 5;
+export const MAX_FREEZES = 2;
+const FREEZE_EVERY = 7;
 const REFILL_MS = 60_000;
-const REPLAY_XP = 10;
+const DAY_MS = 86_400_000;
+const KEEP_DAYS = 14;
+const KEEP_MISSED = 60;
 
 export const FRESH: Progress = {
   done: [],
   exams: {},
   xp: 0,
+  earned: {},
   streak: 0,
+  freezes: 0,
   lastDay: '',
+  days: [],
+  daily: null,
+  missed: [],
   dust: MAX_DUST,
   dustAt: 0,
   night: 100,
 };
+
+/* ---------- days and streak ---------- */
 
 export function dayKey(now: Date, offset = 0): string {
   const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
@@ -37,62 +57,87 @@ export function dayKey(now: Date, offset = 0): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-const num = (v: unknown, fallback: number, max = Number.MAX_SAFE_INTEGER) =>
-  typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(0, v)) : fallback;
+const isDay = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v);
+const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / DAY_MS);
 
-/** Reads saved data without trusting it: anything malformed falls back to its default. */
-export function parse(raw: string | null): Progress {
-  let d: Record<string, unknown>;
-  try {
-    d = JSON.parse(raw ?? '');
-  } catch {
-    return FRESH;
-  }
-  if (!d || typeof d !== 'object') return FRESH;
-  const done = Array.isArray(d.done) ? d.done : [];
-  const exams: Progress['exams'] = {};
-  const savedExams = (d.exams ?? {}) as Record<string, unknown>;
-  for (const id of EXAM_IDS)
-    if (typeof savedExams[id] === 'number') exams[id] = num(savedExams[id], 0, 100);
-  return {
-    done: [...new Set(done)].filter(
-      (n): n is number => Number.isInteger(n) && n >= 1 && n <= LESSON_COUNT,
-    ),
-    exams,
-    xp: num(d.xp, 0),
-    streak: num(d.streak, 0),
-    lastDay: typeof d.lastDay === 'string' ? d.lastDay : '',
-    dust: Math.floor(num(d.dust, MAX_DUST, MAX_DUST)),
-    dustAt: num(d.dustAt, 0),
-    night: Math.max(100, num(d.night, 100, 2000)),
-  };
-}
+/** Whole days skipped since the last active one. */
+const missedDays = (p: Progress, now: Date) =>
+  p.lastDay ? Math.max(0, daysBetween(p.lastDay, dayKey(now)) - 1) : Infinity;
 
-export function currentStreak(p: Progress, now: Date): number {
-  return p.lastDay === dayKey(now) || p.lastDay === dayKey(now, -1) ? p.streak : 0;
-}
+export const currentStreak = (p: Progress, now: Date) =>
+  missedDays(p, now) <= p.freezes ? p.streak : 0;
+
+export const playedToday = (p: Progress, now: Date) => p.daily?.day === dayKey(now);
 
 function touchDay(p: Progress, now: Date): Progress {
   const today = dayKey(now);
-  if (p.lastDay === today) return p;
-  return { ...p, streak: currentStreak(p, now) + 1, lastDay: today };
+  if (p.lastDay >= today) return p; // same day, or the clock was turned back
+  const streak = currentStreak(p, now) + 1;
+  const left = streak > 1 ? p.freezes - missedDays(p, now) : p.freezes;
+  return {
+    ...p,
+    streak,
+    freezes: Math.min(MAX_FREEZES, left + (streak % FREEZE_EVERY === 0 ? 1 : 0)),
+    lastDay: today,
+    days: [...p.days, today].slice(-KEEP_DAYS),
+  };
 }
 
-export function finishLesson(p: Progress, id: number, earned: number, now: Date): Progress {
-  const replay = p.done.includes(id);
+/* ---------- finishing things ---------- */
+
+/** Question keys, split by whether they were solved cleanly. */
+export type Answers = { right: string[]; wrong: string[] };
+
+function remember(p: Progress, { right, wrong }: Answers): Progress {
+  const kept = p.missed.filter((k) => !right.includes(k) && !wrong.includes(k));
+  return { ...p, missed: [...kept, ...wrong].slice(-KEEP_MISSED) };
+}
+
+const NONE: Answers = { right: [], wrong: [] };
+
+/** A lesson pays XP once. Replays are for practice. */
+export function finishLesson(
+  p: Progress,
+  id: number,
+  xp: number,
+  now: Date,
+  answers = NONE,
+): Progress {
+  const next = touchDay(remember(p, answers), now);
+  if (p.done.includes(id)) return next;
+  return {
+    ...next,
+    done: [...p.done, id],
+    xp: p.xp + xp,
+    earned: { ...p.earned, [id]: xp },
+  };
+}
+
+export function finishExam(
+  p: Progress,
+  id: ExamId,
+  score: number,
+  now: Date,
+  answers = NONE,
+): Progress {
+  const exams = { ...p.exams, [id]: Math.max(p.exams[id] ?? 0, score) };
+  return touchDay({ ...remember(p, answers), exams }, now);
+}
+
+/** The Daily Five counts once a day. */
+export function finishDaily(p: Progress, xp: number, now: Date, answers: Answers): Progress {
+  if (playedToday(p, now)) return p;
   return touchDay(
     {
-      ...p,
-      done: replay ? p.done : [...p.done, id],
-      xp: p.xp + (replay ? Math.min(earned, REPLAY_XP) : earned),
+      ...remember(p, answers),
+      xp: p.xp + xp,
+      daily: { day: dayKey(now), right: answers.right.length, xp },
     },
     now,
   );
 }
 
-export function finishExam(p: Progress, id: ExamId, score: number, now: Date): Progress {
-  return touchDay({ ...p, exams: { ...p.exams, [id]: Math.max(p.exams[id] ?? 0, score) } }, now);
-}
+/* ---------- DUST ---------- */
 
 /** One DUST comes back every minute, up to the cap. */
 export function refill(p: Progress, now: number): Progress {
@@ -112,10 +157,100 @@ export function spendDust(p: Progress, now: number): Progress {
   return { ...cur, dust: cur.dust - 1, dustAt: cur.dust === MAX_DUST ? now : cur.dustAt };
 }
 
-/** The first unfinished lesson, or null when all are done. */
-export function nextLesson(p: Progress, after = 0): number | null {
-  const open = Array.from({ length: LESSON_COUNT }, (_, i) => i + 1).filter(
-    (n) => !p.done.includes(n),
-  );
+/* ---------- where to go next ---------- */
+
+const range = (from: number, count: number) => Array.from({ length: count }, (_, i) => from + i);
+const CORE = range(1, LESSON_COUNT);
+const COMPACT = range(COMPACT_BASE + 1, COMPACT_COUNT);
+
+const firstOpen = (ids: number[], p: Progress, after: number) => {
+  const open = ids.filter((n) => !p.done.includes(n));
   return open.find((n) => n > after) ?? open[0] ?? null;
+};
+
+/** The first unfinished lesson, or null when all are done. */
+export const nextLesson = (p: Progress, after = 0) => firstOpen(CORE, p, after);
+export const nextCompact = (p: Progress, after = 0) => firstOpen(COMPACT, p, after);
+
+export const coreDone = (p: Progress) => CORE.filter((n) => p.done.includes(n)).length;
+export const compactDone = (p: Progress) => COMPACT.filter((n) => p.done.includes(n)).length;
+
+/* ---------- saved data ---------- */
+
+const num = (v: unknown, fallback: number, max = Number.MAX_SAFE_INTEGER) =>
+  typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(0, v)) : fallback;
+const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+const record = (v: unknown) =>
+  v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {};
+const known = (n: unknown): n is number =>
+  CORE.includes(n as number) || COMPACT.includes(n as number);
+
+/** Checks saved data field by field: anything malformed falls back to its default. */
+export function clean(raw: unknown): Progress {
+  const d = record(raw);
+  const exams: Progress['exams'] = {};
+  for (const id of EXAM_IDS) {
+    const score = record(d.exams)[id];
+    if (typeof score === 'number') exams[id] = num(score, 0, 100);
+  }
+  const earned: Progress['earned'] = {};
+  for (const [id, xp] of Object.entries(record(d.earned)))
+    if (known(Number(id))) earned[id] = num(xp, 0, 200);
+  const daily = record(d.daily);
+  return {
+    done: [...new Set(list(d.done))].filter(known),
+    exams,
+    xp: num(d.xp, 0),
+    earned,
+    streak: num(d.streak, 0),
+    freezes: Math.floor(num(d.freezes, 0, MAX_FREEZES)),
+    lastDay: isDay(d.lastDay) ? d.lastDay : '',
+    days: list(d.days).filter(isDay).slice(-KEEP_DAYS),
+    daily: isDay(daily.day)
+      ? { day: daily.day, right: num(daily.right, 0, 5), xp: num(daily.xp, 0, 50) }
+      : null,
+    missed: list(d.missed)
+      .filter((k): k is string => typeof k === 'string' && /^\d+:\d+$/.test(k))
+      .slice(-KEEP_MISSED),
+    dust: Math.floor(num(d.dust, MAX_DUST, MAX_DUST)),
+    dustAt: num(d.dustAt, 0),
+    night: Math.max(100, num(d.night, 100, 2000)),
+  };
+}
+
+export function parse(raw: string | null): Progress {
+  try {
+    return clean(JSON.parse(raw ?? ''));
+  } catch {
+    return FRESH;
+  }
+}
+
+/** Joins progress from two devices. Nothing finished on either side is lost. */
+export function merge(local: Progress, remote: Progress): Progress {
+  const union = <T>(a: T[], b: T[]) => [...new Set([...a, ...b])];
+  const later =
+    local.lastDay > remote.lastDay ||
+    (local.lastDay === remote.lastDay && local.streak >= remote.streak)
+      ? local
+      : remote;
+  /* lesson XP that one side has and the other doesn't */
+  const onlyIn = (a: Progress, b: Progress) =>
+    a.done.reduce((sum, id) => sum + (b.done.includes(id) ? 0 : (a.earned[id] ?? 0)), 0);
+  const exams: Progress['exams'] = { ...remote.exams };
+  for (const id of EXAM_IDS)
+    if (local.exams[id] !== undefined) exams[id] = Math.max(local.exams[id], exams[id] ?? 0);
+  return {
+    ...local,
+    done: union(remote.done, local.done),
+    exams,
+    xp: Math.max(local.xp + onlyIn(remote, local), remote.xp + onlyIn(local, remote)),
+    earned: { ...local.earned, ...remote.earned },
+    streak: later.streak,
+    freezes: later.freezes,
+    lastDay: later.lastDay,
+    days: union(remote.days, local.days).sort().slice(-KEEP_DAYS),
+    daily: (local.daily?.day ?? '') >= (remote.daily?.day ?? '') ? local.daily : remote.daily,
+    missed: union(remote.missed, local.missed).slice(-KEEP_MISSED),
+  };
 }

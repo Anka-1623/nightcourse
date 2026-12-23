@@ -1,0 +1,125 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { PGlite } from '@electric-sql/pglite';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { COMPACT_LESSONS, LESSONS } from '../src/content';
+import { FIRST_TRY_XP } from '../src/lib/session';
+
+/* Runs the real migrations in a Postgres that lives in memory, with a stand-in for Supabase Auth. */
+const db = new PGlite();
+const id = (n: number) => `00000000-0000-0000-0000-00000000000${n}`;
+const today = new Date().toISOString().slice(0, 10);
+
+/** Runs a query the way a browser would: as `anon`, or signed in as user n. */
+async function as<T = Record<string, unknown>>(
+  n: number | null,
+  sql: string,
+  args: unknown[] = [],
+) {
+  return db.transaction(async (tx) => {
+    await tx.query(`select set_config('test.uid', $1, true)`, [n ? id(n) : '']);
+    await tx.exec(`set local role ${n ? 'authenticated' : 'anon'}`);
+    return (await tx.query<T>(sql, args)).rows;
+  });
+}
+type Synced = { name: string | null; progress: Record<string, unknown>; xp: number };
+const sync = async (n: number, p: unknown) =>
+  (
+    await as<{ r: Synced }>(n, 'select public.sync_progress($1::jsonb) as r', [
+      p === null ? null : JSON.stringify(p),
+    ])
+  )[0].r;
+const board = (n: number | null) => as(n, 'select * from public.leaderboard()');
+
+beforeAll(async () => {
+  await db.exec(`
+    create role anon; create role authenticated;
+    grant usage on schema public to anon, authenticated;
+    alter default privileges in schema public grant all on tables to anon, authenticated;
+    alter default privileges in schema public grant execute on functions to anon, authenticated;
+    create schema auth;
+    create table auth.users (id uuid primary key);
+    create function auth.uid() returns uuid language sql stable as
+      $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
+    grant usage on schema auth to anon, authenticated;
+    insert into auth.users select ('00000000-0000-0000-0000-00000000000' || n)::uuid
+      from generate_series(1, 5) n;
+  `);
+  for (const f of readdirSync('supabase/migrations').sort())
+    await db.exec(readFileSync(`supabase/migrations/${f}`, 'utf8'));
+}, 60_000);
+
+describe('database', () => {
+  it('knows the most XP each lesson can pay', async () => {
+    const { rows } = await db.query('select id, max_xp from public.lesson_xp order by id');
+    const wanted = [...LESSONS, ...COMPACT_LESSONS].map((l) => ({
+      id: l.id,
+      max_xp: l.steps.filter((s) => s.kind !== 'read').length * FIRST_TRY_XP,
+    }));
+    expect(rows).toEqual(wanted);
+  });
+
+  it.each(['learners', 'xp_events', 'lesson_xp'])('keeps browsers out of %s', async (table) => {
+    for (const who of [null, 1]) {
+      await expect(as(who, `select * from public.${table}`)).rejects.toThrow('permission denied');
+      await expect(as(who, `delete from public.${table}`)).rejects.toThrow('permission denied');
+    }
+  });
+
+  it('lets visitors read the league and nothing else', async () => {
+    expect(await board(null)).toEqual([]);
+    for (const f of ['sync_progress()', "set_name('abc')", 'delete_account()'])
+      await expect(as(null, `select public.${f}`)).rejects.toThrow('permission denied');
+  });
+
+  it('credits a lesson once and never above its maximum', async () => {
+    const p = { done: [1, 2, 3, 999], earned: { 1: 5000, 2: -4 } };
+    expect((await sync(1, p)).xp).toBe(50 + 0 + 25);
+    expect((await sync(1, { ...p, earned: { 1: 50, 2: 60, 3: 50 } })).xp).toBe(75);
+    expect((await sync(1, null)).progress).toMatchObject({ done: [1, 2, 3, 999] });
+  });
+
+  it('credits the Daily Five only around today', async () => {
+    const daily = (day: string, xp: unknown = 50) => sync(2, { daily: { day, xp } });
+    expect((await daily('2020-01-01')).xp).toBe(0);
+    expect((await daily('2099-01-01')).xp).toBe(0);
+    expect((await daily(today, 'lots')).xp).toBe(0);
+    expect((await daily(today, 900)).xp).toBe(50);
+    expect((await daily(today, 50)).xp).toBe(50);
+  });
+
+  it('refuses progress that is not an object or is too large', async () => {
+    await expect(sync(1, [1])).rejects.toThrow('bad_progress');
+    await expect(sync(1, { a: 'x'.repeat(20_001) })).rejects.toThrow('bad_progress');
+  });
+
+  it('checks names', async () => {
+    const name = (n: number, v: string | null) => as(n, 'select public.set_name($1)', [v]);
+    for (const bad of ['ab', 'has space', '<b>hi</b>', 'x'.repeat(21), null])
+      await expect(name(1, bad)).rejects.toThrow('bad_name');
+    await expect(name(1, 'Midnight_Team')).rejects.toThrow('reserved_name');
+    await name(1, 'Luna');
+    await expect(name(2, 'luna')).rejects.toThrow('name_taken');
+    await name(1, 'Luna_2');
+    await name(2, 'luna');
+  });
+
+  it('ranks this week, lists only named people and marks the caller', async () => {
+    await sync(3, { done: [2], earned: { 2: 60 } });
+    expect(await board(2)).toEqual([
+      { place: 1, name: 'Luna_2', week_xp: 75, total_xp: 75, me: false },
+      { place: 2, name: 'luna', week_xp: 50, total_xp: 50, me: true },
+    ]);
+    await db.exec(`update public.xp_events set earned_at = now() - interval '8 days'
+      where user_id = '${id(1)}' and source = 'lesson:1'`);
+    expect((await board(null))[1]).toMatchObject({ name: 'Luna_2', week_xp: 25, total_xp: 75 });
+  });
+
+  it('deletes only the caller, with everything they had', async () => {
+    await as(1, 'select public.delete_account()');
+    const { rows } = await db.query(`select
+      (select count(*)::int from auth.users) as users,
+      (select count(*)::int from public.learners) as learners,
+      (select count(*)::int from public.xp_events where user_id = '${id(1)}') as events`);
+    expect(rows).toEqual([{ users: 4, learners: 2, events: 0 }]);
+  });
+});

@@ -1,4 +1,5 @@
-import { REPO_URL } from '@/lib/site';
+import Link from 'next/link';
+import { ACCOUNTS, REPO_URL } from '@/lib/site';
 import { ResetButton } from './reset-button';
 
 export function Footer({ reset = false }: { reset?: boolean }) {
@@ -16,7 +17,8 @@ export function Footer({ reset = false }: { reset?: boolean }) {
         <a href="https://docs.midnight.network/concepts/dust-architecture">Midnight’s docs</a>.
       </p>
       <p>
-        Your progress stays in this browser. Found a mistake?{' '}
+        Your progress stays in this browser{ACCOUNTS && ' unless you sign in'}.{' '}
+        <Link href="/privacy">Privacy</Link>. Found a mistake?{' '}
         <a href={`${REPO_URL}/issues`}>Tell us on GitHub</a>.
       </p>
       {reset && <ResetButton />}

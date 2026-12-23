@@ -20,6 +20,8 @@ export type Session = {
   earned: number;
   right: number;
   missed: ExamQuestion[];
+  /** Steps that were not solved cleanly: a wrong answer or a hint. */
+  failed: number[];
   feedback: { lead?: string; text: string } | null;
 };
 
@@ -73,17 +75,33 @@ function at(s: Session, index: number): Session {
 }
 
 function create(steps: Step[], exam: boolean, salt: number): Session {
-  const blank = { steps, exam, salt, earned: 0, right: 0, missed: [] };
+  const blank = { steps, exam, salt, earned: 0, right: 0, missed: [], failed: [] };
   return at(blank as unknown as Session, 0);
 }
 
 export const startLesson = (steps: Step[]) => create(steps, false, 0);
+/** Plays like a lesson, with questions drawn from several of them. */
+export const startDaily = (questions: ExamQuestion[], salt: number) =>
+  create(questions, false, salt);
 export const startExam = (pool: ExamQuestion[], count: number, salt: number) =>
   create(shuffle(pool, salt).slice(0, count), true, salt);
 
 export const stepOf = (s: Session): Step | undefined => s.steps[s.index];
 export const isDone = (s: Session) => s.index >= s.steps.length;
+const fail = (s: Session) => (s.failed.includes(s.index) ? s.failed : [...s.failed, s.index]);
+
 export const scoreOf = (s: Session) => Math.round((s.right / s.steps.length) * 100);
+
+/** Which questions went well. `keyOf` names a step, or returns null if it can't come back. */
+export function answersOf(s: Session, keyOf: (step: Step, index: number) => string | null) {
+  const answers = { right: [] as string[], wrong: [] as string[] };
+  s.steps.forEach((step, i) => {
+    const key = keyOf(step, i);
+    if (key) answers[s.failed.includes(i) ? 'wrong' : 'right'].push(key);
+  });
+  return answers;
+}
+export const keyInPool = (step: Step) => (step as ExamQuestion).key;
 
 function question(s: Session): QuestionStep | null {
   const step = stepOf(s);
@@ -131,7 +149,7 @@ export function check(s: Session): Session {
   if (s.exam) {
     const scored = ok
       ? { ...s, right: s.right + 1 }
-      : { ...s, missed: [...s.missed, q as ExamQuestion] };
+      : { ...s, missed: [...s.missed, q as ExamQuestion], failed: fail(s) };
     return at(scored, s.index + 1);
   }
   if (ok) {
@@ -144,7 +162,7 @@ export function check(s: Session): Session {
       feedback: { lead: 'Right.', text: q.explain },
     };
   }
-  const failed = { ...s, tries: s.tries + 1 };
+  const failed = { ...s, tries: s.tries + 1, failed: fail(s) };
   if (q.kind === 'sort')
     return {
       ...failed,
@@ -172,7 +190,7 @@ export function check(s: Session): Session {
 export function hint(s: Session): Session {
   const q = question(s);
   if (!q || s.solved || s.exam) return s;
-  const used = { ...s, tries: s.tries + 1 };
+  const used = { ...s, tries: s.tries + 1, failed: fail(s) };
   if (q.kind === 'sort') {
     const i = q.items.findIndex(([, label], j) => s.sorted[j] !== label);
     if (i < 0) return s;

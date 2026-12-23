@@ -1,7 +1,10 @@
 /** Diagrams are at most 36 columns wide. Text between « and » is highlighted. */
 type Art = { art?: string };
 
-export type ReadStep = { kind: 'read'; heading: string; body: string[] } & Art;
+/** Compact code. Every snippet must appear in `contracts/`, which the compiler checks. */
+type Code = { code?: string };
+
+export type ReadStep = { kind: 'read'; heading: string; body: string[] } & Art & Code;
 
 /** In every multiple-choice step the first option is the correct one. The player shuffles them. */
 export type ChoiceStep = {
@@ -9,7 +12,8 @@ export type ChoiceStep = {
   prompt: string;
   options: string[];
   explain: string;
-} & Art;
+} & Art &
+  Code;
 export type FillStep = {
   kind: 'fill';
   prompt: string;
@@ -35,13 +39,27 @@ export type SortStep = {
 } & Art;
 
 /** `lines` are written in the correct order. */
-export type OrderStep = { kind: 'order'; prompt: string; lines: string[]; explain: string } & Art;
+export type OrderStep = {
+  kind: 'order';
+  prompt: string;
+  lines: string[];
+  /** The lines are code. */
+  mono?: boolean;
+  explain: string;
+} & Art;
 
 export type PickStep = ChoiceStep | FillStep | CalcStep;
 export type QuestionStep = PickStep | SortStep | OrderStep;
 export type Step = ReadStep | QuestionStep;
 
-export type Lesson = { id: number; title: string; summary: string; steps: Step[] };
+export type Lesson = {
+  id: number;
+  title: string;
+  summary: string;
+  /** Where to read more. Core lessons link to midnightlife.net instead. */
+  docs?: string;
+  steps: Step[];
+};
 export type LessonLink = Pick<Lesson, 'id' | 'title'>;
 
 export const EXAM_IDS = ['e1', 'e2', 'e3'] as const;
@@ -54,6 +72,7 @@ export type Exam = {
   to: number;
   count: number;
 };
-export type ExamQuestion = ChoiceStep & { from: number };
+/** `key` is `lessonId:stepIndex` and names the question in saved progress. */
+export type ExamQuestion = ChoiceStep & { from: number; key: string };
 
 export const defineLesson = (lesson: Lesson) => lesson;

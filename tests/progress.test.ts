@@ -65,9 +65,9 @@ describe('what comes next', () => {
     expect(p.nextLesson(done([23]), 23)).toBe(1);
     expect(p.nextLesson(done(Array.from({ length: 23 }, (_, i) => i + 1)))).toBeNull();
   });
-  it('limits XP for replays and keeps the best exam score', () => {
+  it('pays a lesson once and keeps the best exam score', () => {
     const s = p.finishLesson(p.FRESH, 1, 50, day(1));
-    expect(p.finishLesson(s, 1, 50, day(1)).xp).toBe(60);
+    expect(p.finishLesson(s, 1, 50, day(1)).xp).toBe(50);
     expect(p.finishExam(p.finishExam(s, 'e1', 90, day(1)), 'e1', 40, day(1)).exams.e1).toBe(90);
   });
 });

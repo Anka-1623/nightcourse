@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono, Outfit } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { AccountStarter } from '@/components/account-link';
 import { MotionProvider } from '@/components/motion';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
+import { ACCOUNTS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
 
 const sans = Outfit({ subsets: ['latin'], variable: '--font-sans' });
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <noscript>
           <style>{'.reveal>*{opacity:1!important;transform:none!important}'}</style>
         </noscript>
+        {ACCOUNTS && <AccountStarter />}
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

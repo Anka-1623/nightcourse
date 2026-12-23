@@ -1,0 +1,13 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export ledger sealedBid: Bytes<32>;
+
+export circuit commitBid(bid: Uint<64>, salt: Bytes<32>): [] {
+  sealedBid = persistentCommit<Uint<64>>(bid, salt);
+}
+
+export circuit proveBid(bid: Uint<64>, salt: Bytes<32>): [] {
+  assert(sealedBid == persistentCommit<Uint<64>>(bid, salt), "Not the bid you sealed");
+}

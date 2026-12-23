@@ -5,9 +5,10 @@ import { useState } from 'react';
 import { lessonHref, PASS_MARK } from '@/content/course';
 import type { Exam, ExamQuestion } from '@/content/types';
 import { finishExam } from '@/lib/progress';
-import { isDone, scoreOf, startExam, type Session } from '@/lib/session';
+import { answersOf, isDone, keyInPool, scoreOf, startExam, type Session } from '@/lib/session';
 import { updateProgress, useMounted } from '@/lib/use-progress';
 import { Player } from './player';
+import { ShareCard } from './share-card';
 
 const MOON = { e1: 0.5, e2: 0.96, e3: 1 };
 
@@ -26,7 +27,9 @@ function RunningExam({ exam, pool }: Props) {
 
   function change(next: Session) {
     if (isDone(next) && !isDone(session))
-      updateProgress((p) => finishExam(p, exam.id, scoreOf(next), new Date()));
+      updateProgress((p) =>
+        finishExam(p, exam.id, scoreOf(next), new Date(), answersOf(next, keyInPool)),
+      );
     setSession(next);
   }
 
@@ -50,6 +53,18 @@ function RunningExam({ exam, pool }: Props) {
                   ? 'It’s midnight. You passed the final.'
                   : 'You passed.'}
             </p>
+            {score >= PASS_MARK && (
+              <ShareCard
+                card={{
+                  time: exam.time,
+                  moonShare: MOON[exam.id],
+                  title: exam.title,
+                  line: `Passed with ${score}%`,
+                }}
+                post={`I passed the ${exam.title} on Nightcourse with ${score}%.`}
+                path={`/card/${exam.id}`}
+              />
+            )}
             {session.missed.map((q) => (
               <div key={q.prompt} className="miss">
                 <b>{q.prompt}</b>

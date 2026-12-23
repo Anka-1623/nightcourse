@@ -1,10 +1,13 @@
 import type { NextConfig } from 'next';
 
+const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
+
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'", // Next inlines its bootstrap data into static pages
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
+  `connect-src 'self' ${supabase}`.trim(),
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
