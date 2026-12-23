@@ -1,0 +1,30 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export ledger owner: Bytes<32>;
+export ledger color: Bytes<32>;
+
+witness secretKey(): Bytes<32>;
+
+constructor() {
+  owner = disclose(ownerKey(secretKey()));
+}
+
+circuit ownerKey(sk: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([pad(32, "nightcourse:token:owner"), sk]);
+}
+
+export circuit mint(amount: Uint<64>): [] {
+  assert(owner == ownerKey(secretKey()), "Only the owner can mint");
+  color = mintUnshieldedToken(
+    pad(32, "nightcourse:token"),
+    disclose(amount),
+    left<ContractAddress, UserAddress>(kernel.self()));
+}
+
+export circuit transfer(to: UserAddress, amount: Uint<128>): [] {
+  assert(owner == ownerKey(secretKey()), "Only the owner can transfer");
+  assert(unshieldedBalanceGte(color, disclose(amount)), "Not enough tokens");
+  sendUnshielded(color, disclose(amount), right<ContractAddress, UserAddress>(disclose(to)));
+}

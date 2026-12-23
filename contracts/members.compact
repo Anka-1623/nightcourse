@@ -1,0 +1,34 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export ledger admin: Bytes<32>;
+export ledger members: HistoricMerkleTree<10, Bytes<32>>;
+export ledger used: Set<Bytes<32>>;
+
+witness secretKey(): Bytes<32>;
+
+constructor() {
+  admin = disclose(memberId(secretKey()));
+}
+
+export circuit memberId(sk: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([pad(32, "nightcourse:member"), sk]);
+}
+
+circuit ticket(sk: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([pad(32, "nightcourse:ticket"), sk]);
+}
+
+export circuit add(member: Bytes<32>): [] {
+  assert(admin == memberId(secretKey()), "Only the admin can add");
+  members.insert(disclose(member));
+}
+
+export circuit enter(path: MerkleTreePath<10, Bytes<32>>): [] {
+  assert(members.checkRoot(disclose(merkleTreePathRoot<10, Bytes<32>>(path))), "Not a member");
+  assert(path.leaf == memberId(secretKey()), "Not your place in the tree");
+  const nul = ticket(secretKey());
+  assert(!used.member(disclose(nul)), "Already entered");
+  used.insert(disclose(nul));
+}

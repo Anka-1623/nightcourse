@@ -96,12 +96,14 @@ pre {
   gap: 24px;
 }
 .toplinks a,
+.lang,
 .acct {
   text-decoration: none;
   padding: 10px 0;
   white-space: nowrap;
 }
 .toplinks a:hover,
+.lang:hover,
 .acct:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -1026,6 +1028,7 @@ footer p {
   .top {
     gap: 12px;
   }
+  .lang,
   .acct {
     font-size: 14px;
   }
@@ -1180,4 +1183,9 @@ footer p {
 .missing pre {
   font-size: min(34px, calc(100cqi / 24));
   line-height: 1.1;
+}
+@media (max-width: 420px) {
+  .top[data-page='course'] .mid {
+    display: none;
+  }
 }

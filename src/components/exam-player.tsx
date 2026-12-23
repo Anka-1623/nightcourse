@@ -1,12 +1,12 @@
 'use client';
 
-import Link from 'next/link';
 import { useState } from 'react';
 import { lessonHref, PASS_MARK } from '@/content/course';
 import type { Exam, ExamQuestion } from '@/content/types';
 import { finishExam } from '@/lib/progress';
 import { answersOf, isDone, keyInPool, scoreOf, startExam, type Session } from '@/lib/session';
 import { updateProgress, useMounted } from '@/lib/use-progress';
+import { Link, useDict } from './lang';
 import { Player } from './player';
 import { ShareCard } from './share-card';
 
@@ -20,6 +20,8 @@ export function ExamPlayer(props: Props) {
 }
 
 function RunningExam({ exam, pool }: Props) {
+  const { exam: t, exams, nav } = useDict();
+  const title = exams[exam.id];
   const [session, setSession] = useState(() =>
     startExam(pool, exam.count, 1 + Math.floor(Math.random() * 1e6)),
   );
@@ -35,33 +37,27 @@ function RunningExam({ exam, pool }: Props) {
 
   return (
     <Player
-      title={exam.title}
+      title={title}
       time={exam.time}
       moonShare={MOON[exam.id]}
       session={session}
       onChange={change}
       end={{
-        label: 'Back to the course',
+        label: nav.back,
         href: '/course',
         content: (
           <>
             <h2 className="score">{score}%</h2>
-            <p>
-              {score < PASS_MARK
-                ? `You need ${PASS_MARK}% to pass. Review these and try again.`
-                : exam.id === 'e3'
-                  ? 'It’s midnight. You passed the final.'
-                  : 'You passed.'}
-            </p>
+            <p>{score < PASS_MARK ? t.failed(PASS_MARK) : exam.id === 'e3' ? t.final : t.passed}</p>
             {score >= PASS_MARK && (
               <ShareCard
                 card={{
                   time: exam.time,
                   moonShare: MOON[exam.id],
-                  title: exam.title,
-                  line: `Passed with ${score}%`,
+                  title,
+                  line: t.cardLine(score),
                 }}
-                post={`I passed the ${exam.title} on Nightcourse with ${score}%.`}
+                post={t.post(title, score)}
                 path={`/card/${exam.id}`}
               />
             )}
@@ -69,7 +65,7 @@ function RunningExam({ exam, pool }: Props) {
               <div key={q.prompt} className="miss">
                 <b>{q.prompt}</b>
                 <span>
-                  {q.options[0]}. <Link href={lessonHref(q.from)}>Lesson {q.from}</Link>
+                  {q.options[0]}. <Link href={lessonHref(q.from)}>{t.lesson(q.from)}</Link>
                 </span>
               </div>
             ))}

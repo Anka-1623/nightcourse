@@ -38,7 +38,7 @@ export default defineLesson({
         'It asks the user for permission',
       ],
       explain:
-        'The value becomes public where it reaches the ledger, a return value or another contract.',
+        'It only lets the value leave the circuit. Writing it to the ledger is what everyone sees.',
     },
     {
       kind: 'choice',

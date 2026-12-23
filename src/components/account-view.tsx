@@ -1,11 +1,11 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   deleteAccount,
   getSignIn,
   PROVIDERS,
+  returnToLanguage,
   setName,
   signIn,
   signOut,
@@ -14,10 +14,14 @@ import {
 } from '@/lib/account';
 import { leagueOf } from '@/lib/league';
 import { EmailForm, NewPassword } from './email-form';
+import { Link, useDict } from './lang';
 import { PillButton, PillLink } from './motion';
 
 export function AccountView() {
   const { status, recovering } = useAccount();
+  useEffect(() => {
+    if (status === 'in' || new URLSearchParams(location.search).has('error')) returnToLanguage();
+  }, [status]);
   if (status === 'loading') return <section className="panel" />;
   return (
     <section className="panel">
@@ -27,6 +31,7 @@ export function AccountView() {
 }
 
 function SignedOut() {
+  const t = useDict().account;
   const [ways, setWays] = useState<{ providers: Provider[]; email: boolean } | null>(null);
   const [failed, setFailed] = useState(false);
   /* a cancelled sign-in or an expired link comes back with ?error */
@@ -37,59 +42,44 @@ function SignedOut() {
 
   return (
     <>
-      <h1>Sign in</h1>
-      <p>
-        Keep your progress on every device and join the weekly league. You don’t need an account to
-        learn here.
-      </p>
-      {returned && (
-        <p role="alert">That sign-in was cancelled or the link has expired. Try again.</p>
-      )}
+      <h1>{t.signIn}</h1>
+      <p>{t.intro}</p>
+      {returned && <p role="alert">{t.cancelled}</p>}
       <div className="ctas">
         {ways?.providers.map((id) => (
           <PillButton key={id} onClick={() => signIn(id).catch(() => setFailed(true))}>
-            Continue with {PROVIDERS[id]}
+            {t.continueWith(PROVIDERS[id])}
           </PillButton>
         ))}
       </div>
       {ways?.email && <EmailForm />}
-      {ways && !ways.email && !ways.providers.length && (
-        <p role="status">Sign-in isn’t open yet. Check back soon.</p>
-      )}
-      {failed && <p role="alert">Sign-in didn’t load. Refresh the page to try again.</p>}
+      {ways && !ways.email && !ways.providers.length && <p role="status">{t.closed}</p>}
+      {failed && <p role="alert">{t.notLoaded}</p>}
       <p className="src">
-        What we store and how to delete it: <Link href="/privacy">Privacy</Link>
+        {t.privacy((text) => (
+          <Link href="/privacy">{text}</Link>
+        ))}
       </p>
     </>
   );
 }
 
 function SignedIn() {
+  const { account: t, league } = useDict();
   const { name, xp, unsaved } = useAccount();
   const [error, setError] = useState('');
   const [sure, setSure] = useState(false);
 
   return (
     <>
-      <h1>{name ?? 'Pick a name'}</h1>
-      <p>
-        {name
-          ? `${leagueOf(xp).name}, ${xp} XP saved.`
-          : 'The league shows this name to everyone. It doesn’t have to be your real one.'}
-      </p>
-      {unsaved && <p role="alert">Your last change isn’t saved yet. We’ll try again.</p>}
+      <h1>{name ?? t.pickName}</h1>
+      <p>{name ? t.saved(league.names[leagueOf(xp).id], xp) : t.nameNote}</p>
+      {unsaved && <p role="alert">{t.unsaved}</p>}
       <NameForm current={name} />
       <div className="ctas">
-        {name && <PillLink href="/league">See the league</PillLink>}
-        <PillButton
-          ghost
-          onClick={() =>
-            signOut().catch(() =>
-              setError('Your progress couldn’t be saved, so you’re still signed in. Try again.'),
-            )
-          }
-        >
-          Sign out
+        {name && <PillLink href="/league">{t.seeLeague}</PillLink>}
+        <PillButton ghost onClick={() => signOut().catch(() => setError(t.stillIn))}>
+          {t.signOut}
         </PillButton>
       </div>
       {error && <p role="alert">{error}</p>}
@@ -98,16 +88,17 @@ function SignedIn() {
         onBlur={() => setSure(false)}
         onClick={() => {
           if (!sure) return setSure(true);
-          deleteAccount().catch(() => setError('The account wasn’t deleted. Try again.'));
+          deleteAccount().catch(() => setError(t.notRemoved));
         }}
       >
-        {sure ? 'Tap again to delete your account and progress for good' : 'Delete my account'}
+        {sure ? t.removeSure : t.remove}
       </button>
     </>
   );
 }
 
 function NameForm({ current }: { current: string | null }) {
+  const { account: t, errors } = useDict();
   const [value, setValue] = useState(current ?? '');
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -115,13 +106,13 @@ function NameForm({ current }: { current: string | null }) {
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
-    const error = await setName(value.trim()).catch(() => 'That didn’t work. Try again.');
-    setNote(error ?? 'Saved.');
+    const error = await setName(value.trim()).catch(() => 'failed' as const);
+    setNote(error ? errors[error] : t.savedNote);
     setBusy(false);
   }
   return (
     <form className="nameform" onSubmit={submit}>
-      <label htmlFor="name">League name</label>
+      <label htmlFor="name">{t.leagueName}</label>
       <div>
         <input
           id="name"
@@ -135,10 +126,10 @@ function NameForm({ current }: { current: string | null }) {
           }}
         />
         <PillButton type="submit" disabled={busy || !value.trim() || value.trim() === current}>
-          Save
+          {t.save}
         </PillButton>
       </div>
-      <p role="status">{note || '3 to 20 letters, numbers or underscores.'}</p>
+      <p role="status">{note || t.nameRule}</p>
     </form>
   );
 }

@@ -1,10 +1,10 @@
 'use client';
 
-import Link from 'next/link';
 import { useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { hourOf } from '@/content/course';
 import { moon } from '@/lib/ascii';
+import { Link, useDict } from './lang';
 import { Lean } from './motion';
 
 export type DialHour = { n: number; title: string; href: string; done: boolean };
@@ -15,6 +15,7 @@ const COLS = 72;
 
 /** The 24-hour clock. The moon inside waxes toward the selected hour. */
 export function Dial({ hours, current }: { hours: DialHour[]; current: number | null }) {
+  const { hourDone } = useDict().course;
   const still = useReducedMotion() ?? false;
   const [held, setHeld] = useState<number | null>(null);
   const [tour, setTour] = useState(TOUR_START);
@@ -55,7 +56,7 @@ export function Dial({ hours, current }: { hours: DialHour[]; current: number | 
               className={`hr ${done ? 'done' : ''} ${n === hour ? 'at' : ''}`}
               href={href}
               prefetch={false}
-              aria-label={`${hourOf(n)} ${title}${done ? ', done' : ''}`}
+              aria-label={`${hourOf(n)} ${title}${done ? hourDone : ''}`}
               onPointerEnter={() => setHeld(n)}
               onFocus={() => setHeld(n)}
               style={

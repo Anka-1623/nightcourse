@@ -11,19 +11,19 @@ export default defineLesson({
       heading: 'Read it like a stranger',
       body: [
         'disclose() records a decision. It doesn’t tell you if the decision was a good one.',
-        'For every contract, ask what someone who only sees the chain can work out.',
+        'Ask what leaves the circuit, who receives it, and what they can work out from it.',
       ],
       art: String.raw`
  what you wrote
    disclose(getBalance() > n)
 
- what they learn
+ what leaves the circuit
    balance    ##########
    above n?   «yes»`,
     },
     {
       kind: 'choice',
-      prompt: 'What becomes public here?',
+      prompt: 'What leaves the circuit here?',
       code: 'export circuit balanceExceeds(n: Uint<64>): Boolean {\n  return disclose(getBalance() > n);\n}',
       options: [
         'Whether the balance is above n',
@@ -31,11 +31,12 @@ export default defineLesson({
         'Nothing',
         'The owner’s secret key',
       ],
-      explain: 'Only the comparison is disclosed. The balance stays on the device.',
+      explain:
+        'Only the comparison, and only to the app or contract that called. It isn’t written to the chain.',
     },
     {
       kind: 'choice',
-      prompt: 'Someone asks again and again with different n. What then?',
+      prompt: 'An app asks again and again with different n. What then?',
       options: [
         'The answers narrow the balance down',
         'Nothing changes, each answer is private',
@@ -64,10 +65,10 @@ export default defineLesson({
       items: [
         ['A ledger field that changed', 0],
         ['A salt used in a commitment', 1],
-        ['The value an exported circuit returns', 0],
+        ['Which circuit you called', 0],
         ['A witness value nobody disclosed', 1],
       ],
-      explain: 'If it reaches the ledger or a return value, count it as public.',
+      explain: 'Ledger changes and calls are public. So is the moment they happen.',
     },
   ],
 });

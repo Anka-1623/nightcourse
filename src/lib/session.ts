@@ -22,8 +22,12 @@ export type Session = {
   missed: ExamQuestion[];
   /** Steps that were not solved cleanly: a wrong answer or a hint. */
   failed: number[];
-  feedback: { lead?: string; text: string } | null;
+  feedback: Feedback | null;
 };
+
+/** What the player says under the question. The words are in `src/i18n`. */
+export type Feedback =
+  'right' | 'wrong' | 'badSort' | 'badOrder' | 'hintSort' | 'hintOrder' | 'hintPick';
 
 export const FIRST_TRY_XP = 10;
 export const LATER_TRY_XP = 5;
@@ -159,7 +163,7 @@ export function check(s: Session): Session {
       solved: true,
       showBad: false,
       earned: s.earned + xp,
-      feedback: { lead: 'Right.', text: q.explain },
+      feedback: 'right',
     };
   }
   const failed = { ...s, tries: s.tries + 1, failed: fail(s) };
@@ -167,7 +171,7 @@ export function check(s: Session): Session {
     return {
       ...failed,
       showBad: true,
-      feedback: { lead: 'Almost.', text: 'Move the crossed-out ones.' },
+      feedback: 'badSort',
     };
   if (q.kind === 'order')
     return {
@@ -176,13 +180,13 @@ export function check(s: Session): Session {
         0,
         s.order.findIndex((v, i) => v !== i),
       ),
-      feedback: { lead: 'Not quite.', text: 'The ones you got right are still in place.' },
+      feedback: 'badOrder',
     };
   return {
     ...failed,
     wrong: [...s.wrong, s.pick!],
     pick: null,
-    feedback: { lead: 'Not that one.', text: 'Try another.' },
+    feedback: 'wrong',
   };
 }
 
@@ -196,7 +200,7 @@ export function hint(s: Session): Session {
     if (i < 0) return s;
     const sorted = s.sorted.slice();
     sorted[i] = q.items[i][1];
-    return { ...used, sorted, feedback: { text: 'One is sorted for you.' } };
+    return { ...used, sorted, feedback: 'hintSort' };
   }
   if (q.kind === 'order') {
     let good = 0;
@@ -205,7 +209,7 @@ export function hint(s: Session): Session {
     return {
       ...used,
       order: [...s.order.slice(0, good), good],
-      feedback: { text: 'The next one is in place.' },
+      feedback: 'hintOrder',
     };
   }
   const out = s.view.find((v) => v !== 0 && !s.wrong.includes(v));
@@ -214,7 +218,7 @@ export function hint(s: Session): Session {
     ...used,
     wrong: [...s.wrong, out],
     pick: s.pick === out ? null : s.pick,
-    feedback: { text: 'One wrong answer is out.' },
+    feedback: 'hintPick',
   };
 }
 

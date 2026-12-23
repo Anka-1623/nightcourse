@@ -66,7 +66,6 @@ export const EXAM_IDS = ['e1', 'e2', 'e3'] as const;
 export type ExamId = (typeof EXAM_IDS)[number];
 export type Exam = {
   id: ExamId;
-  title: string;
   time: string;
   from: number;
   to: number;

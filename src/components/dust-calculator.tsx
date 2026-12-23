@@ -2,16 +2,20 @@
 
 import { dustFor } from '@/lib/dust';
 import { updateProgress, useProgress } from '@/lib/use-progress';
-
-const format = (n: number) => Math.round(n).toLocaleString('en-US');
+import { useDict, useLang } from './lang';
 
 export function DustCalculator() {
+  const t = useDict().calculator;
+  const lang = useLang();
+  const format = (n: number, digits = 0) =>
+    n.toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const row = (label: string, value: string) => label.padEnd(15) + value.padStart(7);
   const { night } = useProgress();
   const { perDay, cap, daysToFull } = dustFor(night);
   return (
     <div className="calc">
       <label htmlFor="night">
-        <span>NIGHT you hold</span>
+        <span>{t.hold}</span>
         <span>{format(night)}</span>
       </label>
       <input
@@ -25,9 +29,9 @@ export function DustCalculator() {
       />
       <pre>
         {[
-          `DUST per day   ${format(perDay).padStart(7)}`,
-          `DUST cap       ${format(cap).padStart(7)}`,
-          `Days to full   ${daysToFull.toFixed(1).padStart(7)}`,
+          row(t.perDay, format(perDay)),
+          row(t.cap, format(cap)),
+          row(t.full, format(daysToFull, 1)),
         ].join('\n')}
       </pre>
     </div>

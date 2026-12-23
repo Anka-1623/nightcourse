@@ -7,7 +7,7 @@ Learn how the [Midnight](https://midnight.network) blockchain works, one hour of
 
 [<img src=".github/assets/demo.gif" width="900" alt="A moon made of ASCII characters breaks apart and becomes a chain of blocks, then a padlock, then a NIGHT coin">](https://nightcourse.vercel.app)
 
-### [Start learning →](https://nightcourse.vercel.app/learn/1)
+### [Start learning →](https://nightcourse.vercel.app/learn/1) &nbsp; [Türkçe başla →](https://nightcourse.vercel.app/tr/learn/1)
 
 [![CI](https://github.com/Anka-1623/nightcourse/actions/workflows/ci.yml/badge.svg)](https://github.com/Anka-1623/nightcourse/actions/workflows/ci.yml)
 ![Unofficial community project](https://img.shields.io/badge/community-unofficial-0000fe)
@@ -84,8 +84,10 @@ Every lesson sits on the clock. Start at 01:00 or jump to what you came for.
 
 ## After midnight: Compact
 
-Six lessons on Midnight's contract language, from [`00:10`](https://nightcourse.vercel.app/compact/1)
-to [`01:00`](https://nightcourse.vercel.app/compact/6). This one doesn't compile. Can you see why?
+Ten lessons on Midnight's contract language, from [`00:10`](https://nightcourse.vercel.app/compact/1)
+to [`01:40`](https://nightcourse.vercel.app/compact/10). You read your first contract, build a lock, mint a
+token, prove membership without saying who you are, and see what a deployment needs. This one doesn't
+compile. Can you see why?
 
 ```ts
 export circuit storeMessage(newMessage: Opaque<"string">): [] {
@@ -109,7 +111,8 @@ The contracts behind the lessons are in [`contracts`](contracts). They were comp
 
 - **The Daily Five.** New questions every midnight, and the ones you missed come back
 - **A weekly league**, if you want one. Sign in, pick a name, and delete it all whenever you like
-- **Cards to share** when you pass an exam or finish the Daily Five
+- **Cards to share** when you pass an exam, finish the Daily Five or make the weekly table
+- **English and Turkish**, with the same progress in both
 - **You answer, not just read.** Quizzes, sorting, ordering, a DUST calculator and a little Compact
 - **Two practice exams and a final**, with questions drawn at random
 - **A 3D scene made of characters**, in plain WebGL2 without a 3D library. Drag it
@@ -163,6 +166,9 @@ Spotted a mistake or have a better question? Each lesson is one plain file in
 }
 ```
 
+The Turkish words are in [`src/content/tr`](src/content/tr), step by step in the same order. Code and
+right answers come from the English file, and the tests tell you if a step is missing.
+
 Diagrams are at most 36 characters wide, and `«text»` is highlighted. Run `npm run check` before you
 open a pull request: it makes sure every lesson can be finished, every diagram fits and all Compact
 code comes from a file in `contracts`. Please link a
@@ -177,6 +183,7 @@ Next.js (App Router), React, TypeScript and [Motion](https://motion.dev). Every 
 | Path                  | What it holds                                       |
 | --------------------- | --------------------------------------------------- |
 | `src/content`         | Lessons, modules, exams and their types. Plain data |
+| `src/i18n`            | What the interface says, in English and Turkish     |
 | `src/lib/session.ts`  | The quiz engine: pure functions, no React           |
 | `src/lib/progress.ts` | XP, streak and DUST rules                           |
 | `src/lib/daily.ts`    | Picks the five questions of the day                 |

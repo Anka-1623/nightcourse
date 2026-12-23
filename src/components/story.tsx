@@ -8,15 +8,16 @@ import { hourOf, lessonHref, examHref } from '@/content/course';
 import { nextLesson } from '@/lib/progress';
 import { useProgress } from '@/lib/use-progress';
 import { AsciiArt } from './ascii-art';
+import { useDict } from './lang';
 import { PillLink, Reveal } from './motion';
 
-const TITLE = 'Learn the Midnight ecosystem.';
 const FOLLOW = { stiffness: 60, damping: 16 };
 
 type Topic = { tone: 'white' | '' | 'blue'; title: string; text: string; art: string };
 
 /** The sections carry the colour; one sticky canvas floats over all of them. */
 export function Story({ topics }: { topics: Topic[] }) {
+  const { home: t, nav } = useDict();
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const still = useReducedMotion() ?? false;
@@ -107,33 +108,30 @@ export function Story({ topics }: { topics: Topic[] }) {
       <section className="step hero">
         <div className="say">
           <h1>
-            {TITLE.split(' ').map((word, i) => [
+            {t.title.split(' ').map((word, i) => [
               i > 0 && ' ',
               <span key={word} className="w" style={{ '--i': i } as React.CSSProperties}>
                 {word}
               </span>,
             ])}
           </h1>
-          <p>
-            Midnight is a blockchain where apps can prove something is true without showing the data
-            behind it. Find out how it works, one short lesson at a time.
-          </p>
+          <p>{t.intro} </p>
           <div className="ctas">
             <StartLink />
             <PillLink ghost href="/course">
-              See the course
+              {nav.seeCourse}
             </PillLink>
           </div>
         </div>
         {!gl && <FlatMoon still={still} />}
       </section>
-      {topics.map((t) => (
-        <section key={t.title} className={`step topic ${t.tone}`}>
+      {topics.map((topic) => (
+        <section key={topic.title} className={`step topic ${topic.tone}`}>
           <Reveal className="say">
-            <h2>{t.title}</h2>
-            <p>{t.text}</p>
+            <h2>{topic.title}</h2>
+            <p>{topic.text}</p>
           </Reveal>
-          <AsciiArt className="flat" art={t.art} />
+          <AsciiArt className="flat" art={topic.art} />
         </section>
       ))}
     </div>
@@ -141,15 +139,12 @@ export function Story({ topics }: { topics: Topic[] }) {
 }
 
 function StartLink() {
+  const { home: t, nav } = useDict();
   const p = useProgress();
   const next = nextLesson(p);
   return (
     <PillLink href={next ? lessonHref(next) : examHref('e3')}>
-      {!p.done.length
-        ? 'Start learning'
-        : next
-          ? `Continue at ${hourOf(next)}`
-          : 'Take the final exam'}
+      {!p.done.length ? t.start : next ? t.continueAt(hourOf(next)) : nav.finalExam}
     </PillLink>
   );
 }

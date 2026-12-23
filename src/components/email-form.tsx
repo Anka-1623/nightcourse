@@ -3,23 +3,12 @@
 import { useState, type FormEvent, type InputHTMLAttributes } from 'react';
 import { sendReset, setPassword, signInWithEmail, signUpWithEmail } from '@/lib/account';
 import { EMAIL_SENDING } from '@/lib/site';
+import { useDict } from './lang';
 import { PillButton } from './motion';
 
 const MIN_PASSWORD = 8;
-const FAILED = 'That didn’t work. Try again.';
-
-const MODES = {
-  in: { button: 'Sign in', sent: '' },
-  up: {
-    button: 'Create account',
-    sent: 'Check your email and open the link in this browser. Already have an account? Sign in instead.',
-  },
-  forgot: {
-    button: 'Email me a reset link',
-    sent: 'If that address has an account, a link is on its way. Open it in this browser.',
-  },
-};
-type Mode = keyof typeof MODES;
+const failed = () => 'failed' as const;
+type Mode = 'in' | 'up' | 'forgot';
 
 function Field({ label, ...input }: { label: string } & InputHTMLAttributes<HTMLInputElement>) {
   return (
@@ -31,6 +20,12 @@ function Field({ label, ...input }: { label: string } & InputHTMLAttributes<HTML
 }
 
 export function EmailForm() {
+  const { account: t, errors } = useDict();
+  const modes = {
+    in: { button: t.signIn, sent: '' },
+    up: { button: t.createButton, sent: t.created },
+    forgot: { button: t.forgotButton, sent: t.forgotSent },
+  };
   const [mode, setMode] = useState<Mode>('in');
   const [email, setEmail] = useState('');
   const [password, setPass] = useState('');
@@ -41,8 +36,8 @@ export function EmailForm() {
     e.preventDefault();
     setBusy(true);
     const send = { in: signInWithEmail, up: signUpWithEmail, forgot: sendReset }[mode];
-    const error = await send(email.trim(), password).catch(() => FAILED);
-    setNote(error ?? (EMAIL_SENDING ? MODES[mode].sent : ''));
+    const error = await send(email.trim(), password).catch(failed);
+    setNote(error ? errors[error] : EMAIL_SENDING ? modes[mode].sent : '');
     setBusy(false);
   }
   const link = (to: Mode, text: string) =>
@@ -62,7 +57,7 @@ export function EmailForm() {
   return (
     <form className="nameform" onSubmit={submit}>
       <Field
-        label="Email"
+        label={t.email}
         type="email"
         autoComplete="email"
         value={email}
@@ -70,7 +65,7 @@ export function EmailForm() {
       />
       {mode !== 'forgot' && (
         <Field
-          label={mode === 'up' ? `Password, at least ${MIN_PASSWORD} characters` : 'Password'}
+          label={mode === 'up' ? t.newPassword(MIN_PASSWORD) : t.password}
           type="password"
           minLength={mode === 'up' ? MIN_PASSWORD : undefined}
           maxLength={72}
@@ -79,17 +74,15 @@ export function EmailForm() {
           onChange={(e) => setPass(e.target.value)}
         />
       )}
-      {mode === 'up' && !EMAIL_SENDING && (
-        <p>We can’t reset a forgotten password, so keep it somewhere safe.</p>
-      )}
+      {mode === 'up' && !EMAIL_SENDING && <p>{t.noReset}</p>}
       <PillButton type="submit" disabled={busy}>
-        {MODES[mode].button}
+        {modes[mode].button}
       </PillButton>
       <p role="status">{note}</p>
       <div className="links">
-        {link('in', 'Sign in')}
-        {link('up', 'Create an account')}
-        {EMAIL_SENDING && link('forgot', 'Forgot your password?')}
+        {link('in', t.signIn)}
+        {link('up', t.create)}
+        {EMAIL_SENDING && link('forgot', t.forgot)}
       </div>
     </form>
   );
@@ -97,6 +90,7 @@ export function EmailForm() {
 
 /** Shown after opening a reset link. */
 export function NewPassword() {
+  const { account: t, errors } = useDict();
   const [password, setPass] = useState('');
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -104,15 +98,16 @@ export function NewPassword() {
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
-    setNote((await setPassword(password).catch(() => FAILED)) ?? '');
+    const error = await setPassword(password).catch(failed);
+    setNote(error ? errors[error] : '');
     setBusy(false);
   }
   return (
     <>
-      <h1>New password</h1>
+      <h1>{t.resetTitle}</h1>
       <form className="nameform" onSubmit={submit}>
         <Field
-          label={`At least ${MIN_PASSWORD} characters`}
+          label={t.resetLabel(MIN_PASSWORD)}
           type="password"
           minLength={MIN_PASSWORD}
           maxLength={72}
@@ -121,7 +116,7 @@ export function NewPassword() {
           onChange={(e) => setPass(e.target.value)}
         />
         <PillButton type="submit" disabled={busy}>
-          Save password
+          {t.resetButton}
         </PillButton>
         <p role="status">{note}</p>
       </form>

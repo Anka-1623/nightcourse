@@ -1,7 +1,12 @@
 import { bigTime, flatMoon } from './ascii';
-import { SITE_NAME } from './site';
 
-export type CardData = { time: string; moonShare: number; title: string; line: string };
+export type CardData = {
+  time: string;
+  moonShare: number;
+  title: string;
+  line: string;
+  credit: string;
+};
 
 const W = 1200;
 const H = 630;
@@ -35,5 +40,5 @@ export function drawCard(canvas: HTMLCanvasElement, card: CardData, sans: string
   };
   fit(card.title, 64, 500, 408, W - 2 * PAD);
   fit(card.line, 32, 400, 488, W - 2 * PAD);
-  fit(`${SITE_NAME}. Unofficial Nightforce community project.`, 24, 400, 540, W - 2 * PAD);
+  fit(card.credit, 24, 400, 540, W - 2 * PAD);
 }

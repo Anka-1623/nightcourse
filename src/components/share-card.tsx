@@ -2,10 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { drawCard, type CardData } from '@/lib/share-card';
+import { localize } from '@/i18n';
+import { SITE_NAME } from '@/lib/site';
+import { useDict, useLang } from './lang';
 import { PillButton } from './motion';
 
 type Props = {
-  card: CardData;
+  card: Omit<CardData, 'credit'>;
   /** Text of the post on X. */
   post: string;
   /** Page the post links to. Its preview image shows up under the post. */
@@ -13,6 +16,9 @@ type Props = {
 };
 
 export function ShareCard({ card, post, path }: Props) {
+  const { share: t, site } = useDict();
+  const lang = useLang();
+  const credit = `${SITE_NAME}. ${site.tagline}.`;
   const canvas = useRef<HTMLCanvasElement>(null);
   const [failed, setFailed] = useState(false);
   const { time, moonShare, title, line } = card;
@@ -23,15 +29,15 @@ export function ShareCard({ card, post, path }: Props) {
       if (!live || !canvas.current) return;
       const mono = getComputedStyle(canvas.current).fontFamily;
       const sans = getComputedStyle(document.body).fontFamily;
-      drawCard(canvas.current, { time, moonShare, title, line }, sans, mono);
+      drawCard(canvas.current, { time, moonShare, title, line, credit }, sans, mono);
     });
     return () => void (live = false);
-  }, [time, moonShare, title, line]);
+  }, [time, moonShare, title, line, credit]);
 
   function postOnX() {
     const url = new URL('https://x.com/intent/post');
     url.searchParams.set('text', post);
-    url.searchParams.set('url', location.origin + path);
+    url.searchParams.set('url', location.origin + localize(lang, path));
     open(url, '_blank', 'noopener');
   }
 
@@ -56,10 +62,10 @@ export function ShareCard({ card, post, path }: Props) {
       <canvas ref={canvas} width={1200} height={630} role="img" aria-label={`${title}. ${line}.`} />
       <div className="btns">
         <PillButton ghost onClick={postOnX}>
-          Post on X
+          {t.post}
         </PillButton>
         <PillButton ghost onClick={save}>
-          {failed ? 'Couldn’t save it' : 'Save image'}
+          {failed ? t.failed : t.save}
         </PillButton>
       </div>
     </div>

@@ -7,6 +7,7 @@ import { DAILY_SIZE, daySeed, pickDaily } from '@/lib/daily';
 import { currentStreak, dayKey, finishDaily, playedToday, type Progress } from '@/lib/progress';
 import { answersOf, isDone, keyInPool, startDaily, type Session } from '@/lib/session';
 import { updateProgress, useMounted, useProgress } from '@/lib/use-progress';
+import { useDict, useLang } from './lang';
 import { PillLink } from './motion';
 import { Player } from './player';
 import { ShareCard } from './share-card';
@@ -19,6 +20,7 @@ export function DailyPlayer(props: Props) {
 }
 
 function Today({ pool }: Props) {
+  const { daily: t, nav } = useDict();
   const p = useProgress();
   const [session, setSession] = useState<Session | null>(() => {
     const now = new Date();
@@ -37,43 +39,36 @@ function Today({ pool }: Props) {
 
   return (
     <Player
-      title="Daily Five"
+      title={t.title}
       time="00:00"
       moonShare={(session.index + 1) / (DAILY_SIZE + 1)}
       session={session}
       onChange={change}
-      end={{ label: 'Back to the course', href: '/course', content: <Result p={p} /> }}
+      end={{ label: nav.back, href: '/course', content: <Result p={p} /> }}
     />
   );
 }
 
 function Result({ p }: { p: Progress }) {
+  const t = useDict().daily;
   const streak = currentStreak(p, new Date());
   const { right, xp } = p.daily ?? { right: 0, xp: 0 };
-  const days = `${streak} day${streak === 1 ? '' : 's'}`;
   return (
     <>
-      <h2 className="score">
-        {right} of {DAILY_SIZE}
-      </h2>
+      <h2 className="score">{t.score(right, DAILY_SIZE)}</h2>
       <p>
-        +{xp} XP. Your streak is {days}.{' '}
-        {right < DAILY_SIZE && 'The ones you missed will come back.'}
+        {t.result(xp, streak)} {right < DAILY_SIZE && t.comeBack}
       </p>
       <Week p={p} />
-      <p className="src">
-        {p.freezes
-          ? `You have ${p.freezes} streak freeze${p.freezes > 1 ? 's' : ''}. Each one covers a missed day.`
-          : 'Every seventh day in a row earns a streak freeze, which covers a missed day.'}
-      </p>
+      <p className="src">{p.freezes ? t.freezes(p.freezes) : t.noFreeze}</p>
       <ShareCard
         card={{
           time: '00:00',
           moonShare: Math.max(0.08, right / DAILY_SIZE),
-          title: `Daily Five: ${right} of ${DAILY_SIZE}`,
-          line: `${days} in a row`,
+          title: t.cardTitle(right, DAILY_SIZE),
+          line: t.cardLine(streak),
         }}
-        post={`Daily Five on Nightcourse: ${right} of ${DAILY_SIZE}. Streak: ${days}.`}
+        post={t.post(right, DAILY_SIZE, streak)}
         path="/daily"
       />
     </>
@@ -81,11 +76,13 @@ function Result({ p }: { p: Progress }) {
 }
 
 function Week({ p }: { p: Progress }) {
+  const t = useDict().daily;
+  const lang = useLang();
   const now = new Date();
   const days = Array.from({ length: 7 }, (_, i) => {
     const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i - 6);
     return {
-      name: date.toLocaleDateString('en', { weekday: 'short' }),
+      name: date.toLocaleDateString(lang, { weekday: 'short' }),
       on: p.days.includes(dayKey(date)),
     };
   });
@@ -95,7 +92,7 @@ function Week({ p }: { p: Progress }) {
         <li key={d.name} className={d.on ? 'on' : ''}>
           <pre aria-hidden="true">{d.on ? '####\n####' : '....\n....'}</pre>
           {d.name}
-          <span className="sr">{d.on ? ', done' : ', not done'}</span>
+          <span className="sr">{d.on ? t.dayDone : t.dayMissed}</span>
         </li>
       ))}
     </ul>
@@ -103,6 +100,7 @@ function Week({ p }: { p: Progress }) {
 }
 
 function Played({ p }: { p: Progress }) {
+  const { nav } = useDict();
   return (
     <div className="player">
       <section className="side countdown">
@@ -114,7 +112,7 @@ function Played({ p }: { p: Progress }) {
         </div>
         <div className="act btns">
           <PillLink className="go" href="/course">
-            Back to the course
+            {nav.back}
           </PillLink>
         </div>
       </section>
@@ -131,6 +129,7 @@ function untilMidnight() {
 }
 
 function Countdown() {
+  const t = useDict().daily;
   const [left, setLeft] = useState(untilMidnight);
   useEffect(() => {
     const t = setInterval(() => setLeft(untilMidnight()), 5000);
@@ -138,8 +137,8 @@ function Countdown() {
   }, []);
   return (
     <>
-      <h1>New questions in</h1>
-      <pre role="img" aria-label={`${left} hours`}>
+      <h1>{t.countdown}</h1>
+      <pre role="img" aria-label={t.hours(left)}>
         {bigTime(left)}
       </pre>
     </>

@@ -1,10 +1,10 @@
 /** Leagues follow the moon. They depend on total XP, so nobody is ever moved down. */
 export const LEAGUES = [
-  { name: 'New Moon', from: 0, share: 0.04 },
-  { name: 'Crescent', from: 200, share: 0.28 },
-  { name: 'Half Moon', from: 500, share: 0.5 },
-  { name: 'Gibbous', from: 900, share: 0.75 },
-  { name: 'Full Moon', from: 1400, share: 1 },
+  { id: 'new', from: 0, share: 0.04 },
+  { id: 'crescent', from: 200, share: 0.28 },
+  { id: 'half', from: 500, share: 0.5 },
+  { id: 'gibbous', from: 900, share: 0.75 },
+  { id: 'full', from: 1400, share: 1 },
 ] as const;
 
 export const leagueOf = (xp: number) => LEAGUES.findLast((l) => xp >= l.from)!;

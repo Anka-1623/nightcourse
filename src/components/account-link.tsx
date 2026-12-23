@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect } from 'react';
 import { startAccount, useAccount } from '@/lib/account';
+import { Link, useDict } from './lang';
 
 /** Picks up a saved sign-in on every page. */
 export function AccountStarter() {
@@ -12,9 +12,10 @@ export function AccountStarter() {
 
 export function AccountLink() {
   const { status, name } = useAccount();
+  const t = useDict().nav;
   return (
     <Link className="acct" href="/account">
-      {status === 'in' ? (name ?? 'Account') : 'Sign in'}
+      {status === 'in' ? (name ?? t.account) : t.signIn}
     </Link>
   );
 }

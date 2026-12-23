@@ -5,7 +5,7 @@ import { leagueOf, nextLeague, weekEnds } from '../src/lib/league';
 import * as p from '../src/lib/progress';
 import * as quiz from '../src/lib/session';
 
-const pool = dailyPool();
+const pool = dailyPool('en');
 const day = (n: number) => new Date(2026, 11, n, 12);
 const none = { right: [], wrong: [] };
 
@@ -88,14 +88,14 @@ describe('merging two devices', () => {
 
 describe('leagues', () => {
   it('follow total XP', () => {
-    expect([0, 199, 200, 1400, 9999].map((xp) => leagueOf(xp).name)).toEqual([
-      'New Moon',
-      'New Moon',
-      'Crescent',
-      'Full Moon',
-      'Full Moon',
+    expect([0, 199, 200, 1400, 9999].map((xp) => leagueOf(xp).id)).toEqual([
+      'new',
+      'new',
+      'crescent',
+      'full',
+      'full',
     ]);
-    expect(nextLeague(200)?.name).toBe('Half Moon');
+    expect(nextLeague(200)?.id).toBe('half');
     expect(nextLeague(1400)).toBeNull();
   });
   it('end on Monday, 00:00 UTC', () => {

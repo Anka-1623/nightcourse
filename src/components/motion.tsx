@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { motion, MotionConfig, useReducedMotion, useSpring } from 'motion/react';
 import { Children, type ComponentProps, type PointerEvent, type ReactNode } from 'react';
+import { Link } from './lang';
 
 const SNAP = { type: 'spring', stiffness: 420, damping: 26 } as const;
 const SOFT = { type: 'spring', stiffness: 120, damping: 18 } as const;

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import {
+  COMPACT_BASE,
   COMPACT_COUNT,
   examHref,
   hourOf,
@@ -11,30 +12,34 @@ import {
   timeOf,
 } from '@/content/course';
 import type { Lesson } from '@/content/types';
+import type { Dict } from '@/i18n';
 import { compactDone, finishLesson, nextCompact, nextLesson, type Progress } from '@/lib/progress';
 import { answersOf, isDone, startLesson, type Session } from '@/lib/session';
 import { updateProgress, useProgress } from '@/lib/use-progress';
+import { useDict } from './lang';
 import { Player } from './player';
 import { ShareCard } from './share-card';
 
 /** After the last lesson of a module comes its practice exam, unless it was already taken. */
-function whereNext(p: Progress, id: number) {
+function whereNext(p: Progress, id: number, { lesson: t, nav }: Dict) {
   if (isCompact(id)) {
     const next = nextCompact(p, id);
     return next
-      ? { label: `On to ${timeOf(next)}`, href: lessonHref(next) }
-      : { label: 'Back to the course', href: '/course' };
+      ? { label: t.onTo(timeOf(next)), href: lessonHref(next) }
+      : { label: nav.back, href: '/course' };
   }
   const mod = MODULES.find((m) => m.lessons.includes(id))!;
   if (mod.exam && mod.lessons.at(-1) === id && p.exams[mod.exam] === undefined)
-    return { label: 'Take the practice exam', href: examHref(mod.exam) };
+    return { label: t.practiceExam, href: examHref(mod.exam) };
   const next = nextLesson(p, id);
   return next
-    ? { label: `On to ${hourOf(next)}`, href: lessonHref(next) }
-    : { label: 'Take the final exam', href: examHref('e3') };
+    ? { label: t.onTo(hourOf(next)), href: lessonHref(next) }
+    : { label: nav.finalExam, href: examHref('e3') };
 }
 
 export function LessonPlayer({ lesson }: { lesson: Lesson }) {
+  const words = useDict();
+  const t = words.lesson;
   const progress = useProgress();
   const [session, setSession] = useState(() => startLesson(lesson.steps));
 
@@ -61,31 +66,29 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
       session={session}
       onChange={change}
       end={{
-        ...whereNext(progress, lesson.id),
+        ...whereNext(progress, lesson.id, words),
         content: (
           <>
-            <h2 className="score">{gained ? `+${gained} XP` : 'Done'}</h2>
+            <h2 className="score">{gained ? `+${gained} XP` : t.done}</h2>
             <p>{lesson.summary}</p>
-            {!gained && <p>You already have the XP for this one. This run was practice.</p>}
+            {!gained && <p>{t.practice}</p>}
             {compact && gained > 0 && compactDone(progress) === COMPACT_COUNT && (
               <ShareCard
                 card={{
-                  time: '01:00',
+                  time: timeOf(COMPACT_BASE + COMPACT_COUNT),
                   moonShare: 1,
-                  title: 'I can read Compact',
-                  line: `${COMPACT_COUNT} lessons on Midnight’s contract language`,
+                  title: t.card,
+                  line: t.cardLine(COMPACT_COUNT),
                 }}
-                post="I worked through the Compact lessons on Nightcourse: Midnight’s contract language, one small contract at a time."
+                post={t.post}
                 path="/card/compact"
               />
             )}
             <p className="src">
               {lesson.docs ? (
-                <a href={lesson.docs}>Read more in Midnight’s docs</a>
+                <a href={lesson.docs}>{t.docs}</a>
               ) : (
-                <a href={`https://midnightlife.net/learn/${lesson.id}`}>
-                  Read the full lesson on midnightlife.net
-                </a>
+                <a href={`https://midnightlife.net/learn/${lesson.id}`}>{t.full}</a>
               )}
             </p>
           </>

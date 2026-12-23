@@ -87,7 +87,7 @@ describe('lessons', () => {
 });
 
 describe('exams', () => {
-  const pool = examPool('e3');
+  const pool = examPool('en', 'e3');
 
   it('draws different questions for different salts', () => {
     const prompts = (salt: number) =>

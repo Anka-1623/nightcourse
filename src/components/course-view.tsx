@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import {
   COMPACT_COUNT,
   EXAMS,
@@ -25,11 +24,13 @@ import {
 import { ACCOUNTS } from '@/lib/site';
 import { useProgress } from '@/lib/use-progress';
 import { Dial, type DialHour } from './dial';
+import { Link, useDict } from './lang';
 import { PillLink } from './motion';
 
 type Props = { lessons: LessonLink[]; compact: LessonLink[] };
 
 export function CourseView({ lessons, compact }: Props) {
+  const { course: t, nav, home, player, exams, modules: names } = useDict();
   const p = useProgress();
   const next = nextLesson(p);
   const done = coreDone(p);
@@ -48,7 +49,7 @@ export function CourseView({ lessons, compact }: Props) {
     })),
     {
       n: 24,
-      title: EXAMS.e3.title,
+      title: exams.e3,
       href: examHref('e3'),
       done: (p.exams.e3 ?? 0) >= PASS_MARK,
     },
@@ -57,8 +58,8 @@ export function CourseView({ lessons, compact }: Props) {
   const examRow = (id: ExamId) => (
     <Link key={id} className="row exam" href={examHref(id)}>
       <time>{EXAMS[id].time}</time>
-      <span>{EXAMS[id].title}</span>
-      <i>{p.exams[id] !== undefined ? `Best ${p.exams[id]}%` : `${EXAMS[id].count} questions`}</i>
+      <span>{exams[id]}</span>
+      <i>{p.exams[id] !== undefined ? t.best(p.exams[id]) : t.questions(EXAMS[id].count)}</i>
     </Link>
   );
 
@@ -66,17 +67,11 @@ export function CourseView({ lessons, compact }: Props) {
     <>
       <section className="chead">
         <div className="say rise">
-          <h1>The course</h1>
-          <p>
-            {started
-              ? `${done} of ${LESSON_COUNT} lessons done.`
-              : `${LESSON_COUNT} lessons, one for each hour. Most take a few minutes.`}
-          </p>
+          <h1>{t.title}</h1>
+          <p>{started ? t.progress(done, LESSON_COUNT) : t.intro(LESSON_COUNT)}</p>
           <div>
             <PillLink href={next ? lessonHref(next) : examHref('e3')}>
-              {next
-                ? `${started ? 'Continue' : 'Start'} at ${hourOf(next)}`
-                : 'Take the final exam'}
+              {next ? (started ? home.continueAt : t.startAt)(hourOf(next)) : nav.finalExam}
             </PillLink>
           </div>
         </div>
@@ -84,31 +79,31 @@ export function CourseView({ lessons, compact }: Props) {
       </section>
       <section className="course">
         <div className="mod">
-          <h2>Today</h2>
+          <h2>{t.today}</h2>
           <div className="rows">
             <Link className="row" href="/daily">
-              <time>Daily</time>
-              <span>Five questions a day</span>
+              <time>{nav.daily}</time>
+              <span>{t.dailyRow}</span>
               <i>
                 {playedToday(p, now)
-                  ? `${p.daily!.right} of 5 today`
+                  ? t.dailyDone(p.daily!.right)
                   : streak
-                    ? `Keep your ${streak}-day streak`
-                    : 'Ready'}
+                    ? t.keepStreak(streak)
+                    : t.ready}
               </i>
             </Link>
             {ACCOUNTS && (
               <Link className="row" href="/league">
-                <time>League</time>
-                <span>This week’s table</span>
+                <time>{nav.league}</time>
+                <span>{t.leagueRow}</span>
                 <i />
               </Link>
             )}
           </div>
         </div>
-        {MODULES.map((m) => (
-          <div key={m.title} className="mod">
-            <h2>{m.title}</h2>
+        {MODULES.map((m, i) => (
+          <div key={i} className="mod">
+            <h2>{names[i]}</h2>
             <div className="rows">
               {m.lessons.map((n) => (
                 <Link key={n} className={`row ${n === next ? 'at' : ''}`} href={lessonHref(n)}>
@@ -116,11 +111,11 @@ export function CourseView({ lessons, compact }: Props) {
                   <span>{titleOf(n)}</span>
                   <i>
                     {p.done.includes(n)
-                      ? 'Done'
+                      ? t.done
                       : n === next
                         ? started
-                          ? 'Continue'
-                          : 'Start here'
+                          ? player.continue
+                          : t.startHere
                         : ''}
                   </i>
                 </Link>
@@ -131,18 +126,15 @@ export function CourseView({ lessons, compact }: Props) {
         ))}
         <div className="midnight">
           <pre aria-hidden="true">{bigTime(EXAMS.e3.time)}</pre>
-          <h2>{EXAMS.e3.title}</h2>
+          <h2>{exams.e3}</h2>
           <PillLink href={examHref('e3')}>
-            {p.exams.e3 !== undefined ? `Best ${p.exams.e3}%. Try again` : 'Take the exam'}
+            {p.exams.e3 !== undefined ? t.again(p.exams.e3) : t.takeExam}
           </PillLink>
         </div>
         <div className="mod after">
           <div>
-            <h2>After midnight: Compact</h2>
-            <p>
-              {COMPACT_COUNT} lessons on Midnight’s contract language. All the code was checked with
-              the real compiler.
-            </p>
+            <h2>{t.compactTitle}</h2>
+            <p>{t.compactText(COMPACT_COUNT)}</p>
           </div>
           <div className="rows">
             {compact.map((l) => (
@@ -153,7 +145,9 @@ export function CourseView({ lessons, compact }: Props) {
               >
                 <time>{timeOf(l.id)}</time>
                 <span>{l.title}</span>
-                <i>{p.done.includes(l.id) ? 'Done' : l.id === compactNext ? 'Continue' : ''}</i>
+                <i>
+                  {p.done.includes(l.id) ? t.done : l.id === compactNext ? player.continue : ''}
+                </i>
               </Link>
             ))}
           </div>

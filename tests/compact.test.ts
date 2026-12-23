@@ -14,7 +14,7 @@ const snippets = COMPACT_LESSONS.flatMap((l) =>
   l.steps.flatMap((s, i): [string, string][] => {
     const at = `${l.id}.${i + 1}`;
     if (s.kind === 'fill') return [[at, s.code.replace('____', s.options[0])]];
-    if (s.kind === 'order') return s.lines.map((line) => [at, line]);
+    if (s.kind === 'order') return s.mono ? s.lines.map((line) => [at, line]) : [];
     return 'code' in s && s.code ? [[at, s.code]] : [];
   }),
 );
@@ -24,7 +24,7 @@ describe('Compact lessons', () => {
     expect(COMPACT_LESSONS.map((l) => l.id - COMPACT_BASE)).toEqual(
       Array.from({ length: COMPACT_COUNT }, (_, i) => i + 1),
     );
-    expect([timeOf(101), timeOf(106), timeOf(23)]).toEqual(['00:10', '01:00', '23:00']);
+    expect([timeOf(101), timeOf(110), timeOf(23)]).toEqual(['00:10', '01:40', '23:00']);
     expect(lessonHref(103)).toBe('/compact/3');
   });
   /* the contracts folder is what the real compiler was run on */

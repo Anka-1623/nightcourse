@@ -2,6 +2,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useSyncExternalStore } from 'react';
+import { dict, type Dict } from '@/i18n';
 import { clean, FRESH, merge, type Progress } from './progress';
 import { ACCOUNTS, EMAIL_SENDING, SUPABASE_KEY, SUPABASE_URL } from './site';
 import { getProgress, onProgress, updateProgress } from './use-progress';
@@ -163,7 +164,20 @@ export async function getSignIn(): Promise<{ providers: Provider[]; email: boole
   };
 }
 
+/* Supabase only sends people back to /account, so other languages remember where they came from */
+const BACK_KEY = 'nightcourse-back';
+export function returnToLanguage() {
+  try {
+    const back = sessionStorage.getItem(BACK_KEY);
+    sessionStorage.removeItem(BACK_KEY);
+    if (back && back !== location.pathname) location.replace(back);
+  } catch {}
+}
+
 export async function signIn(provider: Provider) {
+  try {
+    sessionStorage.setItem(BACK_KEY, location.pathname);
+  } catch {}
   const sb = await client();
   const { error } = await sb.auth.signInWithOAuth({
     provider,
@@ -172,25 +186,17 @@ export async function signIn(provider: Provider) {
   if (error) throw error;
 }
 
-const EMAIL_ERRORS: Record<string, string> = {
-  user_already_exists: 'That address already has an account. Sign in instead.',
-  invalid_credentials: 'That email and password don’t match.',
-  email_not_confirmed: 'Open the link we emailed you first, then sign in.',
-  email_address_invalid: 'That doesn’t look like an email address we can use.',
-  weak_password: 'That password is too easy to guess. Try a longer one.',
-  same_password: 'That is your current password. Pick a new one.',
-  over_email_send_rate_limit: 'Too many emails right now. Try again in an hour.',
-  over_request_rate_limit: 'Too many tries. Wait a few minutes.',
-};
-/** What went wrong, or null. */
-const explain = (error: { code?: string } | null) =>
-  error && (EMAIL_ERRORS[error.code ?? ''] ?? 'That didn’t work. Try again.');
+/** Which entry of `errors` in `src/i18n` says what went wrong, or null. */
+export type ErrorKey = keyof Dict['errors'];
+const explain = (code: string | undefined): ErrorKey =>
+  code && code in dict('en').errors ? (code as ErrorKey) : 'failed';
+const problem = (error: { code?: string } | null) => error && explain(error.code);
 const accountPage = () => `${location.origin}/account`;
 
 export async function signInWithEmail(email: string, password: string) {
   await connect();
   const { error } = await (await client()).auth.signInWithPassword({ email, password });
-  return explain(error);
+  return problem(error);
 }
 
 export async function signUpWithEmail(email: string, password: string) {
@@ -198,20 +204,20 @@ export async function signUpWithEmail(email: string, password: string) {
   const { error } = await (
     await client()
   ).auth.signUp({ email, password, options: { emailRedirectTo: accountPage() } });
-  return explain(error);
+  return problem(error);
 }
 
 export async function sendReset(email: string) {
   const { error } = await (
     await client()
   ).auth.resetPasswordForEmail(email, { redirectTo: accountPage() });
-  return explain(error);
+  return problem(error);
 }
 
 export async function setPassword(password: string) {
   const { error } = await (await client()).auth.updateUser({ password });
   if (!error) set({ ...account, recovering: false });
-  return explain(error);
+  return problem(error);
 }
 
 /** Progress is saved first and then cleared here, so the next person starts fresh. */
@@ -230,15 +236,9 @@ export async function deleteAccount() {
   updateProgress(() => FRESH);
 }
 
-const NAME_ERRORS: Record<string, string> = {
-  bad_name: 'Use 3 to 20 letters, numbers or underscores.',
-  reserved_name: 'That name could be mistaken for an official account. Pick another.',
-  name_taken: 'Someone already has that name.',
-};
-/** Returns what went wrong, or null. */
-export async function setName(name: string): Promise<string | null> {
+export async function setName(name: string): Promise<ErrorKey | null> {
   const { error } = await (await client()).rpc('set_name', { new_name: name });
-  if (error) return NAME_ERRORS[error.message] ?? 'That didn’t work. Try again.';
+  if (error) return explain(error.message);
   set({ ...account, name });
   return null;
 }

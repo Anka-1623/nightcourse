@@ -16,6 +16,14 @@ const csp = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  experimental: { globalNotFound: true },
+  /* English pages are built under /en and shown at the root */
+  async rewrites() {
+    return [
+      { source: '/', destination: '/en' },
+      { source: '/:path((?!en/|en$|tr/|tr$|_next/|.*\\.).*)', destination: '/en/:path' },
+    ];
+  },
   async headers() {
     if (process.env.NODE_ENV !== 'production') return [];
     return [

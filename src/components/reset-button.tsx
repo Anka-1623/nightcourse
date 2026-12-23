@@ -4,8 +4,12 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { FRESH } from '@/lib/progress';
 import { updateProgress } from '@/lib/use-progress';
+import { localize } from '@/i18n';
+import { useDict, useLang } from './lang';
 
 export function ResetButton() {
+  const t = useDict().reset;
+  const lang = useLang();
   const router = useRouter();
   const [sure, setSure] = useState(false);
 
@@ -18,11 +22,11 @@ export function ResetButton() {
   function onClick() {
     if (!sure) return setSure(true);
     updateProgress(() => FRESH);
-    router.push('/');
+    router.push(localize(lang, '/'));
   }
   return (
     <button className="reset" onClick={onClick}>
-      {sure ? 'Tap again to erase lessons, exams and XP' : 'Reset my progress'}
+      {sure ? t.sure : t.button}
     </button>
   );
 }

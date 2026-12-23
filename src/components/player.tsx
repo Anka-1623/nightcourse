@@ -1,16 +1,17 @@
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAnimate, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { Step } from '@/content/types';
+import { localize } from '@/i18n';
 import { bigTime, flatMoon } from '@/lib/ascii';
 import { spendDust } from '@/lib/progress';
 import * as quiz from '@/lib/session';
 import type { Session } from '@/lib/session';
 import { updateProgress, useProgress } from '@/lib/use-progress';
 import { AsciiArt } from './ascii-art';
+import { Link, useDict, useLang } from './lang';
 import { PillButton } from './motion';
 import { StepView } from './step-view';
 
@@ -30,6 +31,8 @@ type Props = {
 };
 
 export function Player({ title, time, moonShare, session: s, onChange, end }: Props) {
+  const t = useDict().player;
+  const lang = useLang();
   const router = useRouter();
   const { dust } = useProgress();
   const step = quiz.stepOf(s);
@@ -40,7 +43,7 @@ export function Player({ title, time, moonShare, session: s, onChange, end }: Pr
   const shown = s.exam || !step ? step : s.steps.slice(0, s.index + 1).findLast((x) => x.art);
 
   function advance() {
-    if (!step) return router.push(end.href);
+    if (!step) return router.push(localize(lang, end.href));
     onChange(step.kind === 'read' || s.solved ? quiz.next(s) : quiz.check(s));
   }
   function takeHint() {
@@ -51,6 +54,7 @@ export function Player({ title, time, moonShare, session: s, onChange, end }: Pr
     onChange(next);
   }
 
+  const [lead, text] = s.feedback ? t.feedback[s.feedback] : [];
   const canAdvance = !step || s.solved || quiz.isReady(s);
 
   useEffect(() => {
@@ -94,10 +98,10 @@ export function Player({ title, time, moonShare, session: s, onChange, end }: Pr
       const good = stage.current.querySelectorAll('.opt.ok, .done .tag.sel');
       if (good.length)
         animate(good, { scale: [0.96, 1] }, { type: 'spring', stiffness: 480, damping: 12 });
-    } else if (s.tries > before.tries && s.feedback?.lead) {
+    } else if (s.tries > before.tries && lead) {
       animate(stage.current, { x: [0, -9, 8, -5, 3, 0] }, { duration: 0.36 });
     }
-  }, [s, still, animate, stage]);
+  }, [s, still, animate, stage, lead]);
 
   return (
     <div className="player">
@@ -112,7 +116,7 @@ export function Player({ title, time, moonShare, session: s, onChange, end }: Pr
             className="art"
             art={shown.art}
             scramble
-            label={`Diagram: ${headingOf(shown)}`}
+            label={t.diagram(headingOf(shown))}
           />
         ) : (
           <pre key="moon" className="art moonart" aria-hidden="true">
@@ -123,14 +127,14 @@ export function Player({ title, time, moonShare, session: s, onChange, end }: Pr
       <section className="work" ref={work}>
         <div className="prog">
           <Link href="/course" className="leave">
-            Leave
+            {t.leave}
           </Link>
           <pre aria-hidden="true">
             [{'='.repeat(filled)}
             {step ? '>' : '='}
             {'.'.repeat(BAR - filled)}]
           </pre>
-          <span>{step && `${s.index + 1} of ${total}`}</span>
+          <span>{step && t.of(s.index + 1, total)}</span>
         </div>
         <div className="stage" key={s.index} ref={stage} tabIndex={-1}>
           {step ? (
@@ -146,25 +150,25 @@ export function Player({ title, time, moonShare, session: s, onChange, end }: Pr
           <p className="fb" role="status">
             {s.feedback && (
               <>
-                {s.feedback.lead && <b>{s.feedback.lead} </b>}
-                {s.feedback.text}
+                {lead && <b>{lead} </b>}
+                {s.solved && step && 'explain' in step ? step.explain : text}
               </>
             )}
           </p>
           <div className="btns">
             {step && step.kind !== 'read' && !s.exam && !s.solved && (
               <PillButton ghost disabled={!dust} onClick={takeHint}>
-                {dust ? 'Hint, 1 DUST' : 'DUST refilling'}
+                {dust ? t.hint : t.refilling}
               </PillButton>
             )}
             <PillButton className="go" disabled={!canAdvance} onClick={advance}>
               {!step
                 ? end.label
                 : step.kind === 'read' || s.solved
-                  ? 'Continue'
+                  ? t.continue
                   : s.exam
-                    ? 'Answer'
-                    : 'Check'}
+                    ? t.answer
+                    : t.check}
             </PillButton>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import type { OrderStep, PickStep, SortStep, Step } from '@/content/types';
 import { isPick, pick, place, tapLine, type Session } from '@/lib/session';
 import { DustCalculator } from './dust-calculator';
+import { useDict } from './lang';
 
 type Props<S> = { step: S; session: Session; onChange: (next: Session) => void };
 
@@ -95,9 +96,10 @@ function Sort({ step, session: s, onChange }: Props<SortStep>) {
 }
 
 function Order({ step, session: s, onChange }: Props<OrderStep>) {
+  const t = useDict().player;
   return (
     <>
-      <p>Tap them in order.</p>
+      <p>{t.order}</p>
       <div>
         {s.view.map((line) => {
           const at = s.order.indexOf(line);
