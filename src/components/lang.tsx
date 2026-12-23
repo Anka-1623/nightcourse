@@ -26,6 +26,7 @@ export function LangSwitch({ path }: { path: string }) {
       href={localize(other, path)}
       hrefLang={other}
       lang={other}
+      onClick={(e) => void (e.currentTarget.search = location.search)}
       aria-label={other === 'tr' ? 'Türkçe' : 'English'}
     >
       {other.toUpperCase()}

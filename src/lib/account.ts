@@ -3,11 +3,31 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useSyncExternalStore } from 'react';
 import { dict, type Dict } from '@/i18n';
+import type { BadgeId, Feats } from './badges';
 import { clean, FRESH, merge, type Progress } from './progress';
 import { ACCOUNTS, EMAIL_SENDING, SUPABASE_KEY, SUPABASE_URL } from './site';
 import { getProgress, onProgress, updateProgress } from './use-progress';
 
-export type Account = {
+/** What people choose about their profile. */
+export type Profile = {
+  /** Three digits, see `avatar.ts`. Null until somebody draws their own moon. */
+  look: string | null;
+  pins: BadgeId[];
+  /** Others can open the profile page. */
+  open: boolean;
+};
+/** Somebody's open profile. */
+export type PublicProfile = Feats & {
+  name: string;
+  look: string | null;
+  pins: BadgeId[];
+  since: string;
+  xp: number;
+};
+
+export type Account = Profile & {
+  /** How saving the profile is going. */
+  note: 'saving' | 'saved' | 'failed' | null;
   status: 'loading' | 'out' | 'in';
   name: string | null;
   /** XP the server has credited. It decides the league. */
@@ -23,6 +43,8 @@ export type BoardRow = {
   week_xp: number;
   total_xp: number;
   me: boolean;
+  look: string | null;
+  open: boolean;
 };
 
 export const PROVIDERS = { discord: 'Discord', github: 'GitHub' } as const;
@@ -36,6 +58,10 @@ const LOADING: Account = {
   xp: 0,
   unsaved: false,
   recovering: false,
+  look: null,
+  pins: [],
+  open: false,
+  note: null,
 };
 const OUT: Account = { ...LOADING, status: 'out' };
 
@@ -76,7 +102,7 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 async function call(p: Progress | null) {
   const { data, error } = await (await client()).rpc('sync_progress', { p });
   if (error) throw error;
-  return data as { name: string | null; progress: unknown; xp: number };
+  return data as { name: string | null; progress: unknown; xp: number } & Profile;
 }
 
 async function save() {
@@ -105,13 +131,46 @@ function saveSoon() {
 /** Joins what the account knows with what this browser knows, then saves the result. */
 async function enter() {
   try {
-    const { name, progress, xp } = await call(null);
+    const { name, progress, xp, look, pins, open } = await call(null);
     updateProgress((p) => merge(p, clean(progress)));
-    set({ ...account, status: 'in', name, xp, unsaved: false });
+    set({ ...account, status: 'in', name, xp, look, pins, open, unsaved: false });
     await save();
   } catch {
     set({ ...account, status: 'in', unsaved: true });
   }
+}
+
+/* ---------- profile ---------- */
+
+let profileTimer: ReturnType<typeof setTimeout> | undefined;
+let pending = false;
+
+async function saveProfile() {
+  clearTimeout(profileTimer);
+  if (!pending) return;
+  pending = false;
+  const { look, pins, open } = account;
+  const { error } = await (
+    await client()
+  ).rpc('set_profile', { new_look: look, new_pins: pins, new_open: open });
+  if (error) pending = true;
+  /* a newer change is already on its way */
+  if (account.look !== look || account.pins !== pins || account.open !== open) return;
+  set({ ...account, note: error ? 'failed' : 'saved' });
+}
+
+/** Shows the change at once and saves it shortly after. */
+export function changeProfile(change: Partial<Profile>) {
+  set({ ...account, ...change, note: 'saving' });
+  pending = true;
+  clearTimeout(profileTimer);
+  profileTimer = setTimeout(() => void saveProfile(), 700);
+}
+
+export async function getProfile(name: string): Promise<PublicProfile | null> {
+  const { data, error } = await (await client()).rpc('get_profile', { who: name });
+  if (error) throw error;
+  return data as PublicProfile | null;
 }
 
 /* ---------- signing in and out ---------- */
@@ -223,6 +282,7 @@ export async function setPassword(password: string) {
 /** Progress is saved first and then cleared here, so the next person starts fresh. */
 export async function signOut() {
   await save();
+  await saveProfile();
   await (await client()).auth.signOut({ scope: 'local' });
   updateProgress(() => FRESH);
 }

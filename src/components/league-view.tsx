@@ -5,7 +5,9 @@ import { getBoard, useAccount, type BoardRow } from '@/lib/account';
 import { flatMoon } from '@/lib/ascii';
 import { leagueOf, LEAGUES, nextLeague, weekEnds } from '@/lib/league';
 import { useMounted } from '@/lib/use-progress';
-import { useDict, useLang } from './lang';
+import { readLook } from '@/lib/avatar';
+import { Avatar } from './avatar';
+import { Link, useDict, useLang } from './lang';
 import { PillLink } from './motion';
 import { ShareCard } from './share-card';
 
@@ -71,7 +73,13 @@ export function LeagueView() {
                 <div key={r.name} className={`row flat ${r.me ? 'at' : ''}`}>
                   <time>{r.place}</time>
                   <span>
-                    {r.name} <small>{t.names[leagueOf(r.total_xp).id]}</small>
+                    <Avatar look={readLook(r.look, r.name)} cols={14} />
+                    {r.me || r.open ? (
+                      <Link href={r.me ? '/account' : `/profile?name=${r.name}`}>{r.name}</Link>
+                    ) : (
+                      r.name
+                    )}{' '}
+                    <small>{t.names[leagueOf(r.total_xp).id]}</small>
                   </span>
                   <i>{r.week_xp} XP</i>
                 </div>

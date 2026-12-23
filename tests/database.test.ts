@@ -106,12 +106,54 @@ describe('database', () => {
   it('ranks this week, lists only named people and marks the caller', async () => {
     await sync(3, { done: [2], earned: { 2: 60 } });
     expect(await board(2)).toEqual([
-      { place: 1, name: 'Luna_2', week_xp: 75, total_xp: 75, me: false },
-      { place: 2, name: 'luna', week_xp: 50, total_xp: 50, me: true },
+      { place: 1, name: 'Luna_2', week_xp: 75, total_xp: 75, me: false, look: null, open: false },
+      { place: 2, name: 'luna', week_xp: 50, total_xp: 50, me: true, look: null, open: false },
     ]);
     await db.exec(`update public.xp_events set earned_at = now() - interval '8 days'
       where user_id = '${id(1)}' and source = 'lesson:1'`);
     expect((await board(null))[1]).toMatchObject({ name: 'Luna_2', week_xp: 25, total_xp: 75 });
+  });
+
+  it('shows a profile only while it is open', async () => {
+    const save = (look: string | null, pins: string[], open: boolean) =>
+      as(1, 'select public.set_profile($1, $2, $3)', [look, pins, open]);
+    const see = async (who: string) =>
+      (await as<{ r: unknown }>(null, 'select public.get_profile($1) as r', [who]))[0].r;
+
+    await save('342', ['first', 'noon'], false);
+    expect(await sync(1, null)).toMatchObject({
+      look: '342',
+      pins: ['first', 'noon'],
+      open: false,
+    });
+    expect(await see('Luna_2')).toBeNull();
+
+    await sync(1, { best: 1e9, perfects: '<b>', exams: { e1: 85.7, e2: 'x' }, email: 'secret' });
+    await save('342', ['first'], true);
+    expect(await see('luna_2')).toEqual({
+      name: 'Luna_2',
+      look: '342',
+      pins: ['first'],
+      since: today.slice(0, 7),
+      xp: 75,
+      lessons: 3,
+      compact: 0,
+      dailies: 0,
+      perfects: 0,
+      best: 9999,
+      exams: { e1: 85, e2: 0, e3: 0 },
+    });
+    expect((await board(null)).find((r) => r.name === 'Luna_2')).toMatchObject({ open: true });
+  });
+
+  it('rejects looks and badges that do not exist', async () => {
+    const save = (n: number | null, look: string, pins: string[]) =>
+      as(n, 'select public.set_profile($1, $2, true)', [look, pins]);
+    await expect(save(1, '900', [])).rejects.toThrow();
+    await expect(save(1, '000', ['admin'])).rejects.toThrow();
+    await expect(save(1, '000', ['first', 'noon', 'e1', 'e2'])).rejects.toThrow();
+    await expect(save(null, '000', [])).rejects.toThrow(/permission denied/);
+    await expect(as(1, `select public.save_progress(null)`)).rejects.toThrow(/permission denied/);
   });
 
   it('deletes only the caller, with everything they had', async () => {

@@ -9,6 +9,11 @@ export type Progress = {
   /** XP earned per lesson, so an account can be credited for it later. */
   earned: Record<string, number>;
   streak: number;
+  /** The longest streak so far. */
+  best: number;
+  /** Daily Fives played, and those with every answer right. */
+  dailies: number;
+  perfects: number;
   /** Each one covers a missed day. */
   freezes: number;
   /** Local date of the last finished lesson, exam or Daily Five, YYYY-MM-DD. */
@@ -30,7 +35,7 @@ export const MAX_FREEZES = 2;
 const FREEZE_EVERY = 7;
 const REFILL_MS = 60_000;
 const DAY_MS = 86_400_000;
-const KEEP_DAYS = 14;
+export const KEEP_DAYS = 84;
 const KEEP_MISSED = 60;
 
 export const FRESH: Progress = {
@@ -39,6 +44,9 @@ export const FRESH: Progress = {
   xp: 0,
   earned: {},
   streak: 0,
+  best: 0,
+  dailies: 0,
+  perfects: 0,
   freezes: 0,
   lastDay: '',
   days: [],
@@ -77,6 +85,7 @@ function touchDay(p: Progress, now: Date): Progress {
   return {
     ...p,
     streak,
+    best: Math.max(p.best, streak),
     freezes: Math.min(MAX_FREEZES, left + (streak % FREEZE_EVERY === 0 ? 1 : 0)),
     lastDay: today,
     days: [...p.days, today].slice(-KEEP_DAYS),
@@ -131,6 +140,8 @@ export function finishDaily(p: Progress, xp: number, now: Date, answers: Answers
     {
       ...remember(p, answers),
       xp: p.xp + xp,
+      dailies: p.dailies + 1,
+      perfects: p.perfects + (answers.wrong.length ? 0 : 1),
       daily: { day: dayKey(now), right: answers.right.length, xp },
     },
     now,
@@ -197,12 +208,17 @@ export function clean(raw: unknown): Progress {
   for (const [id, xp] of Object.entries(record(d.earned)))
     if (known(Number(id))) earned[id] = num(xp, 0, 200);
   const daily = record(d.daily);
+  const streak = num(d.streak, 0);
   return {
     done: [...new Set(list(d.done))].filter(known),
     exams,
     xp: num(d.xp, 0),
     earned,
-    streak: num(d.streak, 0),
+    streak,
+    /* progress saved before these existed still counts */
+    best: Math.max(streak, num(d.best, 0)),
+    dailies: num(d.dailies, isDay(daily.day) ? 1 : 0),
+    perfects: num(d.perfects, isDay(daily.day) && daily.right === 5 ? 1 : 0),
     freezes: Math.floor(num(d.freezes, 0, MAX_FREEZES)),
     lastDay: isDay(d.lastDay) ? d.lastDay : '',
     days: list(d.days).filter(isDay).slice(-KEEP_DAYS),
@@ -247,6 +263,9 @@ export function merge(local: Progress, remote: Progress): Progress {
     xp: Math.max(local.xp + onlyIn(remote, local), remote.xp + onlyIn(local, remote)),
     earned: { ...local.earned, ...remote.earned },
     streak: later.streak,
+    best: Math.max(local.best, remote.best),
+    dailies: Math.max(local.dailies, remote.dailies),
+    perfects: Math.max(local.perfects, remote.perfects),
     freezes: later.freezes,
     lastDay: later.lastDay,
     days: union(remote.days, local.days).sort().slice(-KEEP_DAYS),

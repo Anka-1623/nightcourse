@@ -825,11 +825,13 @@ mark {
 }
 .row.flat.at:hover {
   background: var(--bl);
+  color: #fff;
 }
 .row.flat.at:hover :is(time, i) {
   color: #fff;
 }
 .row small {
+  white-space: nowrap;
   margin-left: 8px;
   font-size: 15px;
   color: var(--mut);
@@ -897,6 +899,226 @@ mark {
 }
 .nameform p {
   font-size: 16px;
+}
+
+/* profile */
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.me .avatar,
+.acct .avatar,
+.row .avatar {
+  justify-self: start;
+}
+.avatar pre {
+  line-height: 1.1;
+  font-weight: 600;
+}
+.acct .avatar,
+.row .avatar {
+  width: 30px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+.me {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 5vw;
+  padding: clamp(24px, 4vw, 56px) var(--pad) 0;
+}
+.me .avatar {
+  max-width: min(100%, calc(100svh - 170px));
+}
+.me > div {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.me h1 {
+  font-size: clamp(44px, 6vw, 96px);
+  overflow-wrap: anywhere;
+}
+.me p {
+  font-size: 20px;
+  color: #d0d0d0;
+}
+.me .note {
+  font-size: 17px;
+  color: var(--mut);
+}
+.face {
+  font-size: 5px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+.pins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  margin: 6px 0;
+  padding: 0;
+  list-style: none;
+}
+.pins li {
+  display: grid;
+  gap: 8px;
+}
+.badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 1px;
+  list-style: none;
+}
+.badges li {
+  display: grid;
+  outline: 1px solid var(--ln);
+  color: #8f8f8f;
+}
+.badges li > * {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 4px;
+  padding: 20px 18px 18px;
+  text-align: left;
+}
+.badges .face {
+  margin-bottom: 14px;
+  color: #555;
+}
+.badges b {
+  font-weight: 500;
+  font-size: 19px;
+}
+.badges small {
+  font-size: 15px;
+  line-height: 1.35;
+}
+.badges .got {
+  background: var(--bl);
+  color: #fff;
+}
+.badges .got .face {
+  color: #fff;
+}
+.badges button:hover,
+.badges [aria-pressed='true'],
+.badges button:hover .face,
+.badges [aria-pressed='true'] .face {
+  background: #fff;
+  color: var(--bl);
+}
+.activity {
+  font-size: min(18px, 3.4vw);
+  line-height: 1.35;
+  min-height: 9.5em;
+  color: #555;
+}
+.activity b {
+  color: #fff;
+}
+.row.feat {
+  grid-template-columns: 1fr auto;
+}
+.row.feat i {
+  grid-column: 2;
+  font-size: inherit;
+  color: #fff;
+}
+.row.flat.feat:hover i {
+  color: #fff;
+}
+.editor {
+  display: grid;
+  gap: 22px;
+}
+.editor fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.editor legend {
+  margin-bottom: 10px;
+  padding: 0;
+}
+.mod .editor .note {
+  padding: 0;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mono {
+  font-family: var(--mono);
+}
+.swatches button {
+  display: block;
+  width: 84px;
+  outline: 1px solid var(--ln);
+}
+.swatches .avatar {
+  display: grid;
+}
+.swatches [aria-pressed='true'] {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.swatches button:hover:not(:disabled) {
+  outline-color: #fff;
+}
+.swatches button:focus-visible {
+  outline: 3px dashed #fff;
+  outline-offset: 5px;
+}
+.swatches button:disabled {
+  cursor: default;
+  opacity: 0.28;
+}
+.settings {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.switch {
+  display: flex;
+  gap: 16px;
+  cursor: pointer;
+}
+.switch input {
+  appearance: none;
+  flex: none;
+  width: 54px;
+  height: 30px;
+  margin: 0;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px #777;
+  background: radial-gradient(circle at 15px 50%, #fff 9px, transparent 10px);
+  cursor: pointer;
+}
+.switch input:checked {
+  box-shadow: none;
+  background: radial-gradient(circle at 39px 50%, #fff 9px, transparent 10px) var(--bl);
+}
+.switch b {
+  display: block;
+  font-weight: 500;
+  font-size: 19px;
+}
+.switch small {
+  display: block;
+  max-width: 34em;
+  margin-top: 4px;
+  font-size: 16px;
+  color: var(--mut);
 }
 
 footer {
@@ -977,11 +1199,18 @@ footer p {
   .gl .blue .say {
     background: var(--bl);
   }
-  .mod {
+  .mod,
+  .me {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .me .avatar {
+    max-width: 300px;
   }
   .mod h2 {
     position: static;
+    margin-bottom: 14px;
+  }
+  .mod > div:first-child > p:last-child {
     margin-bottom: 14px;
   }
   .player {
@@ -1063,6 +1292,18 @@ footer p {
   }
   .row.flat {
     grid-template-columns: 3.6em 1fr auto;
+  }
+  .badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .badges .face {
+    font-size: 4px;
+  }
+  .swatches button {
+    width: calc((100% - 36px) / 4);
+  }
+  .row.flat.feat {
+    grid-template-columns: 1fr auto;
   }
   .row.flat i {
     grid-column: 3;

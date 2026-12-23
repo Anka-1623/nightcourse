@@ -112,6 +112,7 @@ The contracts behind the lessons are in [`contracts`](contracts). They were comp
 - **The Daily Five.** New questions every midnight, and the ones you missed come back
 - **A weekly league**, if you want one. Sign in, pick a name, and delete it all whenever you like
 - **Cards to share** when you pass an exam, finish the Daily Five or make the weekly table
+- **A profile of your own**: draw a moon, collect 12 badges, and open your page to others if you like
 - **English and Turkish**, with the same progress in both
 - **You answer, not just read.** Quizzes, sorting, ordering, a DUST calculator and a little Compact
 - **Two practice exams and a final**, with questions drawn at random
