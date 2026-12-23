@@ -33,7 +33,9 @@ export function ogCard(time: string, title: string) {
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div style={{ fontSize: 68, lineHeight: 1.05, letterSpacing: '-0.02em' }}>{title}</div>
-        <div style={{ fontSize: 28 }}>{`${SITE_NAME}. Unofficial community concept.`}</div>
+        <div
+          style={{ fontSize: 28 }}
+        >{`${SITE_NAME}. Unofficial Nightforce community project.`}</div>
       </div>
     </div>,
     OG_SIZE,

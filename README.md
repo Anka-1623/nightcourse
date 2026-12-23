@@ -1,22 +1,22 @@
 <div align="center">
 
-# Nightforce Learning Center
+# Nightcourse
 
 **23 lessons to midnight.**<br>
 Learn how the [Midnight](https://midnight.network) blockchain works, one hour of the clock at a time.
 
-[<img src=".github/assets/demo.gif" width="900" alt="A moon made of ASCII characters breaks apart and becomes a chain of blocks, then a padlock, then a NIGHT coin">](https://nightforce-learning-center.vercel.app)
+[<img src=".github/assets/demo.gif" width="900" alt="A moon made of ASCII characters breaks apart and becomes a chain of blocks, then a padlock, then a NIGHT coin">](https://nightcourse.vercel.app)
 
-### [Start learning →](https://nightforce-learning-center.vercel.app/learn/1)
+### [Start learning →](https://nightcourse.vercel.app/learn/1)
 
-[![CI](https://github.com/Anka-1623/nightforce-learning-center/actions/workflows/ci.yml/badge.svg)](https://github.com/Anka-1623/nightforce-learning-center/actions/workflows/ci.yml)
+[![CI](https://github.com/Anka-1623/nightcourse/actions/workflows/ci.yml/badge.svg)](https://github.com/Anka-1623/nightcourse/actions/workflows/ci.yml)
 ![Unofficial community project](https://img.shields.io/badge/community-unofficial-0000fe)
 ![No tracking](https://img.shields.io/badge/tracking-none-0a0a0a)
 
 </div>
 
 > [!NOTE]
-> This is an unofficial community project. It is not affiliated with or endorsed by the Midnight
+> This is an unofficial Nightforce community project. It is not affiliated with or endorsed by the Midnight
 > Foundation, Shielded Technologies or the team behind midnightlife.net.
 
 ## Try a question right here
@@ -52,7 +52,7 @@ Not that one. The chain only shows `########`.
 <br>
 
 **Right.** The proof was perfect, the clue around it wasn't. That is
-[the lesson at 14:00](https://nightforce-learning-center.vercel.app/learn/14).
+[the lesson at 14:00](https://nightcourse.vercel.app/learn/14).
 
 </details>
 
@@ -60,21 +60,21 @@ Not that one. The chain only shows `########`.
 
 Every lesson sits on the clock. Start at 01:00 or jump to what you came for.
 
-|                                          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Lessons 1–3**                          | [`01:00`](https://nightforce-learning-center.vercel.app/learn/1) From Paper Money to Bitcoin<br>[`02:00`](https://nightforce-learning-center.vercel.app/learn/2) How a Blockchain Reaches Agreement<br>[`03:00`](https://nightforce-learning-center.vercel.app/learn/3) How Crypto Evolved                                                                                                                                                                                                              |
-| **Core Concepts**                        | [`04:00`](https://nightforce-learning-center.vercel.app/learn/4) Trust, Verification, and Blockchain History<br>[`05:00`](https://nightforce-learning-center.vercel.app/learn/5) Tokenomics and incentives                                                                                                                                                                                                                                                                                              |
-| **Technical Foundations**                | [`06:00`](https://nightforce-learning-center.vercel.app/learn/6) Hashes, keys, signatures, and encryption<br>[`07:00`](https://nightforce-learning-center.vercel.app/learn/7) How blockchains organize their data<br>[`08:00`](https://nightforce-learning-center.vercel.app/learn/8) Nodes, peers, and application services                                                                                                                                                                            |
-| **Smart Contracts**                      | [`09:00`](https://nightforce-learning-center.vercel.app/learn/9) Smart contracts as rules for changing state<br>[`10:00`](https://nightforce-learning-center.vercel.app/learn/10) Designing and reviewing contracts for security<br>[`11:00`](https://nightforce-learning-center.vercel.app/learn/11) Standards, permissions, and reusable designs<br>[`11:30`](https://nightforce-learning-center.vercel.app/exam/e1) **Foundations Practice Exam**                                                    |
-| **Zero-Knowledge Proofs**                | [`12:00`](https://nightforce-learning-center.vercel.app/learn/12) What a proof establishes<br>[`13:00`](https://nightforce-learning-center.vercel.app/learn/13) Choosing a proof system<br>[`14:00`](https://nightforce-learning-center.vercel.app/learn/14) What the public can still learn<br>[`15:00`](https://nightforce-learning-center.vercel.app/learn/15) Match the proof to the application<br>[`16:00`](https://nightforce-learning-center.vercel.app/learn/16) What production systems teach |
-| **Midnight’s Architecture**              | [`17:00`](https://nightforce-learning-center.vercel.app/learn/17) Designing disclosure into an application<br>[`18:00`](https://nightforce-learning-center.vercel.app/learn/18) Accounts and unspent outputs<br>[`19:00`](https://nightforce-learning-center.vercel.app/learn/19) Kachina and shared versus private state<br>[`20:00`](https://nightforce-learning-center.vercel.app/learn/20) Shielded and unshielded operations                                                                       |
-| **Transactions, NIGHT, DUST, and Swaps** | [`21:00`](https://nightforce-learning-center.vercel.app/learn/21) From an action to an accepted transaction<br>[`22:00`](https://nightforce-learning-center.vercel.app/learn/22) NIGHT and DUST<br>[`23:00`](https://nightforce-learning-center.vercel.app/learn/23) Zswap and all-or-nothing exchanges<br>[`23:30`](https://nightforce-learning-center.vercel.app/exam/e2) **Midnight Practice Exam**                                                                                                  |
-| **Midnight**                             | [`00:00`](https://nightforce-learning-center.vercel.app/exam/e3) **Comprehensive Final Exam**                                                                                                                                                                                                                                                                                                                                                                                                           |
+|                                          |                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Lessons 1–3**                          | [`01:00`](https://nightcourse.vercel.app/learn/1) From Paper Money to Bitcoin<br>[`02:00`](https://nightcourse.vercel.app/learn/2) How a Blockchain Reaches Agreement<br>[`03:00`](https://nightcourse.vercel.app/learn/3) How Crypto Evolved                                                                                                                                                                                |
+| **Core Concepts**                        | [`04:00`](https://nightcourse.vercel.app/learn/4) Trust, Verification, and Blockchain History<br>[`05:00`](https://nightcourse.vercel.app/learn/5) Tokenomics and incentives                                                                                                                                                                                                                                                 |
+| **Technical Foundations**                | [`06:00`](https://nightcourse.vercel.app/learn/6) Hashes, keys, signatures, and encryption<br>[`07:00`](https://nightcourse.vercel.app/learn/7) How blockchains organize their data<br>[`08:00`](https://nightcourse.vercel.app/learn/8) Nodes, peers, and application services                                                                                                                                              |
+| **Smart Contracts**                      | [`09:00`](https://nightcourse.vercel.app/learn/9) Smart contracts as rules for changing state<br>[`10:00`](https://nightcourse.vercel.app/learn/10) Designing and reviewing contracts for security<br>[`11:00`](https://nightcourse.vercel.app/learn/11) Standards, permissions, and reusable designs<br>[`11:30`](https://nightcourse.vercel.app/exam/e1) **Foundations Practice Exam**                                     |
+| **Zero-Knowledge Proofs**                | [`12:00`](https://nightcourse.vercel.app/learn/12) What a proof establishes<br>[`13:00`](https://nightcourse.vercel.app/learn/13) Choosing a proof system<br>[`14:00`](https://nightcourse.vercel.app/learn/14) What the public can still learn<br>[`15:00`](https://nightcourse.vercel.app/learn/15) Match the proof to the application<br>[`16:00`](https://nightcourse.vercel.app/learn/16) What production systems teach |
+| **Midnight’s Architecture**              | [`17:00`](https://nightcourse.vercel.app/learn/17) Designing disclosure into an application<br>[`18:00`](https://nightcourse.vercel.app/learn/18) Accounts and unspent outputs<br>[`19:00`](https://nightcourse.vercel.app/learn/19) Kachina and shared versus private state<br>[`20:00`](https://nightcourse.vercel.app/learn/20) Shielded and unshielded operations                                                        |
+| **Transactions, NIGHT, DUST, and Swaps** | [`21:00`](https://nightcourse.vercel.app/learn/21) From an action to an accepted transaction<br>[`22:00`](https://nightcourse.vercel.app/learn/22) NIGHT and DUST<br>[`23:00`](https://nightcourse.vercel.app/learn/23) Zswap and all-or-nothing exchanges<br>[`23:30`](https://nightcourse.vercel.app/exam/e2) **Midnight Practice Exam**                                                                                   |
+| **Midnight**                             | [`00:00`](https://nightcourse.vercel.app/exam/e3) **Comprehensive Final Exam**                                                                                                                                                                                                                                                                                                                                               |
 
 <table>
 <tr>
-<td width="50%"><a href="https://nightforce-learning-center.vercel.app/course"><img src=".github/assets/course.png" alt="The course page: a 24-hour clock around a moon that fills up as you progress"></a></td>
-<td width="50%"><a href="https://nightforce-learning-center.vercel.app/learn/14"><img src=".github/assets/lesson.png" alt="A lesson: an ASCII diagram on the left, a short explanation on the right"></a></td>
+<td width="50%"><a href="https://nightcourse.vercel.app/course"><img src=".github/assets/course.png" alt="The course page: a 24-hour clock around a moon that fills up as you progress"></a></td>
+<td width="50%"><a href="https://nightcourse.vercel.app/learn/14"><img src=".github/assets/lesson.png" alt="A lesson: an ASCII diagram on the left, a short explanation on the right"></a></td>
 </tr>
 <tr>
 <td>The moon fills up as you go</td>
@@ -97,8 +97,8 @@ XP and DUST are points inside the site. They have no value and can't be exchange
 Needs Node 22 or later.
 
 ```bash
-git clone https://github.com/Anka-1623/nightforce-learning-center.git
-cd nightforce-learning-center
+git clone https://github.com/Anka-1623/nightcourse.git
+cd nightcourse
 npm install
 npm run dev      # http://localhost:3000
 ```

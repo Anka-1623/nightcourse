@@ -5,9 +5,9 @@ export function Footer({ reset = false }: { reset?: boolean }) {
   return (
     <footer>
       <p>
-        An unofficial community concept. Not affiliated with or endorsed by the Midnight Foundation,
-        Shielded Technologies or the team behind midnightlife.net. Midnight and its logo belong to
-        their owners.
+        An unofficial Nightforce community project. Not affiliated with or endorsed by the Midnight
+        Foundation, Shielded Technologies or the team behind midnightlife.net. Midnight and its logo
+        belong to their owners.
       </p>
       <p>
         Lessons adapted from the{' '}

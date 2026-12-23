@@ -8,7 +8,7 @@ export function Header({ page }: { page: 'home' | 'course' | 'lesson' }) {
     <header className="top" data-page={page}>
       <Link className="brand" href="/">
         {SITE_NAME}
-        <small>Unofficial community concept</small>
+        <small>Unofficial Nightforce community project</small>
       </Link>
       {page === 'home' ? (
         <Link className="toplink" href="/course">

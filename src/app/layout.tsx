@@ -11,7 +11,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} (unofficial community concept)`,
+    default: `${SITE_NAME} (unofficial Nightforce community project)`,
     template: `%s · ${SITE_NAME} (unofficial)`,
   },
   description: SITE_DESCRIPTION,

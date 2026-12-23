@@ -1,8 +1,8 @@
 {
-  "name": "nightforce-learning-center",
+  "name": "nightcourse",
   "version": "1.0.0",
   "private": true,
-  "description": "Unofficial community concept: 23 short interactive lessons about the Midnight ecosystem.",
+  "description": "Unofficial Nightforce community project: 23 short interactive lessons about the Midnight ecosystem.",
   "license": "MIT",
   "engines": {
     "node": ">=22"

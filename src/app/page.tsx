@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
 import { PillLink, Reveal } from '@/components/motion';
@@ -6,6 +7,8 @@ import { Ticker } from '@/components/ticker';
 import { TryOne } from '@/components/try-one';
 import { LESSONS } from '@/content';
 import { LESSON_COUNT } from '@/content/course';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const artOf = (id: number) => LESSONS[id - 1].steps[0].art ?? '';
 
