@@ -139,8 +139,9 @@ Without a database the site hides sign-in and the league, and everything else wo
 2. In Supabase, enable Discord or GitHub sign-in and add `<your site>/account` as a redirect URL.
 3. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_KEY` (the publishable key, never the
    secret one) and build again.
-4. For email and password, set up custom SMTP in Supabase first, then set
-   `NEXT_PUBLIC_EMAIL_LOGIN=1`. Supabase's own mail server only writes to your team.
+4. For email and password, turn off "Confirm email" in Supabase. Nobody can reset a forgotten
+   password then. To allow resets, set up custom SMTP, keep "Confirm email" on and set
+   `NEXT_PUBLIC_EMAIL_SENDING=1`.
 
 Browsers can't write to the tables. Database functions decide how much XP a lesson pays, and each one
 pays once. Answers are checked in the browser, so treat the league as a game, not as proof.

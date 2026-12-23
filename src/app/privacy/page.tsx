@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
-import { ACCOUNTS, EMAIL_LOGIN, REPO_URL } from '@/lib/site';
+import { ACCOUNTS, EMAIL_SENDING, REPO_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Privacy',
@@ -31,13 +31,13 @@ export default function PrivacyPage() {
                 and email address, and our database at Supabase keeps them as part of the sign-in.
                 We never show them to anyone.
               </p>
-              {EMAIL_LOGIN && (
-                <p>
-                  You can also use an email address and a password. Supabase stores the password
-                  only as a hash, so we can’t read it. We email you to confirm the address or to
-                  reset the password, and for nothing else.
-                </p>
-              )}
+              <p>
+                You can also use an email address and a password. Supabase stores the password only
+                as a hash, so we can’t read it.{' '}
+                {EMAIL_SENDING
+                  ? 'We email you to confirm the address or to reset the password, and for nothing else.'
+                  : 'We never send you email, which also means we can’t reset a forgotten password.'}
+              </p>
               <p>
                 We also store your progress, and the league name you choose. That name, your XP and
                 your place are public. If you don’t choose a name, you aren’t listed.

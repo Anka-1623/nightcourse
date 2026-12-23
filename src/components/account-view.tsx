@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   deleteAccount,
-  getProviders,
+  getSignIn,
   PROVIDERS,
   setName,
   signIn,
@@ -13,7 +13,6 @@ import {
   type Provider,
 } from '@/lib/account';
 import { leagueOf } from '@/lib/league';
-import { EMAIL_LOGIN } from '@/lib/site';
 import { EmailForm, NewPassword } from './email-form';
 import { PillButton, PillLink } from './motion';
 
@@ -28,12 +27,12 @@ export function AccountView() {
 }
 
 function SignedOut() {
-  const [providers, setProviders] = useState<Provider[] | null>(null);
+  const [ways, setWays] = useState<{ providers: Provider[]; email: boolean } | null>(null);
   const [failed, setFailed] = useState(false);
   /* a cancelled sign-in or an expired link comes back with ?error */
   const [returned] = useState(() => new URLSearchParams(location.search).has('error'));
   useEffect(() => {
-    getProviders().then(setProviders, () => setFailed(true));
+    getSignIn().then(setWays, () => setFailed(true));
   }, []);
 
   return (
@@ -47,14 +46,14 @@ function SignedOut() {
         <p role="alert">That sign-in was cancelled or the link has expired. Try again.</p>
       )}
       <div className="ctas">
-        {providers?.map((id) => (
+        {ways?.providers.map((id) => (
           <PillButton key={id} onClick={() => signIn(id).catch(() => setFailed(true))}>
             Continue with {PROVIDERS[id]}
           </PillButton>
         ))}
       </div>
-      {EMAIL_LOGIN && <EmailForm />}
-      {!EMAIL_LOGIN && providers?.length === 0 && (
+      {ways?.email && <EmailForm />}
+      {ways && !ways.email && !ways.providers.length && (
         <p role="status">Sign-in isn’t open yet. Check back soon.</p>
       )}
       {failed && <p role="alert">Sign-in didn’t load. Refresh the page to try again.</p>}

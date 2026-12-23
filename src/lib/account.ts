@@ -3,7 +3,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useSyncExternalStore } from 'react';
 import { clean, FRESH, merge, type Progress } from './progress';
-import { ACCOUNTS, SUPABASE_KEY, SUPABASE_URL } from './site';
+import { ACCOUNTS, EMAIL_SENDING, SUPABASE_KEY, SUPABASE_URL } from './site';
 import { getProgress, onProgress, updateProgress } from './use-progress';
 
 export type Account = {
@@ -147,13 +147,20 @@ async function connect() {
 }
 
 /** The sign-in buttons that are switched on in the Supabase dashboard. */
-export async function getProviders(): Promise<Provider[]> {
+export async function getSignIn(): Promise<{ providers: Provider[]; email: boolean }> {
   const res = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
     headers: { apikey: SUPABASE_KEY },
   });
   if (!res.ok) throw new Error('settings');
-  const { external } = (await res.json()) as { external: Record<string, boolean> };
-  return (Object.keys(PROVIDERS) as Provider[]).filter((id) => external[id]);
+  const { external, mailer_autoconfirm } = (await res.json()) as {
+    external: Record<string, boolean>;
+    mailer_autoconfirm: boolean;
+  };
+  return {
+    providers: (Object.keys(PROVIDERS) as Provider[]).filter((id) => external[id]),
+    /* without a mail server, email only works if Supabase doesn't ask to confirm the address */
+    email: external.email && (EMAIL_SENDING || mailer_autoconfirm),
+  };
 }
 
 export async function signIn(provider: Provider) {
@@ -166,6 +173,7 @@ export async function signIn(provider: Provider) {
 }
 
 const EMAIL_ERRORS: Record<string, string> = {
+  user_already_exists: 'That address already has an account. Sign in instead.',
   invalid_credentials: 'That email and password don’t match.',
   email_not_confirmed: 'Open the link we emailed you first, then sign in.',
   email_address_invalid: 'That doesn’t look like an email address we can use.',
@@ -185,13 +193,12 @@ export async function signInWithEmail(email: string, password: string) {
   return explain(error);
 }
 
-/** The answer is the same for a taken address, so nobody can test who has an account. */
 export async function signUpWithEmail(email: string, password: string) {
   await connect();
   const { error } = await (
     await client()
   ).auth.signUp({ email, password, options: { emailRedirectTo: accountPage() } });
-  return error?.code === 'user_already_exists' ? null : explain(error);
+  return explain(error);
 }
 
 export async function sendReset(email: string) {

@@ -886,6 +886,9 @@ mark {
   gap: 6px;
   margin: 0 0 14px;
 }
+.nameform .field + p {
+  margin-bottom: 14px;
+}
 .nameform p[role='status'] {
   min-height: 24px;
   margin-top: 10px;

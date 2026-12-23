@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent, type InputHTMLAttributes } from 'react';
 import { sendReset, setPassword, signInWithEmail, signUpWithEmail } from '@/lib/account';
+import { EMAIL_SENDING } from '@/lib/site';
 import { PillButton } from './motion';
 
 const MIN_PASSWORD = 8;
@@ -41,7 +42,7 @@ export function EmailForm() {
     setBusy(true);
     const send = { in: signInWithEmail, up: signUpWithEmail, forgot: sendReset }[mode];
     const error = await send(email.trim(), password).catch(() => FAILED);
-    setNote(error ?? MODES[mode].sent);
+    setNote(error ?? (EMAIL_SENDING ? MODES[mode].sent : ''));
     setBusy(false);
   }
   const link = (to: Mode, text: string) =>
@@ -78,6 +79,9 @@ export function EmailForm() {
           onChange={(e) => setPass(e.target.value)}
         />
       )}
+      {mode === 'up' && !EMAIL_SENDING && (
+        <p>We can’t reset a forgotten password, so keep it somewhere safe.</p>
+      )}
       <PillButton type="submit" disabled={busy}>
         {MODES[mode].button}
       </PillButton>
@@ -85,7 +89,7 @@ export function EmailForm() {
       <div className="links">
         {link('in', 'Sign in')}
         {link('up', 'Create an account')}
-        {link('forgot', 'Forgot your password?')}
+        {EMAIL_SENDING && link('forgot', 'Forgot your password?')}
       </div>
     </form>
   );
