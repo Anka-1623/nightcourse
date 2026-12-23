@@ -1,52 +1,142 @@
+<div align="center">
+
 # Nightforce Learning Center
 
-Learn how the [Midnight](https://midnight.network) blockchain works in 23 short interactive lessons.
-Every lesson is an hour on the clock, and the final exam is at 00:00.
+**23 lessons to midnight.**<br>
+Learn how the [Midnight](https://midnight.network) blockchain works, one hour of the clock at a time.
 
-**Live: [nightforce-learning-center.vercel.app](https://nightforce-learning-center.vercel.app)**
+[<img src=".github/assets/demo.gif" width="900" alt="A moon made of ASCII characters breaks apart and becomes a chain of blocks, then a padlock, then a NIGHT coin">](https://nightforce-learning-center.vercel.app)
 
-> An unofficial community concept. Not affiliated with or endorsed by the Midnight Foundation,
-> Shielded Technologies or the team behind midnightlife.net.
+### [Start learning →](https://nightforce-learning-center.vercel.app/learn/1)
 
-- 23 lessons with ASCII diagrams, quizzes, sorting, ordering and a little Compact
-- Two practice exams and a final, with questions drawn at random
-- A 3D scene made of ASCII characters, in plain WebGL2
-- No accounts and no tracking. Progress stays in your browser
-- XP and DUST are points inside the site. They have no value and can't be exchanged
+[![CI](https://github.com/Anka-1623/nightforce-learning-center/actions/workflows/ci.yml/badge.svg)](https://github.com/Anka-1623/nightforce-learning-center/actions/workflows/ci.yml)
+![Unofficial community project](https://img.shields.io/badge/community-unofficial-0000fe)
+![No tracking](https://img.shields.io/badge/tracking-none-0a0a0a)
+
+</div>
+
+> [!NOTE]
+> This is an unofficial community project. It is not affiliated with or endorsed by the Midnight
+> Foundation, Shielded Technologies or the team behind midnightlife.net.
+
+## Try a question right here
+
+Sam joined a members-only workshop with a zero-knowledge proof. The name never touched the chain.
+Someone still worked out it was Sam.
+
+```text
+ on-chain                       public post, 14:02
+   member  ########               "thanks @sam!"
+   proof   verified
+   time    14:02:11
+```
+
+**What gave Sam away?** Pick one.
+
+<details>
+<summary><b>A</b> &nbsp; The proof</summary>
+<br>
+
+Not that one. The proof held up. It only says "a member".
+
+</details>
+<details>
+<summary><b>B</b> &nbsp; The hidden name on the chain</summary>
+<br>
+
+Not that one. The chain only shows `########`.
+
+</details>
+<details>
+<summary><b>C</b> &nbsp; The thank-you post in the same minute</summary>
+<br>
+
+**Right.** The proof was perfect, the clue around it wasn't. That is
+[the lesson at 14:00](https://nightforce-learning-center.vercel.app/learn/14).
+
+</details>
+
+## Pick an hour
+
+Every lesson sits on the clock. Start at 01:00 or jump to what you came for.
+
+|                                          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Lessons 1–3**                          | [`01:00`](https://nightforce-learning-center.vercel.app/learn/1) From Paper Money to Bitcoin<br>[`02:00`](https://nightforce-learning-center.vercel.app/learn/2) How a Blockchain Reaches Agreement<br>[`03:00`](https://nightforce-learning-center.vercel.app/learn/3) How Crypto Evolved                                                                                                                                                                                                              |
+| **Core Concepts**                        | [`04:00`](https://nightforce-learning-center.vercel.app/learn/4) Trust, Verification, and Blockchain History<br>[`05:00`](https://nightforce-learning-center.vercel.app/learn/5) Tokenomics and incentives                                                                                                                                                                                                                                                                                              |
+| **Technical Foundations**                | [`06:00`](https://nightforce-learning-center.vercel.app/learn/6) Hashes, keys, signatures, and encryption<br>[`07:00`](https://nightforce-learning-center.vercel.app/learn/7) How blockchains organize their data<br>[`08:00`](https://nightforce-learning-center.vercel.app/learn/8) Nodes, peers, and application services                                                                                                                                                                            |
+| **Smart Contracts**                      | [`09:00`](https://nightforce-learning-center.vercel.app/learn/9) Smart contracts as rules for changing state<br>[`10:00`](https://nightforce-learning-center.vercel.app/learn/10) Designing and reviewing contracts for security<br>[`11:00`](https://nightforce-learning-center.vercel.app/learn/11) Standards, permissions, and reusable designs<br>[`11:30`](https://nightforce-learning-center.vercel.app/exam/e1) **Foundations Practice Exam**                                                    |
+| **Zero-Knowledge Proofs**                | [`12:00`](https://nightforce-learning-center.vercel.app/learn/12) What a proof establishes<br>[`13:00`](https://nightforce-learning-center.vercel.app/learn/13) Choosing a proof system<br>[`14:00`](https://nightforce-learning-center.vercel.app/learn/14) What the public can still learn<br>[`15:00`](https://nightforce-learning-center.vercel.app/learn/15) Match the proof to the application<br>[`16:00`](https://nightforce-learning-center.vercel.app/learn/16) What production systems teach |
+| **Midnight’s Architecture**              | [`17:00`](https://nightforce-learning-center.vercel.app/learn/17) Designing disclosure into an application<br>[`18:00`](https://nightforce-learning-center.vercel.app/learn/18) Accounts and unspent outputs<br>[`19:00`](https://nightforce-learning-center.vercel.app/learn/19) Kachina and shared versus private state<br>[`20:00`](https://nightforce-learning-center.vercel.app/learn/20) Shielded and unshielded operations                                                                       |
+| **Transactions, NIGHT, DUST, and Swaps** | [`21:00`](https://nightforce-learning-center.vercel.app/learn/21) From an action to an accepted transaction<br>[`22:00`](https://nightforce-learning-center.vercel.app/learn/22) NIGHT and DUST<br>[`23:00`](https://nightforce-learning-center.vercel.app/learn/23) Zswap and all-or-nothing exchanges<br>[`23:30`](https://nightforce-learning-center.vercel.app/exam/e2) **Midnight Practice Exam**                                                                                                  |
+| **Midnight**                             | [`00:00`](https://nightforce-learning-center.vercel.app/exam/e3) **Comprehensive Final Exam**                                                                                                                                                                                                                                                                                                                                                                                                           |
+
+<table>
+<tr>
+<td width="50%"><a href="https://nightforce-learning-center.vercel.app/course"><img src=".github/assets/course.png" alt="The course page: a 24-hour clock around a moon that fills up as you progress"></a></td>
+<td width="50%"><a href="https://nightforce-learning-center.vercel.app/learn/14"><img src=".github/assets/lesson.png" alt="A lesson: an ASCII diagram on the left, a short explanation on the right"></a></td>
+</tr>
+<tr>
+<td>The moon fills up as you go</td>
+<td>Look at the diagram, then answer</td>
+</tr>
+</table>
+
+## What's inside
+
+- **You answer, not just read.** Quizzes, sorting, ordering, a DUST calculator and a little Compact
+- **Two practice exams and a final**, with questions drawn at random
+- **A 3D scene made of characters**, in plain WebGL2 without a 3D library. Drag it
+- **Private by default.** No accounts, no tracking. Progress stays in your browser
+- **Keyboard friendly.** <kbd>A</kbd> to <kbd>D</kbd> picks, <kbd>Enter</kbd> checks and continues
+
+XP and DUST are points inside the site. They have no value and can't be exchanged.
 
 ## Run it
 
 Needs Node 22 or later.
 
 ```bash
+git clone https://github.com/Anka-1623/nightforce-learning-center.git
+cd nightforce-learning-center
 npm install
 npm run dev      # http://localhost:3000
-npm run check    # lint, types and tests
 ```
 
-## How it is built
+## Improve a lesson
+
+Spotted a mistake or have a better question? Each lesson is one plain file in
+[`src/content/lessons`](src/content/lessons), so you don't need to know React.
+
+```ts
+{
+  kind: 'choice',
+  prompt: 'Which one is consumed by transaction fees?',
+  options: ['DUST', 'NIGHT', 'Both', 'Neither'], // the first one is correct, the site shuffles
+  explain: 'You keep the NIGHT, and it keeps generating.',
+}
+```
+
+Diagrams are at most 36 characters wide, and `«text»` is highlighted. Run `npm run check` before you
+open a pull request: it makes sure every lesson can be finished and every diagram fits. Please link a
+source for technical claims, preferably [docs.midnight.network](https://docs.midnight.network).
+
+<details>
+<summary><b>How the code is organized</b></summary>
+<br>
 
 Next.js (App Router), React, TypeScript and [Motion](https://motion.dev). Every page is static.
 
-| Path                  | What it holds                                              |
-| --------------------- | ---------------------------------------------------------- |
-| `src/content/lessons` | One file per lesson. Plain data, no UI                     |
-| `src/content`         | Modules, exams and the content types                       |
-| `src/lib/session.ts`  | The quiz engine: pure functions, no React                  |
-| `src/lib/progress.ts` | XP, streak and DUST rules. `use-progress.ts` saves them    |
-| `src/lib/scene.ts`    | The WebGL2 scene                                           |
-| `src/components`      | The interface                                              |
-| `tests`               | Checks every lesson can be finished and every diagram fits |
+| Path                  | What it holds                                       |
+| --------------------- | --------------------------------------------------- |
+| `src/content`         | Lessons, modules, exams and their types. Plain data |
+| `src/lib/session.ts`  | The quiz engine: pure functions, no React           |
+| `src/lib/progress.ts` | XP, streak and DUST rules                           |
+| `src/lib/scene.ts`    | The WebGL2 scene                                    |
+| `src/components`      | The interface                                       |
+| `tests`               | Content, quiz engine and progress                   |
 
-## Fix or add a lesson
-
-Edit the file in `src/content/lessons`. Two rules:
-
-- In multiple-choice questions the **first option is the correct one**. The site shuffles them.
-- Diagrams are at most 36 characters wide. Wrap text in `«` and `»` to highlight it.
-
-Then run `npm run check`. Please link a source for technical claims, preferably
-[docs.midnight.network](https://docs.midnight.network).
+</details>
 
 ## Credits and license
 
