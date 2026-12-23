@@ -17,11 +17,14 @@ const csp = [
 const config: NextConfig = {
   poweredByHeader: false,
   experimental: { globalNotFound: true },
-  /* English pages are built under /en and shown at the root */
+  /* English pages are built under /en and shown at the root. Real files win over these rules.
+     On Vercel, a link asks for `/course.rsc` or `/course.segments/...`, and for the home page
+     `/index` stands in for `/`, so names with dots have to pass through too. */
   async rewrites() {
     return [
       { source: '/', destination: '/en' },
-      { source: '/:path((?!en/|en$|tr/|tr$|_next/|.*\\.).*)', destination: '/en/:path' },
+      { source: '/index:rest(\\..*)', destination: '/en:rest' },
+      { source: '/:path((?!(?:en|tr|_next)(?:/|\\.|$)).*)', destination: '/en/:path' },
     ];
   },
   async headers() {
