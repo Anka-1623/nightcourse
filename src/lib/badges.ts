@@ -3,7 +3,9 @@ import {
   EXAMS,
   LESSON_COUNT,
   PASS_MARK,
+  timeOf,
   trackEnd,
+  trackIds,
   TRACKS,
 } from '../content/course';
 import type { ExamId } from '../content/types';
@@ -14,6 +16,7 @@ export type Feats = {
   lessons: number;
   compact: number;
   ecosystem: number;
+  projects: number;
   /** Daily Fives played, and those with every answer right. */
   dailies: number;
   perfects: number;
@@ -26,6 +29,7 @@ export const featsOf = (p: Progress): Feats => ({
   lessons: coreDone(p),
   compact: trackDone(p, 'compact'),
   ecosystem: trackDone(p, 'ecosystem'),
+  projects: trackDone(p, 'project'),
   dailies: p.dailies,
   perfects: p.perfects,
   best: p.best,
@@ -55,6 +59,7 @@ export const BADGES = [
     need: TRACKS.ecosystem.count,
     have: (f: Feats) => f.ecosystem,
   },
+  { id: 'maker', face: timeOf(trackIds('project')[0]), need: 1, have: (f: Feats) => f.projects },
   { id: 'e1', face: EXAMS.e1.time, need: PASS_MARK, have: (f: Feats) => f.exams.e1 ?? 0 },
   { id: 'e2', face: EXAMS.e2.time, need: PASS_MARK, have: (f: Feats) => f.exams.e2 ?? 0 },
   { id: 'e3', face: EXAMS.e3.time, need: PASS_MARK, have: (f: Feats) => f.exams.e3 ?? 0 },

@@ -69,5 +69,12 @@ export default defineLesson({
       ],
       explain: 'You hide among the members. The more there are, the better it works.',
     },
+    {
+      kind: 'write',
+      prompt: 'Add member to the tree called members',
+      code: '  assert(admin == memberId(secretKey()), "Only the admin can add");\n  ____',
+      answers: ['members.insert(disclose(member));'],
+      explain: 'The entry is a hash, so it’s public without naming anyone.',
+    },
   ],
 });

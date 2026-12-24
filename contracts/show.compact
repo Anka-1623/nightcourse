@@ -1,0 +1,33 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export sealed ledger capacity: Uint<32>;
+export ledger sold: Counter;
+export ledger tickets: Set<Bytes<32>>;
+export ledger used: Set<Bytes<32>>;
+
+witness secretKey(): Bytes<32>;
+
+constructor(seats: Uint<32>) {
+  capacity = disclose(seats);
+}
+
+circuit ticketId(sk: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([pad(32, "nightcourse:show"), sk]);
+}
+
+export circuit buy(): [] {
+  assert(sold.lessThan(capacity), "Sold out");
+  const id = disclose(ticketId(secretKey()));
+  assert(!tickets.member(id), "One ticket each");
+  tickets.insert(id);
+  sold.increment(1);
+}
+
+export circuit enter(): [] {
+  const id = disclose(ticketId(secretKey()));
+  assert(tickets.member(id), "No ticket");
+  assert(!used.member(id), "Already inside");
+  used.insert(id);
+}

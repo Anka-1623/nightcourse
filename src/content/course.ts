@@ -7,6 +7,8 @@ export const TRACKS = {
   compact: { base: 100, count: 16, hour: 0 },
   /** At dawn, from 05:10. */
   ecosystem: { base: 200, count: 8, hour: 5 },
+  /** In the morning, from 07:10: one for every path. */
+  project: { base: 300, count: 3, hour: 7 },
 } as const;
 export type TrackId = keyof typeof TRACKS;
 export const TRACK_IDS = Object.keys(TRACKS) as TrackId[];

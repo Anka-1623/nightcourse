@@ -66,5 +66,17 @@ export default defineLesson({
       ],
       explain: 'The choice decides what a contract has to keep track of itself.',
     },
+    {
+      kind: 'write',
+      prompt: 'Only the owner may transfer. ownerKey() turns a secret key into the owner’s key',
+      code: 'export circuit transfer(to: UserAddress, amount: Uint<128>): [] {\n  ____',
+      answers: [
+        'assert(owner == ownerKey(secretKey()), "Only the owner can transfer");',
+        'assert(ownerKey(secretKey()) == owner, "Only the owner can transfer");',
+        'assert(owner == disclose(ownerKey(secretKey())), "Only the owner can transfer");',
+      ],
+      explain:
+        'Every circuit that moves tokens needs its own check. The one in mint doesn’t cover transfer.',
+    },
   ],
 });

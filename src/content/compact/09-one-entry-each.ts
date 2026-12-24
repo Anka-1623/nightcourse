@@ -70,5 +70,17 @@ export default defineLesson({
       explain:
         'Each event then gets its own stub. A random value would let people in again and again.',
     },
+    {
+      kind: 'write',
+      prompt: 'Two lines: refuse nul if used already has it, then add it to used',
+      code: '  const nul = ticket(secretKey());\n  ____',
+      answers: [
+        'assert(!used.member(disclose(nul)), "Already entered");\nused.insert(disclose(nul));',
+        'assert(used.member(disclose(nul)) == false, "Already entered");\nused.insert(disclose(nul));',
+        'assert(!(used.member(disclose(nul))), "Already entered");\nused.insert(disclose(nul));',
+      ],
+      explain:
+        'Check first, then write it down. Leave out the second line and the ticket works forever.',
+    },
   ],
 });

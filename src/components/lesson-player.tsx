@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { projectCard } from '@/content/cards';
 import {
   CORE_IDS,
   examHref,
@@ -12,12 +13,14 @@ import {
   trackOf,
   TRACKS,
 } from '@/content/course';
-import type { Lesson } from '@/content/types';
+import type { Lesson, Step } from '@/content/types';
 import type { Dict } from '@/i18n';
+import { count } from '@/lib/api';
 import { finishLesson, firstOpen, pathOf, trackDone, type Progress } from '@/lib/progress';
 import { answersOf, isDone, startLesson, type Session } from '@/lib/session';
-import { updateProgress, useProgress } from '@/lib/use-progress';
+import { getProgress, updateProgress, useProgress } from '@/lib/use-progress';
 import { useDict } from './lang';
+import { CopyButton } from './copy-button';
 import { afterPath } from './next-link';
 import { Player } from './player';
 import { ShareCard } from './share-card';
@@ -53,13 +56,19 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
   const [gained, setGained] = useState(0);
   const track = trackOf(lesson.id);
   const compact = track === 'compact';
+  const project = track === 'project' && words.projects[trackIds('project').indexOf(lesson.id)];
+  const keyOf = (_: Step, i: number) => `${lesson.id}:${i}`;
+
+  /* totals for the numbers page. A lesson that is already done doesn't count again */
+  useEffect(() => {
+    if (!getProgress().done.includes(lesson.id)) count(`start:${lesson.id}`);
+  }, [lesson.id]);
 
   function change(next: Session) {
     if (isDone(next) && !isDone(session)) {
+      if (!progress.done.includes(lesson.id)) count(`done:${lesson.id}`);
       setGained(progress.done.includes(lesson.id) ? 0 : next.earned);
-      const answers = answersOf(next, (step, i) =>
-        step.kind === 'choice' ? `${lesson.id}:${i}` : null,
-      );
+      const answers = answersOf(next, (step, i) => (step.kind === 'read' ? null : keyOf(step, i)));
       updateProgress((p) => finishLesson(p, lesson.id, next.earned, new Date(), answers));
     }
     setSession(next);
@@ -70,6 +79,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
       title={lesson.title}
       time={timeOf(lesson.id)}
       moonShare={track ? 1 : lesson.id / 24}
+      keyOf={keyOf}
       session={session}
       onChange={change}
       end={{
@@ -79,6 +89,26 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
             <h2 className="score">{gained ? `+${gained} XP` : t.done}</h2>
             <p>{lesson.summary}</p>
             {!gained && <p>{t.practice}</p>}
+            {lesson.result && (
+              <>
+                <h3>{t.contract}</h3>
+                <p>{t.contractNote}</p>
+                <pre className="codebox whole">{lesson.result}</pre>
+                <CopyButton label={t.copyCode} text={() => lesson.result!} />
+              </>
+            )}
+            {project && (
+              <ShareCard
+                card={{
+                  time: timeOf(lesson.id),
+                  moonShare: 1,
+                  title: project.card,
+                  line: project.line,
+                }}
+                post={project.post}
+                path={`/card/${projectCard(lesson.id)}`}
+              />
+            )}
             {compact && gained > 0 && trackDone(progress, 'compact') === TRACKS.compact.count && (
               <ShareCard
                 card={{

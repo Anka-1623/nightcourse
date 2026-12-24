@@ -59,5 +59,25 @@ export default defineLesson({
       ],
       explain: 'Whole numbers drop the rest. 90 divided by 10,000 is 0, and it stays 0.',
     },
+    {
+      kind: 'write',
+      prompt: 'Check that each and rest really add up to total',
+      code: '  const [each, rest] = divide(total, people);\n  assert(rest < people, "Remainder too large");\n  ____',
+      answers: [
+        'assert(each * people + rest == total, "Wrong division");',
+        'assert(people * each + rest == total, "Wrong division");',
+        'assert(rest + each * people == total, "Wrong division");',
+        'assert(rest + people * each == total, "Wrong division");',
+        'assert(total == each * people + rest, "Wrong division");',
+        'assert(total == people * each + rest, "Wrong division");',
+        'assert(total == rest + each * people, "Wrong division");',
+        'assert(total == rest + people * each, "Wrong division");',
+        'assert((each * people) + rest == total, "Wrong division");',
+        'assert((people * each) + rest == total, "Wrong division");',
+        'assert(total == (each * people) + rest, "Wrong division");',
+      ],
+      explain:
+        'Multiplying is cheap in a circuit, so checking a division is easy even if doing it isn’t.',
+    },
   ],
 });

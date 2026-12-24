@@ -13,12 +13,17 @@ import { updateProgress, useProgress } from '@/lib/use-progress';
 import { AsciiArt } from './ascii-art';
 import { Link, useDict, useLang } from './lang';
 import { PillButton } from './motion';
+import { Report } from './report';
 import { StepView } from './step-view';
 
 const BAR = 20;
+/** The end of the line that was right, so people see where to look. */
+const lastPart = (code: string) => code.split('\n').at(-1)!.trim().slice(-28);
 const headingOf = (step: Step) => (step.kind === 'read' ? step.heading : step.prompt);
 
 type Props = {
+  /** Names a question, so that people can report it. */
+  keyOf: (step: Step, index: number) => string;
   title: string;
   /** Shown as large digits. */
   time: string;
@@ -27,10 +32,10 @@ type Props = {
   session: Session;
   onChange: (next: Session) => void;
   /** What the last screen shows and where it leads. */
-  end: { content: ReactNode; label: string; href: string };
+  end: { content: ReactNode; label: string; href?: string; onClick?: () => void };
 };
 
-export function Player({ title, time, moonShare, session: s, onChange, end }: Props) {
+export function Player({ keyOf, title, time, moonShare, session: s, onChange, end }: Props) {
   const t = useDict().player;
   const lang = useLang();
   const router = useRouter();
@@ -43,7 +48,7 @@ export function Player({ title, time, moonShare, session: s, onChange, end }: Pr
   const shown = s.exam || !step ? step : s.steps.slice(0, s.index + 1).findLast((x) => x.art);
 
   function advance() {
-    if (!step) return router.push(localize(lang, end.href));
+    if (!step) return end.onClick ? end.onClick() : router.push(localize(lang, end.href!));
     onChange(step.kind === 'read' || s.solved ? quiz.next(s) : quiz.check(s));
   }
   function takeHint() {
@@ -59,15 +64,20 @@ export function Player({ title, time, moonShare, session: s, onChange, end }: Pr
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-      const target = e.target as Element;
+      if (e.altKey || e.repeat) return;
+      const command = e.ctrlKey || e.metaKey;
+      const target = e.target as HTMLElement;
       if (e.key === 'Enter') {
-        if (!canAdvance || target.closest('a, .btns')) return;
+        if (!canAdvance || target.closest('a, .btns, .aside')) return;
+        /* code with several lines needs the key for itself */
+        const long = target.matches('textarea') && target.dataset.lines !== '1';
+        if (long && !s.solved && !command) return;
         e.preventDefault();
         advance();
         return;
       }
-      if (!step || !quiz.isPick(step) || target.matches('input') || e.key.length !== 1) return;
+      if (command || e.key.length !== 1 || target.matches('input, textarea')) return;
+      if (!step || !quiz.isPick(step)) return;
       const slot = Math.max('1234'.indexOf(e.key), 'abcd'.indexOf(e.key.toLowerCase()));
       if (slot >= 0 && slot < s.view.length) onChange(quiz.pick(s, s.view[slot]));
     }
@@ -141,6 +151,9 @@ export function Player({ title, time, moonShare, session: s, onChange, end }: Pr
             <>
               <h2>{headingOf(step)}</h2>
               <StepView step={step} session={s} onChange={onChange} />
+              {step.kind !== 'read' && (s.solved || s.exam || s.tries > 0) && (
+                <Report question={keyOf(step, s.index)} />
+              )}
             </>
           ) : (
             end.content
@@ -152,15 +165,24 @@ export function Player({ title, time, moonShare, session: s, onChange, end }: Pr
               <>
                 {lead && <b>{lead} </b>}
                 {s.solved && step && 'explain' in step ? step.explain : text}
+                {s.feedback === 'badCode' && <code> {lastPart(s.text.slice(0, s.upTo))}</code>}
               </>
             )}
           </p>
           <div className="btns">
-            {step && step.kind !== 'read' && !s.exam && !s.solved && (
-              <PillButton ghost disabled={!dust} onClick={takeHint}>
-                {dust ? t.hint : t.refilling}
-              </PillButton>
-            )}
+            {step &&
+              step.kind !== 'read' &&
+              !s.exam &&
+              !s.solved &&
+              (quiz.canShow(s) ? (
+                <PillButton ghost onClick={() => onChange(quiz.show(s))}>
+                  {t.show}
+                </PillButton>
+              ) : (
+                <PillButton ghost disabled={!dust} onClick={takeHint}>
+                  {dust ? t.hint : t.refilling}
+                </PillButton>
+              ))}
             <PillButton className="go" disabled={!canAdvance} onClick={advance}>
               {!step
                 ? end.label

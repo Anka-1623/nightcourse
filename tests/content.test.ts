@@ -23,6 +23,7 @@ import { EXAM_IDS, type Step } from '../src/content/types';
 import { TR } from '../src/content/tr';
 import { LANGS } from '../src/i18n';
 import { plainArt } from '../src/lib/ascii';
+import { compareCode } from '../src/lib/compact';
 
 const steps = LANGS.flatMap((lang) =>
   ALL.flatMap((l) =>
@@ -40,23 +41,25 @@ describe('course structure', () => {
   });
   it('has an address and a time for every lesson', () => {
     expect(ALL.map((l) => l.id)).toEqual(ALL_IDS);
-    expect([23, 101, 110, 116, 201, 208].map(timeOf)).toEqual([
+    expect([23, 101, 110, 116, 201, 208, 301].map(timeOf)).toEqual([
       '23:00',
       '00:10',
       '01:40',
       '02:40',
       '05:10',
       '06:20',
+      '07:10',
     ]);
     expect([trackEnd('compact', 10), trackEnd('ecosystem')]).toEqual(['01:40', '06:20']);
     expect([3, 103, 203].map(lessonHref)).toEqual(['/learn/3', '/compact/3', '/ecosystem/3']);
-    expect([23, 24, 100, 116, 117, 209].map(trackOf)).toEqual([
+    expect([23, 24, 100, 116, 117, 209, 303].map(trackOf)).toEqual([
       null,
       null,
       null,
       'compact',
       null,
       null,
+      'project',
     ]);
     expect(getTrackLesson('en', 'compact', '3')?.id).toBe(103);
     for (const [track, n] of [
@@ -66,6 +69,10 @@ describe('course structure', () => {
       ['toString', '1'],
     ])
       expect(getTrackLesson('en', track, n)).toBeUndefined();
+  });
+  it('has at most six questions in a lesson, so its XP fits the league', () => {
+    for (const l of ALL)
+      expect(l.steps.filter((s) => s.kind !== 'read').length, `${l.id}`).toBeLessThanOrEqual(6);
   });
   it('puts every lesson in exactly one module', () => {
     expect(MODULES.flatMap((m) => m.lessons)).toEqual(LESSONS.map((l) => l.id));
@@ -122,6 +129,11 @@ describe.each(steps)('step %s', (_, step) => {
         break;
       case 'order':
         expect(new Set(step.lines).size).toBe(step.lines.length);
+        break;
+      case 'write':
+        expect(step.code.split('____')).toHaveLength(2);
+        for (const answer of step.answers) expect(compareCode(answer, step.answers).ok).toBe(true);
+        if (step.start) expect(compareCode(step.start, step.answers).ok).toBe(false);
         break;
       default:
         expect(new Set(step.options).size).toBe(4);

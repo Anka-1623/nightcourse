@@ -70,5 +70,20 @@ export default defineLesson({
       explain:
         'Private work happens locally. The network only sees the proof and the public result.',
     },
+    {
+      kind: 'write',
+      prompt: 'This returns a comparison with a secret balance. Say that the answer may be public',
+      code: 'export circuit balanceExceeds(n: Uint<64>): Boolean {\n  ____\n}',
+      start: 'return getBalance() > n;',
+      answers: [
+        'return disclose(getBalance() > n);',
+        'return disclose(n < getBalance());',
+        'return disclose((getBalance() > n));',
+        'return disclose(getBalance()) > n;',
+        'return n < disclose(getBalance());',
+      ],
+      explain:
+        'Around the comparison is best: then only the yes or no is declared public, not the balance.',
+    },
   ],
 });

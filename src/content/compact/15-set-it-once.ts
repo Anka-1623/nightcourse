@@ -77,5 +77,21 @@ export default defineLesson({
       ],
       explain: 'sealed is about writing, not about hiding.',
     },
+    {
+      kind: 'write',
+      prompt: 'Two lines for buy: stop if sold has reached capacity, then add one to sold',
+      code: 'export circuit buy(): [] {\n  ____\n}',
+      answers: [
+        'assert(sold.lessThan(capacity), "Sold out");\nsold.increment(1);',
+        'assert(sold.lessThan(capacity), "Sold out");\nsold += 1;',
+        'assert(sold < capacity, "Sold out");\nsold.increment(1);',
+        'assert(sold < capacity, "Sold out");\nsold += 1;',
+        'assert(sold.read() < capacity, "Sold out");\nsold.increment(1);',
+        'assert(sold.read() < capacity, "Sold out");\nsold += 1;',
+        'assert(capacity > sold.read(), "Sold out");\nsold.increment(1);',
+        'assert(capacity > sold.read(), "Sold out");\nsold += 1;',
+      ],
+      explain: 'The check comes first. The other way round you’d lose the last seat.',
+    },
   ],
 });

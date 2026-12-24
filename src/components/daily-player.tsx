@@ -1,18 +1,22 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { ExamQuestion } from '@/content/types';
-import { bigTime } from '@/lib/ascii';
 import { DAILY_SIZE, daySeed, pickDaily } from '@/lib/daily';
 import { currentStreak, dayKey, finishDaily, playedToday, type Progress } from '@/lib/progress';
 import { answersOf, isDone, keyInPool, startDaily, type Session } from '@/lib/session';
 import { updateProgress, useMounted, useProgress } from '@/lib/use-progress';
+import { Played } from './countdown';
 import { useDict, useLang } from './lang';
-import { PillLink } from './motion';
 import { Player } from './player';
 import { ShareCard } from './share-card';
 
 type Props = { pool: ExamQuestion[] };
+
+function nextLocalDay() {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+}
 
 /** The questions depend on your date and progress, so they are picked in the browser. */
 export function DailyPlayer(props: Props) {
@@ -29,7 +33,12 @@ function Today({ pool }: Props) {
     return startDaily(pickDaily(pool, p, day), daySeed(day));
   });
 
-  if (!session) return <Played p={p} />;
+  if (!session)
+    return (
+      <Played title={t.countdown} next={nextLocalDay} link={{ label: nav.back, href: '/course' }}>
+        <Result p={p} />
+      </Played>
+    );
 
   function change(next: Session) {
     if (isDone(next) && !isDone(session!))
@@ -42,6 +51,7 @@ function Today({ pool }: Props) {
       title={t.title}
       time="00:00"
       moonShare={(session.index + 1) / (DAILY_SIZE + 1)}
+      keyOf={keyInPool}
       session={session}
       onChange={change}
       end={{ label: nav.back, href: '/course', content: <Result p={p} /> }}
@@ -96,51 +106,5 @@ function Week({ p }: { p: Progress }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-function Played({ p }: { p: Progress }) {
-  const { nav } = useDict();
-  return (
-    <div className="player">
-      <section className="side countdown">
-        <Countdown />
-      </section>
-      <section className="work">
-        <div className="stage">
-          <Result p={p} />
-        </div>
-        <div className="act btns">
-          <PillLink className="go" href="/course">
-            {nav.back}
-          </PillLink>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-function untilMidnight() {
-  const now = new Date();
-  const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  const minutes = Math.ceil((end.getTime() - now.getTime()) / 60_000);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
-}
-
-function Countdown() {
-  const t = useDict().daily;
-  const [left, setLeft] = useState(untilMidnight);
-  useEffect(() => {
-    const t = setInterval(() => setLeft(untilMidnight()), 5000);
-    return () => clearInterval(t);
-  }, []);
-  return (
-    <>
-      <h1>{t.countdown}</h1>
-      <pre role="img" aria-label={t.hours(left)}>
-        {bigTime(left)}
-      </pre>
-    </>
   );
 }

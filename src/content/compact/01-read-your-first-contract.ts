@@ -71,5 +71,12 @@ export default defineLesson({
       ],
       explain: 'Language version, library, state, then the rule that changes it.',
     },
+    {
+      kind: 'write',
+      prompt: 'Your turn. Make this circuit add one to round',
+      code: 'export circuit increment(): [] {\n  ____\n}',
+      answers: ['round.increment(1);', 'round += 1;'],
+      explain: 'A Counter also takes +=, which does the same.',
+    },
   ],
 });

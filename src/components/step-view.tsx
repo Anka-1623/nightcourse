@@ -2,6 +2,7 @@ import type { OrderStep, PickStep, SortStep, Step } from '@/content/types';
 import { isPick, pick, place, tapLine, type Session } from '@/lib/session';
 import { DustCalculator } from './dust-calculator';
 import { useDict } from './lang';
+import { Write } from './write-step';
 
 type Props<S> = { step: S; session: Session; onChange: (next: Session) => void };
 
@@ -17,6 +18,7 @@ export function StepView({ step, ...rest }: Props<Step>) {
     );
   if (isPick(step)) return <Pick step={step} {...rest} />;
   if (step.kind === 'sort') return <Sort step={step} {...rest} />;
+  if (step.kind === 'write') return <Write step={step} {...rest} />;
   return <Order step={step} {...rest} />;
 }
 

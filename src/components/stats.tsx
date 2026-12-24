@@ -11,7 +11,7 @@ export function Stats() {
   return (
     <div className="stats">
       {streak > 0 && <span>{t.streak(streak)}</span>}
-      {p.xp > 0 && <span>{p.xp} XP</span>}
+      {p.xp > 0 && <span className="xp">{p.xp} XP</span>}
       <span title={t.dust}>
         DUST{' '}
         <pre role="img" aria-label={t.dustOf(p.dust, MAX_DUST)}>

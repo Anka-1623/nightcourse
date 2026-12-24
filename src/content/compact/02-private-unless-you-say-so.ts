@@ -63,5 +63,13 @@ export default defineLesson({
       ],
       explain: 'Anything derived from private data stays private too.',
     },
+    {
+      kind: 'write',
+      prompt: 'The compiler stopped at this line. Fix it',
+      code: 'export circuit storeMessage(newMessage: Opaque<"string">): [] {\n  ____\n}',
+      start: 'message = newMessage;',
+      answers: ['message = disclose(newMessage);'],
+      explain: 'You’ll write this word in almost every contract.',
+    },
   ],
 });

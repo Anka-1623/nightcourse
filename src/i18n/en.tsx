@@ -15,6 +15,8 @@ export const en = {
   nav: {
     course: 'Course',
     daily: 'Daily',
+    question: 'Question',
+    practice: 'Practice',
     league: 'League',
     signIn: 'Sign in',
     account: 'Account',
@@ -114,7 +116,7 @@ export const en = {
   course: {
     title: 'The course',
     description:
-      '23 short lessons on blockchains, zero-knowledge proofs, NIGHT and DUST, with two practice exams and a final, plus 16 on Compact and 8 on using Midnight.',
+      '23 short lessons on blockchains, zero-knowledge proofs, NIGHT and DUST, with two practice exams and a final, plus 16 on Compact, 8 on using Midnight and 3 projects.',
     intro: (n: number) => `${n} lessons, one for each hour. Most take a few minutes.`,
     progress: (done: number, n: number) => `${done} of ${n} lessons done.`,
     startAt: (hour: string) => `Start at ${hour}`,
@@ -122,6 +124,10 @@ export const en = {
     dailyRow: 'Five questions a day',
     dailyDone: (right: number) => `${right} of 5 today`,
     keepStreak: (n: number) => `Keep your ${n}-day streak`,
+    questionRow: 'Question of the day',
+    answered: 'Answered',
+    practiceRow: 'Go over it again',
+    toPractise: (n: number) => (n ? `${n} to go over` : ''),
     ready: 'Ready',
     leagueRow: 'This week’s table',
     best: (score: number) => `Best ${score}%`,
@@ -141,6 +147,11 @@ export const en = {
         text: (n: number) =>
           `${n} lessons on wallets, networks, fees and privacy, for everyone who wants to try it out.`,
       },
+      project: {
+        title: 'In the morning: projects',
+        text: (n: number) =>
+          `${n} bigger tasks, one at the end of every path. Finish one and you get a card to share.`,
+      },
     },
     hourDone: ', done',
   },
@@ -152,6 +163,9 @@ export const en = {
     refilling: 'DUST refilling',
     continue: 'Continue',
     answer: 'Answer',
+    show: 'Show the answer',
+    yourCode: 'Your code',
+    symbols: 'Symbols',
     check: 'Check',
     order: 'Tap them in order.',
     feedback: {
@@ -162,7 +176,20 @@ export const en = {
       hintSort: ['', 'One is sorted for you.'],
       hintOrder: ['', 'The next one is in place.'],
       hintPick: ['', 'One wrong answer is out.'],
+      badStart: ['Not yet.', 'It goes wrong at the very beginning.'],
+      badCode: ['Not yet.', 'It’s right up to here:'],
+      unfinished: ['Right so far.', 'Something is still missing at the end.'],
+      hintCode: ['', 'The next piece is written for you.'],
+      shown: ['This is one way to write it.', ''],
     },
+  },
+  report: {
+    ask: 'Something wrong with this question?',
+    title: 'What’s wrong with it?',
+    reasons: { wrong: 'The answer is wrong', unclear: 'I don’t understand it', typo: 'A typo' },
+    more: 'Explain it on GitHub',
+    thanks: 'Thank you. We’ll look at it.',
+    failed: 'That didn’t get through. Try again.',
   },
   calculator: {
     hold: 'NIGHT you hold',
@@ -177,10 +204,30 @@ export const en = {
     practice: 'You already have the XP for this one. This run was practice.',
     docs: 'Read more in Midnight’s docs',
     full: 'Read the full lesson on midnightlife.net',
+    contract: 'Your contract',
+    contractNote: 'It compiles with toolchain 0.37.0. Copy it and build on it.',
+    copyCode: 'Copy the code',
     card: 'I can read Compact',
     cardLine: (n: number) => `${n} lessons on Midnight’s contract language`,
     post: 'I worked through the Compact lessons on Nightcourse: Midnight’s contract language, one small contract at a time.',
   },
+  projects: [
+    {
+      card: 'I planned a private vote',
+      line: 'Everyone can count, nobody sees who',
+      post: 'I finished my path on Nightcourse by planning a vote on Midnight: everyone can check the count, and nobody learns who picked whom.',
+    },
+    {
+      card: 'I know my way around Midnight',
+      line: 'From no wallet to a first transaction',
+      post: 'I finished my path on Nightcourse: wallets, networks, DUST and staying safe on Midnight. Need help with your first transaction?',
+    },
+    {
+      card: 'I wrote a Compact contract',
+      line: 'Tickets without names, sold on Midnight',
+      post: 'I wrote a Compact contract on Nightcourse: it sells one ticket each, never more than there are seats, and keeps names off the chain.',
+    },
+  ],
   exam: {
     description: (count: number, from: number, to: number, pass: number) =>
       `${count} questions from lessons ${from} to ${to}. ${pass}% to pass.`,
@@ -210,12 +257,77 @@ export const en = {
     countdown: 'New questions in',
     hours: (left: string) => `${left} hours`,
   },
+  question: {
+    title: 'Question of the day',
+    heading: (n: number) => `Question ${n}`,
+    description: 'One question about Midnight, the same for everyone. You get one try.',
+    card: 'One question a day, the same for everyone.',
+    right: 'You got it.',
+    wrong: 'Not this time.',
+    votes: (n: number) => (n === 1 ? 'You’re the first to answer.' : `${n} answers so far.`),
+    noVotes: 'The other answers didn’t load.',
+    yours: 'your answer',
+    source: 'From this lesson:',
+    streak: 'This counts for your streak.',
+    cardRight: (n: number) => `Question ${n}: got it`,
+    cardWrong: (n: number) => `Question ${n}: caught me out`,
+    cardLine: (share: number | null) =>
+      share === null ? 'What would you say?' : `${share}% got it right so far`,
+    post: (n: number, right: boolean, share: number | null) =>
+      `Nightcourse, question ${n}: ${right ? 'I got it' : 'it caught me out'}.${share === null ? '' : ` ${share}% got it right so far.`} And you?`,
+    countdown: 'Next question in',
+    more: 'Play the Daily Five',
+  },
+  practice: {
+    title: 'Practice',
+    description: 'Go over the questions you missed and write Compact from memory.',
+    intro: 'No XP here, just another go. A day with practice counts for your streak.',
+    modes: {
+      missed: { name: 'What you missed', text: 'Get it right and it leaves the list.' },
+      code: { name: 'Write code', text: 'Lines from the Compact lessons you finished.' },
+      mixed: { name: 'A bit of everything', text: 'Ten questions from your finished lessons.' },
+    },
+    have: (n: number) => `${n} question${n === 1 ? '' : 's'}`,
+    empty: {
+      missed: 'Nothing to go over',
+      code: 'Finish a Compact lesson first',
+      mixed: 'Finish a lesson first',
+    },
+    score: (right: number, n: number) => `${right} of ${n}`,
+    clean: 'All right on the first try.',
+    again: 'The ones that didn’t work stay on your list.',
+    back: 'Back to practice',
+  },
+  numbers: {
+    title: 'Numbers',
+    description: 'How many people learn here. Totals only.',
+    intro:
+      'These are totals. The site doesn’t know who visited, and it doesn’t count people who asked it not to.',
+    visits: 'Visits, once a day per browser',
+    learners: 'Accounts',
+    done: 'Lessons finished',
+    answers: 'Answers to the question of the day',
+    perDay: 'Visits per day',
+    from: 'Where links were shared',
+    lessons: 'Lessons',
+    startedDone: (started: number, done: number) => `${started} started, ${done} finished`,
+    reports: 'Reported questions',
+    none: 'Nothing yet.',
+    failed: 'The numbers didn’t load. Refresh the page to try again.',
+    loading: 'Loading the numbers.',
+  },
   stats: {
     streak: days,
     dust: 'Hints cost 1 DUST. One comes back every minute.',
     dustOf: (n: number, max: number) => `${n} of ${max}`,
   },
-  share: { post: 'Post on X', save: 'Save image', failed: 'Couldn’t save it' },
+  share: {
+    post: 'Post on X',
+    copy: 'Copy text',
+    copied: 'Copied',
+    save: 'Save image',
+    failed: 'Couldn’t save it',
+  },
   cards: {
     exam: (title: string) => `Passed the ${title}`,
     compact: 'Finished the Compact lessons',
@@ -288,6 +400,7 @@ export const en = {
       compact: { name: 'Contract reader', how: 'Finish 10 Compact lessons.' },
       writer: { name: 'Contract writer', how: 'Finish every Compact lesson.' },
       local: { name: 'At home here', how: 'Finish the lessons on using Midnight.' },
+      maker: { name: 'Morning shift', how: 'Finish a project.' },
       e1: { name: 'Foundations', how: 'Pass the first practice exam.' },
       e2: { name: 'Inside Midnight', how: 'Pass the second practice exam.' },
       e3: { name: 'Final exam', how: 'Pass the final exam.' },
@@ -303,6 +416,7 @@ export const en = {
     lessons: 'Lessons',
     compactLessons: 'Compact lessons',
     ecosystemLessons: 'Lessons on using Midnight',
+    projects: 'Projects',
     dailies: 'Daily Fives played',
     best: 'Longest streak',
     notTaken: (time: string) => `Waiting at ${time}`,
@@ -397,7 +511,7 @@ export const en = {
     description: 'What this site stores and how to delete it.',
     without: 'Without an account',
     withoutText:
-      'Lessons, XP, streak, DUST and the path you chose are saved in your browser and nowhere else. There are no ads and no analytics. The site runs on Vercel, which handles your requests and sees your IP address like any web host. “Reset my progress” on the course page erases what is saved.',
+      'Lessons, XP, streak, DUST and the path you chose are saved in your browser and nowhere else. There are no ads and no cookies, and nobody follows what you do. The site runs on Vercel, which handles your requests and sees your IP address like any web host. “Reset my progress” on the course page erases what is saved.',
     with: 'With an account',
     providers:
       'You sign in through Discord or GitHub. They pass on your account id, name, picture and email address, and our database at Supabase keeps them as part of the sign-in. We never show them to anyone.',
@@ -410,6 +524,19 @@ export const en = {
     deleting: 'Deleting it',
     deletingText:
       '“Delete my account” on the account page removes your sign-in, email address, progress, league name and place in the league right away, and clears this browser too. Another device keeps its own copy until you reset it there.',
+    counting: 'What we count',
+    countingText: (numbers: Wrap) => (
+      <>
+        We count visits, started and finished lessons, answers to the question of the day and
+        reports about a question. Only totals are stored: nothing that says who or where you are. So
+        that nobody counts twice, your browser remembers the date of your last visit. If a link to
+        us ends in something like <span className="whole-word">?from=discord</span>, that counts
+        too. Everyone can see the {numbers('numbers')}.
+      </>
+    ),
+    counted: 'Count me',
+    countedNote:
+      'Switch this off and nothing from this browser is counted, except answers and reports you send yourself. “Do Not Track” and Global Privacy Control switch it off too.',
     questions: 'Questions',
     questionsText: (a: Wrap) => (
       <>Open an issue {a('on GitHub')}. Issues are public, so leave personal details out.</>

@@ -11,7 +11,7 @@ Learn how the [Midnight](https://midnight.network) blockchain works, one hour of
 
 [![CI](https://github.com/Anka-1623/nightcourse/actions/workflows/ci.yml/badge.svg)](https://github.com/Anka-1623/nightcourse/actions/workflows/ci.yml)
 ![Unofficial community project](https://img.shields.io/badge/community-unofficial-0000fe)
-![No tracking](https://img.shields.io/badge/tracking-none-0a0a0a)
+![No cookies](https://img.shields.io/badge/cookies-none-0a0a0a)
 
 </div>
 
@@ -87,7 +87,8 @@ Every lesson sits on the clock. Start at 01:00 or jump to what you came for.
 Sixteen lessons on Midnight's contract language, from [`00:10`](https://nightcourse.vercel.app/compact/1)
 to [`02:40`](https://nightcourse.vercel.app/compact/16). In the first ten you read contracts: a lock, a
 token, a member list that names nobody. The last six are about writing your own, with maps, structs,
-loops and sealed fields. This one doesn't compile. Can you see why?
+loops and sealed fields. Fifteen of them end with a line you type yourself. This one doesn't compile.
+Can you see why?
 
 ```ts
 export circuit storeMessage(newMessage: Opaque<"string">): [] {
@@ -114,20 +115,33 @@ Eight lessons for everyone who wants to try it out, from
 [`06:20`](https://nightcourse.vercel.app/ecosystem/8): your three addresses, test tokens, keeping DUST
 going, networks, who can see what, block explorers and staying safe.
 
+## In the morning: projects
+
+Every path ends with a bigger task: plan
+[a vote without names](https://nightcourse.vercel.app/project/1), help
+[a friend through their first day](https://nightcourse.vercel.app/project/2), or write
+[a contract that sells tickets](https://nightcourse.vercel.app/project/3) and take the code with you.
+
 ## What's inside
 
 - **A path of your own.** Two questions, and you know [where to start](https://nightcourse.vercel.app/start):
   understand Midnight, use it, write contracts, or all of it
-
-- **The Daily Five.** New questions every midnight, and the ones you missed come back
+- **You write code too.** Fix a broken line or type the missing one. The site knows several right ways
+  to write each, and every one of them went through the real compiler
+- **A question of the day.** [The same one for everyone](https://nightcourse.vercel.app/question). Answer
+  it and see what the others said
+- **The Daily Five.** New questions every midnight, and the ones you missed come back. You can also
+  [go over them](https://nightcourse.vercel.app/practice) at any time
 - **A weekly league**, if you want one. Sign in, pick a name, and delete it all whenever you like
-- **Cards to share** when you pass an exam, finish the Daily Five or make the weekly table
-- **A profile of your own**: draw a moon, collect 14 badges, and open your page to others if you like
+- **Cards to share** when you pass an exam, finish a project, play the Daily Five or make the weekly table
+- **A profile of your own**: draw a moon, collect 15 badges, and open your page to others if you like
 - **English and Turkish**, with the same progress in both
 - **You answer, not just read.** Quizzes, sorting, ordering, a DUST calculator and a little Compact
 - **Two practice exams and a final**, with questions drawn at random
 - **A 3D scene made of characters**, in plain WebGL2 without a 3D library. Drag it
-- **Private by default.** No tracking, and no account needed. Without one, progress stays in your browser
+- **Private by default.** No cookies, no ads and no account needed. Without one, progress stays in your
+  browser. The site counts visits and finished lessons, but only as totals: [here they
+  are](https://nightcourse.vercel.app/numbers), and you can [opt out](https://nightcourse.vercel.app/privacy)
 - **Keyboard friendly.** <kbd>A</kbd> to <kbd>D</kbd> picks, <kbd>Enter</kbd> checks and continues
 
 XP and DUST are points inside the site. They have no value and can't be exchanged.
@@ -147,7 +161,8 @@ npm run dev      # http://localhost:3000
 <summary><b>Optional: accounts and the weekly league</b></summary>
 <br>
 
-Without a database the site hides sign-in and the league, and everything else works. To turn them on:
+Without a database the site hides sign-in and the league, counts nothing and shows no percentages
+under the question of the day. Everything else works. To turn them on:
 
 1. Create a Supabase project and run the SQL in [`supabase/migrations`](supabase/migrations).
 2. In Supabase, enable Discord or GitHub sign-in and add `<your site>/account` as a redirect URL.
@@ -164,9 +179,9 @@ pays once. Answers are checked in the browser, so treat the league as a game, no
 
 ## Improve a lesson
 
-Spotted a mistake or have a better question? Each lesson is one plain file in
-[`src/content/lessons`](src/content/lessons), [`src/content/compact`](src/content/compact) or
-[`src/content/ecosystem`](src/content/ecosystem), so you don't need to know React.
+Spotted a mistake or have a better question? You can flag it under the question itself. Each lesson is one plain file in
+[`src/content/lessons`](src/content/lessons), [`src/content/compact`](src/content/compact),
+[`src/content/ecosystem`](src/content/ecosystem) or [`src/content/project`](src/content/project), so you don't need to know React.
 
 ```ts
 {
@@ -182,8 +197,10 @@ right answers come from the English file, and the tests tell you if a step is mi
 
 Diagrams are at most 36 characters wide, and `«text»` is highlighted. Run `npm run check` before you
 open a pull request: it makes sure every lesson can be finished, every diagram fits and all Compact
-code comes from a file in `contracts`. Please link a
-source for technical claims, preferably [docs.midnight.network](https://docs.midnight.network).
+code comes from a file in `contracts`. If you change code that people type, run the real compiler on
+every accepted answer as well: `COMPACTC=/path/to/compactc npx vitest run tests/compiler.test.ts`.
+Please link a source for technical claims, preferably
+[docs.midnight.network](https://docs.midnight.network).
 
 <details>
 <summary><b>How the code is organized</b></summary>
@@ -191,18 +208,20 @@ source for technical claims, preferably [docs.midnight.network](https://docs.mid
 
 Next.js (App Router), React, TypeScript and [Motion](https://motion.dev). Every page is static.
 
-| Path                  | What it holds                                       |
-| --------------------- | --------------------------------------------------- |
-| `src/content`         | Lessons, modules, paths and exams. Plain data       |
-| `src/i18n`            | What the interface says, in English and Turkish     |
-| `src/lib/session.ts`  | The quiz engine: pure functions, no React           |
-| `src/lib/progress.ts` | XP, streak and DUST rules                           |
-| `src/lib/daily.ts`    | Picks the five questions of the day                 |
-| `src/lib/account.ts`  | Sign-in, saving and the league                      |
-| `supabase/migrations` | Tables and the functions browsers may call          |
-| `src/lib/scene.ts`    | The WebGL2 scene                                    |
-| `src/components`      | The interface                                       |
-| `tests`               | Content, quiz engine, progress and database rules   |
+| Path                  | What it holds                                     |
+| --------------------- | ------------------------------------------------- |
+| `src/content`         | Lessons, modules, paths and exams. Plain data     |
+| `src/i18n`            | What the interface says, in English and Turkish   |
+| `src/lib/session.ts`  | The quiz engine: pure functions, no React         |
+| `src/lib/progress.ts` | XP, streak and DUST rules                         |
+| `src/lib/compact.ts`  | Compares typed code with the accepted answers     |
+| `src/lib/daily.ts`    | Picks the five questions of the day               |
+| `src/lib/api.ts`      | Votes, reports and counting                       |
+| `src/lib/account.ts`  | Sign-in, saving and the league                    |
+| `supabase/migrations` | Tables and the functions browsers may call        |
+| `src/lib/scene.ts`    | The WebGL2 scene                                  |
+| `src/components`      | The interface                                     |
+| `tests`               | Content, quiz engine, progress and database rules |
 
 </details>
 

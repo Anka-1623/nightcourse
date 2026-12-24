@@ -14,11 +14,17 @@ describe('paths', () => {
     expect(all.slice(-known.length)).toEqual(known);
     expect(all[0]).toBe(1);
   });
-  it('cover what they promise', () => {
-    expect(pathLessons('midnight', 'new')).toEqual(CORE_IDS);
+  it('cover what they promise and end with a project', () => {
+    const [vote, firstDay, tickets] = trackIds('project');
+    expect(pathLessons('midnight', 'new')).toEqual([...CORE_IDS, vote]);
     expect(pathLessons('all', 'new')).toEqual(ALL_IDS);
-    for (const track of ['compact', 'ecosystem'] as const)
-      expect(pathLessons(track, 'known').slice(-trackIds(track).length)).toEqual(trackIds(track));
+    for (const [track, project] of [
+      ['compact', tickets],
+      ['ecosystem', firstDay],
+    ] as const) {
+      const end = [...trackIds(track), project];
+      expect(pathLessons(track, 'known').slice(-end.length)).toEqual(end);
+    }
   });
   it('have words in every language', () => {
     for (const lang of LANGS) {

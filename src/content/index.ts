@@ -46,10 +46,13 @@ import n06 from './ecosystem/06-read-the-explorer';
 import n07 from './ecosystem/07-who-runs-midnight';
 import n08 from './ecosystem/08-stay-safe-ask-well';
 import type { Lang } from '../i18n';
+import p01 from './project/01-a-vote-without-names';
+import p02 from './project/02-a-friends-first-day';
+import p03 from './project/03-sell-tickets-without-names';
 import { EXAMS, TRACK_IDS, TRACKS, type TrackId } from './course';
 import { TR } from './tr';
 import { translate } from './translate';
-import type { ExamId, ExamQuestion, Lesson } from './types';
+import type { ExamId, ExamQuestion, Lesson, PracticeQuestion } from './types';
 
 export const LESSONS: Lesson[] = [
   l01,
@@ -100,12 +103,16 @@ export const COMPACT_LESSONS: Lesson[] = [
 /** Using Midnight: wallets, networks and staying safe. */
 export const ECOSYSTEM_LESSONS: Lesson[] = [n01, n02, n03, n04, n05, n06, n07, n08];
 
+/** A bigger task at the end of a path. */
+export const PROJECTS: Lesson[] = [p01, p02, p03];
+
 export const TRACK_LESSONS: Record<TrackId, Lesson[]> = {
   compact: COMPACT_LESSONS,
   ecosystem: ECOSYSTEM_LESSONS,
+  project: PROJECTS,
 };
 
-export const ALL_LESSONS = [...LESSONS, ...COMPACT_LESSONS, ...ECOSYSTEM_LESSONS];
+export const ALL_LESSONS = [...LESSONS, ...COMPACT_LESSONS, ...ECOSYSTEM_LESSONS, ...PROJECTS];
 
 /** One lesson in the given language. */
 export function getLesson(lang: Lang, id: number): Lesson | undefined {
@@ -144,6 +151,17 @@ export function examPool(lang: Lang, id: ExamId): ExamQuestion[] {
   ).flatMap(questionsOf);
 }
 
-/** Everything the Daily Five can draw from. */
+/** Everything the Daily Five can draw from. Questions in a project only make sense there. */
 export const dailyPool = (lang: Lang): ExamQuestion[] =>
-  read(lang, ALL_LESSONS).flatMap(questionsOf);
+  read(
+    lang,
+    ALL_LESSONS.filter((l) => !PROJECTS.includes(l)),
+  ).flatMap(questionsOf);
+
+/** Questions of every kind, for practice. */
+export const practicePool = (lang: Lang): PracticeQuestion[] =>
+  read(lang, ALL_LESSONS).flatMap((l) =>
+    l.steps.flatMap((s, i) =>
+      s.kind === 'read' ? [] : [{ ...s, from: l.id, key: `${l.id}:${i}` }],
+    ),
+  );

@@ -5,6 +5,7 @@ import { drawCard, type CardData } from '@/lib/share-card';
 import { localize } from '@/i18n';
 import { SITE_NAME } from '@/lib/site';
 import { useDict, useLang } from './lang';
+import { CopyButton } from './copy-button';
 import { PillButton } from './motion';
 
 type Props = {
@@ -34,10 +35,12 @@ export function ShareCard({ card, post, path }: Props) {
     return () => void (live = false);
   }, [time, moonShare, title, line, credit]);
 
+  const link = () => location.origin + localize(lang, path);
+
   function postOnX() {
     const url = new URL('https://x.com/intent/post');
     url.searchParams.set('text', post);
-    url.searchParams.set('url', location.origin + localize(lang, path));
+    url.searchParams.set('url', `${link()}?from=x`);
     open(url, '_blank', 'noopener');
   }
 
@@ -64,6 +67,7 @@ export function ShareCard({ card, post, path }: Props) {
         <PillButton ghost onClick={postOnX}>
           {t.post}
         </PillButton>
+        <CopyButton label={t.copy} text={() => `${post} ${link()}`} />
         <PillButton ghost onClick={save}>
           {failed ? t.failed : t.save}
         </PillButton>

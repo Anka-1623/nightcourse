@@ -1,6 +1,7 @@
 import type { LessonText } from '../translate';
 import { compact } from './compact';
 import { ecosystem } from './ecosystem';
+import { project } from './project';
 import { lessons1to11 } from './lessons-01-11';
 import { lessons12to23 } from './lessons-12-23';
 
@@ -10,4 +11,5 @@ export const TR: Record<number, LessonText> = {
   ...lessons12to23,
   ...compact,
   ...ecosystem,
+  ...project,
 };

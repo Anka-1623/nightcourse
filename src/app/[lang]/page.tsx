@@ -42,7 +42,12 @@ export default async function Home({ params }: Props) {
           <Reveal>
             <h2>{t.home.closeTitle(LESSON_COUNT)}</h2>
             <p>{t.home.closeText}</p>
-            <PillLink href="/course">{t.nav.seeCourse}</PillLink>
+            <div className="ctas">
+              <PillLink href="/course">{t.nav.seeCourse}</PillLink>
+              <PillLink ghost href="/question">
+                {t.course.questionRow}
+              </PillLink>
+            </div>
           </Reveal>
         </section>
       </main>

@@ -1,0 +1,9 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export ledger visits: Counter;
+
+export circuit visit(): [] {
+  visits.increment(1);
+}

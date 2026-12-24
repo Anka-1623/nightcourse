@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COMPACT_LESSONS, examPool, LESSONS } from '../src/content';
+import { ALL_LESSONS, examPool } from '../src/content';
 import type { Step } from '../src/content/types';
 import * as quiz from '../src/lib/session';
 import type { Session } from '../src/lib/session';
@@ -23,25 +23,23 @@ function solve(s: Session): Session {
   if (step.kind === 'read') return quiz.next(s);
   if (step.kind === 'sort') step.items.forEach(([, l], i) => (s = quiz.place(s, i, l)));
   else if (step.kind === 'order') step.lines.forEach((_, i) => (s = quiz.tapLine(s, i)));
+  else if (step.kind === 'write') s = quiz.type(s, step.answers.at(-1)!);
   else s = quiz.pick(s, 0);
   s = quiz.check(s);
   return s.exam ? s : quiz.next(s);
 }
 
 describe('lessons', () => {
-  it.each([...LESSONS, ...COMPACT_LESSONS].map((l) => [l.id, l] as const))(
-    'lesson %i can be finished',
-    (_, lesson) => {
-      let s = quiz.startLesson(lesson.steps);
-      while (!quiz.isDone(s)) {
-        const before = s.index;
-        s = solve(s);
-        expect(s.index).toBe(before + 1);
-      }
-      const questions = lesson.steps.filter((x) => x.kind !== 'read').length;
-      expect(s.earned).toBe(questions * quiz.FIRST_TRY_XP);
-    },
-  );
+  it.each(ALL_LESSONS.map((l) => [l.id, l] as const))('lesson %i can be finished', (_, lesson) => {
+    let s = quiz.startLesson(lesson.steps);
+    while (!quiz.isDone(s)) {
+      const before = s.index;
+      s = solve(s);
+      expect(s.index).toBe(before + 1);
+    }
+    const questions = lesson.steps.filter((x) => x.kind !== 'read').length;
+    expect(s.earned).toBe(questions * quiz.FIRST_TRY_XP);
+  });
 
   it('removes a wrong option and pays less afterwards', () => {
     let s = quiz.check(quiz.pick(quiz.startLesson([choice]), 2));
@@ -83,6 +81,41 @@ describe('lessons', () => {
     let t = quiz.startLesson([sort]);
     for (let i = 0; i < 2; i++) t = quiz.hint(t);
     expect(quiz.check(t).solved).toBe(true);
+  });
+});
+
+describe('typing code', () => {
+  const write: Step = {
+    kind: 'write',
+    prompt: 'W',
+    code: 'a ____ b',
+    start: 'x = y;',
+    answers: ['x = disclose(y);'],
+    explain: 'why',
+  };
+  const typed = (text: string) => quiz.check(quiz.type(quiz.startLesson([write]), text));
+
+  it('starts from the broken line and waits for a change', () => {
+    const s = quiz.startLesson([write]);
+    expect(s.text).toBe('x = y;');
+    expect(quiz.isReady(s)).toBe(false);
+    expect(typed('x=disclose( y ) ;')).toMatchObject({ solved: true, earned: quiz.FIRST_TRY_XP });
+  });
+  it('says how much is right', () => {
+    expect(typed('x = disclos(y);')).toMatchObject({ feedback: 'badCode', upTo: 3 });
+    expect(typed('y = x;')).toMatchObject({ feedback: 'badStart', upTo: 0 });
+    expect(typed('x = disclose(y)')).toMatchObject({ feedback: 'unfinished' });
+  });
+  it('gives hints that lead to the answer', () => {
+    let s = quiz.startLesson([write]);
+    for (let i = 0; i < 9 && !quiz.check(s).solved; i++) s = quiz.hint(s);
+    expect(quiz.check(s)).toMatchObject({ solved: true, earned: quiz.LATER_TRY_XP });
+  });
+  it('shows the answer after three tries and pays nothing for it', () => {
+    let s = typed('no');
+    expect(quiz.show(s)).toBe(s);
+    s = quiz.check(quiz.check(s));
+    expect(quiz.show(s)).toMatchObject({ solved: true, earned: 0, text: 'x = disclose(y);' });
   });
 });
 

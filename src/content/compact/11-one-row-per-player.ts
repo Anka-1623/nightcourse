@@ -72,5 +72,12 @@ export default defineLesson({
       ],
       explain: 'The player can prove the row is theirs, and the table never says who they are.',
     },
+    {
+      kind: 'write',
+      prompt: 'Return the score saved for player',
+      code: '  assert(scores.member(disclose(player)), "No score yet");\n  ____',
+      answers: ['return scores.lookup(disclose(player));'],
+      explain: 'Reading needs disclose() too: everyone can see which row you looked up.',
+    },
   ],
 });

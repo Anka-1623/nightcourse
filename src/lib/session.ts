@@ -1,4 +1,11 @@
-import type { ExamQuestion, PickStep, QuestionStep, Step } from '../content/types';
+import type {
+  ExamQuestion,
+  PickStep,
+  PracticeQuestion,
+  QuestionStep,
+  Step,
+} from '../content/types';
+import { compareCode } from './compact';
 
 /** One run through a lesson or an exam. Pure data: every function returns a new session. */
 export type Session = {
@@ -12,6 +19,10 @@ export type Session = {
   pick: number | null;
   order: number[];
   sorted: (number | undefined)[];
+  /** Code typed so far. */
+  text: string;
+  /** After a wrong answer in code: how much of the text is right. */
+  upTo: number;
   wrong: number[];
   solved: boolean;
   tries: number;
@@ -27,7 +38,18 @@ export type Session = {
 
 /** What the player says under the question. The words are in `src/i18n`. */
 export type Feedback =
-  'right' | 'wrong' | 'badSort' | 'badOrder' | 'hintSort' | 'hintOrder' | 'hintPick';
+  | 'right'
+  | 'wrong'
+  | 'badSort'
+  | 'badOrder'
+  | 'hintSort'
+  | 'hintOrder'
+  | 'hintPick'
+  | 'badStart'
+  | 'badCode'
+  | 'unfinished'
+  | 'hintCode'
+  | 'shown';
 
 export const FIRST_TRY_XP = 10;
 export const LATER_TRY_XP = 5;
@@ -62,6 +84,8 @@ function viewOf(step: Step | undefined, salt: number): number[] {
   return [];
 }
 
+const startText = (step: Step | undefined) => (step?.kind === 'write' ? (step.start ?? '') : '');
+
 function at(s: Session, index: number): Session {
   return {
     ...s,
@@ -70,6 +94,8 @@ function at(s: Session, index: number): Session {
     pick: null,
     order: [],
     sorted: [],
+    text: startText(s.steps[index]),
+    upTo: 0,
     wrong: [],
     solved: false,
     tries: 0,
@@ -85,7 +111,7 @@ function create(steps: Step[], exam: boolean, salt: number): Session {
 
 export const startLesson = (steps: Step[]) => create(steps, false, 0);
 /** Plays like a lesson, with questions drawn from several of them. */
-export const startDaily = (questions: ExamQuestion[], salt: number) =>
+export const startDaily = (questions: PracticeQuestion[], salt: number) =>
   create(questions, false, salt);
 export const startExam = (pool: ExamQuestion[], count: number, salt: number) =>
   create(shuffle(pool, salt).slice(0, count), true, salt);
@@ -118,6 +144,7 @@ export function isReady(s: Session): boolean {
   if (!q) return true;
   if (q.kind === 'sort') return q.items.every((_, i) => s.sorted[i] !== undefined);
   if (q.kind === 'order') return s.order.length === q.lines.length;
+  if (q.kind === 'write') return s.text.trim() !== '' && s.text !== q.start;
   return s.pick !== null;
 }
 
@@ -139,9 +166,14 @@ export function tapLine(s: Session, line: number): Session {
   return { ...s, order, feedback: null };
 }
 
+export function type(s: Session, text: string): Session {
+  return s.solved ? s : { ...s, text, feedback: null };
+}
+
 function isCorrect(s: Session, q: QuestionStep): boolean {
   if (q.kind === 'sort') return q.items.every(([, label], i) => s.sorted[i] === label);
   if (q.kind === 'order') return s.order.every((v, i) => v === i);
+  if (q.kind === 'write') return compareCode(s.text, q.answers).ok;
   return s.pick === 0;
 }
 
@@ -182,6 +214,14 @@ export function check(s: Session): Session {
       ),
       feedback: 'badOrder',
     };
+  if (q.kind === 'write') {
+    const { upTo, unfinished } = compareCode(s.text, q.answers);
+    return {
+      ...failed,
+      upTo,
+      feedback: unfinished ? 'unfinished' : upTo ? 'badCode' : 'badStart',
+    };
+  }
   return {
     ...failed,
     wrong: [...s.wrong, s.pick!],
@@ -212,6 +252,10 @@ export function hint(s: Session): Session {
       feedback: 'hintOrder',
     };
   }
+  if (q.kind === 'write') {
+    const { ok, next } = compareCode(s.text, q.answers);
+    return ok ? s : { ...used, text: next, feedback: 'hintCode' };
+  }
   const out = s.view.find((v) => v !== 0 && !s.wrong.includes(v));
   if (out === undefined) return s;
   return {
@@ -220,6 +264,18 @@ export function hint(s: Session): Session {
     pick: s.pick === out ? null : s.pick,
     feedback: 'hintPick',
   };
+}
+
+/** After this many tries at typing code, the answer can be shown. */
+const TRIES_TO_SHOW = 3;
+export const canShow = (s: Session) =>
+  question(s)?.kind === 'write' && !s.solved && s.tries >= TRIES_TO_SHOW;
+
+/** Gives up on typing. The answer appears and pays nothing. */
+export function show(s: Session): Session {
+  const q = question(s);
+  if (q?.kind !== 'write' || !canShow(s)) return s;
+  return { ...s, text: q.answers[0], solved: true, failed: fail(s), feedback: 'shown' };
 }
 
 /** Moves on from a reading step or a solved question. */

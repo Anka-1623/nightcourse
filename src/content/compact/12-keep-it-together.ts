@@ -79,5 +79,20 @@ export default defineLesson({
       ],
       explain: 'An enum can have as many names as you list.',
     },
+    {
+      kind: 'write',
+      prompt: 'Write the struct Ticket: seat is a Uint<16>, kind is a Kind',
+      code: 'enum Kind { STANDARD, STUDENT }\n\n____',
+      answers: [
+        'struct Ticket {\n  seat: Uint<16>,\n  kind: Kind,\n}',
+        'struct Ticket { seat: Uint<16>, kind: Kind }',
+        'struct Ticket { seat: Uint<16>; kind: Kind; }',
+        'struct Ticket { seat: Uint<16>; kind: Kind }',
+        'struct Ticket { kind: Kind, seat: Uint<16> }',
+        'struct Ticket { kind: Kind, seat: Uint<16>, }',
+        'struct Ticket { kind: Kind; seat: Uint<16>; }',
+      ],
+      explain: 'Name first, then the type, with a comma after each field.',
+    },
   ],
 });

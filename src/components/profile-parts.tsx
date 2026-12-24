@@ -64,6 +64,7 @@ export function FeatRows({ feats }: { feats: Feats }) {
     [t.lessons, `${feats.lessons} / ${LESSON_COUNT}`],
     [t.compactLessons, `${feats.compact} / ${TRACKS.compact.count}`],
     [t.ecosystemLessons, `${feats.ecosystem} / ${TRACKS.ecosystem.count}`],
+    [t.projects, `${feats.projects} / ${TRACKS.project.count}`],
     [t.dailies, String(feats.dailies)],
     [t.best, stats.streak(feats.best)],
     ...EXAM_IDS.map((id): [string, string] => {

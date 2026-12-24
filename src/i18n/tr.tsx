@@ -10,6 +10,8 @@ export const tr: Dict = {
   nav: {
     course: 'Dersler',
     daily: 'Günlük',
+    question: 'Soru',
+    practice: 'Tekrar',
     league: 'Lig',
     signIn: 'Giriş yap',
     account: 'Hesap',
@@ -107,7 +109,7 @@ export const tr: Dict = {
   course: {
     title: 'Dersler',
     description:
-      'Blokzincir, sıfır bilgi kanıtları, NIGHT ve DUST üzerine 23 kısa ders, iki deneme sınavı ve bir final. Üstüne 16 Compact dersi ve Midnight’ı kullanmak üzerine 8 ders.',
+      'Blokzincir, sıfır bilgi kanıtları, NIGHT ve DUST üzerine 23 kısa ders, iki deneme sınavı ve bir final. Üstüne 16 Compact dersi, Midnight’ı kullanmak üzerine 8 ders ve 3 proje.',
     intro: (n) => `Her saate bir ders, toplam ${n}. Çoğu birkaç dakika sürüyor.`,
     progress: (done, n) => `${n} dersin ${done} tanesi bitti.`,
     startAt: (hour) => `Başla: ${hour}`,
@@ -115,6 +117,10 @@ export const tr: Dict = {
     dailyRow: 'Her gün beş soru',
     dailyDone: (right) => `Bugün 5’te ${right}`,
     keepStreak: (n) => `${n} günlük serini koru`,
+    questionRow: 'Günün sorusu',
+    answered: 'Cevaplandı',
+    practiceRow: 'Tekrar köşesi',
+    toPractise: (n) => (n ? `${n} soru bekliyor` : ''),
     ready: 'Hazır',
     leagueRow: 'Bu haftanın tablosu',
     best: (score) => `En iyi %${score}`,
@@ -134,6 +140,11 @@ export const tr: Dict = {
         text: (n) =>
           `Cüzdan, ağlar, ücretler ve gizlilik üzerine ${n} ders. Midnight’ı denemek isteyen herkese.`,
       },
+      project: {
+        title: 'Sabah: projeler',
+        text: (n) =>
+          `Yolların sonunda ${n} büyük görev var. Bitirince paylaşabileceğin bir kart alırsın.`,
+      },
     },
     hourDone: ', bitti',
   },
@@ -145,6 +156,9 @@ export const tr: Dict = {
     refilling: 'DUST doluyor',
     continue: 'Devam',
     answer: 'Cevapla',
+    show: 'Cevabı göster',
+    yourCode: 'Kodun',
+    symbols: 'Semboller',
     check: 'Kontrol et',
     order: 'Sırayla dokun.',
     feedback: {
@@ -155,7 +169,20 @@ export const tr: Dict = {
       hintSort: ['', 'Birini senin yerine yerleştirdik.'],
       hintOrder: ['', 'Sıradaki yerine kondu.'],
       hintPick: ['', 'Yanlışlardan biri elendi.'],
+      badStart: ['Henüz değil.', 'Daha en başta bir yanlış var.'],
+      badCode: ['Henüz değil.', 'Buraya kadar doğru:'],
+      unfinished: ['Buraya kadar doğru.', 'Sonunda hâlâ bir şey eksik.'],
+      hintCode: ['', 'Sıradaki parçayı senin yerine yazdık.'],
+      shown: ['Böyle yazılabilir.', ''],
     },
+  },
+  report: {
+    ask: 'Bu soruda bir yanlışlık mı var?',
+    title: 'Sorun ne?',
+    reasons: { wrong: 'Cevap yanlış', unclear: 'Anlaşılmıyor', typo: 'Yazım hatası' },
+    more: 'GitHub’da anlat',
+    thanks: 'Teşekkürler, bakacağız.',
+    failed: 'Gönderilemedi. Yeniden dene.',
   },
   calculator: {
     hold: 'Elindeki NIGHT',
@@ -170,10 +197,30 @@ export const tr: Dict = {
     practice: 'Bu dersin XP’sini zaten almıştın. Bu tur tekrar oldu.',
     docs: 'Devamı Midnight dokümanlarında (İngilizce)',
     full: 'Dersin tamamı midnightlife.net’te (İngilizce)',
+    contract: 'Sözleşmen',
+    contractNote: '0.37.0 sürümüyle derleniyor. Kopyala, üstüne ekleyerek devam et.',
+    copyCode: 'Kodu kopyala',
     card: 'Compact okuyabiliyorum',
     cardLine: (n) => `Midnight’ın sözleşme dili üzerine ${n} ders`,
     post: 'Nightcourse’taki Compact derslerini bitirdim: Midnight’ın sözleşme dili, küçük küçük sözleşmelerle.',
   },
+  projects: [
+    {
+      card: 'Gizli bir oylama planladım',
+      line: 'Sayım herkese açık, seçimler gizli',
+      post: 'Nightcourse’taki yolumu Midnight’ta bir oylama planlayarak bitirdim: sayımı herkes denetleyebiliyor, kimin kimi seçtiğini kimse öğrenmiyor.',
+    },
+    {
+      card: 'Midnight’ta yolumu biliyorum',
+      line: 'Boş cüzdandan ilk işleme',
+      post: 'Nightcourse’taki yolumu bitirdim: Midnight’ta cüzdan, ağlar, DUST ve güvende kalmak. İlk işleminde yardım isteyen var mı?',
+    },
+    {
+      card: 'Bir Compact sözleşmesi yazdım',
+      line: 'Midnight’ta isimsiz bilet satışı',
+      post: 'Nightcourse’ta bir Compact sözleşmesi yazdım: kişi başı bir bilet satıyor, koltuk sayısını aşmıyor, isimleri zincire yazmıyor.',
+    },
+  ],
   exam: {
     description: (count, from, to, pass) =>
       `${from} ile ${to} arasındaki derslerden ${count} soru. Geçme notu %${pass}.`,
@@ -203,12 +250,75 @@ export const tr: Dict = {
     countdown: 'Yeni sorulara kalan',
     hours: (left) => `${left} saat`,
   },
+  question: {
+    title: 'Günün sorusu',
+    heading: (n) => `Soru ${n}`,
+    description: 'Midnight hakkında her gün tek soru, herkese aynısı. Bir hakkın var.',
+    card: 'Her gün tek soru, herkese aynısı.',
+    right: 'Bildin.',
+    wrong: 'Bu sefer olmadı.',
+    votes: (n) => (n === 1 ? 'İlk cevaplayan sensin.' : `Şu ana kadar ${n} cevap.`),
+    noVotes: 'Diğer cevaplar yüklenemedi.',
+    yours: 'senin cevabın',
+    source: 'Sorunun dersi:',
+    streak: 'Bugünkü cevabın serine sayıldı.',
+    cardRight: (n) => `Soru ${n}: bildim`,
+    cardWrong: (n) => `Soru ${n}: takıldım`,
+    cardLine: (share) => (share === null ? 'Sen ne derdin?' : `Şu ana kadar bilenler: %${share}`),
+    post: (n, right, share) =>
+      `Nightcourse günün sorusu ${n}: ${right ? 'bildim' : 'takıldım'}.${share === null ? '' : ` Şu ana kadar bilenler %${share}.`} Sen bilir misin?`,
+    countdown: 'Yeni soruya kalan',
+    more: 'Günün Beşlisi’ni oyna',
+  },
+  practice: {
+    title: 'Tekrar köşesi',
+    description: 'Kaçırdığın soruları tekrar et, Compact’i ezberden yaz.',
+    intro: 'Burada XP yok, yalnızca bir şans daha var. Tekrar yaptığın gün serine sayılır.',
+    modes: {
+      missed: { name: 'Kaçırdıkların', text: 'Doğru cevaplayınca listeden çıkar.' },
+      code: { name: 'Kod yaz', text: 'Bitirdiğin Compact derslerinden satırlar.' },
+      mixed: { name: 'Karışık', text: 'Bitirdiğin derslerden on soru.' },
+    },
+    have: (n) => `${n} soru`,
+    empty: {
+      missed: 'Bekleyen soru yok',
+      code: 'Önce bir Compact dersi bitir',
+      mixed: 'Önce bir ders bitir',
+    },
+    score: (right, n) => `${n} üzerinden ${right}`,
+    clean: 'Hepsini ilk denemede bildin.',
+    again: 'Olmayanlar listende kaldı.',
+    back: 'Tekrar köşesine dön',
+  },
+  numbers: {
+    title: 'Sayılar',
+    description: 'Burada kaç kişi öğreniyor. Yalnızca toplamlar.',
+    intro: 'Bunlar toplam sayılar. Site kimin geldiğini bilmez, sayılmak istemeyenleri de saymaz.',
+    visits: 'Ziyaret, tarayıcı başına günde bir',
+    learners: 'Hesap',
+    done: 'Bitirilen ders',
+    answers: 'Günün sorusuna verilen cevap',
+    perDay: 'Günlük ziyaret',
+    from: 'Bağlantı nereden geldi',
+    lessons: 'Dersler',
+    startedDone: (started, done) => `${started} başladı, ${done} bitirdi`,
+    reports: 'Bildirilen sorular',
+    none: 'Henüz yok.',
+    failed: 'Sayılar yüklenmedi. Sayfayı yenileyip yeniden dene.',
+    loading: 'Sayılar yükleniyor.',
+  },
   stats: {
     streak: (n) => `${n} gün`,
     dust: 'Bir ipucu 1 DUST. Her dakika bir tane geri gelir.',
     dustOf: (n, max) => `${max} üzerinden ${n}`,
   },
-  share: { post: 'X’te paylaş', save: 'Görseli kaydet', failed: 'Kaydedilemedi' },
+  share: {
+    post: 'X’te paylaş',
+    copy: 'Metni kopyala',
+    copied: 'Kopyalandı',
+    save: 'Görseli kaydet',
+    failed: 'Kaydedilemedi',
+  },
   cards: {
     exam: (title) => `Geçildi: ${title}`,
     compact: 'Compact dersleri bitti',
@@ -290,6 +400,7 @@ export const tr: Dict = {
       compact: { name: 'Sözleşme okuru', how: '10 Compact dersi bitir.' },
       writer: { name: 'Sözleşme yazarı', how: 'Bütün Compact derslerini bitir.' },
       local: { name: 'Buraların yerlisi', how: 'Midnight’ı kullanma derslerini bitir.' },
+      maker: { name: 'Sabah vardiyası', how: 'Bir proje bitir.' },
       e1: { name: 'Temeller', how: 'İlk deneme sınavını geç.' },
       e2: { name: 'Midnight’ın içi', how: 'İkinci deneme sınavını geç.' },
       e3: { name: 'Final', how: 'Final sınavını geç.' },
@@ -305,6 +416,7 @@ export const tr: Dict = {
     lessons: 'Dersler',
     compactLessons: 'Compact dersleri',
     ecosystemLessons: 'Midnight’ı kullanma dersleri',
+    projects: 'Projeler',
     dailies: 'Oynanan Günün Beşlisi',
     best: 'En uzun seri',
     notTaken: (time) => `${time}’da bekliyor`,
@@ -399,7 +511,7 @@ export const tr: Dict = {
     description: 'Bu site neyi saklıyor, nasıl silinir.',
     without: 'Hesap açmadan',
     withoutText:
-      'Dersler, XP, seri, DUST ve seçtiğin yol yalnızca tarayıcında saklanır. Reklam ve analiz aracı yok. Site Vercel’de çalışıyor. Vercel isteklerini işler ve her barındırıcı gibi IP adresini görür. Dersler sayfasındaki “İlerlememi sıfırla” kayıtlı olanları siler.',
+      'Dersler, XP, seri, DUST ve seçtiğin yol yalnızca tarayıcında saklanır. Reklam ve çerez yok, kimse ne yaptığını izlemiyor. Site Vercel’de çalışıyor. Vercel isteklerini işler ve her barındırıcı gibi IP adresini görür. Dersler sayfasındaki “İlerlememi sıfırla” kayıtlı olanları siler.',
     with: 'Hesap açınca',
     providers:
       'Discord veya GitHub ile giriş yaparsın. Bize hesap kimliğini, adını, resmini ve e-posta adresini iletirler. Supabase’deki veritabanımız bunları giriş bilgisinin parçası olarak tutar. Kimseye göstermeyiz.',
@@ -412,6 +524,19 @@ export const tr: Dict = {
     deleting: 'Silmek',
     deletingText:
       'Hesap sayfasındaki “Hesabımı sil” düğmesi giriş bilgini, e-posta adresini, ilerlemeni, lig ismini ve ligdeki yerini hemen siler, bu tarayıcıyı da temizler. Başka bir cihaz, orada sıfırlayana kadar kendi kopyasını tutar.',
+    counting: 'Neyi sayıyoruz',
+    countingText: (numbers) => (
+      <>
+        Ziyaretleri, başlanan ve bitirilen dersleri, günün sorusuna verilen cevapları ve sorularla
+        ilgili bildirimleri sayıyoruz. Yalnızca toplamlar saklanır, kim ya da nerede olduğunu
+        söyleyen bir şey yazılmaz. Kimse iki kez sayılmasın diye tarayıcın son ziyaret gününü
+        hatırlar. Siteye <span className="whole-word">?from=discord</span> gibi biten bir
+        bağlantıyla geldiysen o da sayılır. {numbers('Sayıları')} herkes görebilir.
+      </>
+    ),
+    counted: 'Beni say',
+    countedNote:
+      'Kapatırsan bu tarayıcıdan hiçbir şey sayılmaz. Kendi gönderdiğin cevaplar ve bildirimler bunun dışında. Tarayıcının “Do Not Track” ya da Global Privacy Control ayarı da sayımı kapatır.',
     questions: 'Sorular',
     questionsText: (a) => (
       <>{a('GitHub’da')} bir kayıt aç. Kayıtlar herkese açık, kişisel bilgilerini yazma.</>

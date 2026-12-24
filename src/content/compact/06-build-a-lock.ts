@@ -74,5 +74,18 @@ export default defineLesson({
       ],
       explain: 'value goes to the ledger through disclose(v). Only the owner’s key stays private.',
     },
+    {
+      kind: 'write',
+      prompt: 'pk is the caller’s key. Let only the authority continue',
+      code: '  const pk = publicKey(round as Field, secretKey());\n  ____\n  state = State.UNSET;',
+      answers: [
+        'assert(authority == pk, "Not the owner");',
+        'assert(pk == authority, "Not the owner");',
+        'assert(authority == disclose(pk), "Not the owner");',
+        'assert(disclose(pk) == authority, "Not the owner");',
+        'assert(disclose(authority == pk), "Not the owner");',
+      ],
+      explain: 'The words of the message are up to you. The check isn’t.',
+    },
   ],
 });

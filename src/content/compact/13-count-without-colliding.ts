@@ -74,5 +74,13 @@ export default defineLesson({
       options: ['65,535', '16', '255', 'As much as you like'],
       explain: '16 bits go from 0 to 65,535. The counter itself can grow far beyond that.',
     },
+    {
+      kind: 'write',
+      prompt: 'Two visitors at once should both get through. Change the type of visits',
+      code: '____\n\nexport circuit visit(): [] {\n  visits.increment(1);\n}',
+      start: 'export ledger visits: Uint<64>;',
+      answers: ['export ledger visits: Counter;'],
+      explain: 'increment() only exists on a Counter. On a plain number the compiler stops you.',
+    },
   ],
 });

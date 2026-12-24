@@ -63,5 +63,15 @@ export default defineLesson({
       ],
       explain: 'Use a fresh random value every time.',
     },
+    {
+      kind: 'write',
+      prompt: 'Seal bid with salt and store it in sealedBid',
+      code: 'export circuit commitBid(bid: Uint<64>, salt: Bytes<32>): [] {\n  ____\n}',
+      answers: [
+        'sealedBid = persistentCommit<Uint<64>>(bid, salt);',
+        'sealedBid = disclose(persistentCommit<Uint<64>>(bid, salt));',
+      ],
+      explain: 'The type in angle brackets is the type of the value you seal.',
+    },
   ],
 });

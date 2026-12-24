@@ -53,6 +53,10 @@ export const compact: Record<number, LessonText> = {
         prompt: 'Sözleşmeyi yeniden kur',
         explain: 'Dil sürümü, kütüphane, durum, sonra durumu değiştiren kural.',
       },
+      {
+        prompt: 'Sıra sende. Bu devre round’a bir eklesin',
+        explain: 'Counter += yazımını da kabul eder, ikisi aynı işi yapar.',
+      },
     ],
   },
   102: {
@@ -106,6 +110,10 @@ export const compact: Record<number, LessonText> = {
           'Bir sırdan hesaplanan sayı',
         ],
         explain: 'Gizli veriden türetilen her şey de gizli kalır.',
+      },
+      {
+        prompt: 'Derleyici bu satırda durdu. Düzelt',
+        explain: 'Bu kelimeyi neredeyse her sözleşmede yazacaksın.',
       },
     ],
   },
@@ -164,6 +172,12 @@ export const compact: Record<number, LessonText> = {
         ],
         explain: 'Gizli iş yerelde yapılır. Ağ yalnızca kanıtı ve açık sonucu görür.',
       },
+      {
+        prompt:
+          'Bu devre gizli bir bakiyeyle karşılaştırma döndürüyor. Cevabın açık olabileceğini belirt',
+        explain:
+          'En iyisi karşılaştırmanın çevresi: bakiye değil, yalnızca evet ya da hayır açılmış olur.',
+      },
     ],
   },
   104: {
@@ -216,6 +230,10 @@ export const compact: Record<number, LessonText> = {
           'Hiçbir şey. İyi bir tuz yeter',
         ],
         explain: 'Her seferinde yeni bir rastgele değer kullan.',
+      },
+      {
+        prompt: 'bid değerini salt ile mühürle ve sealedBid’e yaz',
+        explain: 'Açılı parantezdeki tür, mühürlediğin değerin türüdür.',
       },
     ],
   },
@@ -280,6 +298,11 @@ export const compact: Record<number, LessonText> = {
         ],
         explain: 'Ledger değişiklikleri ve çağrılar herkese açıktır. Ne zaman oldukları da.',
       },
+      {
+        prompt: 'Hangi sayacın arttığı herkese açık olacak. Bunu belirt ki derlensin',
+        explain:
+          'Artık derleniyor, ama oy hâlâ gizli değil. disclose() bir kabuldür, kalkan değil.',
+      },
     ],
   },
   106: {
@@ -331,6 +354,10 @@ export const compact: Record<number, LessonText> = {
         prompt: 'Bu sözleşmede neler hâlâ herkese açık?',
         options: ['Saklanan değer', 'Gizli anahtar', 'witness’ın arkasındaki kod', 'Hiçbir şey'],
         explain: 'value, disclose(v) ile ledger’a gider. Yalnızca sahibinin anahtarı gizli kalır.',
+      },
+      {
+        prompt: 'pk çağıranın anahtarı. Yalnızca authority devam edebilsin',
+        explain: 'Mesajın sözleri sana kalmış. Denetimin kendisi kalmamış.',
       },
     ],
   },
@@ -387,6 +414,12 @@ export const compact: Record<number, LessonText> = {
           'Sözleşme kimde ne kadar olduğunu okuyamaz',
         ],
         explain: 'Bu seçim, sözleşmenin neyi kendisinin izlemesi gerektiğini belirler.',
+      },
+      {
+        prompt:
+          'Yalnızca sahibi transfer yapabilsin. ownerKey() gizli anahtardan sahibin anahtarını üretir',
+        explain:
+          'Token taşıyan her devre kendi denetimini ister. mint’teki denetim transfer’i korumaz.',
       },
     ],
   },
@@ -449,6 +482,10 @@ export const compact: Record<number, LessonText> = {
         ],
         explain: 'Üyelerin arasında saklanırsın. Ne kadar çok olurlarsa o kadar iyi.',
       },
+      {
+        prompt: 'member değerini members adlı ağaca ekle',
+        explain: 'Eklenen değer bir hash. Herkese açık, ama kimsenin adını söylemiyor.',
+      },
     ],
   },
   109: {
@@ -507,6 +544,10 @@ export const compact: Record<number, LessonText> = {
         ],
         explain:
           'Böylece her etkinliğin ayrı koçanı olur. Rastgele değer, tekrar tekrar girmeye izin verirdi.',
+      },
+      {
+        prompt: 'İki satır: nul daha önce used’a girdiyse reddet, sonra onu used’a ekle',
+        explain: 'Önce denetle, sonra kaydet. İkinci satırı unutursan bilet sonsuza kadar geçer.',
       },
     ],
   },
@@ -645,6 +686,10 @@ export const compact: Record<number, LessonText> = {
         ],
         explain: 'Oyuncu satırın kendisine ait olduğunu kanıtlar, tablo ise kim olduğunu söylemez.',
       },
+      {
+        prompt: 'player için kayıtlı puanı döndür',
+        explain: 'Okurken de disclose() gerekir: hangi satıra baktığını herkes görür.',
+      },
     ],
   },
   112: {
@@ -710,6 +755,10 @@ export const compact: Record<number, LessonText> = {
           'Hiçbir yere, enum iki değer alır',
         ],
         explain: 'enum’a istediğin kadar isim yazabilirsin.',
+      },
+      {
+        prompt: 'Ticket adında bir struct yaz: seat Uint<16>, kind ise Kind türünde',
+        explain: 'Önce ad, sonra tür, her alanın arkasına virgül.',
       },
     ],
   },
@@ -778,6 +827,10 @@ export const compact: Record<number, LessonText> = {
         options: ['65.535', '16', '255', 'İstediğin kadar'],
         explain: '16 bit 0’dan 65.535’e kadar gider. Sayacın kendisi bunun çok üstüne çıkabilir.',
       },
+      {
+        prompt: 'Aynı anda gelen iki ziyaretçi de geçebilsin. visits’in türünü değiştir',
+        explain: 'increment() yalnızca Counter’da vardır. Düz bir sayıda derleyici seni durdurur.',
+      },
     ],
   },
   114: {
@@ -837,6 +890,10 @@ export const compact: Record<number, LessonText> = {
           'On işlem gönderirim',
         ],
         explain: 'Her seferinde on yeri kanıtlarsın. Boş olanlar toplama bir şey katmaz.',
+      },
+      {
+        prompt: 'prices içinde gez, her price’ın 0’dan büyük olduğunu denetle',
+        explain: 'Dört fiyat, dört denetim. Derleyici hepsini devreye yazar.',
       },
     ],
   },
@@ -904,6 +961,10 @@ export const compact: Record<number, LessonText> = {
         ],
         explain: 'sealed yazmakla ilgilidir, gizlemekle değil.',
       },
+      {
+        prompt: 'buy için iki satır: sold, capacity’ye ulaştıysa dur, yoksa sold’a bir ekle',
+        explain: 'Önce denetim gelir. Tersini yazarsan son koltuğu satamazsın.',
+      },
     ],
   },
   116: {
@@ -962,6 +1023,10 @@ export const compact: Record<number, LessonText> = {
           'Fark etmez',
         ],
         explain: 'Tam sayılarda kalan atılır. 90 bölü 10.000 sıfırdır ve sıfır kalır.',
+      },
+      {
+        prompt: 'each ve rest gerçekten total ediyor mu, denetle',
+        explain: 'Devrede çarpmak ucuzdur. Bölmek zor olsa da sonucu denetlemek kolaydır.',
       },
     ],
   },

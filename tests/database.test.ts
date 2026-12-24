@@ -59,12 +59,15 @@ describe('database', () => {
     expect(rows).toEqual(wanted);
   });
 
-  it.each(['learners', 'xp_events', 'lesson_xp'])('keeps browsers out of %s', async (table) => {
-    for (const who of [null, 1]) {
-      await expect(as(who, `select * from public.${table}`)).rejects.toThrow('permission denied');
-      await expect(as(who, `delete from public.${table}`)).rejects.toThrow('permission denied');
-    }
-  });
+  it.each(['learners', 'xp_events', 'lesson_xp', 'counts', 'question_votes', 'question_reports'])(
+    'keeps browsers out of %s',
+    async (table) => {
+      for (const who of [null, 1]) {
+        await expect(as(who, `select * from public.${table}`)).rejects.toThrow('permission denied');
+        await expect(as(who, `delete from public.${table}`)).rejects.toThrow('permission denied');
+      }
+    },
+  );
 
   it('lets visitors read the league and nothing else', async () => {
     expect(await board(null)).toEqual([]);
@@ -140,6 +143,7 @@ describe('database', () => {
       lessons: 3,
       compact: 0,
       ecosystem: 0,
+      projects: 0,
       dailies: 0,
       perfects: 0,
       best: 9999,
@@ -150,13 +154,19 @@ describe('database', () => {
 
   it('counts each track on its own', async () => {
     await sync(4, {
-      done: [1, 101, 116, 201, 202, 208],
+      done: [1, 101, 116, 201, 202, 208, 303],
       earned: { 1: 10, 101: 10, 116: 50, 201: 40 },
     });
     await as(4, 'select public.set_name($1)', ['Tracks']);
     await as(4, 'select public.set_profile(null, $1, true)', [['writer', 'local']]);
     const [{ r }] = await as<{ r: unknown }>(null, `select public.get_profile('tracks') as r`);
-    expect(r).toMatchObject({ lessons: 1, compact: 2, ecosystem: 3, pins: ['writer', 'local'] });
+    expect(r).toMatchObject({
+      lessons: 1,
+      compact: 2,
+      ecosystem: 3,
+      projects: 1,
+      pins: ['writer', 'local'],
+    });
     await as(4, 'select public.delete_account()');
     await db.exec(`insert into auth.users values ('${id(4)}')`);
   });
@@ -176,6 +186,55 @@ describe('database', () => {
     await expect(save(1, '000', ['first', 'noon', 'e1', 'e2'])).rejects.toThrow();
     await expect(save(null, '000', [])).rejects.toThrow(/permission denied/);
     await expect(as(1, `select public.save_progress(null)`)).rejects.toThrow(/permission denied/);
+  });
+
+  it('takes votes for the question of the day', async () => {
+    const vote = async (day: string, question: string, pick: number | null) =>
+      (
+        await as<{ r: number[] }>(null, 'select public.answer_question($1, $2, $3) as r', [
+          day,
+          question,
+          pick,
+        ])
+      )[0].r;
+    expect(await vote(today, '3:1', null)).toEqual([0, 0, 0, 0]);
+    expect(await vote(today, '3:1', 0)).toEqual([1, 0, 0, 0]);
+    await vote(today, '3:1', 0);
+    expect(await vote(today, '3:1', 2)).toEqual([2, 0, 1, 0]);
+    expect(await vote(today, '3:1', null)).toEqual([2, 0, 1, 0]);
+    await expect(vote('2020-01-01', '3:1', 0)).rejects.toThrow('bad_vote');
+    await expect(vote(today, '3:1', 4)).rejects.toThrow('bad_vote');
+    for (const q of ['99:1', '3:99', '3:1; drop', ''])
+      await expect(vote(today, q, 0)).rejects.toThrow('bad_question');
+  });
+
+  it('counts only what it knows, and publishes totals', async () => {
+    const count = (what: string | null) => as(null, 'select public.count_event($1)', [what]);
+    for (const what of ['visit', 'visit', 'from:discord', 'start:303', 'start:303', 'done:303'])
+      await count(what);
+    for (const bad of ['from:evil', 'start:999', 'start:', 'someone@example.com', '', null])
+      await expect(count(bad)).rejects.toThrow('bad_event');
+
+    const report = (q: string, lang: string, reason: string) =>
+      as(null, 'select public.report_question($1, $2, $3)', [q, lang, reason]);
+    await report('3:1', 'tr', 'typo');
+    await report('3:1', 'tr', 'typo');
+    await expect(report('3:1', 'tr', 'free text')).rejects.toThrow();
+    await expect(report('nope', 'tr', 'typo')).rejects.toThrow('bad_question');
+
+    const [{ r }] = await as<{ r: Record<string, unknown> }>(
+      null,
+      'select public.public_numbers() as r',
+    );
+    expect(r).toEqual({
+      learners: 3,
+      visits: 2,
+      answers: 3,
+      days: [{ day: today, n: 2 }],
+      from: { discord: 1 },
+      lessons: [{ id: 303, started: 2, done: 1 }],
+      reports: [{ question: '3:1', lang: 'tr', reason: 'typo', n: 2 }],
+    });
   });
 
   it('deletes only the caller, with everything they had', async () => {

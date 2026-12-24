@@ -48,8 +48,20 @@ export type OrderStep = {
   explain: string;
 } & Art;
 
+/** The learner types the code that belongs at `____`. */
+export type WriteStep = {
+  kind: 'write';
+  prompt: string;
+  code: string;
+  /** What stands there at first: a line the compiler rejects. */
+  start?: string;
+  /** All of these compile and do the job. The first one is ours. Spacing doesn't matter. */
+  answers: string[];
+  explain: string;
+} & Art;
+
 export type PickStep = ChoiceStep | FillStep | CalcStep;
-export type QuestionStep = PickStep | SortStep | OrderStep;
+export type QuestionStep = PickStep | SortStep | OrderStep | WriteStep;
 export type Step = ReadStep | QuestionStep;
 
 export type Lesson = {
@@ -59,6 +71,8 @@ export type Lesson = {
   /** Where to read more. Core lessons link to midnightlife.net instead. */
   docs?: string;
   steps: Step[];
+  /** The whole contract, shown at the end to take away. */
+  result?: string;
 };
 
 export const EXAM_IDS = ['e1', 'e2', 'e3'] as const;
@@ -72,5 +86,8 @@ export type Exam = {
 };
 /** `key` is `lessonId:stepIndex` and names the question in saved progress. */
 export type ExamQuestion = ChoiceStep & { from: number; key: string };
+
+/** Any question, for practice. */
+export type PracticeQuestion = QuestionStep & { from: number; key: string };
 
 export const defineLesson = (lesson: Lesson) => lesson;

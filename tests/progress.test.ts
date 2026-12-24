@@ -27,6 +27,28 @@ describe('saved data', () => {
   });
 });
 
+describe('questions outside lessons', () => {
+  const asked = { day: '2026-12-25', key: '3:1', pick: 2 };
+  it('takes one answer a day to the question of the day', () => {
+    const s = p.finishQuestion(p.FRESH, asked, day(25));
+    expect(s).toMatchObject({ asked, missed: ['3:1'], streak: 1, xp: 0 });
+    expect(p.finishQuestion(s, { ...asked, pick: 0 }, day(25))).toBe(s);
+    const later = p.finishQuestion(s, { ...asked, day: '2026-12-26', pick: 0 }, day(26));
+    expect(later).toMatchObject({ missed: [], streak: 2 });
+    expect(p.parse(JSON.stringify(s))).toEqual(s);
+    expect(p.merge(s, later).asked?.day).toBe('2026-12-26');
+  });
+  it('drops a saved answer that makes no sense', () => {
+    for (const bad of [{ ...asked, pick: 7 }, { ...asked, key: '<b>' }, { ...asked, day: 'x' }, 5])
+      expect(p.parse(JSON.stringify({ asked: bad })).asked).toBeNull();
+  });
+  it('lets practice clear missed questions without paying XP', () => {
+    const s = { ...p.FRESH, missed: ['1:2', '103:6'] };
+    const after = p.finishPractice(s, day(2), { right: ['103:6'], wrong: ['1:2'] });
+    expect(after).toMatchObject({ missed: ['1:2'], xp: 0, streak: 1 });
+  });
+});
+
 describe('streak', () => {
   it('grows daily, ignores the same day and resets after a gap', () => {
     let s = p.finishLesson(p.FRESH, 1, 10, day(1));
@@ -76,7 +98,7 @@ describe('what comes next', () => {
     expect([p.nextLesson(s), p.nextLesson(s, 14), p.nextLesson(s, 19)]).toEqual([12, 19, 101]);
     for (const n of [12, 14, 19]) s = p.finishLesson(s, n, 10, day(1));
     expect(p.nextLesson(s, 19)).toBe(101);
-    expect([p.pathDone(s), p.pathOf(s).length]).toEqual([3, 19]);
+    expect([p.pathDone(s), p.pathOf(s).length]).toEqual([3, 20]);
     s = p.choosePath(s, 'ecosystem', 'known', day(2));
     expect(p.nextLesson(s)).toBe(20);
     expect(s.done).toEqual([12, 14, 19]);

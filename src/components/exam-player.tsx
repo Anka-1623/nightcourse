@@ -40,6 +40,7 @@ function RunningExam({ exam, pool }: Props) {
       title={title}
       time={exam.time}
       moonShare={MOON[exam.id]}
+      keyOf={keyInPool}
       session={session}
       onChange={change}
       end={{

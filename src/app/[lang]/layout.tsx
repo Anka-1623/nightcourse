@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { AccountStarter } from '@/components/account-link';
+import { VisitCounter } from '@/components/counting';
 import { LangProvider } from '@/components/lang';
 import { MotionProvider } from '@/components/motion';
 import { asLang, dict, LANGS } from '@/i18n';
@@ -38,6 +39,7 @@ export default async function RootLayout({ params, children }: Props) {
         </noscript>
         <LangProvider lang={lang}>
           {ACCOUNTS && <AccountStarter />}
+          <VisitCounter />
           <MotionProvider>{children}</MotionProvider>
         </LangProvider>
       </body>

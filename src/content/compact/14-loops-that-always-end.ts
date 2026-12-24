@@ -72,5 +72,19 @@ export default defineLesson({
       ],
       explain: 'You always prove ten places. The empty ones add nothing to the sum.',
     },
+    {
+      kind: 'write',
+      prompt: 'Go through prices and make sure that every price is above 0',
+      code: 'export circuit checkPrices(prices: Vector<4, Uint<32>>): [] {\n  ____\n}',
+      answers: [
+        'for (const price of prices) {\n  assert(price > 0, "Nothing is free");\n}',
+        'for (const price of prices) { assert(0 < price, "Nothing is free"); }',
+        'for (const price of prices) { assert(price != 0, "Nothing is free"); }',
+        'for (const price of prices) { assert(0 != price, "Nothing is free"); }',
+        'for (const price of prices) { assert(price >= 1, "Nothing is free"); }',
+        'for (const price of prices) assert(price > 0, "Nothing is free");',
+      ],
+      explain: 'Four prices, four checks. The compiler writes all of them into the circuit.',
+    },
   ],
 });

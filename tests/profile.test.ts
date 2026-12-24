@@ -23,6 +23,7 @@ describe('badges', () => {
     for (let i = 111; i <= 116; i++) p = finishLesson(p, i, 30, day(1));
     for (let i = 201; i <= 208; i++) p = finishLesson(p, i, 30, day(1));
     expect(ids(p)).toEqual(['first', 'compact', 'writer', 'local']);
+    expect(ids(finishLesson(p, 302, 60, day(1)))).toContain('maker');
   });
 
   it('come from Daily Fives and the longest streak, even after it breaks', () => {

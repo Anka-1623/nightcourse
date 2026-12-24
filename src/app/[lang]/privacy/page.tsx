@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Footer } from '@/components/footer';
+import { CountSwitch } from '@/components/counting';
 import { Header } from '@/components/header';
+import { Link } from '@/components/lang';
 import { alternates, asLang, dict } from '@/i18n';
 import { ACCOUNTS, EMAIL_SENDING, REPO_URL } from '@/lib/site';
 
@@ -33,6 +35,17 @@ export default async function PrivacyPage({ params }: Props) {
               <p>{t.progress}</p>
               <h2>{t.deleting}</h2>
               <p>{t.deletingText}</p>
+            </>
+          )}
+          {ACCOUNTS && (
+            <>
+              <h2>{t.counting}</h2>
+              <p>
+                {t.countingText((text) => (
+                  <Link href="/numbers">{text}</Link>
+                ))}
+              </p>
+              <CountSwitch />
             </>
           )}
           <h2>{t.questions}</h2>

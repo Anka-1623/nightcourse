@@ -15,6 +15,7 @@ import {
 import type { ExamId } from '@/content/types';
 import { bigTime } from '@/lib/ascii';
 import { currentStreak, nextLesson, pathDone, pathOf, playedToday } from '@/lib/progress';
+import { utcDay } from '@/lib/question';
 import { ACCOUNTS } from '@/lib/site';
 import { useProgress } from '@/lib/use-progress';
 import { Dial, type DialHour } from './dial';
@@ -101,6 +102,16 @@ export function CourseView({ titles }: { titles: Record<number, string> }) {
                     ? t.keepStreak(streak)
                     : t.ready}
               </i>
+            </Link>
+            <Link className="row" href="/question">
+              <time>{nav.question}</time>
+              <span>{t.questionRow}</span>
+              <i>{p.asked?.day === utcDay(now) ? t.answered : t.ready}</i>
+            </Link>
+            <Link className="row" href="/practice">
+              <time>{nav.practice}</time>
+              <span>{t.practiceRow}</span>
+              <i>{t.toPractise(p.missed.length)}</i>
             </Link>
             {ACCOUNTS && (
               <Link className="row" href="/league">

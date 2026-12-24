@@ -70,5 +70,14 @@ export default defineLesson({
       ],
       explain: 'Ledger changes and calls are public. So is the moment they happen.',
     },
+    {
+      kind: 'write',
+      prompt: 'Which counter goes up will be public. Say so, and it compiles',
+      code: 'export circuit vote(choice: Boolean): [] {\n  ____\n    yes.increment(1);\n  } else {\n    no.increment(1);\n  }\n}',
+      start: 'if (choice) {',
+      answers: ['if (disclose(choice)) {', 'if (disclose(choice) == true) {'],
+      explain:
+        'It compiles now, but the vote is still not secret. disclose() is an admission, not a shield.',
+    },
   ],
 });

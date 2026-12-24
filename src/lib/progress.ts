@@ -5,6 +5,8 @@ import { EXAM_IDS, type ExamId } from '../content/types';
 /** What someone wants to learn, what they already know, and when they said so, in ms. */
 export type Path = { goal: GoalId; level: LevelId; at: number };
 
+export type Asked = { day: string; key: string; pick: number };
+
 /** Everything the site remembers about a learner. */
 export type Progress = {
   done: number[];
@@ -25,7 +27,7 @@ export type Progress = {
   /** The most recent active days. */
   days: string[];
   daily: { day: string; right: number; xp: number } | null;
-  /** Questions to bring back in the Daily Five, oldest first. */
+  /** Questions to bring back in the Daily Five and in practice, oldest first. */
   missed: string[];
   dust: number;
   /** When the current refill minute started, in ms. */
@@ -34,6 +36,8 @@ export type Progress = {
   night: number;
   /** Null until they choose one. */
   path: Path | null;
+  /** The last question of the day they answered. The day is in UTC. */
+  asked: Asked | null;
 };
 
 export const MAX_DUST = 5;
@@ -62,6 +66,7 @@ export const FRESH: Progress = {
   dustAt: 0,
   night: 100,
   path: null,
+  asked: null,
 };
 
 /* ---------- days and streak ---------- */
@@ -155,6 +160,18 @@ export function finishDaily(p: Progress, xp: number, now: Date, answers: Answers
   );
 }
 
+/** The question of the day can be answered once. It pays no XP, but the day counts. */
+export function finishQuestion(p: Progress, asked: Asked, now: Date): Progress {
+  if (p.asked?.day === asked.day) return p;
+  const answers =
+    asked.pick === 0 ? { right: [asked.key], wrong: [] } : { right: [], wrong: [asked.key] };
+  return touchDay({ ...remember(p, answers), asked }, now);
+}
+
+/** Practice pays no XP either. What went well leaves the list of missed questions. */
+export const finishPractice = (p: Progress, now: Date, answers: Answers): Progress =>
+  touchDay(remember(p, answers), now);
+
 /* ---------- DUST ---------- */
 
 /** One DUST comes back every minute, up to the cap. */
@@ -215,6 +232,14 @@ function cleanPath(v: unknown): Path | null {
   return goal && level ? { goal, level, at: num(d.at, 0) } : null;
 }
 
+const isKey = (v: unknown): v is string => typeof v === 'string' && /^\d+:\d+$/.test(v);
+
+function cleanAsked(v: unknown): Asked | null {
+  const { day, key, pick } = record(v);
+  const real = isDay(day) && isKey(key) && [0, 1, 2, 3].includes(pick as number);
+  return real ? { day, key, pick: pick as number } : null;
+}
+
 /** Checks saved data field by field: anything malformed falls back to its default. */
 export function clean(raw: unknown): Progress {
   const d = record(raw);
@@ -244,13 +269,12 @@ export function clean(raw: unknown): Progress {
     daily: isDay(daily.day)
       ? { day: daily.day, right: num(daily.right, 0, 5), xp: num(daily.xp, 0, 50) }
       : null,
-    missed: list(d.missed)
-      .filter((k): k is string => typeof k === 'string' && /^\d+:\d+$/.test(k))
-      .slice(-KEEP_MISSED),
+    missed: list(d.missed).filter(isKey).slice(-KEEP_MISSED),
     dust: Math.floor(num(d.dust, MAX_DUST, MAX_DUST)),
     dustAt: num(d.dustAt, 0),
     night: Math.max(100, num(d.night, 100, 2000)),
     path: cleanPath(d.path),
+    asked: cleanAsked(d.asked),
   };
 }
 
@@ -292,5 +316,6 @@ export function merge(local: Progress, remote: Progress): Progress {
     daily: (local.daily?.day ?? '') >= (remote.daily?.day ?? '') ? local.daily : remote.daily,
     missed: union(remote.missed, local.missed).slice(-KEEP_MISSED),
     path: (local.path?.at ?? -1) >= (remote.path?.at ?? -1) ? local.path : remote.path,
+    asked: (local.asked?.day ?? '') >= (remote.asked?.day ?? '') ? local.asked : remote.asked,
   };
 }
