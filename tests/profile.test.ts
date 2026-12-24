@@ -16,6 +16,15 @@ describe('badges', () => {
     expect(ids(p)).toEqual(['first', 'noon', 'midnight', 'e3', 'flawless']);
   });
 
+  it('come from the tracks', () => {
+    let p = FRESH;
+    for (let i = 101; i <= 110; i++) p = finishLesson(p, i, 30, day(1));
+    expect(ids(p)).toEqual(['first', 'compact']);
+    for (let i = 111; i <= 116; i++) p = finishLesson(p, i, 30, day(1));
+    for (let i = 201; i <= 208; i++) p = finishLesson(p, i, 30, day(1));
+    expect(ids(p)).toEqual(['first', 'compact', 'writer', 'local']);
+  });
+
   it('come from Daily Fives and the longest streak, even after it breaks', () => {
     let p = FRESH;
     for (let i = 1; i <= 10; i++)

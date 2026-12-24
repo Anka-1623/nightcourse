@@ -2,38 +2,44 @@
 
 import { useState } from 'react';
 import {
-  COMPACT_BASE,
-  COMPACT_COUNT,
+  CORE_IDS,
   examHref,
-  hourOf,
-  isCompact,
   lessonHref,
   MODULES,
   timeOf,
+  trackEnd,
+  trackIds,
+  trackOf,
+  TRACKS,
 } from '@/content/course';
 import type { Lesson } from '@/content/types';
 import type { Dict } from '@/i18n';
-import { compactDone, finishLesson, nextCompact, nextLesson, type Progress } from '@/lib/progress';
+import { finishLesson, firstOpen, pathOf, trackDone, type Progress } from '@/lib/progress';
 import { answersOf, isDone, startLesson, type Session } from '@/lib/session';
 import { updateProgress, useProgress } from '@/lib/use-progress';
 import { useDict } from './lang';
+import { afterPath } from './next-link';
 import { Player } from './player';
 import { ShareCard } from './share-card';
 
-/** After the last lesson of a module comes its practice exam, unless it was already taken. */
-function whereNext(p: Progress, id: number, { lesson: t, nav }: Dict) {
-  if (isCompact(id)) {
-    const next = nextCompact(p, id);
-    return next
-      ? { label: t.onTo(timeOf(next)), href: lessonHref(next) }
-      : { label: nav.back, href: '/course' };
-  }
-  const mod = MODULES.find((m) => m.lessons.includes(id))!;
-  if (mod.exam && mod.lessons.at(-1) === id && p.exams[mod.exam] === undefined)
+/** Along the path. A lesson from outside it leads on through its own part of the course. */
+function whereNext(p: Progress, id: number, words: Dict) {
+  const { lesson: t, nav } = words;
+  const track = trackOf(id);
+  const path = pathOf(p);
+  const onPath = path.includes(id);
+
+  /* after the last lesson of a module comes its practice exam, unless it was already taken */
+  const mod = MODULES.find((m) => m.lessons.at(-1) === id);
+  const wholeModule = mod?.lessons.every((n) => path.includes(n)) || !onPath;
+  if (mod?.exam && wholeModule && p.exams[mod.exam] === undefined)
     return { label: t.practiceExam, href: examHref(mod.exam) };
-  const next = nextLesson(p, id);
-  return next
-    ? { label: t.onTo(hourOf(next)), href: lessonHref(next) }
+
+  const next = firstOpen(onPath ? path : track ? trackIds(track) : CORE_IDS, p, id);
+  if (next) return { label: t.onTo(timeOf(next)), href: lessonHref(next) };
+  if (onPath) return afterPath(p.path?.goal ?? null, words);
+  return track
+    ? { label: nav.back, href: '/course' }
     : { label: nav.finalExam, href: examHref('e3') };
 }
 
@@ -45,7 +51,8 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
 
   /** XP this run added: nothing if the lesson was already done. */
   const [gained, setGained] = useState(0);
-  const compact = isCompact(lesson.id);
+  const track = trackOf(lesson.id);
+  const compact = track === 'compact';
 
   function change(next: Session) {
     if (isDone(next) && !isDone(session)) {
@@ -62,7 +69,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
     <Player
       title={lesson.title}
       time={timeOf(lesson.id)}
-      moonShare={compact ? 1 : lesson.id / 24}
+      moonShare={track ? 1 : lesson.id / 24}
       session={session}
       onChange={change}
       end={{
@@ -72,13 +79,13 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
             <h2 className="score">{gained ? `+${gained} XP` : t.done}</h2>
             <p>{lesson.summary}</p>
             {!gained && <p>{t.practice}</p>}
-            {compact && gained > 0 && compactDone(progress) === COMPACT_COUNT && (
+            {compact && gained > 0 && trackDone(progress, 'compact') === TRACKS.compact.count && (
               <ShareCard
                 card={{
-                  time: timeOf(COMPACT_BASE + COMPACT_COUNT),
+                  time: trackEnd('compact'),
                   moonShare: 1,
                   title: t.card,
-                  line: t.cardLine(COMPACT_COUNT),
+                  line: t.cardLine(TRACKS.compact.count),
                 }}
                 post={t.post}
                 path="/card/compact"

@@ -586,4 +586,383 @@ export const compact: Record<number, LessonText> = {
       },
     ],
   },
+  111: {
+    title: 'Her oyuncuya bir satır',
+    summary: 'Map her anahtar için bir değer tutar. İkisini de herkes okur.',
+    steps: [
+      {
+        heading: 'Ledger’da bir tablo',
+        body: [
+          'Tek bir alan tek değer tutar. Map ise istediğin kadarını tutar, her birini anahtarıyla bulursun.',
+          'insert() satır yazar, lookup() satırı okur, member() satırın olup olmadığını söyler.',
+        ],
+        art: String.raw`
+ anahtar      değer
+ +----------+--------+
+ | 9f3c...  |     40 |
+ | «51d0...»  |     «55» |
+ | e771...  |     12 |
+ +----------+--------+
+
+ lookup(51d0...)  -->  «55»`,
+      },
+      {
+        prompt: 'Tabloya bir puan yaz',
+        explain: 'insert önce anahtarı, sonra değeri alır.',
+      },
+      {
+        prompt: 'Luna önce 40, sonra 55 kaydediyor. Map’te Luna için ne var?',
+        options: ['55', '95', '40', 'İkisi de, arka arkaya'],
+        explain: 'Bir anahtarın tek değeri olur. Yeniden yazınca eskisinin yerine geçer.',
+      },
+      {
+        prompt: 'Puanı olmayan bir oyuncuda bu satır ne yapar?',
+        options: [
+          'Çağrıyı anlaşılır bir mesajla durdurur',
+          'Oyuncuya sıfır verir',
+          'Oyuncuyu tabloya ekler',
+          'Bir puan gelene kadar bekler',
+        ],
+        explain: 'Önce member() ile sor, sonra oku. Böylece olmayan bir satıra güvenmezsin.',
+      },
+      {
+        prompt: 'Derleyici bu satırı reddediyor. Neden?',
+        options: [
+          'Anahtar da ledger’a yazılıyor, bu yüzden disclose() ister',
+          'Anahtar sayı olmak zorunda',
+          'insert tek değer alır',
+          'Puan önce gelmeli',
+        ],
+        explain: 'Map’te anahtarlar da değerler kadar açıktır.',
+      },
+      {
+        prompt: 'Kimsenin adını göstermeyen bir puan tablosu istiyorsun. Anahtar ne olsun?',
+        options: [
+          'Oyuncunun sırrının etiketli bir hash’i',
+          'Oyuncunun adı',
+          'Oyuncunun gizli anahtarı',
+          'Puanın kendisi',
+        ],
+        explain: 'Oyuncu satırın kendisine ait olduğunu kanıtlar, tablo ise kim olduğunu söylemez.',
+      },
+    ],
+  },
+  112: {
+    title: 'Bir arada tut',
+    summary: 'struct birbirine ait değerleri toplar, enum seçenekleri adlandırır.',
+    steps: [
+      {
+        heading: 'Kendi türlerin',
+        body: [
+          'Biletin bir koltuğu, bir de türü var. struct ikisini tek değer yapar, böylece birlikte saklar ve taşırsın.',
+          'Bilet türü ise bir enum: kısa bir isim listesi. Listede olmayan bir şey yazılamaz.',
+        ],
+        art: String.raw`
+ «Ticket»
+ +------------------+
+ | seat   12        |
+ | kind   STUDENT   |
+ +------------------+
+
+ «Kind»
+   STANDARD | STUDENT`,
+      },
+      {
+        prompt: 'struct mı, enum mu?',
+        items: [
+          'Bir isim ve son kullanma tarihi',
+          'Açık, kapalı veya tükendi',
+          'Bir tutar ve kime gideceği',
+          'Dört yönden biri',
+        ],
+        explain: 'Aynı anda birkaç değer: struct. Listeden tek biri: enum.',
+      },
+      {
+        prompt: 'Bir öğrenci bileti oluştur',
+        explain: 'Her alanın adını yazar, değerini verirsin.',
+      },
+      {
+        prompt: 'Sondaki .seat ne yapar?',
+        options: [
+          'Biletin içinden tek bir alanı alır',
+          'Yeni bir koltuk ayırır',
+          'Diğer alanları gizler',
+          'Koltukları sayar',
+        ],
+        explain: 'lookup biletin tamamını getirir, .seat içinden numarayı alır.',
+      },
+      {
+        prompt: 'Bu satırdan sonra herkes ne görür?',
+        options: [
+          'Biletin bütün alanlarını',
+          'Yalnızca koltuğu',
+          'Yalnızca türünü',
+          'Hiçbir şeyi, struct’lar gizlidir',
+        ],
+        explain: 'Bir struct’ı açmak, içindeki her şeyi açmaktır. Gizli kalacakları içine koyma.',
+      },
+      {
+        prompt: 'Gösteriye üçüncü bir bilet türü geliyor. Nereye yazılır?',
+        options: [
+          'enum’daki listeye, yeni bir isim olarak',
+          'Koltuk numarasına',
+          'İkinci bir ledger’a',
+          'Hiçbir yere, enum iki değer alır',
+        ],
+        explain: 'enum’a istediğin kadar isim yazabilirsin.',
+      },
+    ],
+  },
+  113: {
+    title: 'Çarpışmadan say',
+    summary: 'Bir değeri okumak kanıtını ona bağlar. Counter okumadan ekler.',
+    steps: [
+      {
+        heading: 'İki kişi, tek sayı',
+        body: [
+          'Bu satır sayıyı okur, bir ekler, geri yazar. Kanıtın artık okuduğun sayıya bağlı.',
+          'Biri senden önce davranırsa o sayı eskir ve ağ işlemini reddeder.',
+        ],
+        art: String.raw`
+ visits = 27
+
+ Ana   27 okur   28 yazar   tamam
+ Bo    «27» okur   28 yazar   «X»
+
+ visits = 28`,
+      },
+      {
+        prompt: 'Ana ile Bo ikisi de 27’yi okudu. Ana’nın işlemi önce ulaştı. Bo’nunki ne olur?',
+        options: [
+          'Reddedilir, çünkü sayı artık 27 değil',
+          'Sayıyı 29 yapar',
+          'Ana’nın ziyaretinin üstüne yazar',
+          'Ertesi günü bekler',
+        ],
+        explain: 'Bo 27 hakkında bir şey kanıtladı. Ledger’da ise artık 28 yazıyor.',
+      },
+      {
+        prompt: 'Burada iki kişi aynı anda işlem yapabiliyor. Neden?',
+        options: [
+          'Sayıyı okumadan bir artmasını ister',
+          'Sayıyı herkese kilitler',
+          'Kanıtın dışında çalışır',
+          'Rastgele bir sayı seçer',
+        ],
+        explain:
+          'Counter’a yalnızca “bir ekle” isteği gider. Bu, sayı kaç olursa olsun geçerlidir.',
+      },
+      {
+        prompt: 'Kanıt o anki değere bağlı mı?',
+        labels: ['Bağlı', 'Serbest'],
+        items: [
+          'visits = visits + 1',
+          'round.increment(1)',
+          'Değerin 27 olduğunu denetlemek',
+          'Bir Counter’da round += 1',
+        ],
+        explain: 'Counter’da +=, increment yazmanın kısa yoludur.',
+      },
+      {
+        prompt: 'Bo’nun işlemi reddedildi. Uygulama ne yapmalı?',
+        options: [
+          'Yeni sayıyı okuyup yeni bir kanıt üretmeli',
+          'Aynı kanıtı yeniden göndermeli',
+          'Bo’ya yeni cüzdan açmalı',
+          'Ücreti yükseltmeli',
+        ],
+        explain: 'Eski kanıt eski sayı hakkında. Yeniden göndermek işe yaramaz.',
+      },
+      {
+        prompt: 'increment() bir Uint<16> alıyor. Tek çağrıda en fazla kaç ekler?',
+        options: ['65.535', '16', '255', 'İstediğin kadar'],
+        explain: '16 bit 0’dan 65.535’e kadar gider. Sayacın kendisi bunun çok üstüne çıkabilir.',
+      },
+    ],
+  },
+  114: {
+    title: 'Hep biten döngüler',
+    summary: 'Devrenin boyu sabittir, bu yüzden her döngünün uzunluğu da sabittir.',
+    steps: [
+      {
+        heading: 'Derleyici önce sayar',
+        body: [
+          'Devre sabit bir denetim dizisine dönüşür. Derleyici, döngünün kaç kez döneceğini kimse çağırmadan önce bilmek zorunda.',
+          'Vector buna çok uygun, çünkü uzunluğu türünün parçası.',
+        ],
+        art: String.raw`
+ prices: Vector<«4», Uint<32>>
+
+ [ 3 ] [ 5 ] [ 2 ] [ 4 ]
+   |     |     |     |
+ bak   bak   bak   bak
+
+ hep «4», asla fazlası değil`,
+      },
+      {
+        prompt: 'n, devrenin bir girdisi. Bu neden derlenmiyor?',
+        options: [
+          'Tur sayısı derleme anında belli olmalı',
+          'Döngüler 1’den başlamalı',
+          'n için disclose() gerekiyor',
+          'Compact’te döngü yok',
+        ],
+        explain: 'n yerine düz bir sayı ya da bir Vector yazarsan derleyici sayabilir.',
+      },
+      {
+        prompt: 'Derleyici bu sayıyı biliyor mu?',
+        labels: ['Biliyor', 'Bilmiyor'],
+        items: [
+          'Vector<4, Uint<32>> uzunluğu',
+          'Çağıranın gönderdiği girdi',
+          'Kodda yazan 10',
+          'Bir witness’ın döndürdüğü',
+        ],
+        explain: 'Kodda yazan baştan bellidir. Kullanıcının getirdiği sonradan belli olur.',
+      },
+      {
+        prompt: 'fold, bir devreyi bütün fiyatlarda çalıştırır. Hangisi onları toplar?',
+        explain: 'fold sırayla devreyi, başlangıç değerini ve Vector’ü alır.',
+      },
+      {
+        prompt: 'Fiyatlar 3, 5, 2 ve 4. fold ne verir?',
+        explain: '0’dan başlar, toplamı taşıyarak gider: 3, 8, 10, 14.',
+      },
+      {
+        prompt: 'Sepet on ürün alıyor, bugün üç ürün var. Nasıl toplarsın?',
+        options: [
+          'On yer kullanır, yedisini 0 bırakırım',
+          'Her sepet için sözleşmeyi değiştiririm',
+          'Döngüyü üçten sonra durdururum',
+          'On işlem gönderirim',
+        ],
+        explain: 'Her seferinde on yeri kanıtlarsın. Boş olanlar toplama bir şey katmaz.',
+      },
+    ],
+  },
+  115: {
+    title: 'Bir kez ayarla',
+    summary: 'sealed alan yüklenirken yazılır. Sonra hiçbir devre onu değiştiremez.',
+    steps: [
+      {
+        heading: 'Yerinde duran kural',
+        body: [
+          'constructor bir kez, sözleşme ağa yüklenirken çalışır. Başlangıç değerlerini orada verirsin.',
+          'Bir alanı sealed yaparsan, ondan sonra hiçbir devre oraya yazamaz.',
+        ],
+        art: String.raw`
+ yükleme           sonraki çağrılar
+   |                   |
+ constructor         buy()
+   |                   |
+   v                   v
+ capacity «100»      sold  41
+ «sealed»            değişebilir`,
+      },
+      {
+        prompt: 'Koltuk sayısını yüklemeden sonra kilitle',
+        explain: 'sealed, export ile ledger arasına yazılır.',
+      },
+      {
+        prompt: 'capacity sealed. Bu devreye ne olur?',
+        options: [
+          'Derleyici reddeder',
+          'Yalnızca sahibinde çalışır',
+          'Bir kez çalışır, bir daha çalışmaz',
+          'Ücreti iki katına çıkar',
+        ],
+        explain: 'Hatayı yayından önce görürsün, kızgın bir kullanıcıdan duymazsın.',
+      },
+      {
+        prompt: 'capacity 100 ve 100 bilet satıldı. buy() ne yapar?',
+        options: [
+          '“Sold out” diyerek durur',
+          '101. bileti satar',
+          'Kapasiteyi artırır',
+          'Sayacı sıfırlar',
+        ],
+        explain: '100, 100’den küçük değil. Denetim tutmaz.',
+      },
+      {
+        prompt: 'Kilitli mi olsun, açık mı?',
+        labels: ['sealed', 'Açık'],
+        items: [
+          'Salondaki koltuk sayısı',
+          'Şu ana kadar satılan bilet',
+          'Oylamanın biteceği gün',
+          'Şu anki en yüksek teklif',
+        ],
+        explain: 'İnsanların katılırken güvendiğini kilitle. Değişmesi gerekeni açık bırak.',
+      },
+      {
+        prompt: 'sealed, alanı kimin okuyabileceği hakkında ne söyler?',
+        options: [
+          'Hiçbir şey. Alan ledger’da, herkes okur',
+          'Yalnızca sahibi okur',
+          'Kimse okuyamaz',
+          'Üyeler okur',
+        ],
+        explain: 'sealed yazmakla ilgilidir, gizlemekle değil.',
+      },
+    ],
+  },
+  116: {
+    title: 'Bölmeden böl',
+    summary: 'Zor işi cihaz yapsın. Devre yalnızca cevabı denetler.',
+    steps: [
+      {
+        heading: 'Compact’te / yok',
+        body: [
+          'Compact toplar, çıkarır, çarpar. Bölme ve ondalık sayı yoktur.',
+          'Bu yüzden bölmeyi cihazındaki bir witness yapar. Devre de geri çarpıp sonucun tutup tutmadığına bakar.',
+        ],
+        art: String.raw`
+ 17, 5 kişiye
+
+ witness   kişi başı «3», kalan «2»
+
+ devre     3 * 5 + 2 = 17   tamam
+           2 < 5            tamam`,
+      },
+      {
+        prompt: 'Bölmeyi cihazına yaptıran kelime hangisi?',
+        explain: 'witness’ın sözleşmede gövdesi yoktur. Cevabı uygulama getirir.',
+      },
+      {
+        prompt: '20, 6 kişiye bölünüyor. Hangi cevap iki denetimden de geçer?',
+        options: [
+          'Kişi başı 3, kalan 2',
+          'Kişi başı 2, kalan 8',
+          'Kişi başı 4, kalan 4',
+          'Kişi başı 3, kalan 0',
+        ],
+        explain: '3 * 6 + 2 = 20 eder ve 2, 6’dan küçüktür.',
+      },
+      {
+        prompt: 'Bu satırı çıkar. 17, 5 kişiye bölünürken hangi yanlış cevap geçer?',
+        options: [
+          'Kişi başı 2, kalan 7',
+          'Kişi başı 4, kalan 2',
+          'Kişi başı 3, kalan 3',
+          'Kişi başı 5, kalan 0',
+        ],
+        explain: '2 * 5 + 7 de 17 eder. O satır olmasa hileci herkese daha az dağıtabilirdi.',
+      },
+      {
+        prompt: '%2,5’lik bir ücreti ondalık kullanmadan nasıl yazarsın?',
+        options: ['10.000’de 250', '100’de 2,5', '100’de 25', '0,025'],
+        explain: 'Yüzdenin yüzde birine baz puan denir. 10.000 tanesi %100 eder.',
+      },
+      {
+        prompt: '90’ın %2,5’ini alıyorsun. Önce ne yaparsın?',
+        options: [
+          '90’ı 250 ile çarpar, sonra 10.000’e bölerim',
+          '90’ı 10.000’e böler, sonra 250 ile çarparım',
+          '90’ı 100’e yuvarlarım',
+          'Fark etmez',
+        ],
+        explain: 'Tam sayılarda kalan atılır. 90 bölü 10.000 sıfırdır ve sıfır kalır.',
+      },
+    ],
+  },
 };

@@ -607,6 +607,58 @@ mark {
 .opt.sel span {
   color: #444;
 }
+.opt.big b {
+  display: block;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.opt.big small {
+  font-size: 17px;
+  color: var(--mut);
+}
+.opt.big {
+  grid-template-columns: 4em 1fr;
+  padding-block: 18px;
+}
+.opt.big > span {
+  font-family: var(--mono);
+  line-height: 1.9;
+}
+.opt.big:hover:not(:disabled),
+.opt.big:focus-visible {
+  background: #fff;
+  color: var(--bk);
+}
+.opt.big:is(:hover, :focus-visible) :is(span, small) {
+  color: #444;
+}
+.opt.was {
+  background: var(--bl);
+}
+.opt.was :is(span, small) {
+  color: #fff;
+}
+button.leave {
+  text-decoration: underline;
+}
+.pathpick .prog {
+  min-height: 78px;
+}
+.pathpick .moon {
+  position: static;
+  align-self: center;
+}
+.pathpick .moon pre {
+  font-size: min(15px, calc(88cqi / (var(--cols) * 0.6)));
+}
+.pathpick .moondark {
+  color: #4a4aff;
+}
+.bar {
+  margin: 10px 0 14px;
+  font-size: min(18px, 4vw);
+}
 .opt.ok {
   background: var(--bl);
   color: #fff;
@@ -812,7 +864,7 @@ mark {
   padding: 17px 0;
   max-width: none;
 }
-.mod.after {
+.midnight + .mod {
   padding-top: clamp(56px, 8vw, 120px);
 }
 .row.flat:not(.at):hover {
@@ -1235,8 +1287,12 @@ footer p {
     width: max-content;
     margin: 0 auto;
   }
-  .side.slim .art {
+  .side.slim .art,
+  .pathpick .moon {
     display: none;
+  }
+  .pathpick .clock {
+    display: block;
   }
   .side.slim {
     padding-block: 12px;

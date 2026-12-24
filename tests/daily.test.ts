@@ -21,6 +21,12 @@ describe('Daily Five', () => {
     expect(a).not.toEqual(pickDaily(pool, p.FRESH, '2026-12-24'));
     expect(a.every((q) => q.from <= 12)).toBe(true);
   });
+  it('gives newcomers questions from their own path', () => {
+    const s = p.choosePath(p.FRESH, 'compact', 'known', day(1));
+    const got = pickDaily(pool, s, '2026-12-23');
+    expect(got).toHaveLength(DAILY_SIZE);
+    expect(got.every((q) => [12, 14, 19].includes(q.from) || q.from > 100)).toBe(true);
+  });
   it('starts with missed questions and ignores ones that no longer exist', () => {
     const key = pool[40].key;
     const got = pickDaily(pool, { ...p.FRESH, missed: ['999:9', key] }, '2026-12-23');
@@ -79,6 +85,12 @@ describe('merging two devices', () => {
       expect(m.earned).toEqual({ 1: 50, 2: 60, 3: 40 });
       expect(m.xp).toBe(150);
     }
+  });
+  it('keeps the path that was chosen last', () => {
+    const early = p.choosePath(a, 'compact', 'new', day(3));
+    const late = p.choosePath(b, 'ecosystem', 'known', day(5));
+    for (const m of [p.merge(early, late), p.merge(late, early)]) expect(m.path).toEqual(late.path);
+    for (const m of [p.merge(early, b), p.merge(b, early)]) expect(m.path).toEqual(early.path);
   });
   it('changes nothing when both are the same or one is new', () => {
     expect(p.merge(a, a)).toEqual(a);

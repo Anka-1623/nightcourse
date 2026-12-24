@@ -1,0 +1,15 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export sealed ledger capacity: Uint<32>;
+export ledger sold: Counter;
+
+constructor(seats: Uint<32>) {
+  capacity = disclose(seats);
+}
+
+export circuit buy(): [] {
+  assert(sold.lessThan(capacity), "Sold out");
+  sold.increment(1);
+}

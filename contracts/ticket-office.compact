@@ -1,0 +1,21 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+enum Kind { STANDARD, STUDENT }
+
+struct Ticket {
+  seat: Uint<16>,
+  kind: Kind,
+}
+
+export ledger tickets: Map<Bytes<32>, Ticket>;
+
+export circuit book(holder: Bytes<32>, seat: Uint<16>): [] {
+  const t = Ticket { seat: seat, kind: Kind.STUDENT };
+  tickets.insert(disclose(holder), disclose(t));
+}
+
+export circuit seatOf(holder: Bytes<32>): Uint<16> {
+  return tickets.lookup(disclose(holder)).seat;
+}

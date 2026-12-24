@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest';
+import { ALL_IDS, CORE_IDS, trackIds } from '../src/content/course';
+import { GOALS, LEVELS, pathLessons } from '../src/content/paths';
+import { dict, LANGS } from '../src/i18n';
+
+describe('paths', () => {
+  it.each(GOALS)('%s lists real lessons once, and fewer for people who know the basics', (goal) => {
+    const [all, known] = LEVELS.map((level) => pathLessons(goal, level));
+    for (const path of [all, known]) {
+      expect(new Set(path).size).toBe(path.length);
+      expect(path.every((n) => ALL_IDS.includes(n))).toBe(true);
+    }
+    expect(known.length).toBeLessThan(all.length);
+    expect(all.slice(-known.length)).toEqual(known);
+    expect(all[0]).toBe(1);
+  });
+  it('cover what they promise', () => {
+    expect(pathLessons('midnight', 'new')).toEqual(CORE_IDS);
+    expect(pathLessons('all', 'new')).toEqual(ALL_IDS);
+    for (const track of ['compact', 'ecosystem'] as const)
+      expect(pathLessons(track, 'known').slice(-trackIds(track).length)).toEqual(trackIds(track));
+  });
+  it('have words in every language', () => {
+    for (const lang of LANGS) {
+      const t = dict(lang).start;
+      for (const id of GOALS) expect(t.goals[id].text).toMatch(/\.$/);
+      for (const id of LEVELS) expect(t.levels[id].text).toMatch(/\.$/);
+    }
+  });
+});

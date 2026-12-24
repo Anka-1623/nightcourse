@@ -36,6 +36,42 @@ export const tr: Dict = {
     closeTitle: (n) => `Gece yarısına ${n} ders.`,
     closeText: 'Her ders saati bir ileri alır. Final sınavı 00:00’da.',
   },
+  start: {
+    title: 'Senin yolun',
+    description: 'İki soru, sonra hangi dersten başlayacağın belli.',
+    clock: 'Başlangıç saatin',
+    step: (at, n) => `Soru ${at} / ${n}`,
+    back: 'Geri',
+    goalQuestion: 'Buraya ne için geldin?',
+    goals: {
+      midnight: {
+        name: 'Midnight’ı anlamak',
+        text: 'Blokzincir, kanıtlar, NIGHT ve DUST, adım adım.',
+      },
+      ecosystem: {
+        name: 'Midnight’ı kullanmak',
+        text: 'Cüzdan, test ağları, ücretler ve güvende kalmak.',
+      },
+      compact: {
+        name: 'Sözleşme yazmak',
+        text: 'Midnight’ın sözleşme dili Compact’i öğren.',
+      },
+      all: { name: 'Hepsi', text: 'Bütün dersler, sırayla.' },
+    },
+    levelQuestion: 'Blokzincir nasıl çalışır, biliyor musun?',
+    levels: {
+      new: { name: 'Pek değil', text: 'O zaman temelden başlıyoruz.' },
+      known: { name: 'Evet', text: 'O zaman temeli atlıyorsun. Gerekirse hepsi açık.' },
+    },
+    ready: (n, done) => (done ? `${n} ders, ${done} tanesi zaten bitti.` : `${n} ders.`),
+    first: (title) => `İlk ders: ${title}.`,
+    changeNote: 'Yolunu istediğin zaman değiştirebilirsin. Bitirdiklerin kaybolmaz.',
+    invite: 'Nereden başlayacağını bilmiyor musun?',
+    questions: 'İki soru',
+    change: 'Yolu değiştir',
+    finished: 'Bu yolu bitirdin.',
+    chooseNext: 'Yeni bir yol seç',
+  },
   tryOne: {
     question: 'Sam’in adı gizliydi. Onu ne ele verdi?',
     art: `
@@ -71,7 +107,7 @@ export const tr: Dict = {
   course: {
     title: 'Dersler',
     description:
-      'Blokzincir, sıfır bilgi kanıtları, NIGHT ve DUST üzerine 23 kısa ders, iki deneme sınavı ve bir final. Üstüne 10 Compact dersi.',
+      'Blokzincir, sıfır bilgi kanıtları, NIGHT ve DUST üzerine 23 kısa ders, iki deneme sınavı ve bir final. Üstüne 16 Compact dersi ve Midnight’ı kullanmak üzerine 8 ders.',
     intro: (n) => `Her saate bir ders, toplam ${n}. Çoğu birkaç dakika sürüyor.`,
     progress: (done, n) => `${n} dersin ${done} tanesi bitti.`,
     startAt: (hour) => `Başla: ${hour}`,
@@ -87,9 +123,18 @@ export const tr: Dict = {
     takeExam: 'Sınava gir',
     done: 'Bitti',
     startHere: 'Buradan başla',
-    compactTitle: 'Gece yarısından sonra: Compact',
-    compactText: (n) =>
-      `Midnight’ın sözleşme dili üzerine ${n} ders. Bütün kodlar gerçek derleyiciyle denendi.`,
+    tracks: {
+      compact: {
+        title: 'Gece yarısından sonra: Compact',
+        text: (n) =>
+          `Midnight’ın sözleşme dili üzerine ${n} ders. Bütün kodlar gerçek derleyiciyle denendi.`,
+      },
+      ecosystem: {
+        title: 'Şafakta: Midnight’ı kullanmak',
+        text: (n) =>
+          `Cüzdan, ağlar, ücretler ve gizlilik üzerine ${n} ders. Midnight’ı denemek isteyen herkese.`,
+      },
+    },
     hourDone: ', bitti',
   },
   player: {
@@ -240,9 +285,11 @@ export const tr: Dict = {
     pinnedNote: 'İsminin altında',
     badges: {
       first: { name: 'İlk saat', how: 'Bir ders bitir.' },
-      noon: { name: 'Öğle vakti', how: '12 ders bitir.' },
-      midnight: { name: '23 saatin hepsi', how: 'Bütün dersleri bitir.' },
-      compact: { name: 'Sözleşme okuru', how: 'Compact derslerini bitir.' },
+      noon: { name: 'Öğle vakti', how: 'Saatteki derslerden 12 tanesini bitir.' },
+      midnight: { name: '23 saatin hepsi', how: 'Saatteki 23 dersi bitir.' },
+      compact: { name: 'Sözleşme okuru', how: '10 Compact dersi bitir.' },
+      writer: { name: 'Sözleşme yazarı', how: 'Bütün Compact derslerini bitir.' },
+      local: { name: 'Buraların yerlisi', how: 'Midnight’ı kullanma derslerini bitir.' },
       e1: { name: 'Temeller', how: 'İlk deneme sınavını geç.' },
       e2: { name: 'Midnight’ın içi', how: 'İkinci deneme sınavını geç.' },
       e3: { name: 'Final', how: 'Final sınavını geç.' },
@@ -257,6 +304,7 @@ export const tr: Dict = {
     numbers: 'Sayılar',
     lessons: 'Dersler',
     compactLessons: 'Compact dersleri',
+    ecosystemLessons: 'Midnight’ı kullanma dersleri',
     dailies: 'Oynanan Günün Beşlisi',
     best: 'En uzun seri',
     notTaken: (time) => `${time}’da bekliyor`,
@@ -334,8 +382,9 @@ export const tr: Dict = {
       'Resmi olmayan bir Nightforce topluluk projesi. Midnight Foundation, Shielded Technologies veya midnightlife.net ekibiyle bağlantısı ya da onların onayı yok. Midnight adı ve logosu sahiplerine aittir.',
     sources: (source, docs) => (
       <>
-        Dersler midnightlife.net’teki {source('Nightforce Learning Center')} içeriğinden uyarlandı.
-        Sorular bu site için yazıldı. DUST değerleri {docs('Midnight dokümanlarına')} dayanıyor.
+        Saatteki 23 ders, midnightlife.net’teki {source('Nightforce Learning Center')} içeriğinden
+        uyarlandı. Diğer dersler ve bütün sorular bu site için yazıldı,{' '}
+        {docs('Midnight dokümanlarına')} dayanıyor.
       </>
     ),
     data: (accounts, privacy, issues) => (
@@ -350,7 +399,7 @@ export const tr: Dict = {
     description: 'Bu site neyi saklıyor, nasıl silinir.',
     without: 'Hesap açmadan',
     withoutText:
-      'Dersler, XP, seri ve DUST yalnızca tarayıcında saklanır. Reklam ve analiz aracı yok. Site Vercel’de çalışıyor. Vercel isteklerini işler ve her barındırıcı gibi IP adresini görür. Dersler sayfasındaki “İlerlememi sıfırla” kayıtlı olanları siler.',
+      'Dersler, XP, seri, DUST ve seçtiğin yol yalnızca tarayıcında saklanır. Reklam ve analiz aracı yok. Site Vercel’de çalışıyor. Vercel isteklerini işler ve her barındırıcı gibi IP adresini görür. Dersler sayfasındaki “İlerlememi sıfırla” kayıtlı olanları siler.',
     with: 'Hesap açınca',
     providers:
       'Discord veya GitHub ile giriş yaparsın. Bize hesap kimliğini, adını, resmini ve e-posta adresini iletirler. Supabase’deki veritabanımız bunları giriş bilgisinin parçası olarak tutar. Kimseye göstermeyiz.',
@@ -359,7 +408,7 @@ export const tr: Dict = {
     sends: 'Sana yalnızca adresini doğrulamak veya şifreni sıfırlamak için e-posta göndeririz.',
     neverSends: 'Sana hiç e-posta göndermeyiz. Bu yüzden unutulan şifreyi de sıfırlayamayız.',
     progress:
-      'İlerlemeni ve seçtiğin lig ismini de saklarız. Bu isim, XP’n ve sıran herkese açıktır. İsim seçmezsen listede görünmezsin. Çizdiğin ay ligde isminin yanında durur. Profil sayfan, ayarlardan açana kadar kapalıdır. Açarsan rozetlerin, sınav notların, en uzun serin ve katıldığın ay da görünür.',
+      'İlerlemeni, yolunu ve seçtiğin lig ismini de saklarız. Bu isim, XP’n ve sıran herkese açıktır. İsim seçmezsen listede görünmezsin. Çizdiğin ay ligde isminin yanında durur. Profil sayfan, ayarlardan açana kadar kapalıdır. Açarsan rozetlerin, sınav notların, en uzun serin ve katıldığın ay da görünür.',
     deleting: 'Silmek',
     deletingText:
       'Hesap sayfasındaki “Hesabımı sil” düğmesi giriş bilgini, e-posta adresini, ilerlemeni, lig ismini ve ligdeki yerini hemen siler, bu tarayıcıyı da temizler. Başka bir cihaz, orada sıfırlayana kadar kendi kopyasını tutar.',

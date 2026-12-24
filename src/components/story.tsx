@@ -4,12 +4,10 @@ import { animate, useMotionValue, useReducedMotion, useSpring } from 'motion/rea
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { createScene } from '@/lib/scene';
 import { moon } from '@/lib/ascii';
-import { hourOf, lessonHref, examHref } from '@/content/course';
-import { nextLesson } from '@/lib/progress';
-import { useProgress } from '@/lib/use-progress';
 import { AsciiArt } from './ascii-art';
 import { useDict } from './lang';
 import { PillLink, Reveal } from './motion';
+import { NextLink } from './next-link';
 
 const FOLLOW = { stiffness: 60, damping: 16 };
 
@@ -117,7 +115,7 @@ export function Story({ topics }: { topics: Topic[] }) {
           </h1>
           <p>{t.intro} </p>
           <div className="ctas">
-            <StartLink />
+            <NextLink />
             <PillLink ghost href="/course">
               {nav.seeCourse}
             </PillLink>
@@ -135,17 +133,6 @@ export function Story({ topics }: { topics: Topic[] }) {
         </section>
       ))}
     </div>
-  );
-}
-
-function StartLink() {
-  const { home: t, nav } = useDict();
-  const p = useProgress();
-  const next = nextLesson(p);
-  return (
-    <PillLink href={next ? lessonHref(next) : examHref('e3')}>
-      {!p.done.length ? t.start : next ? t.continueAt(hourOf(next)) : nav.finalExam}
-    </PillLink>
   );
 }
 

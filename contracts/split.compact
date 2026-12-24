@@ -1,0 +1,14 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+witness divide(total: Uint<64>, people: Uint<32>): [Uint<64>, Uint<32>];
+
+export ledger share: Uint<64>;
+
+export circuit split(total: Uint<64>, people: Uint<32>): [] {
+  const [each, rest] = divide(total, people);
+  assert(rest < people, "Remainder too large");
+  assert(each * people + rest == total, "Wrong division");
+  share = disclose(each);
+}

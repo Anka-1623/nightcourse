@@ -1,7 +1,13 @@
 import type { LessonText } from '../translate';
 import { compact } from './compact';
+import { ecosystem } from './ecosystem';
 import { lessons1to11 } from './lessons-01-11';
 import { lessons12to23 } from './lessons-12-23';
 
 /** Turkish words for every lesson, by lesson id. Same order as in the English files. */
-export const TR: Record<number, LessonText> = { ...lessons1to11, ...lessons12to23, ...compact };
+export const TR: Record<number, LessonText> = {
+  ...lessons1to11,
+  ...lessons12to23,
+  ...compact,
+  ...ecosystem,
+};

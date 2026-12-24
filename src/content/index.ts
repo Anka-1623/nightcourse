@@ -31,11 +31,25 @@ import c07 from './compact/07-mint-your-own-token';
 import c08 from './compact/08-prove-you-are-on-the-list';
 import c09 from './compact/09-one-entry-each';
 import c10 from './compact/10-put-it-on-a-network';
+import c11 from './compact/11-one-row-per-player';
+import c12 from './compact/12-keep-it-together';
+import c13 from './compact/13-count-without-colliding';
+import c14 from './compact/14-loops-that-always-end';
+import c15 from './compact/15-set-it-once';
+import c16 from './compact/16-divide-without-dividing';
+import n01 from './ecosystem/01-one-wallet-three-addresses';
+import n02 from './ecosystem/02-fill-a-test-wallet';
+import n03 from './ecosystem/03-keep-your-dust-alive';
+import n04 from './ecosystem/04-which-network-is-this';
+import n05 from './ecosystem/05-who-can-see-you';
+import n06 from './ecosystem/06-read-the-explorer';
+import n07 from './ecosystem/07-who-runs-midnight';
+import n08 from './ecosystem/08-stay-safe-ask-well';
 import type { Lang } from '../i18n';
-import { EXAMS } from './course';
+import { EXAMS, TRACK_IDS, TRACKS, type TrackId } from './course';
 import { TR } from './tr';
 import { translate } from './translate';
-import type { ExamId, ExamQuestion, Lesson, LessonLink } from './types';
+import type { ExamId, ExamQuestion, Lesson } from './types';
 
 export const LESSONS: Lesson[] = [
   l01,
@@ -64,20 +78,56 @@ export const LESSONS: Lesson[] = [
 ];
 
 /** The Compact track. It starts where the clock ends, at midnight. */
-export const COMPACT_LESSONS: Lesson[] = [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10];
+export const COMPACT_LESSONS: Lesson[] = [
+  c01,
+  c02,
+  c03,
+  c04,
+  c05,
+  c06,
+  c07,
+  c08,
+  c09,
+  c10,
+  c11,
+  c12,
+  c13,
+  c14,
+  c15,
+  c16,
+];
 
-const ALL = [...LESSONS, ...COMPACT_LESSONS];
+/** Using Midnight: wallets, networks and staying safe. */
+export const ECOSYSTEM_LESSONS: Lesson[] = [n01, n02, n03, n04, n05, n06, n07, n08];
+
+export const TRACK_LESSONS: Record<TrackId, Lesson[]> = {
+  compact: COMPACT_LESSONS,
+  ecosystem: ECOSYSTEM_LESSONS,
+};
+
+export const ALL_LESSONS = [...LESSONS, ...COMPACT_LESSONS, ...ECOSYSTEM_LESSONS];
 
 /** One lesson in the given language. */
 export function getLesson(lang: Lang, id: number): Lesson | undefined {
-  const lesson = ALL.find((l) => l.id === id);
+  const lesson = ALL_LESSONS.find((l) => l.id === id);
   return lesson && (lang === 'en' ? lesson : translate(lesson, TR[id]));
 }
+
+/** The pages of all tracks, as route parameters. */
+export const trackParams = () =>
+  TRACK_IDS.flatMap((track) =>
+    TRACK_LESSONS[track].map((l) => ({ track, n: String(l.id - TRACKS[track].base) })),
+  );
+export function getTrackLesson(lang: Lang, track: string, n: string): Lesson | undefined {
+  const id = TRACK_IDS.find((t) => t === track);
+  return id && getLesson(lang, TRACKS[id].base + Number(n));
+}
+
 const read = (lang: Lang, lessons: Lesson[]) => lessons.map((l) => getLesson(lang, l.id)!);
 
-const links = (lessons: Lesson[]): LessonLink[] => lessons.map(({ id, title }) => ({ id, title }));
-export const lessonLinks = (lang: Lang) => links(read(lang, LESSONS));
-export const compactLinks = (lang: Lang) => links(read(lang, COMPACT_LESSONS));
+/** Every lesson's title, by id. */
+export const lessonTitles = (lang: Lang): Record<number, string> =>
+  Object.fromEntries(read(lang, ALL_LESSONS).map((l) => [l.id, l.title]));
 
 /* the keys are the same in every language, so saved progress works in all of them */
 const questionsOf = (lesson: Lesson): ExamQuestion[] =>
@@ -95,4 +145,5 @@ export function examPool(lang: Lang, id: ExamId): ExamQuestion[] {
 }
 
 /** Everything the Daily Five can draw from. */
-export const dailyPool = (lang: Lang): ExamQuestion[] => read(lang, ALL).flatMap(questionsOf);
+export const dailyPool = (lang: Lang): ExamQuestion[] =>
+  read(lang, ALL_LESSONS).flatMap(questionsOf);

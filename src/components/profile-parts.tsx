@@ -2,7 +2,7 @@
 
 import { bigTime } from '@/lib/ascii';
 import { BADGES, hasBadge, type BadgeId, type Feats } from '@/lib/badges';
-import { COMPACT_COUNT, EXAMS, LESSON_COUNT } from '@/content/course';
+import { EXAMS, LESSON_COUNT, TRACKS } from '@/content/course';
 import { EXAM_IDS } from '@/content/types';
 import { dayKey } from '@/lib/progress';
 import { useMounted } from '@/lib/use-progress';
@@ -62,7 +62,8 @@ export function FeatRows({ feats }: { feats: Feats }) {
   const { profile: t, exams, stats, course } = useDict();
   const rows: [string, string][] = [
     [t.lessons, `${feats.lessons} / ${LESSON_COUNT}`],
-    [t.compactLessons, `${feats.compact} / ${COMPACT_COUNT}`],
+    [t.compactLessons, `${feats.compact} / ${TRACKS.compact.count}`],
+    [t.ecosystemLessons, `${feats.ecosystem} / ${TRACKS.ecosystem.count}`],
     [t.dailies, String(feats.dailies)],
     [t.best, stats.streak(feats.best)],
     ...EXAM_IDS.map((id): [string, string] => {

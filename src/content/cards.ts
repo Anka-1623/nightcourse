@@ -1,5 +1,5 @@
 import { dict, type Lang } from '../i18n';
-import { COMPACT_BASE, COMPACT_COUNT, EXAMS, examHref, lessonHref, timeOf } from './course';
+import { EXAMS, examHref, lessonHref, trackEnd, trackIds } from './course';
 import { EXAM_IDS } from './types';
 
 /** Pages that shared posts link to, one per milestone. */
@@ -12,9 +12,9 @@ export function getCard(lang: Lang, id: string) {
   if (known === 'compact')
     return {
       id: known,
-      time: timeOf(COMPACT_BASE + COMPACT_COUNT),
+      time: trackEnd('compact'),
       title: t.cards.compact,
-      href: lessonHref(COMPACT_BASE + 1),
+      href: lessonHref(trackIds('compact')[0]),
     };
   return {
     id: known,

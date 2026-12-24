@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { CourseView } from '@/components/course-view';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
-import { compactLinks, lessonLinks } from '@/content';
+import { lessonTitles } from '@/content';
 import { alternates, asLang, dict } from '@/i18n';
 
 type Props = { params: Promise<{ lang: string }> };
@@ -19,7 +19,7 @@ export default async function CoursePage({ params }: Props) {
     <>
       <Header page="course" path="/course" lang={lang} />
       <main>
-        <CourseView lessons={lessonLinks(lang)} compact={compactLinks(lang)} />
+        <CourseView titles={lessonTitles(lang)} />
       </main>
       <Footer reset lang={lang} />
     </>

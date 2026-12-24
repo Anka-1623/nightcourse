@@ -1,0 +1,83 @@
+import { defineLesson } from '../types';
+
+export default defineLesson({
+  id: 112,
+  title: 'Keep it together',
+  summary: 'A struct bundles values that belong together. An enum names the choices.',
+  docs: 'https://docs.midnight.network/compact/reference/compact-reference',
+  steps: [
+    {
+      kind: 'read',
+      heading: 'Your own types',
+      body: [
+        'A ticket has a seat and a kind. A struct turns the two into one value that you can store and pass around.',
+        'The kind is an enum: a short list of names, and nothing else is allowed.',
+      ],
+      code: 'enum Kind { STANDARD, STUDENT }\n\nstruct Ticket {\n  seat: Uint<16>,\n  kind: Kind,\n}',
+      art: String.raw`
+ «Ticket»
+ +------------------+
+ | seat   12        |
+ | kind   STUDENT   |
+ +------------------+
+
+ «Kind»
+   STANDARD | STUDENT`,
+    },
+    {
+      kind: 'sort',
+      prompt: 'struct or enum?',
+      labels: ['struct', 'enum'],
+      items: [
+        ['A name together with its expiry date', 0],
+        ['Open, closed or sold out', 1],
+        ['An amount and who it goes to', 0],
+        ['One of four directions', 1],
+      ],
+      explain: 'Several values at once: struct. One out of a list: enum.',
+    },
+    {
+      kind: 'fill',
+      prompt: 'Make a student ticket',
+      code: '  const t = Ticket { seat: seat, ____: Kind.STUDENT };',
+      options: ['kind', 'enum', 'ticket', 'value'],
+      explain: 'You name each field and give it a value.',
+    },
+    {
+      kind: 'choice',
+      prompt: 'What does .seat do at the end?',
+      code: '  return tickets.lookup(disclose(holder)).seat;',
+      options: [
+        'It takes one field out of the ticket',
+        'It reserves a new seat',
+        'It hides the other fields',
+        'It counts the seats',
+      ],
+      explain: 'lookup gives you the whole ticket, .seat picks the number.',
+    },
+    {
+      kind: 'choice',
+      prompt: 'What does everyone see after this line?',
+      code: '  tickets.insert(disclose(holder), disclose(t));',
+      options: [
+        'Every field of the ticket',
+        'Only the seat',
+        'Only the kind',
+        'Nothing, structs are private',
+      ],
+      explain: 'Disclosing a struct discloses all of it. Keep private fields out of it.',
+    },
+    {
+      kind: 'choice',
+      prompt: 'The show adds a third kind of ticket. Where does it go?',
+      code: 'enum Kind { STANDARD, STUDENT }',
+      options: [
+        'Into the list of the enum, as a new name',
+        'Into the seat number',
+        'Into a second ledger',
+        'Nowhere, an enum has two values',
+      ],
+      explain: 'An enum can have as many names as you list.',
+    },
+  ],
+});

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { AccountView } from '@/components/account-view';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
+import { lessonTitles } from '@/content';
 import { asLang, dict } from '@/i18n';
 import { ACCOUNTS } from '@/lib/site';
 
@@ -19,7 +20,7 @@ export default async function AccountPage({ params }: Props) {
     <>
       <Header page="course" path="/account" lang={lang} />
       <main>
-        <AccountView />
+        <AccountView titles={lessonTitles(lang)} />
       </main>
       <Footer lang={lang} />
     </>

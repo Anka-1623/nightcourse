@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { COMPACT_LESSONS, LESSONS } from '../src/content';
+import { ALL_LESSONS } from '../src/content';
+import { BADGES } from '../src/lib/badges';
 import { FIRST_TRY_XP } from '../src/lib/session';
 
 /* Runs the real migrations in a Postgres that lives in memory, with a stand-in for Supabase Auth. */
@@ -51,7 +52,7 @@ beforeAll(async () => {
 describe('database', () => {
   it('knows the most XP each lesson can pay', async () => {
     const { rows } = await db.query('select id, max_xp from public.lesson_xp order by id');
-    const wanted = [...LESSONS, ...COMPACT_LESSONS].map((l) => ({
+    const wanted = ALL_LESSONS.map((l) => ({
       id: l.id,
       max_xp: l.steps.filter((s) => s.kind !== 'read').length * FIRST_TRY_XP,
     }));
@@ -138,12 +139,33 @@ describe('database', () => {
       xp: 75,
       lessons: 3,
       compact: 0,
+      ecosystem: 0,
       dailies: 0,
       perfects: 0,
       best: 9999,
       exams: { e1: 85, e2: 0, e3: 0 },
     });
     expect((await board(null)).find((r) => r.name === 'Luna_2')).toMatchObject({ open: true });
+  });
+
+  it('counts each track on its own', async () => {
+    await sync(4, {
+      done: [1, 101, 116, 201, 202, 208],
+      earned: { 1: 10, 101: 10, 116: 50, 201: 40 },
+    });
+    await as(4, 'select public.set_name($1)', ['Tracks']);
+    await as(4, 'select public.set_profile(null, $1, true)', [['writer', 'local']]);
+    const [{ r }] = await as<{ r: unknown }>(null, `select public.get_profile('tracks') as r`);
+    expect(r).toMatchObject({ lessons: 1, compact: 2, ecosystem: 3, pins: ['writer', 'local'] });
+    await as(4, 'select public.delete_account()');
+    await db.exec(`insert into auth.users values ('${id(4)}')`);
+  });
+
+  it('knows every badge', async () => {
+    const { rows } = await db.query<{ d: string }>(
+      `select pg_get_constraintdef(oid) as d from pg_constraint where conname = 'learners_pins_check'`,
+    );
+    for (const b of BADGES) expect(rows[0].d).toContain(`'${b.id}'`);
   });
 
   it('rejects looks and badges that do not exist', async () => {

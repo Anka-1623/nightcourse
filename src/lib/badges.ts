@@ -1,18 +1,19 @@
 import {
-  COMPACT_COUNT,
+  COMPACT_READING,
+  EXAMS,
   LESSON_COUNT,
   PASS_MARK,
-  timeOf,
-  COMPACT_BASE,
-  EXAMS,
+  trackEnd,
+  TRACKS,
 } from '../content/course';
 import type { ExamId } from '../content/types';
-import { compactDone, coreDone, type Progress } from './progress';
+import { coreDone, trackDone, type Progress } from './progress';
 
 /** What badges are based on. Comes from your own progress or from someone's open profile. */
 export type Feats = {
   lessons: number;
   compact: number;
+  ecosystem: number;
   /** Daily Fives played, and those with every answer right. */
   dailies: number;
   perfects: number;
@@ -23,7 +24,8 @@ export type Feats = {
 
 export const featsOf = (p: Progress): Feats => ({
   lessons: coreDone(p),
-  compact: compactDone(p),
+  compact: trackDone(p, 'compact'),
+  ecosystem: trackDone(p, 'ecosystem'),
   dailies: p.dailies,
   perfects: p.perfects,
   best: p.best,
@@ -32,14 +34,26 @@ export const featsOf = (p: Progress): Feats => ({
 
 /** Each badge is a time or a number on the clock. Names are in `src/i18n`, ids also in the database. */
 export const BADGES = [
-  { id: 'first', face: '01:00', need: 1, have: (f: Feats) => f.lessons + f.compact },
+  { id: 'first', face: '01:00', need: 1, have: (f: Feats) => f.lessons + f.compact + f.ecosystem },
   { id: 'noon', face: '12:00', need: 12, have: (f: Feats) => f.lessons },
   { id: 'midnight', face: '23:00', need: LESSON_COUNT, have: (f: Feats) => f.lessons },
   {
     id: 'compact',
-    face: timeOf(COMPACT_BASE + COMPACT_COUNT),
-    need: COMPACT_COUNT,
+    face: trackEnd('compact', COMPACT_READING),
+    need: COMPACT_READING,
     have: (f: Feats) => f.compact,
+  },
+  {
+    id: 'writer',
+    face: trackEnd('compact'),
+    need: TRACKS.compact.count,
+    have: (f: Feats) => f.compact,
+  },
+  {
+    id: 'local',
+    face: trackEnd('ecosystem'),
+    need: TRACKS.ecosystem.count,
+    have: (f: Feats) => f.ecosystem,
   },
   { id: 'e1', face: EXAMS.e1.time, need: PASS_MARK, have: (f: Feats) => f.exams.e1 ?? 0 },
   { id: 'e2', face: EXAMS.e2.time, need: PASS_MARK, have: (f: Feats) => f.exams.e2 ?? 0 },

@@ -1,0 +1,9 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export ledger share: Uint<64>;
+
+export circuit split(total: Uint<64>, people: Uint<64>): [] {
+  share = disclose(total / people);
+}

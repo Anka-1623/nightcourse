@@ -60,7 +60,6 @@ export type Lesson = {
   docs?: string;
   steps: Step[];
 };
-export type LessonLink = Pick<Lesson, 'id' | 'title'>;
 
 export const EXAM_IDS = ['e1', 'e2', 'e3'] as const;
 export type ExamId = (typeof EXAM_IDS)[number];

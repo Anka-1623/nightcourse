@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
-import { lessonHref, timeOf } from '@/content/course';
 import { localize } from '@/i18n';
 import {
   changeProfile,
@@ -18,24 +17,29 @@ import {
 import { readLook } from '@/lib/avatar';
 import { BADGES, earnedBadges, featsOf, MAX_PINS, pinned, togglePin } from '@/lib/badges';
 import { leagueOf } from '@/lib/league';
-import { nextCompact, nextLesson, type Progress } from '@/lib/progress';
+import type { Progress } from '@/lib/progress';
 import { useProgress } from '@/lib/use-progress';
 import { Avatar } from './avatar';
 import { EmailForm, NewPassword } from './email-form';
 import { Link, useDict, useLang } from './lang';
 import { MoonEditor } from './moon-editor';
 import { PillButton, PillLink } from './motion';
+import { NextLink } from './next-link';
+import { PathPart } from './path-part';
+import { PathPicker } from './path-picker';
 import { Activity, BadgeWall, FeatRows } from './profile-parts';
 import { Pins } from './public-profile';
 
-export function AccountView() {
+type Titles = Record<number, string>;
+
+export function AccountView({ titles }: { titles: Titles }) {
   const { status, recovering } = useAccount();
   const p = useProgress();
   useEffect(() => {
     if (status === 'in' || new URLSearchParams(location.search).has('error')) returnToLanguage();
   }, [status]);
   if (status === 'loading') return <section className="panel" />;
-  if (status === 'in' && !recovering) return <SignedIn />;
+  if (status === 'in' && !recovering) return <SignedIn titles={titles} />;
   return (
     <>
       <section className="panel">{recovering ? <NewPassword /> : <SignedOut />}</section>
@@ -115,12 +119,13 @@ function Record({ p }: { p: Progress }) {
   );
 }
 
-function SignedIn() {
-  const { account: t, league, profile, home } = useDict();
+function SignedIn({ titles }: { titles: Titles }) {
+  const { account: t, league, profile } = useDict();
   const { name, xp, unsaved, look, pins } = useAccount();
   const p = useProgress();
   const feats = featsOf(p);
-  const next = nextLesson(p) ?? nextCompact(p);
+  /* a new account starts here. If the account didn't load, it may already have a path */
+  if (!p.path && !unsaved) return <PathPicker />;
 
   return (
     <>
@@ -133,7 +138,7 @@ function SignedIn() {
           <Pins badges={pinned(feats, pins)} />
           {name ? (
             <div className="ctas">
-              {next && <PillLink href={lessonHref(next)}>{home.continueAt(timeOf(next))}</PillLink>}
+              <NextLink />
               <PillLink ghost href="/league">
                 {t.seeLeague}
               </PillLink>
@@ -144,6 +149,7 @@ function SignedIn() {
         </div>
       </section>
       <section className="course">
+        <PathPart titles={titles} />
         <div className="mod">
           <div>
             <h2>{profile.moon}</h2>

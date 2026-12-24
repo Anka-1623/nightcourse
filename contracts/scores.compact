@@ -1,0 +1,14 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export ledger scores: Map<Bytes<32>, Uint<64>>;
+
+export circuit save(player: Bytes<32>, score: Uint<64>): [] {
+  scores.insert(disclose(player), disclose(score));
+}
+
+export circuit scoreOf(player: Bytes<32>): Uint<64> {
+  assert(scores.member(disclose(player)), "No score yet");
+  return scores.lookup(disclose(player));
+}

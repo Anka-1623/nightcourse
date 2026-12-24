@@ -1,12 +1,29 @@
 import { describe, expect, it } from 'vitest';
-import { COMPACT_LESSONS, examPool, getLesson, LESSONS } from '../src/content';
-import { EXAMS, LESSON_COUNT, MODULES } from '../src/content/course';
+import {
+  ALL_LESSONS as ALL,
+  examPool,
+  getLesson,
+  getTrackLesson,
+  LESSONS,
+  TRACK_LESSONS,
+} from '../src/content';
+import {
+  ALL_IDS,
+  EXAMS,
+  LESSON_COUNT,
+  lessonHref,
+  MODULES,
+  timeOf,
+  TRACK_IDS,
+  trackEnd,
+  trackIds,
+  trackOf,
+} from '../src/content/course';
 import { EXAM_IDS, type Step } from '../src/content/types';
 import { TR } from '../src/content/tr';
 import { LANGS } from '../src/i18n';
 import { plainArt } from '../src/lib/ascii';
 
-const ALL = [...LESSONS, ...COMPACT_LESSONS];
 const steps = LANGS.flatMap((lang) =>
   ALL.flatMap((l) =>
     getLesson(lang, l.id)!.steps.map((s, i): [string, Step] => [`${lang} ${l.id}.${i + 1}`, s]),
@@ -16,6 +33,39 @@ const steps = LANGS.flatMap((lang) =>
 describe('course structure', () => {
   it('has one lesson per hour, in order', () => {
     expect(LESSONS.map((l) => l.id)).toEqual(Array.from({ length: LESSON_COUNT }, (_, i) => i + 1));
+  });
+  it.each(TRACK_IDS)('has every lesson of the %s track, in order', (id) => {
+    expect(TRACK_LESSONS[id].map((l) => l.id)).toEqual(trackIds(id));
+    for (const l of TRACK_LESSONS[id]) expect(l.docs).toBeTruthy();
+  });
+  it('has an address and a time for every lesson', () => {
+    expect(ALL.map((l) => l.id)).toEqual(ALL_IDS);
+    expect([23, 101, 110, 116, 201, 208].map(timeOf)).toEqual([
+      '23:00',
+      '00:10',
+      '01:40',
+      '02:40',
+      '05:10',
+      '06:20',
+    ]);
+    expect([trackEnd('compact', 10), trackEnd('ecosystem')]).toEqual(['01:40', '06:20']);
+    expect([3, 103, 203].map(lessonHref)).toEqual(['/learn/3', '/compact/3', '/ecosystem/3']);
+    expect([23, 24, 100, 116, 117, 209].map(trackOf)).toEqual([
+      null,
+      null,
+      null,
+      'compact',
+      null,
+      null,
+    ]);
+    expect(getTrackLesson('en', 'compact', '3')?.id).toBe(103);
+    for (const [track, n] of [
+      ['nope', '1'],
+      ['ecosystem', '9'],
+      ['compact', 'x'],
+      ['toString', '1'],
+    ])
+      expect(getTrackLesson('en', track, n)).toBeUndefined();
   });
   it('puts every lesson in exactly one module', () => {
     expect(MODULES.flatMap((m) => m.lessons)).toEqual(LESSONS.map((l) => l.id));
@@ -59,7 +109,8 @@ describe.each(steps)('step %s', (_, step) => {
   it('has a diagram that fits and closes its highlights', () => {
     if (!step.art) return;
     for (const line of plainArt(step.art).split('\n')) expect(line.length).toBeLessThanOrEqual(36);
-    expect(step.art.split('«').length).toBe(step.art.split('»').length);
+    for (const line of step.art.split('\n'))
+      expect(line.replace(/«[^«»]*»/g, '')).not.toMatch(/[«»]/);
   });
   it('can be answered', () => {
     switch (step.kind) {

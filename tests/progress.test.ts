@@ -9,6 +9,12 @@ describe('saved data', () => {
     const saved = p.finishExam(p.finishLesson(p.FRESH, 1, 50, day(1)), 'e1', 80, day(1));
     expect(p.parse(JSON.stringify(saved))).toEqual(saved);
   });
+  it('keeps a path and drops one that does not exist', () => {
+    const saved = p.choosePath(p.FRESH, 'compact', 'known', day(1));
+    expect(p.parse(JSON.stringify(saved))).toEqual(saved);
+    for (const path of ['{"goal":"x","level":"new","at":1}', '{"goal":"all"}', '"all"', '[]'])
+      expect(p.parse(`{"path":${path}}`).path).toBeNull();
+  });
   it.each([null, '', 'nope', 'null', '[]', '{"done":"x","dust":"y"}'])(
     'falls back on %s',
     (raw) => {
@@ -64,6 +70,16 @@ describe('what comes next', () => {
     expect(p.nextLesson(done([5]), 5)).toBe(6);
     expect(p.nextLesson(done([23]), 23)).toBe(1);
     expect(p.nextLesson(done(Array.from({ length: 23 }, (_, i) => i + 1)))).toBeNull();
+  });
+  it('follows the path', () => {
+    let s = p.choosePath(p.FRESH, 'compact', 'known', day(1));
+    expect([p.nextLesson(s), p.nextLesson(s, 14), p.nextLesson(s, 19)]).toEqual([12, 19, 101]);
+    for (const n of [12, 14, 19]) s = p.finishLesson(s, n, 10, day(1));
+    expect(p.nextLesson(s, 19)).toBe(101);
+    expect([p.pathDone(s), p.pathOf(s).length]).toEqual([3, 19]);
+    s = p.choosePath(s, 'ecosystem', 'known', day(2));
+    expect(p.nextLesson(s)).toBe(20);
+    expect(s.done).toEqual([12, 14, 19]);
   });
   it('pays a lesson once and keeps the best exam score', () => {
     const s = p.finishLesson(p.FRESH, 1, 50, day(1));

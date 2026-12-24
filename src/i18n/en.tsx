@@ -41,6 +41,43 @@ export const en = {
     closeTitle: (n: number) => `${n} lessons to midnight.`,
     closeText: 'Each one moves the clock an hour. The final exam is at 00:00.',
   },
+  start: {
+    title: 'Your path',
+    description: 'Two questions, and you know which lesson to start with.',
+    clock: 'You start at',
+    step: (at: number, n: number) => `Question ${at} of ${n}`,
+    back: 'Back',
+    goalQuestion: 'What brings you here?',
+    goals: {
+      midnight: {
+        name: 'Understand Midnight',
+        text: 'Blockchains, proofs, NIGHT and DUST, step by step.',
+      },
+      ecosystem: {
+        name: 'Use Midnight',
+        text: 'Wallets, test networks, fees and staying safe.',
+      },
+      compact: {
+        name: 'Write contracts',
+        text: 'Learn Compact, Midnight’s contract language.',
+      },
+      all: { name: 'All of it', text: 'Every lesson, one after the other.' },
+    },
+    levelQuestion: 'Do you know how blockchains work?',
+    levels: {
+      new: { name: 'Not really', text: 'Then we start with the basics.' },
+      known: { name: 'Yes', text: 'Then you skip them. They stay open if you need them.' },
+    },
+    ready: (n: number, done: number) =>
+      done ? `${n} lessons, and ${done} of them are already done.` : `${n} lessons.`,
+    first: (title: string) => `First up: ${title}.`,
+    changeNote: 'You can change your path at any time. Nothing you finished gets lost.',
+    invite: 'Not sure where to start?',
+    questions: 'Two questions',
+    change: 'Change path',
+    finished: 'You finished this path.',
+    chooseNext: 'Choose the next one',
+  },
   tryOne: {
     question: 'Sam’s name was hidden. What gave Sam away?',
     art: `
@@ -77,7 +114,7 @@ export const en = {
   course: {
     title: 'The course',
     description:
-      '23 short lessons on blockchains, zero-knowledge proofs, NIGHT and DUST, with two practice exams and a final, plus 10 on Compact.',
+      '23 short lessons on blockchains, zero-knowledge proofs, NIGHT and DUST, with two practice exams and a final, plus 16 on Compact and 8 on using Midnight.',
     intro: (n: number) => `${n} lessons, one for each hour. Most take a few minutes.`,
     progress: (done: number, n: number) => `${done} of ${n} lessons done.`,
     startAt: (hour: string) => `Start at ${hour}`,
@@ -93,9 +130,18 @@ export const en = {
     takeExam: 'Take the exam',
     done: 'Done',
     startHere: 'Start here',
-    compactTitle: 'After midnight: Compact',
-    compactText: (n: number) =>
-      `${n} lessons on Midnight’s contract language. All the code was checked with the real compiler.`,
+    tracks: {
+      compact: {
+        title: 'After midnight: Compact',
+        text: (n: number) =>
+          `${n} lessons on Midnight’s contract language. All the code was checked with the real compiler.`,
+      },
+      ecosystem: {
+        title: 'At dawn: using Midnight',
+        text: (n: number) =>
+          `${n} lessons on wallets, networks, fees and privacy, for everyone who wants to try it out.`,
+      },
+    },
     hourDone: ', done',
   },
   player: {
@@ -237,9 +283,11 @@ export const en = {
     pinnedNote: 'Shown under your name',
     badges: {
       first: { name: 'First hour', how: 'Finish a lesson.' },
-      noon: { name: 'Noon', how: 'Finish 12 lessons.' },
-      midnight: { name: 'All 23 hours', how: 'Finish every lesson.' },
-      compact: { name: 'Contract reader', how: 'Finish the Compact lessons.' },
+      noon: { name: 'Noon', how: 'Finish 12 hours of the clock.' },
+      midnight: { name: 'All 23 hours', how: 'Finish the 23 hours of the clock.' },
+      compact: { name: 'Contract reader', how: 'Finish 10 Compact lessons.' },
+      writer: { name: 'Contract writer', how: 'Finish every Compact lesson.' },
+      local: { name: 'At home here', how: 'Finish the lessons on using Midnight.' },
       e1: { name: 'Foundations', how: 'Pass the first practice exam.' },
       e2: { name: 'Inside Midnight', how: 'Pass the second practice exam.' },
       e3: { name: 'Final exam', how: 'Pass the final exam.' },
@@ -254,6 +302,7 @@ export const en = {
     numbers: 'Numbers',
     lessons: 'Lessons',
     compactLessons: 'Compact lessons',
+    ecosystemLessons: 'Lessons on using Midnight',
     dailies: 'Daily Fives played',
     best: 'Longest streak',
     notTaken: (time: string) => `Waiting at ${time}`,
@@ -331,9 +380,9 @@ export const en = {
       'An unofficial Nightforce community project. Not affiliated with or endorsed by the Midnight Foundation, Shielded Technologies or the team behind midnightlife.net. Midnight and its logo belong to their owners.',
     sources: (source: Wrap, docs: Wrap) => (
       <>
-        Lessons adapted from the {source('Nightforce Learning Center')} on midnightlife.net. Quiz
-        and exam questions were written for this site. DUST figures follow {docs('Midnight’s docs')}
-        .
+        The 23 lessons of the clock are adapted from the {source('Nightforce Learning Center')} on
+        midnightlife.net. The other lessons and all questions were written for this site and follow{' '}
+        {docs('Midnight’s docs')}.
       </>
     ),
     data: (accounts: boolean, privacy: Wrap, issues: Wrap) => (
@@ -348,7 +397,7 @@ export const en = {
     description: 'What this site stores and how to delete it.',
     without: 'Without an account',
     withoutText:
-      'Lessons, XP, streak and DUST are saved in your browser and nowhere else. There are no ads and no analytics. The site runs on Vercel, which handles your requests and sees your IP address like any web host. “Reset my progress” on the course page erases what is saved.',
+      'Lessons, XP, streak, DUST and the path you chose are saved in your browser and nowhere else. There are no ads and no analytics. The site runs on Vercel, which handles your requests and sees your IP address like any web host. “Reset my progress” on the course page erases what is saved.',
     with: 'With an account',
     providers:
       'You sign in through Discord or GitHub. They pass on your account id, name, picture and email address, and our database at Supabase keeps them as part of the sign-in. We never show them to anyone.',
@@ -357,7 +406,7 @@ export const en = {
     sends: 'We email you to confirm the address or to reset the password, and for nothing else.',
     neverSends: 'We never send you email, which also means we can’t reset a forgotten password.',
     progress:
-      'We also store your progress, and the league name you choose. That name, your XP and your place are public. If you don’t choose a name, you aren’t listed. The moon you draw stands next to your name in the league. Your profile page is closed until you open it in the settings. An open one also shows your badges, exam scores, longest streak and the month you joined.',
+      'We also store your progress, your path and the league name you choose. That name, your XP and your place are public. If you don’t choose a name, you aren’t listed. The moon you draw stands next to your name in the league. Your profile page is closed until you open it in the settings. An open one also shows your badges, exam scores, longest streak and the month you joined.',
     deleting: 'Deleting it',
     deletingText:
       '“Delete my account” on the account page removes your sign-in, email address, progress, league name and place in the league right away, and clears this browser too. Another device keeps its own copy until you reset it there.',

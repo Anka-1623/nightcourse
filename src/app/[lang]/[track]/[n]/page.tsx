@@ -2,19 +2,18 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Header } from '@/components/header';
 import { LessonPlayer } from '@/components/lesson-player';
-import { getLesson, COMPACT_LESSONS } from '@/content';
-import { COMPACT_BASE, lessonHref } from '@/content/course';
+import { getTrackLesson, trackParams } from '@/content';
+import { lessonHref } from '@/content/course';
 import { alternates, asLang } from '@/i18n';
 
-type Props = { params: Promise<{ lang: string; n: string }> };
+type Props = { params: Promise<{ lang: string; track: string; n: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () =>
-  COMPACT_LESSONS.map((l) => ({ n: String(l.id - COMPACT_BASE) }));
+export const generateStaticParams = trackParams;
 
 async function read(params: Props['params']) {
-  const { lang, n } = await params;
-  return { lang: asLang(lang), lesson: getLesson(asLang(lang), COMPACT_BASE + Number(n)) };
+  const { lang, track, n } = await params;
+  return { lang: asLang(lang), lesson: getTrackLesson(asLang(lang), track, n) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -1,0 +1,9 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export ledger visits: Uint<64>;
+
+export circuit visit(): [] {
+  visits = visits + 1 as Uint<64>;
+}

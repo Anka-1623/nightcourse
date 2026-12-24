@@ -1,5 +1,9 @@
-import { COMPACT_BASE, COMPACT_COUNT, LESSON_COUNT } from '../content/course';
+import { ALL_IDS, CORE_IDS, trackIds, type TrackId } from '../content/course';
+import { GOALS, LEVELS, pathLessons, type GoalId, type LevelId } from '../content/paths';
 import { EXAM_IDS, type ExamId } from '../content/types';
+
+/** What someone wants to learn, what they already know, and when they said so, in ms. */
+export type Path = { goal: GoalId; level: LevelId; at: number };
 
 /** Everything the site remembers about a learner. */
 export type Progress = {
@@ -28,6 +32,8 @@ export type Progress = {
   dustAt: number;
   /** Position of the NIGHT slider in lesson 22. */
   night: number;
+  /** Null until they choose one. */
+  path: Path | null;
 };
 
 export const MAX_DUST = 5;
@@ -55,6 +61,7 @@ export const FRESH: Progress = {
   dust: MAX_DUST,
   dustAt: 0,
   night: 100,
+  path: null,
 };
 
 /* ---------- days and streak ---------- */
@@ -170,21 +177,27 @@ export function spendDust(p: Progress, now: number): Progress {
 
 /* ---------- where to go next ---------- */
 
-const range = (from: number, count: number) => Array.from({ length: count }, (_, i) => from + i);
-const CORE = range(1, LESSON_COUNT);
-const COMPACT = range(COMPACT_BASE + 1, COMPACT_COUNT);
+export const choosePath = (p: Progress, goal: GoalId, level: LevelId, now: Date): Progress => ({
+  ...p,
+  path: { goal, level, at: now.getTime() },
+});
 
-const firstOpen = (ids: number[], p: Progress, after: number) => {
-  const open = ids.filter((n) => !p.done.includes(n));
-  return open.find((n) => n > after) ?? open[0] ?? null;
-};
+/** The lessons on someone's path. Without one it's the 23 core lessons. */
+export const pathOf = (p: Progress): number[] =>
+  p.path ? pathLessons(p.path.goal, p.path.level) : CORE_IDS;
 
-/** The first unfinished lesson, or null when all are done. */
-export const nextLesson = (p: Progress, after = 0) => firstOpen(CORE, p, after);
-export const nextCompact = (p: Progress, after = 0) => firstOpen(COMPACT, p, after);
+const countDone = (ids: number[], p: Progress) => ids.filter((n) => p.done.includes(n)).length;
+export const coreDone = (p: Progress) => countDone(CORE_IDS, p);
+export const trackDone = (p: Progress, id: TrackId) => countDone(trackIds(id), p);
+export const pathDone = (p: Progress) => countDone(pathOf(p), p);
 
-export const coreDone = (p: Progress) => CORE.filter((n) => p.done.includes(n)).length;
-export const compactDone = (p: Progress) => COMPACT.filter((n) => p.done.includes(n)).length;
+/** The first unfinished lesson behind `after` in the list, else the first one that was skipped. */
+export function firstOpen(ids: number[], p: Progress, after = 0): number | null {
+  const open = (n: number) => !p.done.includes(n);
+  return ids.slice(ids.indexOf(after) + 1).find(open) ?? ids.find(open) ?? null;
+}
+/** What to do next on the path, or null when it's finished. */
+export const nextLesson = (p: Progress, after = 0) => firstOpen(pathOf(p), p, after);
 
 /* ---------- saved data ---------- */
 
@@ -193,8 +206,14 @@ const num = (v: unknown, fallback: number, max = Number.MAX_SAFE_INTEGER) =>
 const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 const record = (v: unknown) =>
   v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {};
-const known = (n: unknown): n is number =>
-  CORE.includes(n as number) || COMPACT.includes(n as number);
+const known = (n: unknown): n is number => ALL_IDS.includes(n as number);
+
+function cleanPath(v: unknown): Path | null {
+  const d = record(v);
+  const goal = GOALS.find((g) => g === d.goal);
+  const level = LEVELS.find((l) => l === d.level);
+  return goal && level ? { goal, level, at: num(d.at, 0) } : null;
+}
 
 /** Checks saved data field by field: anything malformed falls back to its default. */
 export function clean(raw: unknown): Progress {
@@ -231,6 +250,7 @@ export function clean(raw: unknown): Progress {
     dust: Math.floor(num(d.dust, MAX_DUST, MAX_DUST)),
     dustAt: num(d.dustAt, 0),
     night: Math.max(100, num(d.night, 100, 2000)),
+    path: cleanPath(d.path),
   };
 }
 
@@ -271,5 +291,6 @@ export function merge(local: Progress, remote: Progress): Progress {
     days: union(remote.days, local.days).sort().slice(-KEEP_DAYS),
     daily: (local.daily?.day ?? '') >= (remote.daily?.day ?? '') ? local.daily : remote.daily,
     missed: union(remote.missed, local.missed).slice(-KEEP_MISSED),
+    path: (local.path?.at ?? -1) >= (remote.path?.at ?? -1) ? local.path : remote.path,
   };
 }

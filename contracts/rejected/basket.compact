@@ -1,0 +1,11 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export ledger total: Uint<64>;
+
+export circuit checkout(prices: Vector<4, Uint<32>>, n: Uint<8>): [] {
+  for (const i of 0 .. n) {
+    assert(prices[i] > 0, "Nothing is free");
+  }
+}

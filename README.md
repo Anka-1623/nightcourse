@@ -7,7 +7,7 @@ Learn how the [Midnight](https://midnight.network) blockchain works, one hour of
 
 [<img src=".github/assets/demo.gif" width="900" alt="A moon made of ASCII characters breaks apart and becomes a chain of blocks, then a padlock, then a NIGHT coin">](https://nightcourse.vercel.app)
 
-### [Start learning →](https://nightcourse.vercel.app/learn/1) &nbsp; [Türkçe başla →](https://nightcourse.vercel.app/tr/learn/1)
+### [Start learning →](https://nightcourse.vercel.app/start) &nbsp; [Türkçe başla →](https://nightcourse.vercel.app/tr/start)
 
 [![CI](https://github.com/Anka-1623/nightcourse/actions/workflows/ci.yml/badge.svg)](https://github.com/Anka-1623/nightcourse/actions/workflows/ci.yml)
 ![Unofficial community project](https://img.shields.io/badge/community-unofficial-0000fe)
@@ -84,10 +84,10 @@ Every lesson sits on the clock. Start at 01:00 or jump to what you came for.
 
 ## After midnight: Compact
 
-Ten lessons on Midnight's contract language, from [`00:10`](https://nightcourse.vercel.app/compact/1)
-to [`01:40`](https://nightcourse.vercel.app/compact/10). You read your first contract, build a lock, mint a
-token, prove membership without saying who you are, and see what a deployment needs. This one doesn't
-compile. Can you see why?
+Sixteen lessons on Midnight's contract language, from [`00:10`](https://nightcourse.vercel.app/compact/1)
+to [`02:40`](https://nightcourse.vercel.app/compact/16). In the first ten you read contracts: a lock, a
+token, a member list that names nobody. The last six are about writing your own, with maps, structs,
+loops and sealed fields. This one doesn't compile. Can you see why?
 
 ```ts
 export circuit storeMessage(newMessage: Opaque<"string">): [] {
@@ -107,12 +107,22 @@ say you mean it: `message = disclose(newMessage);`
 The contracts behind the lessons are in [`contracts`](contracts). They were compiled with toolchain
 0.37.0, and the ones in `contracts/rejected` are meant to fail.
 
+## At dawn: using Midnight
+
+Eight lessons for everyone who wants to try it out, from
+[`05:10`](https://nightcourse.vercel.app/ecosystem/1) to
+[`06:20`](https://nightcourse.vercel.app/ecosystem/8): your three addresses, test tokens, keeping DUST
+going, networks, who can see what, block explorers and staying safe.
+
 ## What's inside
+
+- **A path of your own.** Two questions, and you know [where to start](https://nightcourse.vercel.app/start):
+  understand Midnight, use it, write contracts, or all of it
 
 - **The Daily Five.** New questions every midnight, and the ones you missed come back
 - **A weekly league**, if you want one. Sign in, pick a name, and delete it all whenever you like
 - **Cards to share** when you pass an exam, finish the Daily Five or make the weekly table
-- **A profile of your own**: draw a moon, collect 12 badges, and open your page to others if you like
+- **A profile of your own**: draw a moon, collect 14 badges, and open your page to others if you like
 - **English and Turkish**, with the same progress in both
 - **You answer, not just read.** Quizzes, sorting, ordering, a DUST calculator and a little Compact
 - **Two practice exams and a final**, with questions drawn at random
@@ -155,8 +165,8 @@ pays once. Answers are checked in the browser, so treat the league as a game, no
 ## Improve a lesson
 
 Spotted a mistake or have a better question? Each lesson is one plain file in
-[`src/content/lessons`](src/content/lessons) or
-[`src/content/compact`](src/content/compact), so you don't need to know React.
+[`src/content/lessons`](src/content/lessons), [`src/content/compact`](src/content/compact) or
+[`src/content/ecosystem`](src/content/ecosystem), so you don't need to know React.
 
 ```ts
 {
@@ -183,7 +193,7 @@ Next.js (App Router), React, TypeScript and [Motion](https://motion.dev). Every 
 
 | Path                  | What it holds                                       |
 | --------------------- | --------------------------------------------------- |
-| `src/content`         | Lessons, modules, exams and their types. Plain data |
+| `src/content`         | Lessons, modules, paths and exams. Plain data       |
 | `src/i18n`            | What the interface says, in English and Turkish     |
 | `src/lib/session.ts`  | The quiz engine: pure functions, no React           |
 | `src/lib/progress.ts` | XP, streak and DUST rules                           |

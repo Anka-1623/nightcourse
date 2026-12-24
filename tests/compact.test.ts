@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { COMPACT_LESSONS } from '../src/content';
-import { COMPACT_BASE, COMPACT_COUNT, lessonHref, timeOf } from '../src/content/course';
 
 const flat = (code: string) => code.replace(/\s+/g, ' ').trim();
 const read = (dir: string) =>
@@ -20,13 +19,6 @@ const snippets = COMPACT_LESSONS.flatMap((l) =>
 );
 
 describe('Compact lessons', () => {
-  it('are numbered and timed after midnight', () => {
-    expect(COMPACT_LESSONS.map((l) => l.id - COMPACT_BASE)).toEqual(
-      Array.from({ length: COMPACT_COUNT }, (_, i) => i + 1),
-    );
-    expect([timeOf(101), timeOf(110), timeOf(23)]).toEqual(['00:10', '01:40', '23:00']);
-    expect(lessonHref(103)).toBe('/compact/3');
-  });
   /* the contracts folder is what the real compiler was run on */
   it.each(snippets)('code in %s comes from a compiled contract: %s', (_, code) => {
     const parts = flat(code).split(' import CompactStandardLibrary; ');
