@@ -67,6 +67,24 @@ export const lessons1to11: Record<number, LessonText> = {
         explain: 'Tam düğümler blokları ve işlemleri kendileri doğrular.',
       },
       {
+        learn: [
+          {
+            heading: 'Bütün parçalarla öde',
+            body: [
+              'Bitcoin senin için tek bir bakiye tutmaz. Farklı büyüklükte parçaların vardır ve bir parça hep bütün olarak harcanır.',
+            ],
+            tasks: [
+              {
+                todo: '50 ve 10’luk parçalarla 60 ödemeyi dene.',
+                why: 'Dükkâna 60 var, ama ücrete bir şey kalmadı.',
+              },
+              {
+                todo: 'Yetecek parçaları seç.',
+                why: 'Artanı sana yeni bir parça olarak döner. Para üstün bu.',
+              },
+            ],
+          },
+        ],
         prompt:
           '100.000 sat’lık bir çıktı harcıyorsun: 60.000 markete, 1.000 ücrete. Para üstün ne kadar?',
         options: ['39.000 sat', '40.000 sat', '41.000 sat', '100.000 sat'],
@@ -144,6 +162,24 @@ export const lessons1to11: Record<number, LessonText> = {
  belirli bir işletmeci grubu`,
       },
       {
+        learn: [
+          {
+            heading: 'Aynı anda iki blok',
+            body: [
+              'A bir blok buldu, herkes onu izliyor. Şimdi dünyanın öbür ucunda biri daha blok buluyor.',
+            ],
+            tasks: [
+              {
+                todo: 'B bir blok bulsun.',
+                why: 'İkisi de geçerli. Ağ bir an ikiye bölündü, bu normaldir.',
+              },
+              {
+                todo: 'Sonrakini de B bulsun.',
+                why: 'Daha çok iş var, herkes geçiyor. A’nın bloğu yanlış değil, yalnızca artık sayılmıyor.',
+              },
+            ],
+          },
+        ],
         prompt: 'Bitcoin, geçerli geçmişler arasında nasıl seçim yapar?',
         options: [
           'Birikmiş iş ispatı en fazla olanı seçer',
@@ -256,6 +292,22 @@ export const lessons1to11: Record<number, LessonText> = {
  18 üstü mü?  «EVET»`,
       },
       {
+        learn: [
+          {
+            heading: 'İndirimle al',
+            body: ['Dükkân 18 yaşından büyüklere indirim yapıyor. Neyi göreceğini sen seçiyorsun.'],
+            tasks: [
+              {
+                todo: 'Her şey açıkken gir.',
+                why: 'Oluyor, ama adının ve adresinin indirimle hiçbir ilgisi yok.',
+              },
+              {
+                todo: 'Şimdi olabildiğince az şey göstererek al.',
+                why: 'Kanıt yetti. Gerisi sende kaldı.',
+              },
+            ],
+          },
+        ],
         prompt: 'Bakkalın indirim için neyi öğrenmesi yeter?',
         options: [
           'Müşterinin şartı sağladığını',
@@ -308,6 +360,22 @@ export const lessons1to11: Record<number, LessonText> = {
    e41       a7f bekliyor`,
       },
       {
+        learn: [
+          {
+            heading: 'Geçmişi yeniden yaz',
+            body: ['Bu, üç bloklu bir zincirin sendeki kopyası. Geçmişi değiştirmeyi dene.'],
+            tasks: [
+              {
+                todo: '1. bloğu değiştir.',
+                why: 'Sonraki blok hâlâ eski hash’i söylüyor. Kopukluk hemen görünüyor.',
+              },
+              {
+                todo: 'Ondan sonraki her bağı onar.',
+                why: 'Kopyan yine sağlam, ama son hash herkesinkinden farklı. Gerçek zincirde her onarım bir de iş gücüne ya da stake’e mal olurdu.',
+              },
+            ],
+          },
+        ],
         prompt: 'Bir blok protokol kuralını çiğniyor. Onu ne durdurur?',
         options: [
           'Doğrulama onu reddeder',
@@ -366,6 +434,25 @@ export const lessons1to11: Record<number, LessonText> = {
  «kim değiştirir?»      yönetişim`,
       },
       {
+        learn: [
+          {
+            heading: 'Yenisi girer, eskisi çıkar',
+            body: [
+              'Toplam yalnızca iki yolla değişir. Ya yeni birim çıkarılır ya da var olan yok edilir. Başka hiçbir şey sayılmaz.',
+            ],
+            notes: [
+              'Yeni birim üretmek, örneğin ödül olarak. Toplam artar.',
+              'Birim yok etmek, örneğin ücretin bir kısmını. Toplam azalır.',
+              'Birimleri bir süre kenara koymak. Hâlâ vardırlar.',
+            ],
+            art: String.raw`
+   1.000   başlangıç
+ +   200   çıkarılan
+ -    50   yakılan
+ ---------
+   «1.150»   toplam`,
+          },
+        ],
         prompt: 'Bir ağda 10.000 birim var, 100 basılıyor, 30 yakılıyor. Toplam arz?',
         options: ['10.070', '10.130', '9.970', '10.100'],
         explain: 'Basmak ekler, yakmak çıkarır.',
@@ -392,6 +479,20 @@ export const lessons1to11: Record<number, LessonText> = {
         explain: 'Bazı sistemlerde ayrı bir onay veya işlem gerekir.',
       },
       {
+        learn: [
+          {
+            heading: 'Fiyat başka bir konu',
+            body: [
+              'Uydurma bir coin almak için 100’ün var. Değere baktığın kadar coin sayısına da bak.',
+            ],
+            tasks: [
+              {
+                todo: 'Al, sonra 100’ün altına düşene kadar birkaç gün bekle.',
+                why: 'Değer oynayıp durdu, coin sayısı hiç değişmedi. Fiyat ile arz ayrı şeylerdir.',
+              },
+            ],
+          },
+        ],
         prompt: 'Toplam arzı değiştirir mi?',
         labels: ['Evet', 'Hayır'],
         items: [
@@ -422,6 +523,23 @@ export const lessons1to11: Record<number, LessonText> = {
  "hello"  -> «#########»`,
       },
       {
+        learn: [
+          {
+            heading: 'Her şeyin parmak izi',
+            body: ['Bu SHA-256, Bitcoin’in kullandığı hash. Yaz ve izle.'],
+            tasks: [
+              { todo: 'Bir harfi değiştir.', why: 'Bambaşka bir parmak izi.' },
+              {
+                todo: 'Yeniden Hello yaz.',
+                why: 'Baştakiyle aynı. Anahtar yok, sır yok: herkes bu sonucu alır.',
+              },
+              {
+                todo: '30 harf ya da daha uzun bir cümle yaz.',
+                why: 'Hâlâ 64 karakter. Uzunluğu anlaşılmaz, metne geri dönüş de yoktur.',
+              },
+            ],
+          },
+        ],
         prompt: 'Hangi araç uyar?',
         labels: ['Hash', 'İmza', 'Şifreleme'],
         items: [
@@ -433,6 +551,22 @@ export const lessons1to11: Record<number, LessonText> = {
         explain: 'Değişiklik, onay, okunabilirlik.',
       },
       {
+        learn: [
+          {
+            heading: 'İmzala, sonra kurcala',
+            body: [
+              'Tarayıcın sana bir anahtar çifti üretti. Gizli olan imzalar, açık olan denetler.',
+            ],
+            tasks: [
+              { todo: 'Mesajı imzala.', why: 'Açık anahtarın kimdeyse denetleyebilir.' },
+              { todo: 'Mesajın bir karakterini değiştir.', why: 'Denetim başarısız.' },
+              {
+                todo: 'Yeni metni imzala.',
+                why: 'Yine uyuyor. İmza tek bir metne ve tek bir anahtara aittir.',
+              },
+            ],
+          },
+        ],
         prompt: 'İmzalı bir dosyada tek bir karakter değişti. İmzaya ne olur?',
         options: ['Doğrulanmaz', 'Yine doğrulanır', 'Kendini yeniden imzalar', 'Dosyayı şifreler'],
         explain: 'İmza, tam olarak imzalanan baytları kapsar.',
@@ -448,6 +582,24 @@ export const lessons1to11: Record<number, LessonText> = {
         explain: 'İmzalı içeriği yine de herkes okuyabilir.',
       },
       {
+        learn: [
+          {
+            heading: 'Hesaplamak yerine tahmin etmek',
+            body: [
+              'Hash’ten geri dönüş yoktur. Ama olası metin azsa hepsini tek tek deneyebilirsin.',
+            ],
+            art: String.raw`
+ PIN’inin hash’i      «c1f3...»
+
+ hash(0000)   9af1...
+ hash(0001)   888d...
+ hash(0002)   04e7...
+   ...
+ hash(4821)   «c1f3...»   buldum
+
+ 10.000 deneme: bir saniyeden az`,
+          },
+        ],
         prompt: 'Dört haneli bir PIN’in hash’ini yayınladın. Güvenli mi?',
         options: [
           'Hayır. Herkes bütün tahminleri hash’leyebilir',
@@ -485,6 +637,24 @@ export const lessons1to11: Record<number, LessonText> = {
        A    B    C    D`,
       },
       {
+        learn: [
+          {
+            heading: 'Ağacı salla',
+            body: [
+              'Altta dört kayıt, üstte tek hash. Aşağıda bir şeyi değiştir ve nereye kadar çıktığına bak.',
+            ],
+            tasks: [
+              {
+                todo: 'Ana’nın kaydını değiştir.',
+                why: 'Üç hash değişti: yaprak, üstündeki ve kök. Sağ yarı olduğu gibi kaldı.',
+              },
+              {
+                todo: 'Şimdi Cem’inkini ya da Eda’nınkini değiştir.',
+                why: 'Bu kez öteki yarı, bir de yine kök. Yani hepsini gözetmeye tek hash yetiyor.',
+              },
+            ],
+          },
+        ],
         prompt: 'Geçerli bir Merkle kanıtı neyi gösterir?',
         options: [
           'Kaydın o kökün altında bulunduğunu',
@@ -566,6 +736,18 @@ export const lessons1to11: Record<number, LessonText> = {
         explain: 'Farklı miktarda veri saklar ve doğrularlar.',
       },
       {
+        learn: [
+          {
+            heading: 'Ne kadarını saklar?',
+            body: ['Hepsi ağa katılır, ama yükleri farklıdır.'],
+            notes: [
+              'Her şeyi indirir, her kuralı denetler.',
+              'O da her şeyi denetler, sonra eski ham veriyi atar.',
+              'Hiçbir şeyi atmaz, eski durumları bile.',
+              'Başkalarına sorar, yalnızca kanıtı denetler. Telefona sığar.',
+            ],
+          },
+        ],
         prompt: 'Hangi düğüm bütün geçmişi denetler ama eski ham veriyi atar?',
         options: ['Budanmış (pruned) tam düğüm', 'Hafif istemci', 'Arşiv düğümü', 'Cüzdan'],
         explain: 'Budama, doğrulamadan sonra yer açar. Düğüm yine de doğrular.',
@@ -615,6 +797,18 @@ export const lessons1to11: Record<number, LessonText> = {
  «yer - 1»      reddedildi`,
       },
       {
+        learn: [
+          {
+            heading: 'Ziyaretçi ol',
+            body: [
+              'İki koltuklu gerçek bir sözleşme. Her basış bir istektir ve sözleşme bir şeyi değiştirmeden önce denetler.',
+            ],
+            tasks: [
+              { todo: 'Ana ve Ben olarak satın al.', why: 'İstek, denetim, değişiklik. İki kez.' },
+              { todo: 'Cem olarak satın al.', why: 'İstek, denetim ve dur. Hiçbir şey değişmedi.' },
+            ],
+          },
+        ],
         prompt: 'Bir rezervasyonu izle',
         lines: [
           'Biri yer ister',
@@ -625,6 +819,18 @@ export const lessons1to11: Record<number, LessonText> = {
         explain: 'Ekran en sonda gelir. Yalnızca durumu yansıtır.',
       },
       {
+        learn: [
+          {
+            heading: 'Son koltuk',
+            body: ['İki koltuktan birini Cem aldı. Ana da Ben de “1 kaldı” görüyor.'],
+            tasks: [
+              {
+                todo: 'İkisi aynı anda satın alsın.',
+                why: 'Sayfa doğruyu gösteriyordu, ama bir an önceki doğruyu.',
+              },
+            ],
+          },
+        ],
         prompt: 'Tek yer kaldı ve sayfan hâlâ onu gösteriyor. İçeride misin?',
         options: [
           'İşlemin o anki duruma göre kabul edilene kadar hayır',
@@ -685,6 +891,24 @@ export const lessons1to11: Record<number, LessonText> = {
  [ ] «neyi unuttuk?»`,
       },
       {
+        learn: [
+          {
+            heading: 'Bilerek zorla',
+            body: [
+              'İnceleme kötü niyetle başlar. Bu sözleşme kişi başı bir bilet satıyor. Yapmaman gerekeni yap.',
+            ],
+            tasks: [
+              {
+                todo: 'Ana olarak iki bilet al.',
+                why: 'İkincisi reddedildi: kişi başı bir bilet.',
+              },
+              {
+                todo: 'Ben olarak biletsiz gir.',
+                why: 'Reddedildi. Kim neye basarsa bassın hep doğru kalması gerekene değişmez (invariant) denir.',
+              },
+            ],
+          },
+        ],
         prompt: 'Atölye için hangisi bir değişmezdir?',
         options: [
           'Onaylı rezervasyonlar kapasiteyi asla aşmaz',
@@ -718,6 +942,21 @@ export const lessons1to11: Record<number, LessonText> = {
   bakiye henüz güncellenmedi`,
       },
       {
+        learn: [
+          {
+            heading: 'Yabancıyı da dene',
+            body: [
+              'Bunu Ana kilitledi. İyi bir test iki şeye bakar: doğru kişi girer, başka kimse giremez.',
+            ],
+            tasks: [
+              { todo: 'Ben olarak açmayı dene.', why: 'Bu olsaydı test bir açık bulmuş olurdu.' },
+              {
+                todo: 'Ana olarak aç.',
+                why: 'Bu yarısı da önemli. Hiç açılmayan kapı da bozuktur.',
+              },
+            ],
+          },
+        ],
         prompt: 'Kaydı yalnızca yöneticilerin yeniden açabildiğini nasıl sınarsın?',
         options: [
           'Sıradan bir kullanıcının isteğini gönderir, reddedildiğini ve hiçbir şeyin değişmediğini görürsün',
@@ -764,6 +1003,22 @@ export const lessons1to11: Record<number, LessonText> = {
         explain: 'Birden çok token türünü tek yerde yönetir.',
       },
       {
+        learn: [
+          {
+            heading: 'Mühür kimde?',
+            body: ['Bu sözleşmede yeni token’ı yalnızca sahibi üretebilir. Sahibi Ana.'],
+            tasks: [
+              {
+                todo: 'Ben olarak token üret.',
+                why: 'Reddedildi. Güzel, ama ilerisini düşün: Ana’nın tek anahtarı çalınırsa her şey açılır.',
+              },
+              {
+                todo: 'Ana olarak üret.',
+                why: 'Her şey için tek anahtar basit ama risklidir. Büyük projelerde bu yüzden birkaç rol vardır.',
+              },
+            ],
+          },
+        ],
         prompt: 'Neden tek yönetici anahtarı yerine ekibe ayrı roller verilir?',
         options: [
           'İlgisiz yetkiler almadan bir sorunu düzeltebilirler',
@@ -774,6 +1029,21 @@ export const lessons1to11: Record<number, LessonText> = {
         explain: 'Sınırlı roller, bir hatanın zararını da sınırlar.',
       },
       {
+        learn: [
+          {
+            heading: 'Hepsine gönder mi, gelsinler mi?',
+            body: ['Yüz kişiye tek seferde ödeme, en zayıf alıcısı kadar sağlamdır.'],
+            art: String.raw`
+ HEPSİNE GÖNDER
+   1 tamam  2 tamam  3 «hata»
+   herkes bekler
+
+ KENDİLERİ ALSIN
+   1 tamam  2 tamam  3 «hata»
+   4 tamam
+   yalnızca 3 yeniden dener`,
+          },
+        ],
         prompt: 'Ödemelerde herkese göndermek yerine neden herkes kendi payını çeker?',
         options: [
           'Başarısız bir ödeme diğerlerini durdurmaz',

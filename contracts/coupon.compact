@@ -1,0 +1,19 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export sealed ledger codeHash: Bytes<32>;
+export ledger used: Counter;
+
+constructor(hash: Bytes<32>) {
+  codeHash = disclose(hash);
+}
+
+export pure circuit hashCode(code: Uint<8>): Bytes<32> {
+  return persistentHash<Uint<8>>(code);
+}
+
+export circuit redeem(code: Uint<8>): [] {
+  assert(hashCode(code) == codeHash, "Wrong code");
+  used.increment(1);
+}

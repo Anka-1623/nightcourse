@@ -72,7 +72,10 @@ export const en = {
     },
     levelQuestion: 'Do you know how blockchains work?',
     levels: {
-      new: { name: 'Not really', text: 'Then we start with the basics.' },
+      new: {
+        name: 'Not really',
+        text: 'Then we start from zero: what crypto, a wallet and a contract are.',
+      },
       known: { name: 'Yes', text: 'Then you skip them. They stay open if you need them.' },
     },
     ready: (n: number, done: number) =>
@@ -121,7 +124,7 @@ export const en = {
   course: {
     title: 'The course',
     description:
-      '23 short lessons on blockchains, zero-knowledge proofs, NIGHT and DUST, with two practice exams and a final, plus 16 on Compact, 9 on building an app, 8 on using Midnight, 4 projects and a lab.',
+      '23 short lessons on blockchains, zero-knowledge proofs, NIGHT and DUST, with two practice exams and a final, plus 8 from zero, 21 on Compact, 9 on building an app, 8 on using Midnight, 4 projects and a lab.',
     intro: (n: number) => `${n} lessons, one for each hour. Most take a few minutes.`,
     progress: (done: number, n: number) => `${done} of ${n} lessons done.`,
     startAt: (hour: string) => `Start at ${hour}`,
@@ -144,6 +147,11 @@ export const en = {
     done: 'Done',
     startHere: 'Start here',
     tracks: {
+      basics: {
+        title: 'The evening before: from zero',
+        text: (n: number) =>
+          `${n} lessons for complete beginners: crypto, wallets, sending, tokens and contracts. Nothing to know beforehand.`,
+      },
       compact: {
         title: 'After midnight: Compact',
         text: (n: number) =>
@@ -461,7 +469,8 @@ export const en = {
       noon: { name: 'Noon', how: 'Finish 12 hours of the clock.' },
       midnight: { name: 'All 23 hours', how: 'Finish the 23 hours of the clock.' },
       compact: { name: 'Contract reader', how: 'Finish 10 Compact lessons.' },
-      writer: { name: 'Contract writer', how: 'Finish every Compact lesson.' },
+      writer: { name: 'Contract writer', how: 'Finish 16 Compact lessons.' },
+      starter: { name: 'First evening', how: 'Finish the lessons from zero.' },
       builder: { name: 'App builder', how: 'Finish the lessons on building an app.' },
       local: { name: 'At home here', how: 'Finish the lessons on using Midnight.' },
       maker: { name: 'Morning shift', how: 'Finish a project.' },
@@ -478,6 +487,7 @@ export const en = {
     activeDays: (n: number, weeks: number) => `${days(n)} in the last ${weeks} weeks`,
     numbers: 'Numbers',
     lessons: 'Lessons',
+    basicsLessons: 'Lessons from zero',
     compactLessons: 'Compact lessons',
     appLessons: 'Lessons on building an app',
     ecosystemLessons: 'Lessons on using Midnight',

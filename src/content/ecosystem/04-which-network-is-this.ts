@@ -55,6 +55,20 @@ export default defineLesson({
       explain: 'Midnight retired it. If a guide mentions it, check the rest of it too.',
     },
     {
+      learn: [
+        {
+          heading: 'The address tells you',
+          body: [
+            'Look at the beginning before you copy an address. It names the network, except on Mainnet.',
+          ],
+          notes: [
+            ['mn_addr1…', 'Mainnet. There’s no network name in between.'],
+            ['mn_addr_preprod1…', 'Preprod.'],
+            ['mn_addr_preview1…', 'Preview.'],
+            ['mn_addr_undeployed1…', 'A network on your own computer.'],
+          ],
+        },
+      ],
       kind: 'choice',
       prompt: 'Can you receive Mainnet NIGHT at your Preprod address?',
       options: [

@@ -18,6 +18,25 @@ export default defineLesson({
  «who changes it?»     governance`,
     },
     {
+      learn: [
+        {
+          heading: 'New ones in, old ones out',
+          body: [
+            'The total only changes in two ways. New units are issued, or existing ones are destroyed. Nothing else counts.',
+          ],
+          notes: [
+            ['issue', 'Make new units, for example as a reward. The total goes up.'],
+            ['burn', 'Destroy units, for example a part of the fee. The total goes down.'],
+            ['lock', 'Put units aside for a while. They still exist.'],
+          ],
+          art: String.raw`
+   1,000   start
+ +   200   issued
+ -    50   burned
+ ---------
+   «1,150»   total`,
+        },
+      ],
       kind: 'choice',
       prompt: 'A network has 10,000 units, issues 100 and burns 30. Total supply?',
       options: ['10,070', '10,130', '9,970', '10,100'],
@@ -47,6 +66,24 @@ export default defineLesson({
       explain: 'Some systems need a separate approval or transaction.',
     },
     {
+      learn: [
+        {
+          heading: 'The price is another matter',
+          body: [
+            'You have 100 to buy an invented coin with. Watch the number of coins as well as their worth.',
+          ],
+          toy: {
+            id: 'price',
+            tasks: [
+              {
+                todo: 'Buy, then wait a few days until you’re below 100.',
+                why: 'The worth jumped around, the number of coins never moved. Price and supply are two things.',
+                needs: ['bought', 'down'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'sort',
       prompt: 'Does it change total supply?',
       labels: ['Yes', 'No'],

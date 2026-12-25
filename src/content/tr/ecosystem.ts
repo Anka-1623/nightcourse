@@ -55,6 +55,23 @@ export const ecosystem: Record<number, LessonText> = {
         explain: 'Test ağları adını adrese yazar. Mainnet yazmaz.',
       },
       {
+        learn: [
+          {
+            heading: 'Cüzdanı geri getir',
+            body: ['Altı kelimelik bir alıştırma cüzdanı. Gerçek kelimeleri hiçbir siteye yazma.'],
+            tasks: [
+              { todo: 'Cüzdan oluştur.', why: 'Adresi aklında tut.' },
+              {
+                todo: 'Bir kelimeyi yanlış yaz.',
+                why: 'Bozuk değil, yalnızca başka bir cüzdan. Bu daha kötü, çünkü hata mesajı çıkmaz.',
+              },
+              {
+                todo: 'Yeni telefonda doğru kelimeleri kullan.',
+                why: 'Kelimelere ait olan her şey geri geldi.',
+              },
+            ],
+          },
+        ],
         prompt: 'Bilgisayarın bozuldu, ama kurtarma kelimelerin duruyor. Neyi geri alırsın?',
         options: [
           'Üç bölümün de anahtarlarını',
@@ -109,6 +126,25 @@ export const ecosystem: Record<number, LessonText> = {
         explain: 'tNIGHT açık bir token. mn_addr_ ile başlayan adresi ister.',
       },
       {
+        learn: [
+          {
+            heading: 'Kayıt neden gerekli?',
+            body: [
+              'NIGHT, DUST’ının nereye gideceğini bilmez. Kaydederken ona söylersin: bu adrese.',
+            ],
+            art: String.raw`
+ tNIGHT geldi
+        |
+        |   hiçbir şey olmaz
+        |
+   «bir kez kaydet»
+        |
+        v
+ tDUST  [#...........]
+ tDUST  [####........]
+ tDUST  [########....]`,
+          },
+        ],
         prompt: 'tNIGHT bir saat önce geldi, hâlâ tDUST yok. Eksik olan ne?',
         options: [
           'Henüz kaydetmedin',
@@ -152,6 +188,22 @@ export const ecosystem: Record<number, LessonText> = {
    kadar      «harcandı»`,
       },
       {
+        learn: [
+          {
+            heading: 'Bir dakikada bir ay',
+            body: ['Beklediğinde ve NIGHT’ın gittiğinde DUST’a ne olduğunu dene.'],
+            tasks: [
+              {
+                todo: 'Doldur. İstersen sonra bir kez daha “Bir gün sonra”ya bas.',
+                why: 'Dolu, doludur. Fazlasını beklemenin anlamı yok.',
+              },
+              {
+                todo: 'Bütün NIGHT’ını gönder ve DUST bitene kadar bekle.',
+                why: 'Yine yaklaşık bir hafta. DUST’ı kullanacaksan öncesinde kullan.',
+              },
+            ],
+          },
+        ],
         prompt: 'NIGHT’ının yarısını arkadaşına gönderdin. Ürettiği DUST’a ne olur?',
         options: [
           'Yavaş yavaş azalır, bitene kadar ücret öder',
@@ -242,6 +294,18 @@ export const ecosystem: Record<number, LessonText> = {
         explain: 'Midnight onu kapattı. Rehberde bu ad geçiyorsa kalanına da şüpheyle bak.',
       },
       {
+        learn: [
+          {
+            heading: 'Adres sana söyler',
+            body: ['Bir adresi kopyalamadan önce başına bak. Ağın adı orada yazar, Mainnet hariç.'],
+            notes: [
+              'Mainnet. Arada ağ adı yok.',
+              'Preprod.',
+              'Preview.',
+              'Kendi bilgisayarındaki bir ağ.',
+            ],
+          },
+        ],
         prompt: 'Preprod adresine Mainnet NIGHT’ı alabilir misin?',
         options: [
           'Hayır, adres yalnızca kendi ağında çalışır',
@@ -272,6 +336,20 @@ export const ecosystem: Record<number, LessonText> = {
  düğüm           açık veriyi`,
       },
       {
+        learn: [
+          {
+            heading: 'Proof server ne alır?',
+            body: [
+              'Bir teklif mühürle, sonra sağdaki kutuya bak. Oradakilerin hepsi kanıta girer, yani kanıtı kim üretirse onları görür.',
+            ],
+            tasks: [
+              {
+                todo: 'Ana olarak 40’ı mühürle.',
+                why: 'Zincir bir hash görür. Proof server ise teklifi ve tuzu görür.',
+              },
+            ],
+          },
+        ],
         prompt: 'Tanımadığın biri hızlı, bedava bir proof server sunuyor. Ne görür?',
         options: [
           'Kanıtlarının arkasındaki gizli veriyi',
@@ -328,6 +406,18 @@ export const ecosystem: Record<number, LessonText> = {
  girdiler       ########`,
       },
       {
+        learn: [
+          {
+            heading: 'Gezgin gibi bak',
+            body: ['Gezgin soldaki kutuyu gösterir, sağdakini asla. Burada Ana ile Ben üye.'],
+            tasks: [
+              {
+                todo: 'Ben olarak gir, sonra sağdaki kutuyu elinle kapat.',
+                why: 'enter’ın çağrıldığını ve yeni bir koçan olduğunu görüyorsun. Kim olduğunu görmüyorsun.',
+              },
+            ],
+          },
+        ],
         prompt: 'Ziyaretçi bunu görebilir mi?',
         labels: ['Görünür', 'Gizli'],
         items: [
@@ -476,6 +566,24 @@ export const ecosystem: Record<number, LessonText> = {
         explain: 'Bunu istemenin iyi bir nedeni olamaz. İsteyen, yardım etmiyordur.',
       },
       {
+        learn: [
+          {
+            heading: 'Yeni adres',
+            body: [
+              'Bir arkadaşın sohbette yazıyor: “Cüzdanım yeni, buraya gönder.” Bunu bir kez oyun parasıyla yaşa.',
+            ],
+            tasks: [
+              {
+                todo: 'Sohbetten gelen adrese bir şey gönder.',
+                why: 'Arkadaşının hesabı çalınmıştı. Coinler artık bir yabancıda.',
+              },
+              {
+                todo: 'Geri almayı dene.',
+                why: 'Kimse yapamaz. Yeni bir adrese ödemeden önce arkadaşını ara.',
+              },
+            ],
+          },
+        ],
         prompt: 'Hangi soru en iyi cevabı alır?',
         options: [
           'Ne yaptığın, ne beklediğin, hata mesajı ve sürümlerin',

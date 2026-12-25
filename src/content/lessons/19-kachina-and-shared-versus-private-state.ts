@@ -21,6 +21,25 @@ export default defineLesson({
        +--- «proof» ------+`,
     },
     {
+      learn: [
+        {
+          heading: 'Two proofs, one state',
+          body: [
+            'This contract counts visitors by reading a number and writing it back plus one. Ana and Ben each make a correct proof.',
+          ],
+          run: {
+            bench: 'visits',
+            race: true,
+            tasks: [
+              {
+                todo: 'Send both at the same moment.',
+                why: 'The shared state had moved on when Ben’s proof arrived. It was right, just not any more.',
+                needs: [{ circuit: 'visit', who: 1, refused: 'late' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Two people have valid proofs, but one seat is left. What happens?',
       options: [
@@ -54,6 +73,23 @@ export default defineLesson({
       explain: 'State may have moved since you prepared it.',
     },
     {
+      learn: [
+        {
+          heading: 'Look into both boxes',
+          body: ['Every call has a public and a private side.'],
+          run: {
+            bench: 'lock',
+            circuits: ['set'],
+            tasks: [
+              {
+                todo: 'Lock a number as Ana.',
+                why: 'The number and the fingerprint are on the shared side. The secret key is only on Ana’s.',
+                needs: [{ circuit: 'set', who: 0 }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'sort',
       prompt: 'Where does it live?',
       labels: ['Shared state', 'Private state'],

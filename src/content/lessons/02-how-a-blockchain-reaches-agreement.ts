@@ -59,6 +59,29 @@ export default defineLesson({
  a fixed set of operators`,
     },
     {
+      learn: [
+        {
+          heading: 'Two blocks at once',
+          body: [
+            'A found a block, and everyone follows it. Now somebody on the other side of the world finds one too.',
+          ],
+          toy: {
+            id: 'fork',
+            tasks: [
+              {
+                todo: 'Let B find a block.',
+                why: 'Both are valid. The network is split for a moment, and that’s normal.',
+                needs: ['tie'],
+              },
+              {
+                todo: 'Let B find the next one too.',
+                why: 'More work, so everyone switches. A’s block isn’t wrong, it just no longer counts.',
+                needs: ['switch'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'How does Bitcoin choose between valid histories?',
       options: [

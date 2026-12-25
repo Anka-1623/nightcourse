@@ -37,6 +37,11 @@ import c13 from './compact/13-count-without-colliding';
 import c14 from './compact/14-loops-that-always-end';
 import c15 from './compact/15-set-it-once';
 import c16 from './compact/16-divide-without-dividing';
+import c17 from './compact/17-before-the-clock-strikes';
+import c18 from './compact/18-one-step-at-a-time';
+import c19 from './compact/19-take-tokens-pay-them-out';
+import c20 from './compact/20-build-with-blocks';
+import c21 from './compact/21-break-it-first';
 import a01 from './app/01-what-the-compiler-gives-you';
 import a02 from './app/02-answer-the-contract';
 import a03 from './app/03-test-it-without-a-network';
@@ -54,6 +59,14 @@ import n05 from './ecosystem/05-who-can-see-you';
 import n06 from './ecosystem/06-read-the-explorer';
 import n07 from './ecosystem/07-who-runs-midnight';
 import n08 from './ecosystem/08-stay-safe-ask-well';
+import b01 from './basics/01-what-is-crypto';
+import b02 from './basics/02-what-is-a-blockchain';
+import b03 from './basics/03-what-is-a-wallet';
+import b04 from './basics/04-the-words-that-open-everything';
+import b05 from './basics/05-send-something';
+import b06 from './basics/06-coins-tokens-and-nfts';
+import b07 from './basics/07-what-is-a-smart-contract';
+import b08 from './basics/08-why-midnight';
 import type { Lang } from '../i18n';
 import p01 from './project/01-a-vote-without-names';
 import p02 from './project/02-a-friends-first-day';
@@ -90,6 +103,9 @@ export const LESSONS: Lesson[] = [
   l23,
 ];
 
+/** For people who have never held a coin. */
+export const BASICS: Lesson[] = [b01, b02, b03, b04, b05, b06, b07, b08];
+
 /** The Compact track. It starts where the clock ends, at midnight. */
 export const COMPACT_LESSONS: Lesson[] = [
   c01,
@@ -108,6 +124,11 @@ export const COMPACT_LESSONS: Lesson[] = [
   c14,
   c15,
   c16,
+  c17,
+  c18,
+  c19,
+  c20,
+  c21,
 ];
 
 /** Building an app around a contract, in TypeScript. */
@@ -120,6 +141,7 @@ export const ECOSYSTEM_LESSONS: Lesson[] = [n01, n02, n03, n04, n05, n06, n07, n
 export const PROJECTS: Lesson[] = [p01, p02, p03, p04];
 
 export const TRACK_LESSONS: Record<TrackId, Lesson[]> = {
+  basics: BASICS,
   compact: COMPACT_LESSONS,
   app: APP_LESSONS,
   ecosystem: ECOSYSTEM_LESSONS,
@@ -128,6 +150,7 @@ export const TRACK_LESSONS: Record<TrackId, Lesson[]> = {
 
 export const ALL_LESSONS = [
   ...LESSONS,
+  ...BASICS,
   ...COMPACT_LESSONS,
   ...APP_LESSONS,
   ...ECOSYSTEM_LESSONS,

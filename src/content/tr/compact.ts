@@ -2091,4 +2091,577 @@ export const compact: Record<number, LessonText> = {
       },
     ],
   },
+  117: {
+    title: 'Saat dolmadan',
+    summary: 'Bir şeyleri ağın saati açıp kapatsın.',
+    steps: [
+      {
+        heading: 'Sözleşmenin saati yok',
+        body: [
+          'Sözleşme, biri onu çağırana kadar uyur. Saat 20:00’de uyanıp gişeyi kapatamaz.',
+          'Ama çağrıldığında sorabilir: 20:00’den önce mi, sonra mı? Her blokta bir saat yazar.',
+        ],
+        art: String.raw`
+ 18:00 ------- «20:00» ------- 22:00
+                 |
+   buy   olur    |   buy   olmaz
+   enter olmaz   |   enter olur`,
+      },
+      {
+        learn: [
+          {
+            heading: 'Saat bir sayıdır',
+            body: [
+              'Bilgisayarlar 1 Ocak 1970’ten beri geçen saniyeleri sayar. Bu sayıyı karşılaştırmak kolaydır ve her saat diliminde aynıdır.',
+            ],
+            art: String.raw`
+ 1 Oca 1970, 00:00               0
+ 1 Oca 2027, 20:00  «1798833600»
+ bir saat sonra     1798837200
+                          +3600`,
+          },
+          {
+            heading: 'Dört soru',
+            body: [
+              'Saatin kendisini okuyamazsın. Yalnızca seninkiyle nasıl karşılaştığını sorabilirsin.',
+              'Her biri true ya da false der.',
+            ],
+            notes: [
+              't’den önce mi?',
+              't’den önce ya da tam t mi?',
+              't’den sonra mı?',
+              'Tam t ya da sonrası mı?',
+            ],
+          },
+          {
+            heading: 'Satışı kapat',
+            body: ['Son saatte ya da sonra gelen herkesi reddet.'],
+            explain: '“O anda ya da sonra değil” ile “önce” aynı şeydir, iki yazım da doğru.',
+          },
+        ],
+        prompt: 'Yalnızca son saatten önce. Hangi soru uyar?',
+        explain: 'Lt, “less than” yani “küçüktür” demek: bloğun saati, son saatten küçük.',
+      },
+      {
+        learn: [
+          {
+            heading: 'Saati çevir',
+            body: [
+              'clock, çağrını alan bloğun saati. Burada değiştirebilirsin, gerçek ağda sana soran olmaz.',
+            ],
+            tasks: [
+              { todo: '18’de satın al.', why: 'Son saatten önce. sold arttı.' },
+              { todo: '20’de satın al.', why: 'Burada tam vaktinde gelmek geç kalmaktır.' },
+              {
+                todo: '20’de içeri gir.',
+                why: 'İki devre arada boşluk bırakmadan buluşuyor: birinin bittiği saniyede öteki başlıyor.',
+              },
+            ],
+          },
+        ],
+        prompt: 'Saat tam 20:00:00. blockTimeLt(deadline) ne der?',
+        options: ['false', 'true', '20:01’e kadar hiçbir şey', 'Alıcının saatine bağlı'],
+        explain:
+          '20:00, 20:00’den küçük değildir. İnsanlar tam bu saniyeyi deneyecek, hangi tarafa ait olduğuna sen karar ver.',
+      },
+      {
+        prompt: 'deadline neden sealed bir alan?',
+        options: [
+          'Satış başladıktan sonra kimse kaydıramasın diye',
+          'Kimse göremesin diye',
+          'Sayılar mühürlü olmak zorunda olduğu için',
+          'Ücretten tasarruf için',
+        ],
+        explain:
+          'Herkes okuyabilir ama yalnızca constructor yazabildi. Kaydırılabilen bir son saat yalnızca öneridir.',
+      },
+      {
+        prompt: 'Bloğun saati için iyi bir iş mi?',
+        labels: ['Evet', 'Hayır'],
+        items: [
+          'Oylama cuma öğlen biter',
+          'Kazananı saatin son rakamı belirler',
+          'Bir yarışı saniyenin yüzde birine kadar ölçmek',
+          'İadeler 30 gün sonra açılır',
+        ],
+        explain:
+          'Bloğu üreten, saatinde biraz oynayabilir. Günlerde ve saatlerde önemi yok, şansta ve saliselerde var.',
+      },
+      {
+        prompt: 'Son saatten itibaren insanları içeri al',
+        explain:
+          'Gte son saatin kendisini kapsar, buy ise dışarıda bırakır. İkisi birlikte her saniyeyi tam bir kez kapsar.',
+      },
+    ],
+  },
+  118: {
+    title: 'Adım adım',
+    summary: 'Sözleşmene aşamalar ver, her işlem yalnızca kendi aşamasında olsun.',
+    steps: [
+      {
+        heading: 'Açık artırmanın bir sırası var',
+        body: [
+          'Önce herkes teklif verir, sonra zarflar açılır, sonra biter. Açılıştan sonra teklif verilebilseydi oyun adil olmazdı.',
+          'Bu yüzden sözleşme hangi aşamada olduğunu hatırlar, her devre de önce onu sorar.',
+        ],
+        art: String.raw`
+ «BIDDING»      bid
+    |
+    |  next
+    v
+ REVEALING    reveal
+    |
+    |  next
+    v
+ DONE         artık bir şey olmaz`,
+      },
+      {
+        learn: [
+          {
+            heading: 'Aşamalara ad ver',
+            body: [
+              '0, 1 ve 2 de yazabilirsin. Ama bir yıl sonra 1’in ne olduğunu kimse bilmez, o yüzden ad ver.',
+            ],
+            notes: [
+              'Olası bütün adların listesi.',
+              'Yeni türün adı.',
+              'Sıra sana kalmış. Yeni bir alan ilkiyle başlar.',
+            ],
+          },
+          {
+            heading: 'Önce sor, sonra yap',
+            body: ['O anki aşama ledger’da durur. Devrenin ilk satırı onu karşılaştırır.'],
+            notes: ['Sözleşmenin şu an bulunduğu yer.', 'Tür, nokta, ad.'],
+          },
+          {
+            heading: 'Açılışı koru',
+            body: ['Zarflar yalnızca REVEALING aşamasında açılabilir.'],
+            explain: 'Başta tek bir satır, devrenin tamamı tek aşamaya ait oldu.',
+          },
+        ],
+        prompt: 'Aşamaları hangi kelime sıralar?',
+        explain:
+          'enum bir ad listesidir. Bu türdeki bir değer her zaman tam olarak onlardan biridir.',
+      },
+      {
+        learn: [
+          {
+            heading: 'Bir açık artırma yap',
+            body: [
+              'Ana ev sahibi. Ben ile Cem teklif veriyor. Her teklif, cihazda kalan bir tuzla mühürleniyor.',
+            ],
+            tasks: [
+              { todo: 'Ben olarak 40, Cem olarak 55 teklif ver.', why: 'İki mühür, hiç sayı yok.' },
+              {
+                todo: 'Ben’in teklifini çok erken aç.',
+                why: 'Doğru aşama değil, hiçbir şey olmadı.',
+              },
+              {
+                todo: 'Ana olarak ilerlet, sonra Ben’in 40’ını aç.',
+                why: 'highest şimdilik 40, önde Ben var.',
+              },
+              {
+                todo: 'Cem’in 55’ini aç.',
+                why: 'Önde Cem var. Aşama, kimsenin Ben’in 40’ına karşılık verememesini sağladı.',
+              },
+            ],
+          },
+        ],
+        prompt: 'Diğerleri hâlâ teklif verirken Ben neden zarfını açamıyor?',
+        options: [
+          'Sonradan gelen, üstüne 1 ekleyip geçerdi',
+          'Ledger’da yer yok',
+          'Ben’in tuzu hazır değil',
+          'Bir aşama bir saat sürmek zorunda',
+        ],
+        explain: 'Mühür tutarı, aşama ise anı korur. İkisi de gerekir.',
+      },
+      {
+        prompt: 'Açık artırmayı sırala',
+        lines: [
+          'Herkes teklifini mühürler',
+          'Ev sahibi REVEALING aşamasına geçer',
+          'Herkes kendi teklifini açar',
+          'Ev sahibi DONE aşamasına geçer',
+        ],
+        explain: 'Geri dönüş yok. next yalnızca ileri gider.',
+      },
+      {
+        learn: [
+          {
+            heading: 'Sayfayı kim çevirebilir?',
+            body: [
+              'Burada yalnızca ev sahibi. Soru işareti kısa bir “eğer”dir: BIDDING ise REVEALING’e, değilse DONE’a git.',
+            ],
+            notes: ['Kilitteki denetimin aynısı.', 'Eşit değil.', 'a ise b, değilse c.'],
+          },
+        ],
+        prompt: 'Ev sahibi Ana, tekliflerden sonra ortadan kayboldu. Ne olur?',
+        options: [
+          'Artırma takılıp kalır, onu bir son saat de ilerletemiyorsa',
+          'Ağ yeni bir ev sahibi seçer',
+          'Bir saat sonra kendiliğinden ilerler',
+          'En yüksek teklif hemen kazanır',
+        ],
+        explain:
+          'Her aşamada, onu kim bitirebilir diye sor. blockTimeGte ile süre dolunca bunu herkes yapabilir.',
+      },
+      {
+        prompt: 'Teklifi yalnızca doğru aşamada kabul et',
+        explain: 'Bu satırı tek bir devrede unutursan bütün sözleşmenin sırası bozulur.',
+      },
+    ],
+  },
+  119: {
+    title: 'Token al, token öde',
+    summary: 'Sözleşme token tutabilir. O ister, cüzdan öder.',
+    steps: [
+      {
+        heading: 'Kuralları olan kavanoz',
+        body: [
+          'Bu bahşiş kavanozuna herkes bir şey koyabilir. Yalnızca sahibi alabilir ve bu, kodda yazıyor.',
+          'Sözleşme cüzdanına uzanamaz. Ne kadar beklediğini söyler, cüzdanın da sana sorar.',
+        ],
+        art: String.raw`
+ Ben’in cüzdanı
+    |
+    |  tip(30)
+    v
+ [ KAVANOZ  «30» ]
+    |
+    |  payOut   yalnız Ana’nın
+    v           anahtarıyla
+ Ana’nın cüzdanı`,
+      },
+      {
+        learn: [
+          {
+            heading: 'Ödeme iste',
+            body: [
+              'Bu satır tek başına hiçbir şey taşımaz. Bir koşuldur: işlem ancak sözleşmeye ödeme yaparsa geçerlidir.',
+            ],
+            notes: [
+              'Sözleşme alır.',
+              'Hangi token: NIGHT.',
+              'Korumasız demek herkese açık demek, tutar da öyle.',
+            ],
+          },
+          {
+            heading: 'STAR ile say',
+            body: ['Compact’te ondalık sayı yok. Bu yüzden NIGHT en küçük parçasıyla sayılır.'],
+            art: String.raw`
+ 1 NIGHT     «1.000.000» STAR
+ 0,5 NIGHT     500.000 STAR
+ 30 STAR       0,00003 NIGHT`,
+          },
+          {
+            heading: 'Bahşişi al',
+            body: ['amount kadar NIGHT iste.'],
+            explain:
+              'disclose olmasa derleyici reddederdi: sen aksini söyleyene kadar amount gizlidir.',
+          },
+        ],
+        prompt: 'Sözleşme ödeme istiyor. Hangi çağrı?',
+        explain: 'Hep sözleşmenin gözünden bak: o alır, sen ödersin.',
+      },
+      {
+        learn: [
+          {
+            heading: 'Yeterince var mı?',
+            body: [
+              'Kavanoz kendi bakiyesine bakabilir. Gte, saatte olduğu gibi “büyük ya da eşit” demektir.',
+            ],
+            notes: [
+              'Bende en az bu kadar var mı?',
+              'Sözleşme öder.',
+              'Sağ: bir kişi. Sol, başka bir sözleşme olurdu.',
+            ],
+          },
+          {
+            heading: 'Kavanozu doldur ve boşalt',
+            body: [
+              'Sözleşmeyi Ana kurdu. Burada gerçek token taşınmaz, ağın yapacağı hesabı laboratuvar yapar.',
+            ],
+            tasks: [
+              { todo: 'Ben olarak 30 bırak.', why: 'Bakiye 30 oldu.' },
+              { todo: 'Ben olarak ödeme almayı dene.', why: 'Bahşiş Ben’in, kavanoz Ana’nın.' },
+              { todo: 'Ana olarak 50 al.', why: 'Hiçbir şey gönderilmeden reddedildi.' },
+              { todo: '30 al.', why: 'Bakiye yeniden 0.' },
+            ],
+          },
+        ],
+        prompt: 'Ana 50 almak istiyor, kavanozda ise 30 var. Ne olmalı?',
+        options: [
+          'Sözleşme bunu önceden fark edip durur',
+          'Ana 30 alır',
+          'Ağ 20 borç verir',
+          'Bakiye -20 olur',
+        ],
+        explain: 'Önce denetle, sonra gönder. Hata Ana’nın cihazında, anlaşılır bir mesajla çıkar.',
+      },
+      {
+        prompt: 'Kim yapar?',
+        labels: ['Sözleşme', 'Cüzdan'],
+        items: [
+          'Ne kadar ödeneceğini söyler',
+          'Ödeyecek coinleri seçer',
+          'Kimin alabileceğini denetler',
+          'Senden onay ister',
+        ],
+        explain: 'Uygulaman yalnızca tip(30) çağırır. Hangi coinlerin olduğunu bilmesi gerekmez.',
+      },
+      {
+        prompt: 'Preprod’da çalışıyor. Aynı kavanoz bugün Mainnet’te neden bahşiş alamayabilir?',
+        options: [
+          'Oradaki NIGHT’ın çoğu hâlâ Cardano’da, cüzdanda ödeyecek NIGHT yok',
+          'Mainnet’te sözleşme yok',
+          'Orada bahşiş yasak',
+          'Derleyicisi farklı',
+        ],
+        explain:
+          'Belgeler Aralık 2026 itibarıyla bu konuda uyarıyor. Cardano’daki NIGHT ücretler için DUST üretir ama sözleşmeye ödenemez. Yayına çıkmadan önce yeniden bak.',
+      },
+      {
+        prompt: 'Kavanozda yeterince olduğundan emin ol',
+        explain: 'Önce sahibi, sonra bakiye, sonra ödeme. Her ödemede bu üç adım vardır.',
+      },
+    ],
+  },
+  120: {
+    title: 'Parçalarla kur',
+    summary: 'Sık gereken bir denetimi modüle koy, yeniden kullan.',
+    steps: [
+      {
+        heading: 'İki kez yazma',
+        body: [
+          'Kilit, token, bahşiş kavanozu: hepsi “sahibi bu mu?” diye soruyor. Bu kodu on kez kopyalayan bir kez hata yapar.',
+          'Modül, kod için bir kutudur. Bir kez yazar, iyice test eder, her sözleşmede kullanırsın.',
+        ],
+        art: String.raw`
+        +-----------+
+        |  «Ownable»  |
+        +-----------+
+         |    |    |
+         v    v    v
+       ilan  mağaza  kavanoz`,
+      },
+      {
+        learn: [
+          {
+            heading: 'Kutuda ne var?',
+            body: [
+              'Modülde küçük bir sözleşme gibi alanlar, witness’lar ve devreler olabilir. Dışarıdan yalnızca önünde export olanlar görünür.',
+            ],
+            notes: [
+              'Adı olan bir kutu.',
+              'Dışarıdan görünür.',
+              'İçeride kalır, ama ona yine uygulaman cevap verir.',
+            ],
+          },
+          {
+            heading: 'Dışarı verilen iki araç',
+            body: ['claim birini sahip yapar. assertOwner başka herkesi durdurur.'],
+            notes: ['Bir anahtarın hash’ini not eder.', 'Karşılaştırır, uymuyorsa durdurur.'],
+          },
+        ],
+        prompt: 'Kutuyu hangi kelime başlatır?',
+        explain: 'Süslü parantezlerin arasındaki her şey Ownable modülüne aittir.',
+      },
+      {
+        learn: [
+          {
+            heading: 'Kutudan çıkar',
+            body: [
+              'import, dışa açılan adları kullanılır yapar. Önek, adın nereden geldiğini gösterir.',
+              'Modülün kendi dosyası da olabilir: Ownable.compact. O zaman import’tan sonra adını tırnak içinde yazarsın.',
+            ],
+            notes: ['owner, Ownable_owner olur.', 'Bu alanı uygulamana da gösterir.'],
+          },
+          {
+            heading: 'İçeri al',
+            body: ['Ownable modülünü Ownable_ önekiyle içe aktar.'],
+            explain: 'Artık Ownable_claim() ve Ownable_assertOwner() yazarsın.',
+          },
+        ],
+        prompt: 'Her adın önüne Ownable_ koyan kelime hangisi?',
+        explain:
+          'İki modülde de owner diye bir alan olabilir. Önek sayesinde birbirine karışmazlar.',
+      },
+      {
+        learn: [
+          {
+            heading: 'Tek satırlık koruma',
+            body: ['Bir ilan panosu. Herkes okur, yalnızca sahibi yazar.'],
+            tasks: [
+              {
+                todo: 'Ana olarak yaz.',
+                why: 'Sözleşmeyi Ana kurdu, constructor da Ownable_claim() çağırdı.',
+              },
+              { todo: 'Ben olarak yaz.', why: 'Mesaj modülün içinden geliyor.' },
+            ],
+          },
+        ],
+        prompt: 'Ownable_claim() nereye yazılmalı?',
+        options: [
+          'constructor içine, yalnızca ağa koyan sahip olsun diye',
+          'Dışa açık bir devreye, herkes çağırsın diye',
+          'Hiçbir yere, kendi çalışır',
+          'Uygulamanın TypeScript’ine',
+        ],
+        explain: 'claim’i sözleşmenden dışa açsaydın sıradaki ziyaretçi panoyu elinden alabilirdi.',
+      },
+      {
+        prompt: 'İnternette hazır bir modül buldun. Önce ne yaparsın?',
+        options: [
+          'Okur, inceleyen olmuş mu bakarım',
+          'Kullanırım, başkaları da kullanıyor',
+          'Adını değiştiririm',
+          'Yarısını kopyalarım',
+        ],
+        explain:
+          'Hataları senin hataların olur. OpenZeppelin’in Compact modülleri var, Midnight belgeleri bu kütüphanenin henüz güvenlik denetiminden geçmediğini belirtiyor.',
+      },
+      {
+        prompt: 'Yalnızca sahibi yazabilsin',
+        explain:
+          'Değişikliğin üstünde duruyor. Sonra gelen bir denetim de burada iş görürdü, ama ilk bakışta görünmezdi.',
+      },
+    ],
+  },
+  121: {
+    title: 'Başkaları kırmadan sen kır',
+    summary: 'Derlenen kod yine de ardına kadar açık olabilir. Bir kupona saldır, sonra onar.',
+    steps: [
+      {
+        heading: 'Hırsız gibi düşün',
+        body: [
+          'Derleyici yazım hatalarını ve unutulan disclose’u bulur. Ne istediğini bilmez.',
+          'Bu yüzden hırsızın sorularını sor: Bunu kim çağırabilir? Kaç kez? Hangi değerlerle? Ledger’dan ne çıkarabilirim?',
+        ],
+        art: String.raw`
+ derleniyor          [x]
+ istediğimi yapıyor  «[?]»
+
+   kim?       herkes mi?
+   kaç kez?   sonsuz mu?
+   hangi değer?  0? 9999?
+   ne sızıyor?   tahmin mi?`,
+      },
+      {
+        learn: [
+          {
+            heading: 'Güvenli görünüyor',
+            body: [
+              'Gizli kodlu bir kupon. Ledger’da yalnızca kodun hash’i var. Ne ters gidebilir ki?',
+            ],
+            notes: [
+              'Herkese açık, isteyen kopyalar.',
+              'Bunu herkes kendi cihazında hesaplayabilir.',
+              'Sayıyor, ama ona bakan var mı?',
+            ],
+          },
+          {
+            heading: 'İçeri gir',
+            body: [
+              'Kodu bilmiyorsun, yalnızca 1 ile 9 arasında bir sayı olduğunu biliyorsun. hashCode bedava ve kimse görmüyor.',
+            ],
+            tasks: [
+              {
+                todo: 'Kodu bulana kadar hash’leri karşılaştır.',
+                why: 'Buldun. Kodu hash ele verdi.',
+              },
+              { todo: 'Kuponu bununla kullan.', why: 'Kimse söylemeden içeridesin.' },
+            ],
+          },
+        ],
+        prompt: 'Kod 1 ile 9 arasında bir sayı, hash’i herkese açık. Ne kadar güvenli?',
+        options: [
+          'Hiç: dokuzunun da hash’ini al, karşılaştır',
+          'Güvenli, hash geri çevrilemez',
+          'Güvenli, hash uzunsa',
+          'Biri redeem çağırana kadar güvenli',
+        ],
+        explain:
+          'Hash’i geri çevirmiyorsun, ileriye doğru tahmin ediyorsun. Yaş, oy, tarih ve PIN hep böyle düşer.',
+      },
+      {
+        prompt: 'Peki burada bir kupon kaç kez kullanılabilir?',
+        options: [
+          'İstediğin kadar: used sayılıyor ama hiç denetlenmiyor',
+          'Bir kez',
+          'Kişi başı bir kez',
+          'Dokuz kez',
+        ],
+        explain: 'Saymak korumak değildir. Her işlemde, ikincisinde ne olur diye sor.',
+      },
+      {
+        learn: [
+          {
+            heading: 'Tuz ekle',
+            body: [
+              'Onarılan kupon, uzun rastgele bir sayıyla mühürlü. Kuponu alan tuzu da aldı.',
+              'Artık tahmin için hem doğru kod hem doğru tuz gerekir, tuz ise sayılamayacak kadar çok.',
+            ],
+            notes: [
+              'Tuzlu hash, gizlemek için yapıldı.',
+              '32 rastgele bayt. Asla sabit bir metin değil.',
+            ],
+          },
+          {
+            heading: 'Yeniden dene',
+            body: ['Kod hâlâ 7 ve bunu biliyorsun. Ama tuz yalnızca Ana’nın kuponunda.'],
+            tasks: [
+              {
+                todo: 'Ben olarak 7 ile kullan.',
+                why: 'Doğru kod, yanlış tuz. Tahminin artık bir değeri yok.',
+              },
+              { todo: 'Ana olarak kullan.', why: 'Gerçek sahibi içeri girdi.' },
+              { todo: 'Ana olarak bir daha.', why: 'İkinci açık da kapandı.' },
+            ],
+          },
+        ],
+        prompt: 'Kupon yalnızca bir kez geçsin',
+        explain: 'Başta denetle, sonda işaretle. Biri olmadan öteki işe yaramaz.',
+      },
+      {
+        learn: [
+          {
+            heading: 'Cihaza asla inanma',
+            body: [
+              'Dışarıdan gelen her şey uydurma olabilir: argümanlar, witness’lar ve ownPublicKey(). Ancak bir assert denetledikten sonra geçerlidir.',
+            ],
+            art: String.raw`
+ dışarıdan gelen      değeri
+ code, amount         iddia
+ secretKey()          iddia
+ ownPublicKey()       iddia
+
+ «assert» sonrası       gerçek`,
+          },
+        ],
+        prompt: 'Bir sözleşme, çağıranı ownPublicKey() ile denetliyor. Sorun ne?',
+        options: [
+          'Cevabı çağıranın kendi cihazı verir, cihaz ise yalan söyleyebilir',
+          'Sorun yok, böyle yapılır',
+          'Çok yavaş',
+          'Yalnızca Mainnet’te çalışır',
+        ],
+        explain:
+          'witness sayılır, sen de öyle davran. Bunun yerine kilitte olduğu gibi gizli bir anahtarı kanıtlat.',
+      },
+      {
+        prompt: 'Bunu derleyici yakalar mı?',
+        labels: ['Yakalar', 'Sen bulmalısın'],
+        items: [
+          'Bir sırda disclose eksik',
+          'Sahibine ait bir devreyi herkes çağırabiliyor',
+          'Tuz hep aynı',
+          'Sayı yerine metin yazılmış',
+          'Kupon iki kez geçiyor',
+        ],
+        explain:
+          'Bu yüzden yanlış kişilerle, yanlış değerlerle ve ikinci denemelerle test edersin. Gerçek para işin içine girmeden başka birine de okut.',
+      },
+    ],
+  },
 };

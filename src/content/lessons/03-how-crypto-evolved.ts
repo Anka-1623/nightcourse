@@ -69,6 +69,27 @@ export default defineLesson({
  over 18?     «YES»`,
     },
     {
+      learn: [
+        {
+          heading: 'Buy with a discount',
+          body: ['The shop gives a discount to people over 18. You choose what it gets to see.'],
+          toy: {
+            id: 'door',
+            tasks: [
+              {
+                todo: 'Go in with everything on show.',
+                why: 'It works, but your name and address have nothing to do with a discount.',
+                needs: ['much'],
+              },
+              {
+                todo: 'Now get it with as little as possible.',
+                why: 'The proof was enough. The rest stays with you.',
+                needs: ['enough'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'What does the shop need to learn for the discount?',
       options: [

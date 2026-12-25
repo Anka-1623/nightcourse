@@ -25,6 +25,27 @@ export default defineLesson({
    a week     «is spent»`,
     },
     {
+      learn: [
+        {
+          heading: 'A month in a minute',
+          body: ['Try what happens to DUST when you wait and when your NIGHT leaves.'],
+          toy: {
+            id: 'dust',
+            tasks: [
+              {
+                todo: 'Fill it up. Then press “One day later” again if you like.',
+                why: 'Full is full. It doesn’t pay to wait for more.',
+                needs: ['full'],
+              },
+              {
+                todo: 'Send all your NIGHT away and wait until the DUST is gone.',
+                why: 'About a week again. If you want to use the DUST, do it before.',
+                needs: ['faded'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'You send half of your NIGHT to a friend. What happens to the DUST it made?',
       options: [

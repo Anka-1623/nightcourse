@@ -22,6 +22,29 @@ export default defineLesson({
        A    B    C    D`,
     },
     {
+      learn: [
+        {
+          heading: 'Shake the tree',
+          body: [
+            'Four entries at the bottom, one hash at the top. Change something below and see how far it gets.',
+          ],
+          toy: {
+            id: 'tree',
+            tasks: [
+              {
+                todo: 'Change Ana’s entry.',
+                why: 'Three hashes changed: the leaf, the one above it and the root. The right half stayed as it was.',
+                needs: ['left'],
+              },
+              {
+                todo: 'Now change Cem’s or Eda’s.',
+                why: 'The other half this time, and the root again. So one hash is enough to watch over all of them.',
+                needs: ['right'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'What does a valid Merkle proof establish?',
       options: [

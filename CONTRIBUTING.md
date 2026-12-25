@@ -106,7 +106,8 @@ hand. Contracts in `contracts/rejected` are meant to fail.
 2. Run `npm run check` and `npm run build`. CI runs both as well.
 3. For anything visible, add a screenshot, on a phone width too if the layout changed.
 4. Say what you changed, why, and what you tested.
-5. End with the `AI agent:` line.
+5. End with the `AI agent:` line. A check looks for it and turns red without it. Edit the description,
+   and it runs again.
 
 Please leave the words "Unofficial Nightforce community project" where they are.
 

@@ -32,6 +32,18 @@ export default defineLesson({
       explain: 'They store and verify different amounts.',
     },
     {
+      learn: [
+        {
+          heading: 'How much does it keep?',
+          body: ['All of these take part, but with different baggage.'],
+          notes: [
+            ['Full node', 'Downloads everything and checks every rule.'],
+            ['Pruned node', 'Checks everything too, then throws away the old raw data.'],
+            ['Archive node', 'Throws nothing away, not even old states.'],
+            ['Light client', 'Asks others and checks only the evidence. Fits on a phone.'],
+          ],
+        },
+      ],
       kind: 'choice',
       prompt: 'Which node checks all the history but throws away old raw data?',
       options: ['A pruned full node', 'A light client', 'An archive node', 'A wallet'],

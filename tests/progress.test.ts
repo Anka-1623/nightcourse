@@ -105,10 +105,17 @@ describe('what comes next', () => {
     expect([p.nextLesson(s), p.nextLesson(s, 14), p.nextLesson(s, 19)]).toEqual([12, 19, 101]);
     for (const n of [12, 14, 19]) s = p.finishLesson(s, n, 10, day(1));
     expect(p.nextLesson(s, 19)).toBe(101);
-    expect([p.pathDone(s), p.pathOf(s).length]).toEqual([3, 20]);
+    expect([p.pathDone(s), p.pathOf(s).length]).toEqual([3, 25]);
     s = p.choosePath(s, 'ecosystem', 'known', day(2));
     expect(p.nextLesson(s)).toBe(20);
     expect(s.done).toEqual([12, 14, 19]);
+  });
+  it('starts beginners from zero, but sends nobody back', () => {
+    const before = p.choosePath(p.FRESH, 'midnight', 'new', day(1));
+    const after = p.choosePath(p.FRESH, 'midnight', 'new', new Date('2027-01-01'));
+    expect([before, after].map((s) => p.nextLesson(s))).toEqual([501, 501]);
+    const begun = [before, after].map((s) => p.finishLesson(s, 1, 10, day(1)));
+    expect(begun.map((s) => p.nextLesson(s))).toEqual([2, 501]);
   });
   it('pays a lesson once and keeps the best exam score', () => {
     const s = p.finishLesson(p.FRESH, 1, 50, day(1));

@@ -1,5 +1,6 @@
 import {
   COMPACT_READING,
+  COMPACT_WRITING,
   EXAMS,
   LESSON_COUNT,
   PASS_MARK,
@@ -14,6 +15,7 @@ import { coreDone, trackDone, type Progress } from './progress';
 /** What badges are based on. Comes from your own progress or from someone's open profile. */
 export type Feats = {
   lessons: number;
+  basics: number;
   compact: number;
   app: number;
   ecosystem: number;
@@ -28,6 +30,7 @@ export type Feats = {
 
 export const featsOf = (p: Progress): Feats => ({
   lessons: coreDone(p),
+  basics: trackDone(p, 'basics'),
   compact: trackDone(p, 'compact'),
   app: trackDone(p, 'app'),
   ecosystem: trackDone(p, 'ecosystem'),
@@ -44,7 +47,13 @@ export const BADGES = [
     id: 'first',
     face: '01:00',
     need: 1,
-    have: (f: Feats) => f.lessons + f.compact + f.app + f.ecosystem,
+    have: (f: Feats) => f.lessons + f.basics + f.compact + f.app + f.ecosystem,
+  },
+  {
+    id: 'starter',
+    face: trackEnd('basics'),
+    need: TRACKS.basics.count,
+    have: (f: Feats) => f.basics,
   },
   { id: 'noon', face: '12:00', need: 12, have: (f: Feats) => f.lessons },
   { id: 'midnight', face: '23:00', need: LESSON_COUNT, have: (f: Feats) => f.lessons },
@@ -56,8 +65,8 @@ export const BADGES = [
   },
   {
     id: 'writer',
-    face: trackEnd('compact'),
-    need: TRACKS.compact.count,
+    face: trackEnd('compact', COMPACT_WRITING),
+    need: COMPACT_WRITING,
     have: (f: Feats) => f.compact,
   },
   { id: 'builder', face: trackEnd('app'), need: TRACKS.app.count, have: (f: Feats) => f.app },

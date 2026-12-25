@@ -1,0 +1,21 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export sealed ledger deadline: Uint<64>;
+export ledger sold: Counter;
+export ledger inside: Counter;
+
+constructor(end: Uint<64>) {
+  deadline = disclose(end);
+}
+
+export circuit buy(): [] {
+  assert(blockTimeLt(deadline), "Sale is over");
+  sold.increment(1);
+}
+
+export circuit enter(): [] {
+  assert(blockTimeGte(deadline), "Doors still closed");
+  inside.increment(1);
+}

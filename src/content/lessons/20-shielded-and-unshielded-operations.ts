@@ -22,6 +22,34 @@ export default defineLesson({
  nullifier    «51d0...» which one?`,
     },
     {
+      learn: [
+        {
+          heading: 'A stub without a name',
+          body: [
+            'Ana and Ben are both on the member list. used collects the stubs of those who came in, so nobody comes twice.',
+          ],
+          run: {
+            bench: 'members',
+            circuits: ['enter'],
+            before: [
+              { who: 0, circuit: 'add', args: { member: 0 } },
+              { who: 0, circuit: 'add', args: { member: 1 } },
+            ],
+            tasks: [
+              {
+                todo: 'Enter as Ben.',
+                why: 'A stub turned up in used. It’s the nullifier. Can you tell from it whether it was Ana or Ben? Nobody can.',
+                needs: [{ circuit: 'enter', who: 1 }],
+              },
+              {
+                todo: 'Try it again as Ben.',
+                why: 'The same secret gives the same stub, so it’s refused.',
+                needs: [{ circuit: 'enter', who: 1, refused: 'Already entered' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'sort',
       prompt: 'Which one is it?',
       labels: ['Commitment', 'Nullifier'],

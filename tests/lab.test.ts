@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { COMPACT_LESSONS, PROJECTS } from '../src/content';
+import { ALL_LESSONS, COMPACT_LESSONS, PROJECTS } from '../src/content';
 import { labText } from '../src/content/lab-text';
 import {
   benchPlan,
@@ -53,6 +53,38 @@ const SOLUTIONS: Record<(typeof LAB_IDS)[number], Play[][]> = {
     [[ANA, 'split', { total: 17, people: 5 }]],
     [[ANA, 'split', { total: 17, people: 5 }, true]],
     [[ANA, 'split', { total: 17, people: 0 }]],
+  ],
+  deadline: [
+    [[ANA, 'buy', { clock: 18 }]],
+    [[ANA, 'enter', { clock: 19 }]],
+    [[BEN, 'buy', { clock: 20 }]],
+    [[ANA, 'enter', { clock: 20 }]],
+  ],
+  auction: [
+    [
+      [BEN, 'bid', { amount: 40 }],
+      [CEM, 'bid', { amount: 55 }],
+    ],
+    [[BEN, 'reveal', { amount: 40 }]],
+    [[BEN, 'next']],
+    [[ANA, 'next']],
+    [[BEN, 'reveal', { amount: 60 }]],
+    [
+      [CEM, 'reveal', { amount: 55 }],
+      [BEN, 'reveal', { amount: 40 }],
+    ],
+  ],
+  'tip-jar': [
+    [[BEN, 'tip', { amount: 30 }]],
+    [[BEN, 'payOut', { to: BEN, amount: 30 }]],
+    [[ANA, 'payOut', { to: ANA, amount: 50 }]],
+    [[ANA, 'payOut', { to: ANA, amount: 30 }]],
+  ],
+  notice: [[[ANA, 'post', { text: 'Hello' }]], [[BEN, 'post', { text: 'Bye' }]]],
+  coupon: [
+    [[ANA, 'hashCode', { code: 7 }]],
+    [[ANA, 'redeem', { code: 7 }]],
+    [[BEN, 'redeem', { code: 7 }]],
   ],
   show: [
     [[ANA, 'buy']],
@@ -166,6 +198,46 @@ describe('what the network sees', () => {
   });
 });
 
+describe('the new contracts', () => {
+  const row = (call: Call, name: string) => call.rows.find((r) => r.name === name)!.values;
+  it('gives the coupon away, because the hash can be compared', async () => {
+    const [wrong, right] = await play('coupon', [
+      [ANA, 'hashCode', { code: 6 }],
+      [ANA, 'hashCode', { code: 7 }],
+    ]);
+    expect(row(right, 'codeHash')).toEqual([right.gave]);
+    expect(wrong.gave).not.toBe(right.gave);
+  });
+  it('keeps count of the tips and shows who gets them', async () => {
+    const [tip, , out] = await play('tip-jar', [
+      [BEN, 'tip', { amount: 30 }],
+      [ANA, 'payOut', { to: BEN, amount: 31 }],
+      [ANA, 'payOut', { to: BEN, amount: 20 }],
+    ]);
+    expect([tip, out].map((c) => row(c, 'balance'))).toEqual([['30'], ['10']]);
+    expect(names(tip.seen)).toContain('amount');
+    expect(out.seen).toEqual(
+      expect.arrayContaining([
+        { name: 'to', value: 'Ben' },
+        { name: 'amount', value: '20' },
+      ]),
+    );
+  });
+  it('keeps a bid sealed and shows the winner', async () => {
+    const log = await play('auction', [
+      [BEN, 'bid', { amount: 40 }],
+      [CEM, 'bid', { amount: 55 }],
+      [ANA, 'next'],
+      [CEM, 'reveal', { amount: 55 }],
+      [BEN, 'reveal', { amount: 40 }],
+    ]);
+    expect(names(log[0].kept)).toEqual(['amount', 'secretKey', 'bidSalt']);
+    expect(row(log[4], 'highest')).toEqual(['55']);
+    expect(row(log[4], 'leader')).toEqual(row(log[3], 'leader'));
+    expect(row(log[4], 'bids')).toEqual([]);
+  });
+});
+
 it('recognises the names of tasks', () => {
   expect(isTaskKey(taskKey('show', 4))).toBe(true);
   for (const bad of ['show:5', 'nope:0', 'show', 'show:', 'show:-1', 'show:00', 3, null])
@@ -173,7 +245,7 @@ it('recognises the names of tasks', () => {
 });
 
 /** Every exercise in a lesson, solved by doing what its goals ask for. */
-const exercises = COMPACT_LESSONS.flatMap((l) =>
+const exercises = ALL_LESSONS.flatMap((l) =>
   l.steps.flatMap((s, i) =>
     (s.learn ?? []).flatMap((page): [string, Run][] =>
       page.run ? [[`${l.id}.${i + 1} ${page.heading}`, page.run]] : [],

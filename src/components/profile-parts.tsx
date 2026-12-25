@@ -62,6 +62,7 @@ export function FeatRows({ feats }: { feats: Feats }) {
   const { profile: t, exams, stats, course } = useDict();
   const rows: [string, string][] = [
     [t.lessons, `${feats.lessons} / ${LESSON_COUNT}`],
+    [t.basicsLessons, `${feats.basics} / ${TRACKS.basics.count}`],
     [t.compactLessons, `${feats.compact} / ${TRACKS.compact.count}`],
     [t.appLessons, `${feats.app} / ${TRACKS.app.count}`],
     [t.ecosystemLessons, `${feats.ecosystem} / ${TRACKS.ecosystem.count}`],

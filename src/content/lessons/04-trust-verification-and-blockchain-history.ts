@@ -34,6 +34,27 @@ export default defineLesson({
    e41       expects a7f`,
     },
     {
+      learn: [
+        {
+          heading: 'Rewrite history',
+          body: ['This is your own copy of a chain with three blocks. Try to change the past.'],
+          toy: {
+            id: 'chain',
+            tasks: [
+              {
+                todo: 'Change block 1.',
+                why: 'The next block still names the old hash. The break is visible at once.',
+                needs: ['broken'],
+              },
+              {
+                todo: 'Repair every link after it.',
+                why: 'Your copy is whole again, but the last hash differs from everyone else’s. On a real chain, each repair would cost work or stake as well.',
+                needs: ['mended'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'A block breaks a protocol rule. What stops it?',
       options: [

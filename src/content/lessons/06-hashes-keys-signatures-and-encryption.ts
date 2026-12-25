@@ -20,6 +20,32 @@ export default defineLesson({
  "hello"  -> «#########»`,
     },
     {
+      learn: [
+        {
+          heading: 'A fingerprint for anything',
+          body: ['This is SHA-256, the hash that Bitcoin uses. Type and watch.'],
+          toy: {
+            id: 'hash',
+            tasks: [
+              {
+                todo: 'Change one letter.',
+                why: 'Another fingerprint altogether.',
+                needs: ['other'],
+              },
+              {
+                todo: 'Write Hello again.',
+                why: 'The same as at the start. No key, no secret: everyone gets this result.',
+                needs: ['same'],
+              },
+              {
+                todo: 'Write a sentence of 30 letters or more.',
+                why: 'Still 64 characters. You can’t tell the length from it, and there’s no way back to the text.',
+                needs: ['long'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'sort',
       prompt: 'Which tool fits?',
       labels: ['Hash', 'Signature', 'Encryption'],
@@ -32,6 +58,34 @@ export default defineLesson({
       explain: 'Change, approval, readability.',
     },
     {
+      learn: [
+        {
+          heading: 'Sign, then forge',
+          body: [
+            'Your browser made a pair of keys for you. The secret one signs, the public one checks.',
+          ],
+          toy: {
+            id: 'sign',
+            tasks: [
+              {
+                todo: 'Sign the message.',
+                why: 'Anyone with your public key can check it.',
+                needs: ['signed'],
+              },
+              {
+                todo: 'Change one character of the message.',
+                why: 'The check fails.',
+                needs: ['forged'],
+              },
+              {
+                todo: 'Sign the new text.',
+                why: 'It fits again. A signature belongs to one text and one key.',
+                needs: ['again'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'One character of a signed file changes. The signature?',
       options: ['Fails to verify', 'Still verifies', 'Signs itself again', 'Encrypts the file'],
@@ -49,6 +103,24 @@ export default defineLesson({
       explain: 'Signed content can still be readable by anyone.',
     },
     {
+      learn: [
+        {
+          heading: 'Guessing beats calculating',
+          body: [
+            'There’s no way back from a hash. But if there are only a few possible texts, you can simply try all of them.',
+          ],
+          art: String.raw`
+ hash of your PIN     «c1f3...»
+
+ hash(0000)   9af1...
+ hash(0001)   888d...
+ hash(0002)   04e7...
+   ...
+ hash(4821)   «c1f3...»   got it
+
+ 10,000 tries: under a second`,
+        },
+      ],
       kind: 'choice',
       prompt: 'You publish the hash of a four-digit PIN. Is it safe?',
       options: [

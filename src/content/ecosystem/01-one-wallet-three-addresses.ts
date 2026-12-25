@@ -59,6 +59,28 @@ export default defineLesson({
       explain: 'Test networks put their name in the address. Mainnet leaves it out.',
     },
     {
+      learn: [
+        {
+          heading: 'Bring a wallet back',
+          body: ['A practice wallet with six words. Never type real ones into a website.'],
+          toy: {
+            id: 'words',
+            tasks: [
+              { todo: 'Make a wallet.', why: 'Remember the address.', needs: ['made'] },
+              {
+                todo: 'Get one word wrong.',
+                why: 'Not broken, just a different wallet. That’s worse, because no error appears.',
+                needs: ['other'],
+              },
+              {
+                todo: 'Use the right words on a new phone.',
+                why: 'Everything that belongs to the words is back.',
+                needs: ['same'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Your laptop breaks, but you still have the recovery phrase. What comes back?',
       options: [

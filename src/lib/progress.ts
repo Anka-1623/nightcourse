@@ -1,4 +1,4 @@
-import { ALL_IDS, CORE_IDS, trackIds, type TrackId } from '../content/course';
+import { ALL_IDS, CORE_IDS, trackIds, trackOf, type TrackId } from '../content/course';
 import { GOALS, LEVELS, pathLessons, type GoalId, type LevelId } from '../content/paths';
 import { isTaskKey } from '../content/labs';
 import { EXAM_IDS, type ExamId } from '../content/types';
@@ -210,8 +210,14 @@ export const choosePath = (p: Progress, goal: GoalId, level: LevelId, now: Date)
 });
 
 /** The lessons on someone's path. Without one it's the 23 core lessons. */
-export const pathOf = (p: Progress): number[] =>
-  p.path ? pathLessons(p.path.goal, p.path.level) : CORE_IDS;
+export function pathOf(p: Progress): number[] {
+  if (!p.path) return CORE_IDS;
+  const path = pathLessons(p.path.goal, p.path.level);
+  /* whoever was on their way before the lessons for beginners came isn't sent back to them */
+  const isOlder = p.path.at < BASICS_SINCE && p.done.length > 0;
+  return isOlder ? path.filter((n) => trackOf(n) !== 'basics') : path;
+}
+const BASICS_SINCE = Date.UTC(2026, 11, 25, 23);
 
 const countDone = (ids: number[], p: Progress) => ids.filter((n) => p.done.includes(n)).length;
 export const coreDone = (p: Progress) => countDone(CORE_IDS, p);

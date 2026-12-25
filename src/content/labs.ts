@@ -9,6 +9,11 @@ export const LAB_IDS = [
   'members',
   'scores',
   'split',
+  'deadline',
+  'auction',
+  'tip-jar',
+  'notice',
+  'coupon',
   'show',
 ] as const;
 export type LabId = (typeof LAB_IDS)[number];
@@ -22,6 +27,7 @@ const LESSON_BENCHES = [
   'visits',
   'visits-counter',
   'token',
+  'coupon-fixed',
 ] as const;
 export const BENCH_IDS = [...LAB_IDS, ...LESSON_BENCHES] as const;
 export type BenchId = (typeof BENCH_IDS)[number];
@@ -73,6 +79,11 @@ const person = (name: string, start: number): Field => ({ kind: 'person', name, 
 const went = (log: Move[], circuit: string) => log.filter((m) => m.circuit === circuit && !m.error);
 const refused = (log: Move[], circuit: string, why = '') =>
   log.filter((m) => m.circuit === circuit && m.error?.includes(why));
+
+/** Not an argument: the block time of a call, in hours of the evening that `deadline` is about. */
+export const CLOCK = 'clock';
+/** The code that the coupon was made with. People find it out by trying. */
+export const COUPON = 7;
 
 export const LABS: Record<LabId, Lab> = {
   message: {
@@ -178,6 +189,73 @@ export const LABS: Record<LabId, Lab> = {
       (log) => refused(log, 'split').some((m) => m.args.people === 0),
     ],
   },
+  deadline: {
+    lesson: 117,
+    people: 2,
+    circuits: [
+      { name: 'buy', fields: [number(CLOCK, 18)] },
+      { name: 'enter', fields: [number(CLOCK, 18)] },
+    ],
+    tasks: [
+      (log) => went(log, 'buy').length > 0,
+      (log) => refused(log, 'enter', 'Doors').length > 0,
+      (log) => refused(log, 'buy', 'over').some((m) => m.args[CLOCK] === 20),
+      (log) => went(log, 'enter').length > 0,
+    ],
+  },
+  auction: {
+    lesson: 118,
+    people: 3,
+    circuits: [
+      { name: 'bid', fields: [number('amount', 40)] },
+      { name: 'next', fields: [] },
+      { name: 'reveal', fields: [number('amount', 40)] },
+    ],
+    tasks: [
+      (log) => [BEN, CEM].every((who) => went(log, 'bid').some((m) => m.who === who)),
+      (log) => refused(log, 'reveal', 'Not the time').length > 0,
+      (log) => refused(log, 'next', 'Not the host').length > 0,
+      (log) => went(log, 'next').length > 0,
+      (log) => refused(log, 'reveal', 'Not your bid').length > 0,
+      (log) => [BEN, CEM].every((who) => went(log, 'reveal').some((m) => m.who === who)),
+    ],
+  },
+  'tip-jar': {
+    lesson: 119,
+    people: 2,
+    circuits: [
+      { name: 'tip', fields: [number('amount', 30)] },
+      { name: 'payOut', fields: [person('to', ANA), number('amount', 50)] },
+    ],
+    tasks: [
+      (log) => went(log, 'tip').some((m) => m.who === BEN),
+      (log) => refused(log, 'payOut', 'Not the owner').length > 0,
+      (log) => refused(log, 'payOut', 'Not enough').length > 0,
+      (log) => went(log, 'payOut').some((m) => m.who === ANA),
+    ],
+  },
+  notice: {
+    lesson: 120,
+    people: 2,
+    circuits: [{ name: 'post', fields: [{ kind: 'text', name: 'text', start: 'Doors at 20:00' }] }],
+    tasks: [
+      (log) => went(log, 'post').some((m) => m.who === ANA),
+      (log) => refused(log, 'post', 'Not the owner').some((m) => m.who === BEN),
+    ],
+  },
+  coupon: {
+    lesson: 121,
+    people: 2,
+    circuits: [
+      { name: 'hashCode', fields: [number('code', 1)] },
+      { name: 'redeem', fields: [number('code', 1)] },
+    ],
+    tasks: [
+      (log) => went(log, 'hashCode').some((m) => m.args.code === COUPON),
+      (log) => went(log, 'redeem').length > 0,
+      (log) => went(log, 'redeem').length > 1,
+    ],
+  },
   show: {
     lesson: 303,
     people: 3,
@@ -216,6 +294,7 @@ const MORE: Record<(typeof LESSON_BENCHES)[number], BenchPlan> = {
   },
   visits: { people: 2, circuits: [{ name: 'visit', fields: [] }] },
   'visits-counter': { people: 2, circuits: [{ name: 'visit', fields: [] }] },
+  'coupon-fixed': { people: 2, circuits: [{ name: 'redeem', fields: [number('code', 7)] }] },
   token: { people: 2, circuits: [{ name: 'mint', fields: [number('amount', 1000)] }] },
 };
 export const benchPlan = (id: BenchId): BenchPlan =>

@@ -24,8 +24,12 @@ describe('badges', () => {
     for (let i = 201; i <= 208; i++) p = finishLesson(p, i, 30, day(1));
     expect(ids(p)).toEqual(['first', 'compact', 'writer', 'local']);
     expect(ids(finishLesson(p, 302, 60, day(1)))).toContain('maker');
+    for (let i = 117; i <= 121; i++) p = finishLesson(p, i, 30, day(1));
+    expect(ids(p)).toEqual(['first', 'compact', 'writer', 'local']);
+    for (let i = 501; i <= 508; i++) p = finishLesson(p, i, 30, day(1));
+    expect(ids(p)).toContain('starter');
     for (let i = 401; i <= 409; i++) p = finishLesson(p, i, 30, day(1));
-    expect(ids(p)).toEqual(['first', 'compact', 'writer', 'builder', 'local']);
+    expect(ids(p)).toEqual(['first', 'starter', 'compact', 'writer', 'builder', 'local']);
   });
 
   it('come from Daily Fives and the longest streak, even after it breaks', () => {

@@ -22,6 +22,25 @@ export default defineLesson({
  serial      ##############`,
     },
     {
+      learn: [
+        {
+          heading: 'Sealed or open?',
+          body: [
+            'Here someone decided that the bid stays with you and only a sealed envelope goes on the chain. Compare the two boxes after your call.',
+          ],
+          run: {
+            bench: 'commitment',
+            circuits: ['commitBid'],
+            tasks: [
+              {
+                todo: 'Seal 40 as Ana.',
+                why: 'Left: what everyone sees. Right: what stays. Drawing this line is your job as a designer.',
+                needs: [{ circuit: 'commitBid', who: 0, args: { bid: 40 } }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'sort',
       prompt: 'Workshop registration',
       labels: ['Public', 'Private'],
@@ -57,6 +76,22 @@ export default defineLesson({
       explain: 'The network checks the proof. It doesn’t write your policy.',
     },
     {
+      learn: [
+        {
+          heading: 'The other way round',
+          body: ['This contract was made to publish. The word disclose in its code allows it.'],
+          run: {
+            bench: 'message',
+            tasks: [
+              {
+                todo: 'Store a message.',
+                why: 'Word for word on the ledger. Without disclose, the contract wouldn’t even compile.',
+                needs: [{ circuit: 'storeMessage' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'fill',
       prompt: 'In Compact, publishing is explicit',
       code: 'export circuit storeMessage(\n  newMessage: Opaque<"string">\n): [] {\n  message = ____(newMessage);\n}',

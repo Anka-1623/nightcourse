@@ -37,6 +37,27 @@ export default defineLesson({
       explain: 'It handles several token types in one place.',
     },
     {
+      learn: [
+        {
+          heading: 'Who holds the stamp?',
+          body: ['Only the owner may make new tokens in this contract. Ana is the owner.'],
+          run: {
+            bench: 'token',
+            tasks: [
+              {
+                todo: 'Make tokens as Ben.',
+                why: 'Refused. Good, but think further: if Ana’s one key gets stolen, everything is open.',
+                needs: [{ circuit: 'mint', who: 1, refused: 'Only the owner' }],
+              },
+              {
+                todo: 'Make them as Ana.',
+                why: 'One key for everything is simple and risky. That’s why bigger projects have several roles.',
+                needs: [{ circuit: 'mint', who: 0 }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Why give staff separate roles instead of one admin key?',
       options: [
@@ -48,6 +69,22 @@ export default defineLesson({
       explain: 'Limited roles limit the damage of a mistake.',
     },
     {
+      learn: [
+        {
+          heading: 'Send to all, or let them come?',
+          body: [
+            'A payout to a hundred people in one go is only as strong as its weakest receiver.',
+          ],
+          art: String.raw`
+ SEND TO ALL
+   1 ok  2 ok  3 «fails»
+   everyone waits
+
+ LET THEM CLAIM
+   1 ok  2 ok  3 «fails»  4 ok
+   only 3 has to try again`,
+        },
+      ],
       kind: 'choice',
       prompt: 'Payouts: why let each person claim instead of sending to everyone?',
       options: [

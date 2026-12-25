@@ -26,6 +26,29 @@ export default defineLesson({
       explain: '3 as change plus the 3 it never touched.',
     },
     {
+      learn: [
+        {
+          heading: 'Spend an output',
+          body: [
+            'In this model you don’t have a balance, you have pieces. Use them up and get new ones.',
+          ],
+          toy: {
+            id: 'coins',
+            tasks: [
+              {
+                todo: 'Pay 60 with too little.',
+                why: 'Refused: the fee counts too.',
+                needs: ['short'],
+              },
+              {
+                todo: 'Now pay it properly.',
+                why: 'The old pieces are gone, and the change is a new one that belongs to you.',
+                needs: ['paid'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'A club spends a 9-credit output to send 6, with no fee. Its change?',
       options: ['3 credits', '6 credits', '9 credits', '0'],

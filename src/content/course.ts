@@ -3,19 +3,23 @@ import type { Exam, ExamId } from './types';
 export const LESSON_COUNT = 23;
 /** Tracks next to the core lessons. Lesson n of a track has the id base + n. */
 export const TRACKS = {
+  /** The evening before the first lesson, from 22:10: for people who start from zero. */
+  basics: { base: 500, count: 8, hour: 22 },
   /** After midnight, from 00:10. */
-  compact: { base: 100, count: 16, hour: 0 },
-  /** In the small hours, from 03:10: the app around a contract. */
-  app: { base: 400, count: 9, hour: 3 },
-  /** At dawn, from 05:10. */
-  ecosystem: { base: 200, count: 8, hour: 5 },
-  /** In the morning, from 07:10: one at the end of every path. */
-  project: { base: 300, count: 4, hour: 7 },
+  compact: { base: 100, count: 21, hour: 0 },
+  /** In the small hours, from 04:10: the app around a contract. */
+  app: { base: 400, count: 9, hour: 4 },
+  /** At dawn, from 06:10. */
+  ecosystem: { base: 200, count: 8, hour: 6 },
+  /** In the morning, from 08:10: one at the end of every path. */
+  project: { base: 300, count: 4, hour: 8 },
 } as const;
 export type TrackId = keyof typeof TRACKS;
 export const TRACK_IDS = Object.keys(TRACKS) as TrackId[];
 /** The Compact lessons that teach you to read a contract. The rest are about writing one. */
 export const COMPACT_READING = 10;
+/** So many of them earn the badge for writing, also after new ones were added. */
+export const COMPACT_WRITING = 16;
 
 const range = (from: number, count: number) => Array.from({ length: count }, (_, i) => from + i);
 export const CORE_IDS = range(1, LESSON_COUNT);

@@ -141,6 +141,7 @@ describe('database', () => {
       since: today.slice(0, 7),
       xp: 75,
       lessons: 3,
+      basics: 0,
       compact: 0,
       app: 0,
       ecosystem: 0,
@@ -155,19 +156,20 @@ describe('database', () => {
 
   it('counts each track on its own', async () => {
     await sync(4, {
-      done: [1, 101, 116, 201, 202, 208, 303, 401, 409],
+      done: [1, 101, 116, 201, 202, 208, 303, 401, 409, 501],
       earned: { 1: 10, 101: 10, 116: 50, 201: 40 },
     });
     await as(4, 'select public.set_name($1)', ['Tracks']);
-    await as(4, 'select public.set_profile(null, $1, true)', [['writer', 'local']]);
+    await as(4, 'select public.set_profile(null, $1, true)', [['writer', 'starter']]);
     const [{ r }] = await as<{ r: unknown }>(null, `select public.get_profile('tracks') as r`);
     expect(r).toMatchObject({
       lessons: 1,
+      basics: 1,
       compact: 2,
       app: 2,
       ecosystem: 3,
       projects: 1,
-      pins: ['writer', 'local'],
+      pins: ['writer', 'starter'],
     });
     await as(4, 'select public.delete_account()');
     await db.exec(`insert into auth.users values ('${id(4)}')`);

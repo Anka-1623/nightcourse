@@ -1,0 +1,20 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export sealed ledger codeSeal: Bytes<32>;
+export ledger redeemed: Boolean;
+
+constructor(seal: Bytes<32>) {
+  codeSeal = disclose(seal);
+}
+
+export pure circuit sealCode(code: Uint<8>, salt: Bytes<32>): Bytes<32> {
+  return persistentCommit<Uint<8>>(code, salt);
+}
+
+export circuit redeem(code: Uint<8>, salt: Bytes<32>): [] {
+  assert(!redeemed, "Already used");
+  assert(sealCode(code, salt) == codeSeal, "Wrong code");
+  redeemed = true;
+}

@@ -12,12 +12,13 @@ describe('paths', () => {
     }
     expect(known.length).toBeLessThan(all.length);
     expect(all.slice(-known.length)).toEqual(known);
-    expect(all[0]).toBe(1);
+    /* beginners start from zero, everyone else past the first lessons */
+    expect(all[0]).toBe(501);
   });
   it('cover what they promise and end with a project', () => {
     const [vote, firstDay, tickets, online] = trackIds('project');
-    expect(pathLessons('midnight', 'new')).toEqual([...CORE_IDS, vote]);
-    expect(pathLessons('all', 'new')).toEqual(ALL_IDS);
+    expect(pathLessons('midnight', 'new')).toEqual([...trackIds('basics'), ...CORE_IDS, vote]);
+    expect([...pathLessons('all', 'new')].sort()).toEqual([...ALL_IDS].sort());
     for (const [track, project] of [
       ['compact', tickets],
       ['app', online],

@@ -21,6 +21,32 @@ export default defineLesson({
  [ ] «what did we forget?»`,
     },
     {
+      learn: [
+        {
+          heading: 'Break in, on purpose',
+          body: [
+            'Reviewing starts with bad manners. This contract sells tickets, one per person. Do what you shouldn’t.',
+          ],
+          run: {
+            bench: 'show',
+            tasks: [
+              {
+                todo: 'Buy two tickets as Ana.',
+                why: 'The second one is refused: one ticket each.',
+                needs: [
+                  { circuit: 'buy', who: 0 },
+                  { circuit: 'buy', who: 0, refused: 'One ticket' },
+                ],
+              },
+              {
+                todo: 'Go in as Ben without a ticket.',
+                why: 'Refused. What must always be true, no matter who presses what, is called an invariant.',
+                needs: [{ circuit: 'enter', who: 1, refused: 'No ticket' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Which one is an invariant for the workshop?',
       options: [
@@ -57,6 +83,31 @@ export default defineLesson({
   balance not updated yet`,
     },
     {
+      learn: [
+        {
+          heading: 'Test the stranger too',
+          body: [
+            'Ana locked this one. A good test checks two things: the right person gets in, and everyone else doesn’t.',
+          ],
+          run: {
+            bench: 'lock',
+            circuits: ['clear'],
+            before: [{ who: 0, circuit: 'set', args: { v: 7 } }],
+            tasks: [
+              {
+                todo: 'Try to open it as Ben.',
+                why: 'If this had worked, the test would have found a hole.',
+                needs: [{ circuit: 'clear', who: 1, refused: 'Not the owner' }],
+              },
+              {
+                todo: 'Open it as Ana.',
+                why: 'And this half matters as well. A door that never opens is broken too.',
+                needs: [{ circuit: 'clear', who: 0 }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'How do you test that only admins can reopen registration?',
       options: [

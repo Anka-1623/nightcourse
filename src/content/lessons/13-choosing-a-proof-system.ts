@@ -17,6 +17,21 @@ export default defineLesson({
  STARK        none        larger`,
     },
     {
+      learn: [
+        {
+          heading: 'What is a setup?',
+          body: [
+            'Some proof systems need shared numbers before the first proof. They’re made in a ceremony, and whoever knew the secret behind them could fake proofs.',
+          ],
+          notes: [
+            [
+              'Structured',
+              'Needs such a ceremony. Groth16 needs one for each circuit, PLONK can use one for many.',
+            ],
+            ['Transparent', 'Works without a secret ceremony. STARKs and Bulletproofs do that.'],
+          ],
+        },
+      ],
       kind: 'sort',
       prompt: 'What kind of setup?',
       labels: ['Transparent', 'Structured'],

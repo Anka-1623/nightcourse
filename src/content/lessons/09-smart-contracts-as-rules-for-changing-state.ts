@@ -25,6 +25,32 @@ export default defineLesson({
  «seats - 1»    refused`,
     },
     {
+      learn: [
+        {
+          heading: 'Be the visitor',
+          body: [
+            'A real contract with two seats. Every press is a request, and the contract checks before it changes anything.',
+          ],
+          run: {
+            bench: 'event',
+            tasks: [
+              {
+                todo: 'Buy as Ana and as Ben.',
+                why: 'Request, check, change. Twice.',
+                needs: [
+                  { circuit: 'buy', who: 0 },
+                  { circuit: 'buy', who: 1 },
+                ],
+              },
+              {
+                todo: 'Buy as Cem.',
+                why: 'Request, check, and stop. Nothing changed.',
+                needs: [{ circuit: 'buy', who: 2, refused: 'Sold out' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'order',
       prompt: 'Trace one reservation',
       lines: [
@@ -36,6 +62,24 @@ export default defineLesson({
       explain: 'The screen comes last. It only reflects the state.',
     },
     {
+      learn: [
+        {
+          heading: 'The last seat',
+          body: ['Cem has bought one of the two seats. Ana and Ben both see “1 left”.'],
+          run: {
+            bench: 'event',
+            before: [{ who: 2, circuit: 'buy', args: {} }],
+            race: true,
+            tasks: [
+              {
+                todo: 'Let both of them buy at the same moment.',
+                why: 'The page showed the truth, but only as it was a moment ago.',
+                needs: [{ circuit: 'buy', who: 1, refused: 'late' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'One seat is left and your page still shows it. Are you in?',
       options: [

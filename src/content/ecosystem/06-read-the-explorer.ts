@@ -22,6 +22,29 @@ export default defineLesson({
  inputs         ########`,
     },
     {
+      learn: [
+        {
+          heading: 'Look at it like an explorer',
+          body: [
+            'An explorer shows the left box and never the right one. Ana and Ben are members here.',
+          ],
+          run: {
+            bench: 'members',
+            circuits: ['enter'],
+            before: [
+              { who: 0, circuit: 'add', args: { member: 0 } },
+              { who: 0, circuit: 'add', args: { member: 1 } },
+            ],
+            tasks: [
+              {
+                todo: 'Enter as Ben, then cover the right box with your hand.',
+                why: 'You see that enter was called and that there’s a new stub. You don’t see who it was.',
+                needs: [{ circuit: 'enter', who: 1 }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'sort',
       prompt: 'Can a visitor see it?',
       labels: ['Visible', 'Hidden'],

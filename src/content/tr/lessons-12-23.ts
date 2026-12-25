@@ -21,6 +21,17 @@ export const lessons12to23: Record<number, LessonText> = {
                   «doğrulandı»`,
       },
       {
+        learn: [
+          {
+            heading: 'Bir iddia, bir sır',
+            body: [
+              'İddia: “Ana’nın bakiyesi n’den büyük.” Arkasındaki sır Ana’nın cihazında kalır.',
+            ],
+            tasks: [
+              { todo: 'n = 20 ile sor.', why: 'İddiadan eminsin ve bakiyeyi hâlâ bilmiyorsun.' },
+            ],
+          },
+        ],
         prompt: 'Atölye örneğinde tanık hangisi?',
         options: [
           'Gizli belge ve içindeki alanlar',
@@ -46,6 +57,24 @@ export const lessons12to23: Record<number, LessonText> = {
               giriş`,
       },
       {
+        learn: [
+          {
+            heading: 'Mağarada dur',
+            body: [
+              'İçeride iki yolu birbirine bağlayan şifreli bir kapı var. Sen bir taraftan girersin, hangi taraftan çıkacağını ben söylerim.',
+            ],
+            tasks: [
+              {
+                todo: 'Şifreyi biliyorsun. Beş tur geç.',
+                why: 'Bir blöfçü buraya 32 denemede 1 gelirdi. Üstelik şifreyi hiç söylemedin.',
+              },
+              {
+                todo: 'Şimdi yakalanana kadar blöf yap.',
+                why: 'Şans bir iki tur yardım eder. Her turda iş zorlaşır.',
+              },
+            ],
+          },
+        ],
         prompt: 'Hangi özellik?',
         labels: ['Tamlık', 'Sağlamlık', 'Sıfır bilgi'],
         items: [
@@ -84,6 +113,18 @@ export const lessons12to23: Record<number, LessonText> = {
  STARK        yok           büyük`,
       },
       {
+        learn: [
+          {
+            heading: 'Setup nedir?',
+            body: [
+              'Bazı kanıt sistemleri ilk kanıttan önce ortak sayılar ister. Bunlar bir törende üretilir ve arkasındaki sırrı bilen biri sahte kanıt yapabilirdi.',
+            ],
+            notes: [
+              'Böyle bir tören ister. Groth16’ya her devre için ayrı gerekir, PLONK birini birçok devrede kullanabilir.',
+              'Gizli tören olmadan çalışır. STARK ve Bulletproofs böyledir.',
+            ],
+          },
+        ],
         prompt: 'Ne tür kurulum?',
         labels: ['Şeffaf', 'Yapılandırılmış'],
         items: ['Groth16', 'STARK ailesi', 'İlk PLONK', 'Bulletproofs'],
@@ -140,6 +181,22 @@ export const lessons12to23: Record<number, LessonText> = {
  kanıt kusursuzdu`,
       },
       {
+        learn: [
+          {
+            heading: 'Gizli ama okunabilir',
+            body: ['Bu oylama kimin ne seçtiğini hiç yazmaz. Oy verirken ledger’a bak.'],
+            tasks: [
+              {
+                todo: 'Ana olarak evet oyu ver.',
+                why: 'Tam bu anda bir sayaç oynadı. İzleyen herkes Ana’nın oyunu biliyor.',
+              },
+              {
+                todo: 'Ben olarak hayır oyu ver.',
+                why: 'Aynı sızıntı. Kanıt sağlamdı, tasarım değildi.',
+              },
+            ],
+          },
+        ],
         prompt: 'Gizli bir tasarım için üç sütun',
         labels: ['Doğrulayana gerekli', 'Herkes görür', 'Kullanıcıda kalır'],
         items: ['Üyelik kanıtı', 'İşlemin zaman damgası', 'Belgenin kendisi', 'Atölye kapasitesi'],
@@ -156,6 +213,19 @@ export const lessons12to23: Record<number, LessonText> = {
         explain: 'Kanıt, diğer veri akışları hakkında bir şey söylemez.',
       },
       {
+        learn: [
+          {
+            heading: 'Yan yana iki liste',
+            body: [
+              'Zararsız bir liste ile başka bir zararsız liste, birlikte bir sırrı söyleyebilir.',
+            ],
+            art: String.raw`
+ zincir              kapı kamerası
+ 18:02  ########     18:02  «Sam»
+ 18:07  ########     18:07  «Mia»
+ 18:31  ########     18:31  «Joe»`,
+          },
+        ],
         prompt: 'Zaman damgası gizliliğe neden zarar verebilir?',
         options: [
           'İnsanların başka yerde gördükleriyle eşleştirilebilir',
@@ -185,6 +255,25 @@ export const lessons12to23: Record<number, LessonText> = {
   200  kanıt: OK     650`,
       },
       {
+        learn: [
+          {
+            heading: 'Kanıtın göremediği',
+            body: [
+              'Kanıt, hesabın doğru yapıldığını gösterir. İçine giren sayının gerçek olup olmadığını bilmez.',
+            ],
+            art: String.raw`
+ gerçek yaş   15
+ yazılan      «25»
+      |
+      v
+ 25 >= 18  ?  evet
+      |
+      v
+ kanıt        «geçerli»
+
+ peki 25’i kim onayladı?`,
+          },
+        ],
         prompt: 'Kanıt bunu kapsar mı?',
         labels: ['Kanıt gösterebilir', 'Başka delil gerek'],
         items: [
@@ -196,6 +285,21 @@ export const lessons12to23: Record<number, LessonText> = {
         explain: 'Kanıta neyin verildiğini hep sor.',
       },
       {
+        learn: [
+          {
+            heading: 'Hakkı var, ama kaç kez?',
+            body: [
+              'Ben listede ve bunu kanıtlayabilir. Tek başına bu, Ben’in yeniden gelmesini engellemez.',
+            ],
+            tasks: [
+              { todo: 'Ben olarak gir.', why: 'Kanıtlandı, isim görünmedi.' },
+              {
+                todo: 'Ben olarak bir daha gir.',
+                why: 'Bunu ikinci bir kural yaptı: her üye bir kez. Üyelik kanıtı bunu kapsamıyordu.',
+              },
+            ],
+          },
+        ],
         prompt: 'Seçmenler oy hakkını kanıtlayabiliyor. Oylama için başka ne gerekir?',
         options: [
           'Birinin iki kez oy vermesini önleyecek bir yol',
@@ -232,6 +336,20 @@ export const lessons12to23: Record<number, LessonText> = {
  Mina         özyinelemeli kanıt`,
       },
       {
+        learn: [
+          {
+            heading: 'Her biri tek satırda beş proje',
+            body: [
+              'Ayrıntılarını bilmen gerekmez. Her birinin kanıtı ne için kullandığını aklında tut.',
+            ],
+            notes: [
+              'Göndereni, alanı ve tutarı gizli kalabilen ödemeler.',
+              'Belgeyi göstermeden, hakkındaki bir şeyin doğru olduğunu göstermek.',
+              'Yer kazanmak için birçok işlemi tek kanıta sığdırmak.',
+              'Bir önceki kanıtı da içeren kanıt, o da öncekini. Zincir küçük kalır.',
+            ],
+          },
+        ],
         prompt: 'Burada neyle anılıyor?',
         labels: ['Ödeme', 'Kimlik', 'Ölçek', 'Özyineleme'],
         items: ['Zcash', 'Privado ID', 'Starknet', 'Mina'],
@@ -283,6 +401,20 @@ export const lessons12to23: Record<number, LessonText> = {
  seri no     ##############`,
       },
       {
+        learn: [
+          {
+            heading: 'Mühürlü mü, açık mı?',
+            body: [
+              'Burada biri şuna karar vermiş: teklif sende kalsın, zincire yalnızca mühürlü zarf gitsin. Çağrıdan sonra iki kutuyu karşılaştır.',
+            ],
+            tasks: [
+              {
+                todo: 'Ana olarak 40’ı mühürle.',
+                why: 'Solda herkesin gördüğü, sağda sende kalan. Bu çizgiyi çekmek tasarımcı olarak senin işin.',
+              },
+            ],
+          },
+        ],
         prompt: 'Atölye kaydı',
         labels: ['Açık', 'Gizli'],
         items: [
@@ -315,6 +447,20 @@ export const lessons12to23: Record<number, LessonText> = {
         explain: 'Ağ kanıtı denetler. Senin politikanı yazmaz.',
       },
       {
+        learn: [
+          {
+            heading: 'Tersi',
+            body: [
+              'Bu sözleşme yayınlamak için yapıldı. Kodundaki disclose kelimesi buna izin veriyor.',
+            ],
+            tasks: [
+              {
+                todo: 'Bir mesaj kaydet.',
+                why: 'Ledger’da kelimesi kelimesine duruyor. disclose olmasaydı sözleşme derlenmezdi bile.',
+              },
+            ],
+          },
+        ],
         prompt: 'Compact’te yayınlamak açıkça belirtilir',
         explain:
           'disclose(), gizli bir değerin bilerek açıldığını belirtir. O olmadan derleyici reddeder.',
@@ -344,6 +490,22 @@ export const lessons12to23: Record<number, LessonText> = {
         explain: 'Para üstü olarak 3, bir de hiç dokunmadığı 3.',
       },
       {
+        learn: [
+          {
+            heading: 'Bir çıktıyı harca',
+            body: ['Bu modelde bakiyen değil, parçaların var. Onları tüketir, yenilerini alırsın.'],
+            tasks: [
+              {
+                todo: '60’ı eksik parçayla ödemeyi dene.',
+                why: 'Reddedildi: ücret de hesaba girer.',
+              },
+              {
+                todo: 'Şimdi doğru öde.',
+                why: 'Eski parçalar gitti, para üstü ise sana ait yeni bir parça.',
+              },
+            ],
+          },
+        ],
         prompt: 'Kulüp, 6 göndermek için 9 kredilik bir çıktı harcıyor. Ücret yok. Para üstü?',
         options: ['3 kredi', '6 kredi', '9 kredi', '0'],
         explain: 'Çıktı bütünüyle harcanır. 9 − 6 geri gelir.',
@@ -390,6 +552,20 @@ export const lessons12to23: Record<number, LessonText> = {
        +--- «kanıt» ------+`,
       },
       {
+        learn: [
+          {
+            heading: 'İki kanıt, tek durum',
+            body: [
+              'Bu sözleşme ziyaretçiyi, sayıyı okuyup bir fazlasını yazarak sayar. Ana ile Ben birer doğru kanıt üretir.',
+            ],
+            tasks: [
+              {
+                todo: 'İkisini aynı anda gönder.',
+                why: 'Ben’in kanıtı vardığında ortak durum değişmişti. Kanıt doğruydu, ama artık değil.',
+              },
+            ],
+          },
+        ],
         prompt: 'İki kişinin de kanıtı geçerli, ama tek yer kaldı. Ne olur?',
         options: [
           'İlk başaran yeri alır, ikincisi yer kontrolüne takılır',
@@ -420,6 +596,18 @@ export const lessons12to23: Record<number, LessonText> = {
         explain: 'Sen hazırladıktan sonra durum değişmiş olabilir.',
       },
       {
+        learn: [
+          {
+            heading: 'İki kutuya da bak',
+            body: ['Her çağrının açık ve gizli bir yanı vardır.'],
+            tasks: [
+              {
+                todo: 'Ana olarak bir sayı kilitle.',
+                why: 'Sayı ve parmak izi ortak tarafta. Gizli anahtar yalnızca Ana’nın tarafında.',
+              },
+            ],
+          },
+        ],
         prompt: 'Nerede durur?',
         labels: ['Ortak durum', 'Gizli durum'],
         items: ['Yer sayacı', 'Üyelik belgesi', 'Kaydın açık veya kapalı olması', 'Doğum tarihin'],
@@ -447,6 +635,24 @@ export const lessons12to23: Record<number, LessonText> = {
  nullifier    «51d0...» hangisi?`,
       },
       {
+        learn: [
+          {
+            heading: 'İsimsiz koçan',
+            body: [
+              'Ana da Ben de üye listesinde. used, girenlerin koçanlarını toplar, böylece kimse iki kez giremez.',
+            ],
+            tasks: [
+              {
+                todo: 'Ben olarak gir.',
+                why: 'used içinde bir koçan belirdi. Nullifier bu. Ondan Ana mı Ben mi anlayabilir misin? Kimse anlayamaz.',
+              },
+              {
+                todo: 'Ben olarak yeniden dene.',
+                why: 'Aynı sır aynı koçanı verir, bu yüzden reddedildi.',
+              },
+            ],
+          },
+        ],
         prompt: 'Hangisi?',
         labels: ['Taahhüt', 'Nullifier'],
         items: [
@@ -498,6 +704,24 @@ export const lessons12to23: Record<number, LessonText> = {
                ücret       «yer?»`,
       },
       {
+        learn: [
+          {
+            heading: 'Bir satın almayı izle',
+            body: [
+              'Bir bilet dükkânının ziyaretçisisin, cüzdandaki düğmelere de sen basıyorsun. Bu, gerçek bir uygulamanın yaptıklarının modeli.',
+            ],
+            tasks: [
+              {
+                todo: 'Cüzdanı bağla.',
+                why: 'Sayfa artık sorabilir. Kendisi hiçbir şey imzalayamaz.',
+              },
+              {
+                todo: 'Bilet al ve kesinleşene kadar ilerle.',
+                why: 'Beş durak. Sonuncuya kadar “satın alındı” demek yalnızca bir söz olurdu.',
+              },
+            ],
+          },
+        ],
         prompt: 'Aşamaları sırala',
         lines: [
           'İşlemi hazırla',
@@ -558,6 +782,28 @@ export const lessons12to23: Record<number, LessonText> = {
   sende kalır     «ücreti öder»`,
       },
       {
+        learn: [
+          {
+            heading: 'Pili doldur',
+            body: [
+              'Ne kadar NIGHT’ın olduğunu seç, sonra zamanı ilerlet. 1 DUST’lık ücret yalnızca örnek, gerçek ücretler değişir.',
+            ],
+            tasks: [
+              {
+                todo: 'Dolana kadar bekle.',
+                why: 'Her NIGHT için 5 DUST, yaklaşık yedi günde. Sonra durur.',
+              },
+              {
+                todo: 'Bir ücret öde.',
+                why: 'NIGHT’ın değişmedi. Yalnızca DUST harcandı, o da yeniden dolar.',
+              },
+              {
+                todo: 'NIGHT’ını gönder ve bekle.',
+                why: 'NIGHT gidince DUST, dolduğu hızda erir.',
+              },
+            ],
+          },
+        ],
         prompt: 'İşlem ücretleri hangisini tüketir?',
         options: ['DUST', 'NIGHT', 'İkisini de', 'Hiçbirini'],
         explain: 'NIGHT sende kalır ve üretmeye devam eder.',
@@ -608,6 +854,19 @@ export const lessons12to23: Record<number, LessonText> = {
      «ya ikisi ya hiçbiri»`,
       },
       {
+        learn: [
+          {
+            heading: 'Anlaşmayı kapat',
+            body: ['Ana 4 SUN karşılığında 10 MOON veriyor. Ben’in teklifini sen yapıyorsun.'],
+            tasks: [
+              {
+                todo: 'İki teklifi birleştir.',
+                why: 'Bir şey eksik ve hesabı tutmayan işlem kabul edilmez. Kimse yarım kalmış bir takasla baş başa kalmaz.',
+              },
+              { todo: 'Hesabı denk getir.', why: 'Şimdi ikisi de aynı anda el değiştirdi.' },
+            ],
+          },
+        ],
         prompt: 'Takasın yalnızca bir ayağı var. Ne olmalı?',
         options: [
           'Hiçbir şey tamamlanmaz',

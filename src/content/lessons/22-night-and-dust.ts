@@ -20,6 +20,34 @@ export default defineLesson({
   you keep it      «pays fees»`,
     },
     {
+      learn: [
+        {
+          heading: 'Charge the battery',
+          body: [
+            'Choose how much NIGHT you have, then let time go by. A fee of 1 DUST is only an example, real fees vary.',
+          ],
+          toy: {
+            id: 'dust',
+            tasks: [
+              {
+                todo: 'Wait until it’s full.',
+                why: '5 DUST for every NIGHT, after about seven days. Then it stops.',
+                needs: ['full'],
+              },
+              {
+                todo: 'Pay a fee.',
+                why: 'Your NIGHT didn’t change. Only DUST was used, and it grows back.',
+                needs: ['paid'],
+              },
+              {
+                todo: 'Send your NIGHT away and wait.',
+                why: 'Without NIGHT the DUST fades as fast as it grew.',
+                needs: ['faded'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Which one is consumed by transaction fees?',
       options: ['DUST', 'NIGHT', 'Both', 'Neither'],

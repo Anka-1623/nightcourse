@@ -20,6 +20,27 @@ export default defineLesson({
  the proof was perfect`,
     },
     {
+      learn: [
+        {
+          heading: 'Private, and yet readable',
+          body: ['This vote never writes down who chose what. Look at the ledger while you vote.'],
+          run: {
+            bench: 'vote',
+            tasks: [
+              {
+                todo: 'Vote yes as Ana.',
+                why: 'One counter moved in exactly this moment. Anybody watching knows Ana’s vote.',
+                needs: [{ circuit: 'vote', who: 0, args: { choice: true } }],
+              },
+              {
+                todo: 'Vote no as Ben.',
+                why: 'Same leak. The proof was fine, the design wasn’t.',
+                needs: [{ circuit: 'vote', who: 1, args: { choice: false } }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'sort',
       prompt: 'Three columns for a private design',
       labels: ['Verifier needs', 'Anyone can see', 'Stays with learner'],
@@ -43,6 +64,17 @@ export default defineLesson({
       explain: 'The proof says nothing about other data flows.',
     },
     {
+      learn: [
+        {
+          heading: 'Two lists side by side',
+          body: ['One harmless list and another harmless list can tell a secret together.'],
+          art: String.raw`
+ the chain           the door camera
+ 18:02  ########     18:02  «Sam»
+ 18:07  ########     18:07  «Mia»
+ 18:31  ########     18:31  «Joe»`,
+        },
+      ],
       kind: 'choice',
       prompt: 'Why can a timestamp hurt privacy?',
       options: [

@@ -4,8 +4,17 @@ import type {
   RunningCost,
   Transcript,
   AlignedValue,
+  TokenType,
 } from '@midnight-ntwrk/compact-runtime';
-import { benchPlan, PEOPLE, type Args, type BenchId, type Move } from '../content/labs';
+import {
+  benchPlan,
+  CLOCK,
+  COUPON,
+  PEOPLE,
+  type Args,
+  type BenchId,
+  type Move,
+} from '../content/labs';
 
 /**
  * Runs the compiler's own output from `contracts/compiled` with Midnight's runtime. There is no
@@ -64,11 +73,16 @@ const name32 = (name: string) => {
 };
 const readName = (bytes: Uint8Array) => new TextDecoder().decode(bytes).replace(/\0+$/, '');
 
+type Address = { bytes: Uint8Array };
+const isAddress = (value: unknown): value is Address =>
+  typeof value === 'object' && value !== null && 'bytes' in value;
+
 /** The way the ledger writes a value, without the zeros at the end. */
 function encode(value: Value): string | null {
   if (typeof value === 'string') return hex(new TextEncoder().encode(value));
   if (value instanceof Uint8Array) return hex(value).replace(/(00)+$/, '');
   if (typeof value === 'boolean') return value ? '01' : '';
+  if (isAddress(value)) return encode(value.bytes);
   if (typeof value !== 'bigint') return null;
   const bytes = [];
   for (let n = value; n > 0n; n >>= 8n) bytes.push(Number(n & 255n));
@@ -89,7 +103,7 @@ function publicValues(result: Result): Set<string> {
 
 type Setup = {
   load: () => Promise<unknown>;
-  deploy?: unknown[];
+  deploy?: (pure: Compiled['pureCircuits'], ana: Person) => unknown[];
   /** The arguments of a circuit, in order. Without it the fields are passed on as they are. */
   inputs?: (
     circuit: string,
@@ -97,10 +111,14 @@ type Setup = {
     at: { me: Person; people: Person[]; ledger: Ledger; pure: Compiled['pureCircuits'] },
   ) => Inputs;
   witnesses?: Record<string, (me: Person, ...args: bigint[]) => { value: unknown; parts: Inputs }>;
-  rows: (ledger: Ledger) => Row[];
+  /** The contract can hold tokens, and `balance` says how many. */
+  rows: (ledger: Ledger, balance: bigint) => Row[];
   /** Values the lesson wants people to find out for themselves. */
   hide?: string[];
 };
+
+/** An hour of the evening of the show, in seconds since 1970, as blocks tell the time. */
+const atHour = (hour: number) => Date.UTC(2027, 0, 1, hour) / 1000;
 
 const row = (name: string, ...values: unknown[]): Row => ({
   name,
@@ -182,9 +200,64 @@ const SETUPS: Record<BenchId, Setup> = {
     },
     rows: (l) => [row('share', l.share)],
   },
+  deadline: {
+    load: () => import('../../contracts/compiled/deadline.js'),
+    deploy: () => [BigInt(atHour(20))],
+    inputs: () => [],
+    rows: (l) => [
+      row('deadline', l.deadline, '= 20:00'),
+      row('sold', l.sold),
+      row('inside', l.inside),
+    ],
+  },
+  auction: {
+    load: () => import('../../contracts/compiled/auction.js'),
+    witnesses: {
+      secretKey,
+      bidSalt: (me) => ({ value: me.salt, parts: [['bidSalt', me.salt]] }),
+    },
+    rows: (l) => [
+      row('phase', ['BIDDING', 'REVEALING', 'DONE'][l.phase]),
+      row('bids', ...[...l.bids].map(([who, seal]) => `${short(who)} ${short(seal)}`)),
+      row('highest', l.highest),
+      row('leader', l.leader),
+    ],
+  },
+  'tip-jar': {
+    load: () => import('../../contracts/compiled/tip-jar.js'),
+    witnesses: { secretKey },
+    inputs: (circuit, { to, amount }) =>
+      circuit === 'payOut'
+        ? [
+            ['to', { bytes: name32(PEOPLE[Number(to)]) }],
+            ['amount', BigInt(amount)],
+          ]
+        : [['amount', BigInt(amount)]],
+    rows: (l, balance) => [row('balance', balance), row('tips', l.tips), row('owner', l.owner)],
+  },
+  notice: {
+    load: () => import('../../contracts/compiled/notice.js'),
+    witnesses: { secretKey },
+    rows: (l) => [row('Ownable_owner', l.Ownable_owner), row('notice', JSON.stringify(l.notice))],
+  },
+  coupon: {
+    load: () => import('../../contracts/compiled/coupon.js'),
+    deploy: (pure) => [pure.hashCode(BigInt(COUPON))],
+    rows: (l) => [row('codeHash', l.codeHash), row('used', l.used)],
+  },
+  'coupon-fixed': {
+    load: () => import('../../contracts/compiled/coupon-fixed.js'),
+    /* only Ana got the salt along with the code */
+    deploy: (pure, ana) => [pure.sealCode(BigInt(COUPON), ana.salt)],
+    inputs: (_, { code }, { me }) => [
+      ['code', BigInt(code)],
+      ['salt', me.salt],
+    ],
+    rows: (l) => [row('codeSeal', l.codeSeal), row('redeemed', l.redeemed)],
+  },
   show: {
     load: () => import('../../contracts/compiled/show.js'),
-    deploy: [2n],
+    deploy: () => [2n],
     witnesses: { secretKey },
     rows: (l) => [
       row('capacity', l.capacity),
@@ -210,7 +283,7 @@ const SETUPS: Record<BenchId, Setup> = {
   },
   event: {
     load: () => import('../../contracts/compiled/event.js'),
-    deploy: [2n],
+    deploy: () => [2n],
     rows: (l) => [row('capacity', l.capacity), row('sold', l.sold)],
   },
   'ticket-office': {
@@ -250,6 +323,7 @@ function print(name: string, value: Value): Named {
     const known = PEOPLE.find((p) => readName(value) === p);
     return { name, value: known ?? short(value) };
   }
+  if (isAddress(value)) return print(name, value.bytes);
   if (Array.isArray(value)) return { name, value: value.join(', ') };
   return { name, value: typeof value === 'object' ? '…' : String(value) };
 }
@@ -270,7 +344,7 @@ const random = () => crypto.getRandomValues(new Uint8Array(32));
 
 /** Deploys a fresh copy of the contract. Everyone gets a new secret key, and Ana deploys. */
 export async function openBench(id: BenchId): Promise<Bench> {
-  const { deploy = [], hide = [], inputs, load, rows, witnesses = {} } = SETUPS[id];
+  const { deploy, hide = [], inputs, load, rows, witnesses = {} } = SETUPS[id];
   const plan = benchPlan(id);
   const [runtime, compiled] = await Promise.all([
     import('@midnight-ntwrk/compact-runtime'),
@@ -298,7 +372,11 @@ export async function openBench(id: BenchId): Promise<Bench> {
     ),
   );
   const start = runtime.createConstructorContext(people[0], COIN);
-  let state = (await contract.initialState(start, ...deploy)).currentContractState.data;
+  let state = (await contract.initialState(start, ...(deploy?.(pureCircuits, people[0]) ?? [])))
+    .currentContractState.data;
+  /** The NIGHT that the contract holds. The runtime only says what a call would move. */
+  let balance = 0n;
+  let purse = new Map<TokenType, bigint>();
   const address = runtime.sampleContractAddress();
 
   const show = ([name, value]: Inputs[number]) =>
@@ -306,7 +384,7 @@ export async function openBench(id: BenchId): Promise<Bench> {
   let last: Result | null = null;
 
   const bench: Bench = {
-    rows: rows(ledger(state)),
+    rows: rows(ledger(state), balance),
     async race(circuit, args) {
       const before = state;
       const first = await bench.call(0, circuit, args);
@@ -323,7 +401,7 @@ export async function openBench(id: BenchId): Promise<Bench> {
           { gas: gasCost, effects, program } as unknown as Transcript<AlignedValue>,
           runtime.CostModel.initialCostModel(),
         ).state;
-        return [first, { ...second, rows: rows(ledger(state)) }];
+        return [first, { ...second, rows: rows(ledger(state), balance) }];
       } catch {
         return [first, { ...second, error: LATE, rows: first.rows }];
       }
@@ -343,10 +421,23 @@ export async function openBench(id: BenchId): Promise<Bench> {
           coinPublicKeyOrZswapState: COIN,
           contractState: state,
           privateState: me,
+          time: typeof args[CLOCK] === 'number' ? atHour(args[CLOCK]) : undefined,
         });
+        const query = context.callContext.currentQueryContext;
+        query.block = { ...query.block, balance: purse };
         const result = await contract.circuits[circuit](context, ...given.map(([, v]) => v));
         state = result.context.callContext.currentQueryContext.state;
         last = result;
+        const { unshieldedInputs, unshieldedOutputs } =
+          result.context.callContext.currentQueryContext.effects;
+        for (const [token, n] of unshieldedInputs) {
+          balance += n;
+          purse = new Map([[token, balance]]);
+        }
+        for (const [token, n] of unshieldedOutputs) {
+          balance -= n;
+          purse = new Map([[token, balance]]);
+        }
 
         const open = publicValues(result);
         const all = [...given, ...brought].filter(
@@ -361,7 +452,7 @@ export async function openBench(id: BenchId): Promise<Bench> {
           ...move,
           error: null,
           gave: Array.isArray(result.result) ? null : print('', result.result).value,
-          rows: rows(ledger(state)),
+          rows: rows(ledger(state), balance),
           seen: [
             ...all.filter(isSeen).map(show),
             ...made.map((v) => ({ name: 'hash', value: `${v.slice(0, 8)}…` })),
@@ -378,7 +469,7 @@ export async function openBench(id: BenchId): Promise<Bench> {
           ...move,
           error,
           gave: null,
-          rows: rows(ledger(state)),
+          rows: rows(ledger(state), balance),
           seen: [],
           kept: kept.map(show),
         };

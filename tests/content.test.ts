@@ -37,24 +37,27 @@ describe('course structure', () => {
   });
   it.each(TRACK_IDS)('has every lesson of the %s track, in order', (id) => {
     expect(TRACK_LESSONS[id].map((l) => l.id)).toEqual(trackIds(id));
-    for (const l of TRACK_LESSONS[id]) expect(l.docs).toBeTruthy();
+    /* general knowledge has no page in the Midnight docs */
+    if (id !== 'basics') for (const l of TRACK_LESSONS[id]) expect(l.docs).toBeTruthy();
   });
   it('has an address and a time for every lesson', () => {
     expect(ALL.map((l) => l.id)).toEqual(ALL_IDS);
-    expect([23, 101, 110, 116, 401, 409, 201, 208, 301].map(timeOf)).toEqual([
+    expect([23, 501, 508, 101, 110, 121, 401, 409, 201, 208, 301].map(timeOf)).toEqual([
       '23:00',
+      '22:10',
+      '23:20',
       '00:10',
       '01:40',
-      '02:40',
-      '03:10',
-      '04:30',
-      '05:10',
-      '06:20',
-      '07:10',
+      '03:30',
+      '04:10',
+      '05:30',
+      '06:10',
+      '07:20',
+      '08:10',
     ]);
-    expect([trackEnd('compact', 10), trackEnd('ecosystem')]).toEqual(['01:40', '06:20']);
+    expect([trackEnd('compact', 10), trackEnd('ecosystem')]).toEqual(['01:40', '07:20']);
     expect([3, 103, 203].map(lessonHref)).toEqual(['/learn/3', '/compact/3', '/ecosystem/3']);
-    expect([23, 24, 100, 116, 117, 209, 303].map(trackOf)).toEqual([
+    expect([23, 24, 100, 121, 122, 209, 303].map(trackOf)).toEqual([
       null,
       null,
       null,

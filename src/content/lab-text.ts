@@ -145,6 +145,111 @@ const LAB_TEXT_EN: Record<LabId, LabText> = {
       },
     ],
   },
+  deadline: {
+    title: 'The box office closes',
+    intro:
+      'Tickets are sold until 20:00, then the doors open. clock is the hour of the block, not something you send.',
+    tasks: [
+      { todo: 'Buy a ticket at 18.', why: '18:00 is before the deadline, so sold went up.' },
+      {
+        todo: 'Try to go in too early.',
+        why: 'The same deadline, read the other way round: enter waits until it has passed.',
+      },
+      {
+        todo: 'Buy one at exactly 20.',
+        why: 'blockTimeLt means “before”. At 20:00 sharp it’s already too late.',
+      },
+      {
+        todo: 'Go in once the doors are open.',
+        why: 'Nobody had to flip a switch. The clock of the network did it.',
+      },
+    ],
+  },
+  auction: {
+    title: 'The sealed auction',
+    intro:
+      'Ana is the host. Bids are sealed first and opened later. next moves the auction on by one phase.',
+    tasks: [
+      {
+        todo: 'Bid as Ben and as Cem, with different amounts.',
+        why: 'Two seals in bids, no amounts. Remember what each of them bid.',
+      },
+      {
+        todo: 'Try to open a bid already.',
+        why: 'reveal only works in the phase REVEALING. Otherwise the others could still react.',
+      },
+      {
+        todo: 'Try to move it on as somebody who isn’t the host.',
+        why: 'The phase is on the ledger, but only the host may change it.',
+      },
+      {
+        todo: 'Move it on as Ana.',
+        why: 'BIDDING became REVEALING. From now on bid is closed for good.',
+      },
+      {
+        todo: 'Open a bid with a wrong amount.',
+        why: 'The seal doesn’t fit. Nobody can change a bid after seeing the others.',
+      },
+      {
+        todo: 'Open both bids with the right amounts.',
+        why: 'highest and leader show the winner. Each opened bid left the map.',
+      },
+    ],
+  },
+  'tip-jar': {
+    title: 'The tip jar',
+    intro:
+      'Anyone can put NIGHT in, only Ana can take it out. Amounts are in STAR: a million of them make 1 NIGHT.',
+    tasks: [
+      {
+        todo: 'Tip 30 as Ben.',
+        why: 'The contract asked for 30 and got it. On a network, Ben’s wallet would add the coins and ask first.',
+      },
+      {
+        todo: 'Try to take something out as Ben.',
+        why: 'Whoever put it in has no right to it any more. Only the key decides.',
+      },
+      {
+        todo: 'Take out more than there is, as Ana.',
+        why: 'unshieldedBalanceGte noticed it before anything was sent.',
+      },
+      {
+        todo: 'Now take out what’s there.',
+        why: 'The balance went down. The amount and the receiver are public, because these tokens are unshielded.',
+      },
+    ],
+  },
+  notice: {
+    title: 'The notice board',
+    intro:
+      'The check for the owner comes from a module, a part that can be used again in other contracts.',
+    tasks: [
+      {
+        todo: 'Post something as Ana.',
+        why: 'Ana made the contract, and Ownable_claim noted down Ana’s key in the constructor.',
+      },
+      { todo: 'Try to post as Ben.', why: 'One line, Ownable_assertOwner(), did the whole check.' },
+    ],
+  },
+  coupon: {
+    title: 'Break the coupon',
+    intro:
+      'One coupon, one secret code from 1 to 9. Only its hash is on the ledger. Can you get in without knowing it?',
+    tasks: [
+      {
+        todo: 'Find the code: call hashCode until the answer looks like codeHash.',
+        why: 'Nine tries at most. hashCode runs on your own device, so nobody even notices.',
+      },
+      {
+        todo: 'Redeem it.',
+        why: 'A hash hides nothing when there are only a few possible values. A salt would have helped.',
+      },
+      {
+        todo: 'Redeem it once more.',
+        why: 'used says 2. Nobody checks whether the coupon is spent, so it works forever.',
+      },
+    ],
+  },
   show: {
     title: 'The ticket office',
     intro:

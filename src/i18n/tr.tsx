@@ -67,7 +67,10 @@ export const tr: Dict = {
     },
     levelQuestion: 'Blokzincir nasıl çalışır, biliyor musun?',
     levels: {
-      new: { name: 'Pek değil', text: 'O zaman temelden başlıyoruz.' },
+      new: {
+        name: 'Pek değil',
+        text: 'O zaman sıfırdan başlıyoruz: kripto, cüzdan ve sözleşme nedir.',
+      },
       known: { name: 'Evet', text: 'O zaman temeli atlıyorsun. Gerekirse hepsi açık.' },
     },
     ready: (n, done) => (done ? `${n} ders, ${done} tanesi zaten bitti.` : `${n} ders.`),
@@ -114,7 +117,7 @@ export const tr: Dict = {
   course: {
     title: 'Dersler',
     description:
-      'Blokzincir, sıfır bilgi kanıtları, NIGHT ve DUST üzerine 23 kısa ders, iki deneme sınavı ve bir final. Üstüne 16 Compact dersi, uygulama yapmak üzerine 9, Midnight’ı kullanmak üzerine 8 ders, 4 proje ve bir laboratuvar.',
+      'Blokzincir, sıfır bilgi kanıtları, NIGHT ve DUST üzerine 23 kısa ders, iki deneme sınavı ve bir final. Üstüne sıfırdan başlayanlara 8 ders, 21 Compact dersi, uygulama yapmak üzerine 9, Midnight’ı kullanmak üzerine 8 ders, 4 proje ve bir laboratuvar.',
     intro: (n) => `Her saate bir ders, toplam ${n}. Çoğu birkaç dakika sürüyor.`,
     progress: (done, n) => `${n} dersin ${done} tanesi bitti.`,
     startAt: (hour) => `Başla: ${hour}`,
@@ -137,6 +140,11 @@ export const tr: Dict = {
     done: 'Bitti',
     startHere: 'Buradan başla',
     tracks: {
+      basics: {
+        title: 'Akşamdan: sıfırdan başla',
+        text: (n) =>
+          `Hiç bilmeyenler için ${n} ders: kripto, cüzdan, gönderme, token ve sözleşme. Önceden bir şey bilmen gerekmez.`,
+      },
       compact: {
         title: 'Gece yarısından sonra: Compact',
         text: (n) =>
@@ -460,7 +468,8 @@ export const tr: Dict = {
       noon: { name: 'Öğle vakti', how: 'Saatteki derslerden 12 tanesini bitir.' },
       midnight: { name: '23 saatin hepsi', how: 'Saatteki 23 dersi bitir.' },
       compact: { name: 'Sözleşme okuru', how: '10 Compact dersi bitir.' },
-      writer: { name: 'Sözleşme yazarı', how: 'Bütün Compact derslerini bitir.' },
+      writer: { name: 'Sözleşme yazarı', how: '16 Compact dersi bitir.' },
+      starter: { name: 'İlk akşam', how: 'Sıfırdan başlama derslerini bitir.' },
       builder: { name: 'Uygulama ustası', how: 'Uygulama yapma derslerini bitir.' },
       local: { name: 'Buraların yerlisi', how: 'Midnight’ı kullanma derslerini bitir.' },
       maker: { name: 'Sabah vardiyası', how: 'Bir proje bitir.' },
@@ -477,6 +486,7 @@ export const tr: Dict = {
     activeDays: (n, weeks) => `Son ${weeks} haftada ${n} gün`,
     numbers: 'Sayılar',
     lessons: 'Dersler',
+    basicsLessons: 'Sıfırdan dersleri',
     compactLessons: 'Compact dersleri',
     appLessons: 'Uygulama yapma dersleri',
     ecosystemLessons: 'Midnight’ı kullanma dersleri',

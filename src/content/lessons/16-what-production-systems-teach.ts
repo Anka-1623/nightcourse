@@ -17,6 +17,21 @@ export default defineLesson({
  Mina         recursive proofs`,
     },
     {
+      learn: [
+        {
+          heading: 'Five projects in one line each',
+          body: ['You don’t have to know them in detail. Remember what each one uses proofs for.'],
+          notes: [
+            ['Zcash', 'Payments whose sender, receiver and amount can stay hidden.'],
+            ['Privado ID', 'Show that something about you is true without showing the document.'],
+            ['ZKsync, Starknet', 'Squeeze many transactions into one proof to save space.'],
+            [
+              'Mina',
+              'A proof that includes the proof before it, and so on. The chain stays small.',
+            ],
+          ],
+        },
+      ],
       kind: 'sort',
       prompt: 'What is it known for here?',
       labels: ['Payments', 'Credentials', 'Scaling', 'Recursion'],

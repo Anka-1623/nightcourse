@@ -48,6 +48,25 @@ export default defineLesson({
       explain: 'tNIGHT is unshielded, so it needs the address that starts with mn_addr_.',
     },
     {
+      learn: [
+        {
+          heading: 'Why registering is needed',
+          body: [
+            'NIGHT doesn’t know where its DUST should go. When you register, you tell it: to this address.',
+          ],
+          art: String.raw`
+ tNIGHT arrives
+        |
+        |   nothing happens
+        |
+   «register once»
+        |
+        v
+ tDUST  [#...........]
+ tDUST  [####........]
+ tDUST  [########....]`,
+        },
+      ],
       kind: 'choice',
       prompt: 'Your tNIGHT arrived an hour ago, and you still have no tDUST. What’s missing?',
       options: [

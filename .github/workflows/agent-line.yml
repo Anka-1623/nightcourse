@@ -1,0 +1,22 @@
+name: AI agent line
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+permissions: {}
+jobs:
+  agent-line:
+    # Dependabot and other apps don't use the template
+    if: github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    steps:
+      - name: The description ends with the AI agent line
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          last=$(printf '%s\n' "$BODY" | tr -d '\r' | perl -0pe 's/<!--.*?-->//gs' | grep -v '^[[:space:]]*$' | tail -n 1 || true)
+          if printf '%s\n' "$last" | grep -qiE '^AI agent: (none|.+ \(.+\), .+)[[:space:]]*$'; then
+            echo "Found it. Thank you!"
+          else
+            echo "::error::The last line of the description has to say which AI agent helped, for example: AI agent: Claude Code (Claude Opus 5.6), wrote the code. If there was none: AI agent: none. More in CONTRIBUTING.md."
+            exit 1
+          fi

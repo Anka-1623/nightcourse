@@ -12,6 +12,7 @@ import {
   timeOf,
   TRACK_IDS,
   trackIds,
+  type TrackId,
 } from '@/content/course';
 import type { LabId } from '@/content/labs';
 import type { ExamId } from '@/content/types';
@@ -74,6 +75,27 @@ export function CourseView({ titles, labs }: Props) {
     </Link>
   );
 
+  const trackPart = (id: TrackId) => (
+    <Fragment key={id}>
+      <div className="mod" id={id}>
+        <div>
+          <h2>{t.tracks[id].title}</h2>
+          <p>{t.tracks[id].text(trackIds(id).length)}</p>
+        </div>
+        <div className="rows">{trackIds(id).map(lessonRow)}</div>
+      </div>
+      {id === 'compact' && (
+        <div className="mod" id="lab">
+          <div>
+            <h2>{lab.title}</h2>
+            <p>{t.labsText}</p>
+          </div>
+          <LabRows titles={labs} />
+        </div>
+      )}
+    </Fragment>
+  );
+
   return (
     <>
       <section className="chead">
@@ -127,6 +149,7 @@ export function CourseView({ titles, labs }: Props) {
             )}
           </div>
         </div>
+        {trackPart('basics')}
         {MODULES.map((m, i) => (
           <div key={i} className="mod">
             <h2>{names[i]}</h2>
@@ -143,26 +166,7 @@ export function CourseView({ titles, labs }: Props) {
             {p.exams.e3 !== undefined ? t.again(p.exams.e3) : t.takeExam}
           </PillLink>
         </div>
-        {TRACK_IDS.map((id) => (
-          <Fragment key={id}>
-            <div className="mod" id={id}>
-              <div>
-                <h2>{t.tracks[id].title}</h2>
-                <p>{t.tracks[id].text(trackIds(id).length)}</p>
-              </div>
-              <div className="rows">{trackIds(id).map(lessonRow)}</div>
-            </div>
-            {id === 'compact' && (
-              <div className="mod" id="lab">
-                <div>
-                  <h2>{lab.title}</h2>
-                  <p>{t.labsText}</p>
-                </div>
-                <LabRows titles={labs} />
-              </div>
-            )}
-          </Fragment>
-        ))}
+        {TRACK_IDS.filter((id) => id !== 'basics').map(trackPart)}
       </section>
     </>
   );

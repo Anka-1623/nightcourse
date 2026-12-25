@@ -70,6 +70,29 @@ export default defineLesson({
       explain: 'Full nodes each verify blocks and transactions for themselves.',
     },
     {
+      learn: [
+        {
+          heading: 'Pay with whole pieces',
+          body: [
+            'Bitcoin doesn’t keep one balance for you. You own pieces of different sizes, and a piece is always spent whole.',
+          ],
+          toy: {
+            id: 'coins',
+            tasks: [
+              {
+                todo: 'Try to pay 60 with the pieces of 50 and 10.',
+                why: '60 for the shop, but nothing for the fee.',
+                needs: ['short'],
+              },
+              {
+                todo: 'Pick pieces that are enough.',
+                why: 'What’s left over comes back to you as a new piece. That’s your change.',
+                needs: ['paid'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'You spend a 100,000 sat output: 60,000 to the store, 1,000 as fee. Your change?',
       options: ['39,000 sats', '40,000 sats', '41,000 sats', '100,000 sats'],

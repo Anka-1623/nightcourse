@@ -22,6 +22,25 @@ export default defineLesson({
  node            public data`,
     },
     {
+      learn: [
+        {
+          heading: 'What a proof server gets',
+          body: [
+            'Seal a bid and then look at the box on the right. All of that goes into the proof, so whoever makes the proof sees it.',
+          ],
+          run: {
+            bench: 'commitment',
+            circuits: ['commitBid'],
+            tasks: [
+              {
+                todo: 'Seal 40 as Ana.',
+                why: 'The chain sees a hash. The proof server sees the bid and the salt.',
+                needs: [{ circuit: 'commitBid', who: 0, args: { bid: 40 } }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'A stranger offers a fast, free proof server. What would they see?',
       options: [

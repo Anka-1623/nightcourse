@@ -58,7 +58,8 @@ Not that one. The chain only shows `########`.
 
 ## Pick an hour
 
-Every lesson sits on the clock. Start at 01:00 or jump to what you came for.
+Every lesson sits on the clock. Start at 01:00, jump to what you came for, or begin the evening before
+if all of this is new to you.
 
 |                                          |                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -82,12 +83,19 @@ Every lesson sits on the clock. Start at 01:00 or jump to what you came for.
 </tr>
 </table>
 
+## The evening before: from zero
+
+What is crypto? What is a wallet, and what is a contract? Eight lessons for complete beginners, from
+[`22:10`](https://nightcourse.vercel.app/basics/1) to [`23:20`](https://nightcourse.vercel.app/basics/8). You sign a message, lose a phone, send play
+money to the wrong address and buy from a real contract, all without a wallet or an account.
+
 ## After midnight: Compact
 
-Sixteen lessons on Midnight's contract language, from [`00:10`](https://nightcourse.vercel.app/compact/1)
-to [`02:40`](https://nightcourse.vercel.app/compact/16). In the first ten you read contracts: a lock, a
-token, a member list that names nobody. The last six are about writing your own, with maps, structs,
-loops and sealed fields. Each lesson explains the code piece by piece and then hands it to you: you run
+Twenty-one lessons on Midnight's contract language, from [`00:10`](https://nightcourse.vercel.app/compact/1)
+to [`03:30`](https://nightcourse.vercel.app/compact/21). In the first ten you read contracts: a lock, a
+token, a member list that names nobody. The next six are about writing your own, with maps, structs,
+loops and sealed fields. The last five add deadlines, phases, payments, modules and a coupon that you
+break and repair. Each lesson explains the code piece by piece and then hands it to you: you run
 the real contract, try to break it, and type the lines yourself. This one doesn't compile.
 Can you see why?
 
@@ -111,23 +119,23 @@ The contracts behind the lessons are in [`contracts`](contracts). They were comp
 
 ## In the small hours: build an app
 
-A contract needs an app around it. Nine lessons from [`03:10`](https://nightcourse.vercel.app/app/1) to
-[`04:30`](https://nightcourse.vercel.app/app/9) follow one ticket shop from the compiler's output to a
+A contract needs an app around it. Nine lessons from [`04:10`](https://nightcourse.vercel.app/app/1) to
+[`05:30`](https://nightcourse.vercel.app/app/9) follow one ticket shop from the compiler's output to a
 running contract: witnesses, tests, the wallet, deploying, calling, sponsored fees and maintenance. The
 TypeScript is in [`examples/ticket-app`](examples/ticket-app).
 
 ## The lab
 
-[Eight contracts from the lessons](https://nightcourse.vercel.app/lab) run right in your browser. Be Ana,
+[Thirteen contracts from the lessons](https://nightcourse.vercel.app/lab) run right in your browser. Be Ana,
 Ben or Cem, call a circuit and see what everyone gets to see and what stays on the device. Buy a second
-ticket, let a device lie, find out who voted for what. It's the compiler's real output on Midnight's own
+ticket, let a device lie, find out who voted for what, crack a coupon. It's the compiler's real output on Midnight's own
 runtime, without a network, proofs or fees.
 
 ## At dawn: using Midnight
 
 Eight lessons for everyone who wants to try it out, from
-[`05:10`](https://nightcourse.vercel.app/ecosystem/1) to
-[`06:20`](https://nightcourse.vercel.app/ecosystem/8): your three addresses, test tokens, keeping DUST
+[`06:10`](https://nightcourse.vercel.app/ecosystem/1) to
+[`07:20`](https://nightcourse.vercel.app/ecosystem/8): your three addresses, test tokens, keeping DUST
 going, networks, who can see what, block explorers and staying safe.
 
 ## In the morning: projects
@@ -150,9 +158,10 @@ Every path ends with a bigger task: plan
   [go over them](https://nightcourse.vercel.app/practice) at any time
 - **A weekly league**, if you want one. Sign in, pick a name, and delete it all whenever you like
 - **Cards to share** when you pass an exam, finish a project, play the Daily Five or make the weekly table
-- **A profile of your own**: draw a moon, collect 16 badges, and open your page to others if you like
+- **A profile of your own**: draw a moon, collect 17 badges, and open your page to others if you like
 - **English and Turkish**, with the same progress in both
-- **You answer, not just read.** Quizzes, sorting, ordering, a DUST calculator and a little Compact
+- **You do things, not just read.** Almost every lesson has something to try first: hash a word, split a
+  chain, fill a DUST battery, run a contract. Then come the questions
 - **Two practice exams and a final**, with questions drawn at random
 - **A 3D scene made of characters**, in plain WebGL2 without a 3D library. Drag it
 - **Private by default.** No cookies, no ads and no account needed. Without one, progress stays in your

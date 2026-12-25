@@ -1,0 +1,48 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export enum Phase { BIDDING, REVEALING, DONE }
+
+export sealed ledger host: Bytes<32>;
+export ledger phase: Phase;
+export ledger bids: Map<Bytes<32>, Bytes<32>>;
+export ledger highest: Uint<64>;
+export ledger leader: Bytes<32>;
+
+witness secretKey(): Bytes<32>;
+witness bidSalt(): Bytes<32>;
+
+constructor() {
+  host = disclose(bidderId(secretKey()));
+  phase = Phase.BIDDING;
+}
+
+export pure circuit bidderId(sk: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([pad(32, "nightcourse:auction:id"), sk]);
+}
+
+export circuit bid(amount: Uint<64>): [] {
+  assert(phase == Phase.BIDDING, "Bidding is over");
+  const me = disclose(bidderId(secretKey()));
+  assert(!bids.member(me), "One bid each");
+  bids.insert(me, persistentCommit<Uint<64>>(amount, bidSalt()));
+}
+
+export circuit next(): [] {
+  assert(host == bidderId(secretKey()), "Not the host");
+  assert(phase != Phase.DONE, "Already done");
+  phase = phase == Phase.BIDDING ? Phase.REVEALING : Phase.DONE;
+}
+
+export circuit reveal(amount: Uint<64>): [] {
+  assert(phase == Phase.REVEALING, "Not the time to reveal");
+  const me = disclose(bidderId(secretKey()));
+  assert(bids.member(me), "No bid from you");
+  assert(bids.lookup(me) == persistentCommit<Uint<64>>(amount, bidSalt()), "Not your bid");
+  bids.remove(me);
+  if (disclose(amount) > highest) {
+    highest = disclose(amount);
+    leader = me;
+  }
+}

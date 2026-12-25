@@ -22,6 +22,29 @@ export default defineLesson({
                 fee       «seat?»`,
     },
     {
+      learn: [
+        {
+          heading: 'Follow one purchase',
+          body: [
+            'You are the visitor of a ticket shop, and you also press the buttons in the wallet. It’s a model of what an app really does.',
+          ],
+          toy: {
+            id: 'shop',
+            tasks: [
+              {
+                todo: 'Connect the wallet.',
+                why: 'The page may ask now. It can’t sign anything itself.',
+                needs: ['connected'],
+              },
+              {
+                todo: 'Buy a ticket and go on until it’s final.',
+                why: 'Five stations. Until the last one, “bought” would be a promise.',
+                needs: ['bought'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'order',
       prompt: 'Put the stages in order',
       lines: [

@@ -22,6 +22,24 @@ export default defineLesson({
                   «verified»`,
     },
     {
+      learn: [
+        {
+          heading: 'One statement, one secret',
+          body: [
+            'The statement: “Ana’s balance is above n.” The secret behind it stays on Ana’s device.',
+          ],
+          run: {
+            bench: 'balance',
+            tasks: [
+              {
+                todo: 'Ask with n = 20.',
+                why: 'You’re sure of the statement and still don’t know the balance.',
+                needs: [{ circuit: 'balanceExceeds', args: { n: 20 } }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'For the workshop, what is the witness?',
       options: [
@@ -49,6 +67,29 @@ export default defineLesson({
               enter`,
     },
     {
+      learn: [
+        {
+          heading: 'Stand in the cave',
+          body: [
+            'Inside, a door with a code connects both ways. You go in on one side, and I tell you on which side to come out.',
+          ],
+          toy: {
+            id: 'cave',
+            tasks: [
+              {
+                todo: 'You know the code. Pass five rounds.',
+                why: 'A bluffer would get this far 1 time in 32. And you never said the code.',
+                needs: ['known'],
+              },
+              {
+                todo: 'Now bluff until you’re caught.',
+                why: 'Luck helps for a round or two. With every round it gets harder.',
+                needs: ['caught'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'sort',
       prompt: 'Name the property',
       labels: ['Completeness', 'Soundness', 'Zero knowledge'],

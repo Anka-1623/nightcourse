@@ -20,6 +20,27 @@ export default defineLesson({
          «both or neither»`,
     },
     {
+      learn: [
+        {
+          heading: 'Close the deal',
+          body: ['Ana offers 10 MOON for 4 SUN. You make Ben’s offer.'],
+          toy: {
+            id: 'swap',
+            tasks: [
+              {
+                todo: 'Put the two offers together.',
+                why: 'Something is missing, and a transaction that doesn’t add up isn’t accepted. Nobody is left standing with half a trade.',
+                needs: ['refused'],
+              },
+              {
+                todo: 'Make it add up.',
+                why: 'Now both moved in the same moment.',
+                needs: ['done'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Only one leg of the trade is present. What should happen?',
       options: [

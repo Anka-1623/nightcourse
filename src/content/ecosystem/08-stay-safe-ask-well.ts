@@ -49,6 +49,29 @@ export default defineLesson({
       explain: 'There’s no good reason to ask, so whoever asks isn’t helping.',
     },
     {
+      learn: [
+        {
+          heading: 'The new address',
+          body: [
+            'A friend writes in a chat: “My wallet is new, send it here instead.” Play it through once with practice money.',
+          ],
+          toy: {
+            id: 'send',
+            tasks: [
+              {
+                todo: 'Send something to the address from the chat.',
+                why: 'Your friend’s account had been stolen. The coins are with a stranger.',
+                needs: ['lost'],
+              },
+              {
+                todo: 'Try to take it back.',
+                why: 'Nobody can. Call your friend before you pay to a new address.',
+                needs: ['undo'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Which question will get the best answer?',
       options: [

@@ -142,6 +142,105 @@ export const LAB_TEXT_TR: Record<LabId, LabText> = {
       },
     ],
   },
+  deadline: {
+    title: 'Gişe kapanıyor',
+    intro:
+      'Bilet 20:00’ye kadar satılır, sonra kapılar açılır. clock, bloğun saatidir, senin gönderdiğin bir şey değil.',
+    tasks: [
+      { todo: 'Saat 18’de bilet al.', why: '18:00, son saatten önce. sold arttı.' },
+      {
+        todo: 'Çok erken girmeyi dene.',
+        why: 'Aynı son saat, ters yönden okunuyor: enter onun geçmesini bekler.',
+      },
+      { todo: 'Tam 20’de bilet al.', why: 'blockTimeLt “önce” demektir. Tam 20:00’de artık geç.' },
+      { todo: 'Kapılar açılınca gir.', why: 'Kimse bir düğmeye basmadı. Bunu ağın saati yaptı.' },
+    ],
+  },
+  auction: {
+    title: 'Kapalı zarf açık artırma',
+    intro:
+      'Ev sahibi Ana. Teklifler önce mühürlenir, sonra açılır. next, artırmayı bir aşama ilerletir.',
+    tasks: [
+      {
+        todo: 'Ben ve Cem olarak farklı tutarlarla teklif ver.',
+        why: 'bids içinde iki mühür var, tutar yok. Kimin ne verdiğini aklında tut.',
+      },
+      {
+        todo: 'Hemen bir teklifi açmayı dene.',
+        why: 'reveal yalnızca REVEALING aşamasında çalışır. Yoksa diğerleri hâlâ karşılık verebilirdi.',
+      },
+      {
+        todo: 'Ev sahibi olmayan biri olarak ilerletmeyi dene.',
+        why: 'Aşama ledger’da duruyor, ama onu yalnızca ev sahibi değiştirebilir.',
+      },
+      { todo: 'Ana olarak ilerlet.', why: 'BIDDING, REVEALING oldu. bid artık tamamen kapalı.' },
+      {
+        todo: 'Bir teklifi yanlış tutarla aç.',
+        why: 'Mühür uymuyor. Kimse diğerlerini gördükten sonra teklifini değiştiremez.',
+      },
+      {
+        todo: 'İki teklifi de doğru tutarla aç.',
+        why: 'highest ve leader kazananı gösteriyor. Açılan her teklif map’ten çıktı.',
+      },
+    ],
+  },
+  'tip-jar': {
+    title: 'Bahşiş kavanozu',
+    intro:
+      'Herkes NIGHT koyabilir, yalnızca Ana alabilir. Tutarlar STAR cinsinden: bir milyonu 1 NIGHT eder.',
+    tasks: [
+      {
+        todo: 'Ben olarak 30 bahşiş bırak.',
+        why: 'Sözleşme 30 istedi ve aldı. Gerçek ağda coinleri Ben’in cüzdanı eklerdi, önce de sorardı.',
+      },
+      {
+        todo: 'Ben olarak bir şey almayı dene.',
+        why: 'Koyanın artık hakkı yok. Yalnızca anahtar belirler.',
+      },
+      {
+        todo: 'Ana olarak içindekinden fazlasını al.',
+        why: 'unshieldedBalanceGte bunu hiçbir şey gönderilmeden fark etti.',
+      },
+      {
+        todo: 'Şimdi içindekini al.',
+        why: 'Bakiye düştü. Tutar ve alıcı herkese açık, çünkü bu token’lar korumasız.',
+      },
+    ],
+  },
+  notice: {
+    title: 'İlan panosu',
+    intro:
+      'Sahiplik denetimi bir modülden geliyor. Modül, başka sözleşmelerde de kullanılabilen bir parçadır.',
+    tasks: [
+      {
+        todo: 'Ana olarak bir şey yaz.',
+        why: 'Sözleşmeyi Ana kurdu, Ownable_claim de constructor içinde Ana’nın anahtarını not etti.',
+      },
+      {
+        todo: 'Ben olarak yazmayı dene.',
+        why: 'Bütün denetimi tek bir satır yaptı: Ownable_assertOwner().',
+      },
+    ],
+  },
+  coupon: {
+    title: 'Kuponu kır',
+    intro:
+      'Tek kupon, 1 ile 9 arasında gizli bir kod. Ledger’da yalnızca hash’i var. Kodu bilmeden girebilir misin?',
+    tasks: [
+      {
+        todo: 'Kodu bul: cevap codeHash’e benzeyene kadar hashCode’u çağır.',
+        why: 'En fazla dokuz deneme. hashCode kendi cihazında çalışır, kimsenin ruhu duymaz.',
+      },
+      {
+        todo: 'Kuponu kullan.',
+        why: 'Olası değer azsa hash hiçbir şeyi gizlemez. Tuz işe yarardı.',
+      },
+      {
+        todo: 'Bir daha kullan.',
+        why: 'used artık 2. Kuponun harcanıp harcanmadığına kimse bakmıyor, yani sonsuza kadar geçerli.',
+      },
+    ],
+  },
   show: {
     title: 'Bilet gişesi',
     intro: 'Projedeki sözleşme. İki koltuk var, gösteriyi üç kişi izlemek istiyor.',
