@@ -25,6 +25,23 @@ export default defineLesson({
  nobody     fixed for good`,
     },
     {
+      learn: [
+        {
+          heading: 'The network keeps one key per circuit',
+          body: [
+            'When you deployed, a verifier key for buy and one for enter went to the network. With them it checks proofs.',
+            'Maintenance means changing this list. Seats, tickets and secrets aren’t on it.',
+          ],
+          art: String.raw`
+ ON THE NETWORK
+
+ keys    buy     «key»   can be
+         enter   «key»   swapped
+
+ ledger  sold       2   only
+         tickets  ...   circuits`,
+        },
+      ],
       kind: 'sort',
       prompt: 'Can the maintenance authority do this directly?',
       labels: ['Yes', 'No'],
@@ -62,6 +79,20 @@ export default defineLesson({
         'That’s final. If the proof system changes later, you’ll have to move to a new contract.',
     },
     {
+      learn: [
+        {
+          heading: 'Get one particular version',
+          body: [
+            'compact update fetches the newest compiler, and that can be too new for your network. Add the version you need: 0.37.0.',
+          ],
+          type: {
+            code: '$ ____',
+            answers: ['compact update 0.37.0'],
+            shell: true,
+            explain: 'The number comes from the support matrix, not from memory.',
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'A new compiler is out. Where do you check whether it fits your network?',
       options: [
@@ -74,6 +105,33 @@ export default defineLesson({
         'The newest version isn’t always the right one. Compiler, runtime and Midnight.js belong together.',
     },
     {
+      learn: [
+        {
+          heading: 'One last round of tests',
+          body: [
+            'Before each step to a bigger network, try once more what mustn’t happen. Ana has a ticket and is already inside.',
+          ],
+          run: {
+            bench: 'show',
+            before: [
+              { who: 0, circuit: 'buy', args: {} },
+              { who: 0, circuit: 'enter', args: {} },
+            ],
+            tasks: [
+              {
+                todo: 'Go in a second time as Ana.',
+                why: 'Refused. A ticket works once.',
+                needs: [{ circuit: 'enter', who: 0, refused: 'Already inside' }],
+              },
+              {
+                todo: 'Buy a second ticket as Ana.',
+                why: 'Refused as well. Now you may go one step further.',
+                needs: [{ circuit: 'buy', who: 0, refused: 'One ticket' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'order',
       prompt: 'What’s a safe way to Mainnet?',
       lines: [

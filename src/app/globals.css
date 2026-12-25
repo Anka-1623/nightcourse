@@ -740,10 +740,21 @@ button.leave {
 .run .outcome > p {
   margin-bottom: 10px;
 }
+.run .btns {
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.run .btns .pill {
+  flex: none;
+}
+.run .said:empty {
+  display: none;
+}
 .run .views + p {
   margin-top: 20px;
 }
 .side .ledger {
+  margin-top: 16px;
   align-self: start;
   justify-self: start;
   font-size: min(22px, calc(100cqi / 25));

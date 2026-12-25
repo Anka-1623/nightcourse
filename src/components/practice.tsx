@@ -1,13 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { benchPlan, meets, PEOPLE, type Args } from '@/content/labs';
-import type { Page, Run, Typing } from '@/content/types';
+import type { Page, Play, Run, Typing } from '@/content/types';
 import { compareCode } from '@/lib/compact';
 import { openBench, type Bench, type Call } from '@/lib/lab';
+import { chance, TOYS, type ToyState } from '@/lib/toys';
+import { AsciiArt } from './ascii-art';
 import { Choice, CircuitRow, Ledger, Outcome } from './bench-parts';
-import { useDict } from './lang';
+import { useDict, useLang } from './lang';
 import { PillButton } from './motion';
 import { CodeField } from './write-step';
 
@@ -21,8 +23,117 @@ type Props = {
 /** Something to do in the middle of an explanation. */
 export function Practice({ page, board, onDone }: Props) {
   if (page.run) return <RunIt run={page.run} board={board} onDone={onDone} />;
+  if (page.toy) return <PlayIt play={page.toy} board={board} onDone={onDone} />;
   if (page.type) return <TypeIt typing={page.type} onDone={onDone} />;
   return null;
+}
+
+/** What to do, one after the other. `next` is -1 when everything is done. */
+function Tasks({ tasks, next }: { tasks: { todo: string; why: string }[]; next: number }) {
+  return (
+    <ol className="tasks">
+      {tasks.slice(0, next < 0 ? undefined : next + 1).map(({ todo, why }, i) => (
+        <li key={todo} className={i === next ? 'at' : ''}>
+          <span aria-hidden="true">{i === next ? '[ ]' : '[x]'}</span>
+          <div>
+            {todo}
+            {i !== next && <small>{why}</small>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** A small thing to try. It draws its diagram on the blue side. */
+function PlayIt({
+  play,
+  board,
+  onDone,
+}: {
+  play: Play;
+  board: HTMLElement | null;
+  onDone: () => void;
+}) {
+  const lang = useLang();
+  const { player } = useDict();
+  const toy = TOYS[play.id];
+  const [state, setState] = useState<ToyState | null>(null);
+  /** The latest state, for typing that is faster than a hash. */
+  const latest = useRef<Promise<ToyState> | null>(null);
+  const [round, setRound] = useState(0);
+
+  useEffect(() => {
+    let current = true;
+    const start = Promise.resolve(toy.start());
+    latest.current = start;
+    start.then((s) => current && setState(s));
+    return () => {
+      current = false;
+    };
+  }, [toy, round]);
+
+  if (!state) return null;
+  const isDone = (facts: string[]) => (i: number) =>
+    play.tasks.slice(0, i + 1).every((task) => task.needs.every((n) => facts.includes(n)));
+  const next = play.tasks.findIndex((_, i) => !isDone(state.facts)(i));
+
+  async function act(id: string, value = '') {
+    const roll = chance();
+    const step = latest.current!.then((s) => toy.act(s, id, value, roll));
+    latest.current = step;
+    const after = await step;
+    if (latest.current === step) setState(after);
+    if (isDone(after.facts)(play.tasks.length - 1)) onDone();
+  }
+
+  const { controls, board: art, say } = toy.view(state, lang);
+  return (
+    <div className="run">
+      {board && createPortal(<AsciiArt className="art ledger" art={art} />, board)}
+      <Tasks tasks={play.tasks} next={next} />
+      <div className="circuit" key={round}>
+        {controls.map((c) =>
+          c.kind === 'button' ? null : c.kind === 'choice' ? (
+            <Choice
+              key={c.id}
+              label={c.label}
+              options={c.options}
+              value={c.value}
+              onChange={(v) => act(c.id, String(v))}
+            />
+          ) : (
+            <label key={c.id} className="srow">
+              <span>{c.label}</span>
+              <input
+                defaultValue={c.value}
+                inputMode={c.kind === 'number' ? 'numeric' : 'text'}
+                maxLength={c.kind === 'number' ? 4 : 60}
+                autoComplete="off"
+                onChange={(e) => act(c.id, e.target.value)}
+              />
+            </label>
+          ),
+        )}
+        <div className="btns">
+          {controls.map(
+            (c) =>
+              c.kind === 'button' && (
+                <PillButton key={c.id} disabled={!!c.off} onClick={() => act(c.id)}>
+                  {c.label}
+                </PillButton>
+              ),
+          )}
+        </div>
+      </div>
+      <p className="said" role="status">
+        {say}
+      </p>
+      <button className="again" onClick={() => setRound(round + 1)}>
+        {player.fresh}
+      </button>
+    </div>
+  );
 }
 
 /** Runs a contract from the lesson. One task after the other. */
@@ -117,17 +228,7 @@ function RunIt({
           ),
           board,
         )}
-      <ol className="tasks">
-        {run.tasks.slice(0, next < 0 ? undefined : next + 1).map(({ todo, why }, i) => (
-          <li key={todo} className={i === next ? 'at' : ''}>
-            <span aria-hidden="true">{i === next ? '[ ]' : '[x]'}</span>
-            <div>
-              {todo}
-              {i !== next && <small>{why}</small>}
-            </div>
-          </li>
-        ))}
-      </ol>
+      <Tasks tasks={run.tasks} next={next} />
       {plan.people > 1 && !run.race && (
         <Choice
           label={t.who}

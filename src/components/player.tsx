@@ -68,6 +68,8 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
   }
 
   const [lead, text] = s.feedback ? t.feedback[s.feedback] : [];
+  /** The page draws on the blue side itself. */
+  const live = !!(page?.run || page?.toy);
   const canAdvance = !step || s.solved || quiz.isReady(s);
 
   useEffect(() => {
@@ -123,13 +125,13 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
 
   return (
     <div className="player">
-      <section className={`side ${now && !now.art && !page?.run ? 'slim' : ''}`}>
+      <section className={`side ${now && !now.art && !live ? 'slim' : ''}`}>
         <pre className="clock" aria-hidden="true">
           {bigTime(time)}
         </pre>
         <h1>{title}</h1>
-        {page?.run ? (
-          <div ref={setBoard} />
+        {live ? (
+          <div key={screen} ref={setBoard} />
         ) : shown?.art ? (
           <AsciiArt
             key={shown.art}

@@ -23,6 +23,18 @@ export default defineLesson({
  GUESTS    findDeployedContract`,
     },
     {
+      learn: [
+        {
+          heading: 'What a deploy needs',
+          body: ['deployContract takes your six helpers and a few details.'],
+          code: '    compiledContract: compiledShow,\n    privateStateId: SECRET_ID,\n    initialPrivateState: newSecret(),',
+          notes: [
+            ['compiledContract', 'What the compiler made, with your witnesses attached.'],
+            ['privateStateId', 'The name of the drawer where the secret is kept.'],
+            ['initialPrivateState', 'What’s in the drawer at first: a new key.'],
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'The constructor wants the number of seats. Pass seats along',
       code: '  const show = await deployContract(providers, {\n    compiledContract: compiledShow,\n    privateStateId: SECRET_ID,\n    initialPrivateState: newSecret(),\n    ____\n  });',
@@ -30,6 +42,22 @@ export default defineLesson({
       explain: 'args is a list, in the same order as in the contract’s constructor.',
     },
     {
+      learn: [
+        {
+          heading: 'Give back the address',
+          body: [
+            'Guests need the address. You find it in show.deployTxData.public, under contractAddress. Return it.',
+          ],
+          type: {
+            code: '    args: [seats],\n  });\n  ____\n}',
+            answers: [
+              'return show.deployTxData.public.contractAddress;',
+              'return show.deployTxData.public.contractAddress',
+            ],
+            explain: 'public is the part everyone may know. The address belongs on your page.',
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'The theatre approves the deploy and closes the tab right away. What can happen?',
       options: [
@@ -53,6 +81,22 @@ export default defineLesson({
       explain: 'Most apps just write the address into the page.',
     },
     {
+      learn: [
+        {
+          heading: 'First visit, second visit',
+          body: [
+            'The key is made once. If your page made a new one on every visit, a guest would come back as a stranger.',
+          ],
+          art: String.raw`
+ FIRST VISIT
+   drawer empty   --> «new key»
+
+ SECOND VISIT
+   drawer has key --> «leave it»
+
+ a new key now   =   ticket lost`,
+        },
+      ],
       kind: 'choice',
       prompt: 'Why does this line look at saved first?',
       code: '    ...(saved === null ? { initialPrivateState: newSecret() } : {}),',

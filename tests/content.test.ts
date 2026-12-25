@@ -100,7 +100,7 @@ describe('Turkish', () => {
         expect(said.body).toHaveLength(page.body.length);
         expect(said.notes?.length).toBe(page.notes?.length);
         expect(!!said.art).toBe(!!page.art);
-        expect(said.tasks?.length).toBe(page.run?.tasks.length);
+        expect(said.tasks?.length).toBe((page.run ?? page.toy)?.tasks.length);
         expect(!!said.explain).toBe(!!page.type);
       });
       if (step.kind === 'read') {

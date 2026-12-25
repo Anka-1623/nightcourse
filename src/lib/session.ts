@@ -164,7 +164,7 @@ function question(s: Session): QuestionStep | null {
 /** Enough has been filled in for the answer to be checked. */
 export function isReady(s: Session): boolean {
   const page = pageOf(s);
-  if (page) return !(page.run || page.type) || s.did.includes(pageKey(s));
+  if (page) return !(page.run || page.toy || page.type) || s.did.includes(pageKey(s));
   const q = question(s);
   if (!q) return true;
   if (q.kind === 'sort') return q.items.every((_, i) => s.sorted[i] !== undefined);

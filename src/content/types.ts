@@ -1,3 +1,4 @@
+import type { ToyId } from '../lib/toys';
 import type { Args, BenchId } from './labs';
 
 /** Diagrams are at most 36 columns wide. Text between « and » is highlighted. */
@@ -17,6 +18,7 @@ export type Page = {
   notes?: [code: string, text: string][];
   /** Something to do. The page can be left once it's done, or skipped. It pays no XP. */
   run?: Run;
+  toy?: Play;
   type?: Typing;
 } & Art &
   Code;
@@ -44,6 +46,8 @@ export type Run = {
   race?: boolean;
   tasks: Task[];
 };
+/** Something small to try. `needs` are facts from `src/lib/toys.ts`. */
+export type Play = { id: ToyId; tasks: { todo: string; why: string; needs: string[] }[] };
 /** Code to type, like a `write` step. `shell` is a command and not part of a contract. */
 export type Typing = {
   code: string;

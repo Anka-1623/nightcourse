@@ -34,6 +34,10 @@ const translatePage = (page: Page, { notes, tasks, explain, ...text }: PageText)
     ...page.run,
     tasks: page.run.tasks.map((task, i) => ({ ...task, ...tasks?.[i] })),
   },
+  toy: page.toy && {
+    ...page.toy,
+    tasks: page.toy.tasks.map((task, i) => ({ ...task, ...tasks?.[i] })),
+  },
   type: page.type && { ...page.type, explain: explain ?? page.type.explain },
 });
 

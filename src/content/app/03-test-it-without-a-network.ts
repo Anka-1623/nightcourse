@@ -24,6 +24,32 @@ export default defineLesson({
  4 tests, under a second`,
     },
     {
+      learn: [
+        {
+          heading: 'First by hand',
+          body: [
+            'A test is nothing but this: press a button, look at the result. This theatre has two seats.',
+          ],
+          run: {
+            bench: 'show',
+            tasks: [
+              {
+                todo: 'Sell both seats, to Ana and to Ben.',
+                why: 'sold is 2. A test would check exactly this number.',
+                needs: [
+                  { circuit: 'buy', who: 0 },
+                  { circuit: 'buy', who: 1 },
+                ],
+              },
+              {
+                todo: 'Now try something that must not work: buy as Cem.',
+                why: 'Refused, with the right message. That’s a passed test.',
+                needs: [{ circuit: 'buy', who: 2, refused: 'Sold out' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'What do you need for a test like this?',
       options: [
@@ -35,6 +61,19 @@ export default defineLesson({
       explain: 'The lab on this site works the same way, only in your browser.',
     },
     {
+      learn: [
+        {
+          heading: 'How a test is built',
+          body: ['Read it like a sentence: it sells a ticket.'],
+          code: "it('sells a ticket', async () => {\n  await call('buy', ana);",
+          notes: [
+            ["it('…')", 'The name. You see it when the test fails, so say what should happen.'],
+            ['async', 'There is something to wait for inside.'],
+            ['await', 'Wait until it’s finished, then go on.'],
+            ["call('buy', ana)", 'Our helper: the circuit, and whose key.'],
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'One ticket was sold. Check that the ledger says so',
       code: "it('sells a ticket', async () => {\n  await call('buy', ana);\n  ____\n});",
@@ -48,6 +87,18 @@ export default defineLesson({
       explain: 'The n matters: sold is a bigint, and 1 isn’t the same as 1n.',
     },
     {
+      learn: [
+        {
+          heading: 'Expecting a no',
+          body: ['When a circuit refuses, it throws an error. In this test, that’s good news.'],
+          code: "  await expect(call('buy', ben)).rejects.toThrow('Sold out');",
+          notes: [
+            ['expect(…)', 'What is being watched: the whole call.'],
+            ['.rejects', 'It has to fail. If it goes through, the test fails.'],
+            [".toThrow('Sold out')", 'And with this message.'],
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'Ben has no ticket. Check that enter refuses him with “No ticket”',
       code: "it('keeps strangers out', async () => {\n  await call('buy', ana);\n  ____\n});",
@@ -70,6 +121,18 @@ export default defineLesson({
       explain: 'Circuits return promises. A test that doesn’t wait can be green and prove nothing.',
     },
     {
+      learn: [
+        {
+          heading: 'Run them',
+          body: ['The project has a script called test. npm starts it for you.'],
+          type: {
+            code: '$ ____',
+            answers: ['npm test', 'npm run test', 'npm t'],
+            shell: true,
+            explain: 'Do it after every change. It takes a second and costs nothing.',
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'All tests are green. What have you still not tried?',
       options: [

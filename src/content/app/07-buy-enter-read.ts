@@ -22,6 +22,18 @@ export default defineLesson({
           no wallet, «right away»`,
     },
     {
+      learn: [
+        {
+          heading: 'A circuit becomes a function',
+          body: ['This is enterShow. You’ll write buyTicket yourself in a moment.'],
+          code: '  const tx = await show.callTx.enter();\n  return tx.public.txId;',
+          notes: [
+            ['show.callTx', 'All circuits you can call. The names come from the contract.'],
+            ['await', 'Proof, wallet, network: you’re waiting for all of it.'],
+            ['tx.public.txId', 'The transaction’s number. You can look it up in an explorer.'],
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'Call buy and keep the result as tx',
       code: 'export async function buyTicket(show: ShowContract) {\n  ____\n  return tx.public.txId;\n}',
@@ -42,6 +54,17 @@ export default defineLesson({
         'You get the contract’s own message, “Sold out”. Turn it into a sentence for your page.',
     },
     {
+      learn: [
+        {
+          heading: 'Ask the indexer',
+          body: ['Reading needs an address and nothing else. No wallet, no fee.'],
+          code: '  const read = await providers.publicDataProvider.queryContractState(contractAddress);\n  if (read === null) return null;',
+          notes: [
+            ['queryContractState', 'Gets the contract’s state as it is now.'],
+            ['read === null', 'There’s no contract at this address. A typo, or the wrong network.'],
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'show holds the public ledger. Return how many seats are left',
       code: '  const show = ledger(read.contractState.deserialize({ v9: ContractState }).data);\n  ____\n}',
@@ -50,6 +73,24 @@ export default defineLesson({
         'Both are bigint, so the result is one too. Nobody had to connect a wallet for this.',
     },
     {
+      learn: [
+        {
+          heading: 'Two people, one seat',
+          body: ['Cem already bought the first of two seats.'],
+          run: {
+            bench: 'event',
+            before: [{ who: 2, circuit: 'buy', args: {} }],
+            race: true,
+            tasks: [
+              {
+                todo: 'Let Ana and Ben buy at the same moment.',
+                why: 'Both pages said “1 left”, and both proofs were fine. The ledger took the first one.',
+                needs: [{ circuit: 'buy', who: 1, refused: 'late' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt:
         'Your page says “1 seat left”. Two people press “Buy” at the same moment. What happens?',

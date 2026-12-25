@@ -23,6 +23,34 @@ export default defineLesson({
  has a button        has the keys`,
     },
     {
+      learn: [
+        {
+          heading: 'Look who’s there',
+          body: [
+            'Each wallet leaves an entry in window.midnight. This finds the ones your app can talk to.',
+          ],
+          code: "export const findWallets = (): InitialAPI[] =>\n  Object.values(window.midnight ?? {}).filter((w) => w.apiVersion.startsWith('4.'));",
+          notes: [
+            [
+              'window.midnight ?? {}',
+              'Without a wallet it doesn’t exist. Then take an empty object.',
+            ],
+            ['Object.values(…)', 'All entries as a list. The names don’t matter.'],
+            ['.filter(…)', 'Keep those that speak version 4 of the wallet interface.'],
+          ],
+        },
+        {
+          heading: 'No wallet, no crash',
+          body: [
+            'Many visitors have no wallet yet. Give Object.values the wallets, or an empty object if there are none.',
+          ],
+          type: {
+            code: "export const findWallets = (): InitialAPI[] =>\n  Object.values(____).filter((w) => w.apiVersion.startsWith('4.'));",
+            answers: ['window.midnight ?? {}', 'window.midnight || {}'],
+            explain: 'If the list is empty, your page can say how to get a wallet.',
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Under which name does Lace appear in window.midnight?',
       options: [
@@ -35,6 +63,29 @@ export default defineLesson({
         'So go through all entries and look at rdns and apiVersion. Lace says io.lace.wallet there.',
     },
     {
+      learn: [
+        {
+          heading: 'Knock at the wallet’s door',
+          body: [
+            'Here you play both parts: the page that asks and the person who decides. It’s a model, no real wallet opens.',
+          ],
+          toy: {
+            id: 'shop',
+            tasks: [
+              {
+                todo: 'Ask to connect, and say no.',
+                why: 'That’s allowed. Your page shouldn’t break, only offer the button again.',
+                needs: ['no'],
+              },
+              {
+                todo: 'Ask again, and say yes.',
+                why: 'Now the page may ask questions. It still hasn’t seen a key.',
+                needs: ['connected'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'write',
       prompt: 'Ask the wallet to connect to NETWORK and keep the answer as api',
       code: 'export async function connect(wallet: InitialAPI): Promise<ConnectedAPI> {\n  ____\n  const status = await api.getConnectionStatus();',
@@ -46,6 +97,20 @@ export default defineLesson({
         'The wallet opens a window now. It can take a while until someone clicks, so you wait.',
     },
     {
+      learn: [
+        {
+          heading: 'Yes doesn’t mean right network',
+          body: [
+            'Someone can say yes with a wallet that’s on another network. So the app looks twice.',
+          ],
+          code: "  if (status.status !== 'connected' || status.networkId !== NETWORK) {",
+          notes: [
+            ['status.status', 'Is the connection there at all?'],
+            ['||', 'Or. One of the two is enough to stop.'],
+            ['status.networkId', 'Which network is the wallet on? NETWORK is yours.'],
+          ],
+        },
+      ],
       kind: 'choice',
       prompt: 'Your app runs on Preprod, the wallet is set to Preview. What should your page do?',
       options: [

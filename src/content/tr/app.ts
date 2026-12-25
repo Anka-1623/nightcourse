@@ -23,6 +23,25 @@ export const app: Record<number, LessonText> = {
    «compiler/»  neyin neyle uyduğu`,
       },
       {
+        learn: [
+          {
+            heading: 'Derle',
+            body: [
+              'Sözleşmen show.compact, sonuç managed/show klasörüne gidecek. Komutu kilit dersinden biliyorsun.',
+            ],
+            explain: 'Önce dosya, sonra klasör. Klasör yoksa senin için oluşturulur.',
+          },
+          {
+            heading: 'Klasörü aç',
+            body: ['Dört klasör var, her birinin okuyucusu başka.'],
+            notes: [
+              'Uygulaman için: JavaScript fonksiyonu olarak devreler ve tipleri.',
+              'Her devre için iki tane. Biri kanıtı üretir, öteki ağda denetler.',
+              'Kanıtlayıcının dilinde devre.',
+              'Bir paket listesi. Hangi dosyaların birlikte üretildiğini söyler.',
+            ],
+          },
+        ],
         prompt: 'Hangi klasörde?',
         items: [
           'Uygulamanın içe aktardığı kod',
@@ -33,6 +52,22 @@ export const app: Record<number, LessonText> = {
         explain: 'Uygulaman ilk klasörü içe aktarır. Diğer ikisi kanıtlar için.',
       },
       {
+        learn: [
+          {
+            heading: 'İki dil, tek değer',
+            body: [
+              'Compact ile TypeScript’in tipleri farklıdır. Çeviriyi derleyici yapar, sen yalnızca ne çıkacağını bil.',
+            ],
+            art: String.raw`
+ COMPACT        TYPESCRIPT
+
+ Boolean        boolean
+ Uint<32>       «bigint»      40n
+ Counter        «bigint»      0n
+ Bytes<32>      «Uint8Array»  32 bayt
+ Set<...>       member(x)`,
+          },
+        ],
         prompt: 'Sözleşmende bir Uint<32> var. TypeScript’te karşına ne çıkar?',
         options: [
           'Bir bigint, 40n gibi',
@@ -54,6 +89,15 @@ export const app: Record<number, LessonText> = {
         explain: 'Bayt bayt olarak kalır. Sayfada göstermek istersen metne kendin çevirirsin.',
       },
       {
+        learn: [
+          {
+            heading: 'Test için daha hızlısı',
+            body: [
+              'En uzun süren iş anahtarları üretmek. compile’dan hemen sonra --skip-zk yazarsan derleyici onları atlar.',
+            ],
+            explain: 'Deneme yaparken iyidir. Ağa çıkmadan önce onsuz yeniden derle.',
+          },
+        ],
         prompt: '--skip-zk ile derleme çok hızlanır. Çıkan sonuçla neyi yapamazsın?',
         options: [
           'Gerçek kanıt üretmeyi',
@@ -97,6 +141,28 @@ export const app: Record<number, LessonText> = {
  key     kanıta girer`,
       },
       {
+        learn: [
+          {
+            heading: 'Uygulama neyi hatırlar?',
+            body: [
+              'Cevap vermeden önce uygulamanın cihazda ne saklayacağına karar ver. Burada tek bir şey var: bir anahtar.',
+            ],
+            notes: [
+              'Gizli durumun adı. Sen seçersin.',
+              'Kimse anahtarın üstüne yanlışlıkla yazamaz.',
+              'Bayt. Sözleşmedeki Bytes<32> bunu bekler.',
+            ],
+          },
+          {
+            heading: 'Cevabın ilk satırını oku',
+            body: ['Uzun görünüyor ama yalnızca ne girdiğini ve ne çıktığını söylüyor.'],
+            notes: [
+              'Sözleşmedekiyle aynı ad.',
+              'Giren: uygulamanın sakladığı şey.',
+              'Çıkan: saklanacak durum, sonra sözleşmenin istediği değer.',
+            ],
+          },
+        ],
         prompt: 'Sözleşmeye anahtarını ver. Gizli durum olduğu gibi kalsın',
         explain: 'Önce durum, sonra değer. Yerlerini karıştırırsan TypeScript uyarır.',
       },
@@ -111,6 +177,20 @@ export const app: Record<number, LessonText> = {
         explain: 'Adlar birebir aynı olmalı. Hatayı kullanıcının önünde değil, hemen fark edersin.',
       },
       {
+        learn: [
+          {
+            heading: 'Anahtar, kişinin kendisidir',
+            body: ['Sözleşme isim bilmez. Aynı anahtarı getiren, aynı kişidir.'],
+            tasks: [
+              {
+                todo: 'Ana olarak bilet al.',
+                why: 'tickets, Ana’nın anahtarının hash’ini tutuyor.',
+              },
+              { todo: 'Ben olarak gir.', why: 'Başka anahtar, başka hash, bilet yok.' },
+              { todo: 'Ana olarak gir.', why: 'Yalnızca anahtar hâlâ aynı olduğu için oldu.' },
+            ],
+          },
+        ],
         prompt:
           'Biri, her çağrıda yeni bir rastgele anahtar üreten bir witness yazdı. Bilete ne olur?',
         options: [
@@ -122,6 +202,24 @@ export const app: Record<number, LessonText> = {
         explain: 'Anahtarı bir kez üret, gizli durumda sakla, sonra hep sakladığını döndür.',
       },
       {
+        learn: [
+          {
+            heading: 'İyi bir anahtar nereden gelir?',
+            body: [
+              'Anahtar tahmin edilemez olmalı. Doğum günü, isim ya da o anki saat tahmin edilebilir.',
+              'Tarayıcıda gerçek rastlantı veren bir kaynak var: crypto.getRandomValues. Boş bir bayt listesi verirsin, o doldurur.',
+            ],
+            art: String.raw`
+ new Uint8Array(4)
+   [ 0,   0,   0,   0 ]
+           |
+   getRandomValues
+           v
+   [ «201», «17», «94», «230» ]
+
+ bir anahtarda 32 tane var`,
+          },
+        ],
         prompt: 'O anahtarı bir kez üret: 32 rastgele bayt',
         explain:
           'crypto tarayıcıda hazır gelir. Math.random() tahmin edilebilir, anahtar için asla kullanma.',
@@ -158,6 +256,22 @@ export const app: Record<number, LessonText> = {
  4 test, bir saniyeden kısa`,
       },
       {
+        learn: [
+          {
+            heading: 'Önce elle',
+            body: ['Test dediğin şu: düğmeye bas, sonuca bak. Bu tiyatroda iki koltuk var.'],
+            tasks: [
+              {
+                todo: 'İki koltuğu da sat, Ana’ya ve Ben’e.',
+                why: 'sold 2 oldu. Test tam olarak bu sayıya bakardı.',
+              },
+              {
+                todo: 'Şimdi olmaması gerekeni dene: Cem olarak al.',
+                why: 'Doğru mesajla reddedildi. İşte geçmiş bir test.',
+              },
+            ],
+          },
+        ],
         prompt: 'Böyle bir test için ne gerekir?',
         options: [
           'Derlenmiş sözleşme ve runtime',
@@ -168,10 +282,33 @@ export const app: Record<number, LessonText> = {
         explain: 'Bu sitedeki laboratuvar da aynı şekilde çalışıyor, yalnızca tarayıcında.',
       },
       {
+        learn: [
+          {
+            heading: 'Test nasıl kurulur?',
+            body: ['Cümle gibi oku: it sells a ticket, yani “bilet satar”.'],
+            notes: [
+              'Adı. Test kalınca bunu görürsün, bu yüzden ne olması gerektiğini yaz.',
+              'İçinde beklenecek bir şey var.',
+              'Bitene kadar bekle, sonra devam et.',
+              'Yardımcımız: hangi devre, kimin anahtarı.',
+            ],
+          },
+        ],
         prompt: 'Bir bilet satıldı. Zincirin de öyle dediğini kontrol et',
         explain: 'Sondaki n önemli: sold bir bigint, 1 ile 1n aynı şey değil.',
       },
       {
+        learn: [
+          {
+            heading: 'Hayır cevabını beklemek',
+            body: ['Devre reddederse hata fırlatır. Bu testte bu iyi haberdir.'],
+            notes: [
+              'Neyin izlendiği: çağrının tamamı.',
+              'Reddedilmesi gerek. Geçerse test kalır.',
+              'Hem de bu mesajla.',
+            ],
+          },
+        ],
         prompt: 'Ben’in bileti yok. enter’ın onu “No ticket” diyerek reddettiğini kontrol et',
         explain: 'Mesajı her zaman yaz. Yazmazsan test, bambaşka bir şey bozulduğunda da geçer.',
       },
@@ -187,6 +324,13 @@ export const app: Record<number, LessonText> = {
           'Devreler promise döndürür. Beklemeyen bir test yeşil yanıp hiçbir şey kanıtlamayabilir.',
       },
       {
+        learn: [
+          {
+            heading: 'Testleri çalıştır',
+            body: ['Projede test adında bir komut var. Onu npm senin için başlatır.'],
+            explain: 'Her değişiklikten sonra yap. Bir saniye sürer, hiçbir şeye mal olmaz.',
+          },
+        ],
         prompt: 'Bütün testler yeşil. Neyi hâlâ denemedin?',
         options: [
           'Kanıtları, ücretleri ve cüzdanı',
@@ -217,6 +361,26 @@ export const app: Record<number, LessonText> = {
  düğmesi var         anahtarı var`,
       },
       {
+        learn: [
+          {
+            heading: 'Bak bakalım kimler var',
+            body: [
+              'Her cüzdan window.midnight içine bir kayıt bırakır. Bu satır, uygulamanın konuşabileceklerini bulur.',
+            ],
+            notes: [
+              'Cüzdan yoksa bu da yoktur. O zaman boş bir nesne al.',
+              'Bütün kayıtlar liste olarak. Adları önemsiz.',
+              'Cüzdan arayüzünün 4. sürümünü konuşanları tut.',
+            ],
+          },
+          {
+            heading: 'Cüzdan yoksa da çökme',
+            body: [
+              'Birçok ziyaretçinin henüz cüzdanı yok. Object.values’a cüzdanları ver, yoksa boş bir nesne ver.',
+            ],
+            explain: 'Liste boşsa sayfan cüzdanın nasıl kurulacağını anlatabilir.',
+          },
+        ],
         prompt: 'Lace, window.midnight içinde hangi adla durur?',
         options: [
           'Rastgele bir adla, her sayfa açılışında yenisiyle',
@@ -228,11 +392,42 @@ export const app: Record<number, LessonText> = {
           'Bu yüzden bütün kayıtları dolaş, rdns ve apiVersion alanlarına bak. Lace orada io.lace.wallet yazar.',
       },
       {
+        learn: [
+          {
+            heading: 'Cüzdanın kapısını çal',
+            body: [
+              'Burada iki rolü de sen oynuyorsun: soran sayfa ve karar veren kişi. Bu bir model, gerçek cüzdan açılmaz.',
+            ],
+            tasks: [
+              {
+                todo: 'Bağlanmak iste ve hayır de.',
+                why: 'Buna hakkı var. Sayfan bozulmamalı, düğmeyi yeniden sunmalı.',
+              },
+              {
+                todo: 'Yeniden iste ve evet de.',
+                why: 'Sayfa artık soru sorabilir. Hâlâ hiçbir anahtar görmedi.',
+              },
+            ],
+          },
+        ],
         prompt: 'Cüzdandan NETWORK ağına bağlanmasını iste, cevabı api olarak sakla',
         explain:
           'Cüzdan şimdi bir pencere açar. Birinin tıklaması zaman alabilir, bu yüzden bekliyorsun.',
       },
       {
+        learn: [
+          {
+            heading: 'Evet demek, doğru ağ demek değil',
+            body: [
+              'Biri başka ağdaki bir cüzdanla da evet diyebilir. Bu yüzden uygulama iki şeye bakar.',
+            ],
+            notes: [
+              'Bağlantı gerçekten var mı?',
+              'Ya da. Durmak için ikisinden biri yeter.',
+              'Cüzdan hangi ağda? NETWORK seninki.',
+            ],
+          },
+        ],
         prompt: 'Uygulaman Preprod’da, cüzdan Preview’a ayarlı. Sayfan ne yapmalı?',
         options: [
           'Kullanıcıdan cüzdanın ağını değiştirmesini istemeli',
@@ -287,6 +482,22 @@ export const app: Record<number, LessonText> = {
    midnight       gönderir`,
       },
       {
+        learn: [
+          {
+            heading: 'Tanıman gereken altı ad',
+            body: [
+              'Onlara her Midnight uygulamasında rastlarsın. Ezberlemen gerekmez, bir şey bozulunca nereye bakacağını bil yeter.',
+            ],
+            notes: [
+              'Sırları bu cihazda saklar.',
+              'Ledger’da ne olduğunu indexer’a sorar.',
+              'Devrenin anahtarlarını sitenden getirir.',
+              'Kanıtı üretir.',
+              'Ücreti ekler.',
+              'Biten işlemi gönderir.',
+            ],
+          },
+        ],
         prompt: 'Biri tarayıcıda bilet alırken bunu kim yapar?',
         labels: ['Sayfan', 'Cüzdan'],
         items: [
@@ -299,6 +510,22 @@ export const app: Record<number, LessonText> = {
         explain: 'Bir şeye mal olan işler cüzdanda. Sözleşmenle ilgili olanlar sayfanda.',
       },
       {
+        learn: [
+          {
+            heading: 'Adım adım bir satın alma',
+            body: ['Yine ziyaretçi ol. Bu kez sonuna kadar git.'],
+            tasks: [
+              {
+                todo: 'Cüzdanı bağla.',
+                why: 'Altı yardımcı tam bu anda, bir kez bir araya getirilir.',
+              },
+              {
+                todo: 'Bilet al ve her adımı izle.',
+                why: 'Sırayı aklında tut, sonraki soru bununla ilgili.',
+              },
+            ],
+          },
+        ],
         prompt: 'Biri “Bilet al”a bastı. Hangi sırayla ne olur?',
         lines: [
           'Devre cihazda çalışır',
@@ -320,6 +547,15 @@ export const app: Record<number, LessonText> = {
         explain: 'Gizli durum yalnızca o cihazda durur. İnsanları bir şey kaybetmeden önce uyar.',
       },
       {
+        learn: [
+          {
+            heading: 'Önce onu denetle',
+            body: [
+              'Parola, biletin sırrını bu cihazda korur. validatePassword, parola zayıfsa durdurur. Onu her şeyden önce çağır.',
+            ],
+            explain: 'Böylece henüz hiçbir şey kaybolmadan hata verir.',
+          },
+        ],
         prompt:
           'Gizli durum bir parolayla şifreleniyor. Parolanın yeterince uzun olduğuna ne zaman bakarsın?',
         options: ['İlk işlemden önce', 'İlk işlemden sonra', 'Sayfa kapanırken', 'Hiç, ağ bakar'],
@@ -359,10 +595,30 @@ export const app: Record<number, LessonText> = {
  MİSAFİRLER findDeployedContract`,
       },
       {
+        learn: [
+          {
+            heading: 'Ağa koymak için ne gerekir?',
+            body: ['deployContract altı yardımcını ve birkaç ayrıntı ister.'],
+            notes: [
+              'Derleyicinin ürettiği şey, witness’ların da bağlı.',
+              'Sırrın durduğu çekmecenin adı.',
+              'Çekmecede ilk başta ne var: yeni bir anahtar.',
+            ],
+          },
+        ],
         prompt: 'Constructor koltuk sayısını istiyor. seats değerini ilet',
         explain: 'args bir liste, sırası sözleşmenin constructor’ındaki gibi.',
       },
       {
+        learn: [
+          {
+            heading: 'Adresi geri ver',
+            body: [
+              'Misafirlere adres lazım. show.deployTxData.public içinde, contractAddress adıyla duruyor. Onu döndür.',
+            ],
+            explain: 'public, herkesin bilebileceği kısımdır. Adresin yeri sayfandır.',
+          },
+        ],
         prompt: 'Tiyatro işlemi onayladı ve sekmeyi hemen kapattı. Ne olabilir?',
         options: [
           'Sözleşme ağda, ama ona bakım yapacak anahtar hiç saklanmadı',
@@ -384,6 +640,22 @@ export const app: Record<number, LessonText> = {
         explain: 'Çoğu uygulama adresi doğrudan sayfanın içine yazar.',
       },
       {
+        learn: [
+          {
+            heading: 'İlk ziyaret, ikinci ziyaret',
+            body: [
+              'Anahtar bir kez üretilir. Sayfan her ziyarette yenisini üretseydi, misafir geri geldiğinde yabancı olurdu.',
+            ],
+            art: String.raw`
+ İLK ZİYARET
+   çekmece boş     --> «yeni anahtar»
+
+ İKİNCİ ZİYARET
+   anahtar duruyor --> «dokunma»
+
+ şimdi yeni anahtar = bilet gitti`,
+          },
+        ],
         prompt: 'Bu satır neden önce saved değerine bakıyor?',
         options: [
           'Yeni sır eskisinin yerine geçer, bilet de kaybolurdu',
@@ -425,6 +697,17 @@ export const app: Record<number, LessonText> = {
           cüzdan yok, «hemen»`,
       },
       {
+        learn: [
+          {
+            heading: 'Devre bir fonksiyona dönüşür',
+            body: ['Bu enterShow. buyTicket’ı birazdan kendin yazacaksın.'],
+            notes: [
+              'Çağırabileceğin bütün devreler. Adları sözleşmeden gelir.',
+              'Kanıt, cüzdan, ağ: hepsini bekliyorsun.',
+              'İşlemin numarası. Gezginde arayabilirsin.',
+            ],
+          },
+        ],
         prompt: 'buy’ı çağır, sonucu tx olarak sakla',
         explain: 'Bu biraz sürebilir. Bir şeyler olduğunu göster, yoksa insanlar bir daha basar.',
       },
@@ -440,10 +723,32 @@ export const app: Record<number, LessonText> = {
           'Sözleşmenin kendi mesajını alırsın: “Sold out”. Sayfanda onu anlaşılır bir cümleye çevir.',
       },
       {
+        learn: [
+          {
+            heading: 'Indexer’a sor',
+            body: ['Okumak için yalnızca adres gerekir. Cüzdan yok, ücret yok.'],
+            notes: [
+              'Sözleşmenin şu anki durumunu getirir.',
+              'Bu adreste sözleşme yok. Ya yazım hatası ya yanlış ağ.',
+            ],
+          },
+        ],
         prompt: 'show herkese açık zinciri tutuyor. Kaç koltuk kaldığını döndür',
         explain: 'İkisi de bigint, sonuç da öyle. Bunun için kimse cüzdan bağlamadı.',
       },
       {
+        learn: [
+          {
+            heading: 'İki kişi, tek koltuk',
+            body: ['İki koltuğun ilkini Cem aldı bile.'],
+            tasks: [
+              {
+                todo: 'Ana ile Ben aynı anda alsın.',
+                why: 'İki sayfa da “1 kaldı” diyordu, iki kanıt da doğruydu. Ledger ilk geleni aldı.',
+              },
+            ],
+          },
+        ],
         prompt: 'Sayfanda “1 koltuk kaldı” yazıyor. İki kişi aynı anda “Bilet al”a bastı. Ne olur?',
         options: [
           'Biri bileti alır, diğeri reddedilir',
@@ -487,6 +792,39 @@ export const app: Record<number, LessonText> = {
  sır burada kalır    sırrı görmez`,
       },
       {
+        learn: [
+          {
+            heading: 'Tiyatronun pili',
+            body: [
+              'Başkaları için ödeyene DUST gerekir, DUST da NIGHT’tan gelir. Nasıl dolup boşaldığını dene.',
+            ],
+            tasks: [
+              {
+                todo: 'Dolana kadar günleri ilerlet.',
+                why: 'NIGHT miktarı ne olursa olsun yaklaşık bir hafta. Daha çok NIGHT, daha büyük pil demek.',
+              },
+              {
+                todo: 'Bir misafirin ücretini öde.',
+                why: 'Misafire hiçbir şey gerekmedi. NIGHT duruyor, yalnızca DUST harcandı.',
+              },
+            ],
+          },
+          {
+            heading: 'Misafir neden önce mühürler?',
+            body: [
+              'İşlemini başkasına vermek riskli gelebilir. Mühür bunu çözer: tiyatro ücret ekleyebilir ama mektubu değiştiremez.',
+            ],
+            art: String.raw`
+ +---------------------+
+ |  1 bilet al         |
+ |  kanıt  tamam       |
+ |  «MİSAFİR MÜHÜRLEDİ»  |
+ +---------------------+
+   + ücret 1 DUST   tiyatro
+
+ mektubu değiştir  -->  ret`,
+          },
+        ],
         prompt: 'Sponsorlu alışverişi sıraya koy',
         lines: [
           'Misafir kanıtı üretir',
@@ -507,6 +845,22 @@ export const app: Record<number, LessonText> = {
         explain: 'Biri çağrıyı sonradan değiştirirse ağ işlemi geri çevirir.',
       },
       {
+        learn: [
+          {
+            heading: 'Sözleşme kimin ödediğini sormaz',
+            body: ['Burada bütün ücretleri tiyatronun ödediğini düşün. Ledger’da ödeyeni ara.'],
+            tasks: [
+              {
+                todo: 'Ana olarak bilet al.',
+                why: 'tickets içinde Ana’nın anahtarından bir kayıt var. Ödeyen hiçbir yerde yok.',
+              },
+              {
+                todo: 'Ana olarak gir.',
+                why: 'Kapıyı anahtar açtı, ücreti kimin ödediği önemli değildi.',
+              },
+            ],
+          },
+        ],
         prompt: 'Ödeyen tiyatro. Sözleşme biletin kimin olduğunu nereden biliyor?',
         options: [
           'Misafirin bildiğini kanıtladığı gizli anahtardan',
@@ -528,6 +882,24 @@ export const app: Record<number, LessonText> = {
           'O da herhangi bir witness gibidir. Çağırana token göndermek için kullan, yetki kontrolü için asla.',
       },
       {
+        learn: [
+          {
+            heading: 'Çok sayıda küçük pil',
+            body: [
+              'NIGHT’ın cüzdanda parçalar halinde durur ve her parçanın kendi DUST’ı vardır. Bir ücret, sonraki bloğa kadar bunlardan birini meşgul eder.',
+            ],
+            art: String.raw`
+ tek parça     [ 10.000 ]
+   aynı anda «1 ücret»
+
+ beş parça     [ 2.000 ]
+               [ 2.000 ]
+               [ 2.000 ]
+               [ 2.000 ]
+               [ 2.000 ]
+   aynı anda «5 ücret»`,
+          },
+        ],
         prompt:
           'Tiyatronun cüzdanında NIGHT tek parça halinde duruyor. Beş misafir aynı anda sponsorluk istedi. Ne olur?',
         options: [
@@ -563,6 +935,23 @@ export const app: Record<number, LessonText> = {
  hiç kimse  bir daha değişmez`,
       },
       {
+        learn: [
+          {
+            heading: 'Ağ, her devre için bir anahtar tutar',
+            body: [
+              'Sözleşmeyi ağa koyduğunda buy ve enter için birer verifier key de gitti. Ağ kanıtları onlarla denetler.',
+              'Bakım, bu listeyi değiştirmek demek. Koltuklar, biletler ve sırlar bu listede değil.',
+            ],
+            art: String.raw`
+ AĞDA
+
+ anahtar  buy    «key»   değiştiri-
+          enter  «key»   lebilir
+
+ ledger   sold      2   yalnızca
+          tickets ...   devreler`,
+          },
+        ],
         prompt: 'Bakım yetkilisi bunu doğrudan yapabilir mi?',
         labels: ['Evet', 'Hayır'],
         items: [
@@ -596,6 +985,15 @@ export const app: Record<number, LessonText> = {
           'Bunun geri dönüşü yok. Kanıt sistemi sonradan değişirse yeni bir sözleşmeye taşınman gerekir.',
       },
       {
+        learn: [
+          {
+            heading: 'Belirli bir sürümü al',
+            body: [
+              'compact update en yeni derleyiciyi getirir, o da ağın için fazla yeni olabilir. Sana gereken sürümü ekle: 0.37.0.',
+            ],
+            explain: 'Sayı destek tablosundan alınır, akıldan yazılmaz.',
+          },
+        ],
         prompt: 'Yeni bir derleyici çıktı. Ağına uyup uymadığına nereden bakarsın?',
         options: [
           'Midnight dokümanlarındaki destek tablosundan',
@@ -607,6 +1005,21 @@ export const app: Record<number, LessonText> = {
           'En yeni sürüm her zaman doğru sürüm değildir. Derleyici, runtime ve Midnight.js birbirine uymalı.',
       },
       {
+        learn: [
+          {
+            heading: 'Son bir test turu',
+            body: [
+              'Her büyük adımdan önce olmaması gerekeni bir daha dene. Ana’nın bileti var ve çoktan içeride.',
+            ],
+            tasks: [
+              { todo: 'Ana olarak ikinci kez gir.', why: 'Reddedildi. Bilet bir kez geçerli.' },
+              {
+                todo: 'Ana olarak ikinci bir bilet al.',
+                why: 'Bu da reddedildi. Artık bir adım ileri gidebilirsin.',
+              },
+            ],
+          },
+        ],
         prompt: 'Mainnet’e güvenli yol hangisi?',
         lines: [
           'Bellekte testler',

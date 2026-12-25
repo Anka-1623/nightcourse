@@ -25,6 +25,22 @@ export default defineLesson({
    midnight       sends it off`,
     },
     {
+      learn: [
+        {
+          heading: 'Six names to recognise',
+          body: [
+            'You’ll meet them in every Midnight app. You don’t need to know them by heart, only where to look when something fails.',
+          ],
+          notes: [
+            ['privateStateProvider', 'Keeps the secrets, on this device.'],
+            ['publicDataProvider', 'Asks the indexer what’s on the ledger.'],
+            ['zkConfigProvider', 'Fetches the circuit’s keys from your website.'],
+            ['proofProvider', 'Makes the proof.'],
+            ['walletProvider', 'Adds the fee.'],
+            ['midnightProvider', 'Sends the finished transaction.'],
+          ],
+        },
+      ],
       kind: 'sort',
       prompt: 'Who does it when someone buys a ticket in the browser?',
       labels: ['Your page', 'The wallet'],
@@ -38,6 +54,27 @@ export default defineLesson({
       explain: 'The wallet handles whatever costs something. Your page handles your contract.',
     },
     {
+      learn: [
+        {
+          heading: 'One purchase, step by step',
+          body: ['Play the visitor again. This time go all the way.'],
+          toy: {
+            id: 'shop',
+            tasks: [
+              {
+                todo: 'Connect the wallet.',
+                why: 'The six helpers are put together at this moment, once.',
+                needs: ['connected'],
+              },
+              {
+                todo: 'Buy a ticket and follow every step.',
+                why: 'Remember the order, the next question is about it.',
+                needs: ['bought'],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'order',
       prompt: 'Someone presses “Buy”. What happens in which order?',
       lines: [
@@ -61,6 +98,19 @@ export default defineLesson({
       explain: 'Private state exists only on that device. Tell people before they lose something.',
     },
     {
+      learn: [
+        {
+          heading: 'Check it first',
+          body: [
+            'The password protects the ticket’s secret on this device. validatePassword stops if it’s too weak. Call it before anything else happens.',
+          ],
+          type: {
+            code: 'export async function buildProviders(api: ConnectedAPI, password: string): Promise<ShowProviders> {\n  ____\n  const { indexerUri, indexerWsUri } = await api.getConfiguration();',
+            answers: ['validatePassword(password);', 'validatePassword(password)'],
+            explain: 'Now it fails while nothing is lost yet.',
+          },
+        },
+      ],
       kind: 'choice',
       prompt:
         'Private state is encrypted with a password. When do you check that it’s long enough?',

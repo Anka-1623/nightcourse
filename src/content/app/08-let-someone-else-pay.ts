@@ -24,6 +24,44 @@ export default defineLesson({
  secret stays here   never sees it`,
     },
     {
+      learn: [
+        {
+          heading: 'The theatre’s battery',
+          body: [
+            'Whoever pays for others needs DUST, and DUST comes from NIGHT. Try how it fills and empties.',
+          ],
+          toy: {
+            id: 'dust',
+            tasks: [
+              {
+                todo: 'Let days go by until it’s full.',
+                why: 'About a week, with any amount of NIGHT. More NIGHT means a bigger battery.',
+                needs: ['full'],
+              },
+              {
+                todo: 'Pay a fee for a guest.',
+                why: 'The guest needed nothing. The NIGHT is still there, only DUST was used.',
+                needs: ['paid'],
+              },
+            ],
+          },
+        },
+        {
+          heading: 'Why the guest seals first',
+          body: [
+            'Handing a transaction to someone else sounds risky. The seal takes care of it: the theatre can add a fee, but can’t rewrite the letter.',
+          ],
+          art: String.raw`
+ +---------------------+
+ |  buy 1 ticket       |
+ |  proof  ok          |
+ |  «SEALED BY GUEST»    |
+ +---------------------+
+   + fee  1 DUST   theatre
+
+ change the letter  -->  refused`,
+        },
+      ],
       kind: 'order',
       prompt: 'Put the sponsored purchase in order',
       lines: [
@@ -47,6 +85,27 @@ export default defineLesson({
       explain: 'If someone changes the call afterwards, the network throws the transaction out.',
     },
     {
+      learn: [
+        {
+          heading: 'The contract doesn’t ask who paid',
+          body: ['Imagine that the theatre pays every fee here. Look for a payer on the ledger.'],
+          run: {
+            bench: 'show',
+            tasks: [
+              {
+                todo: 'Buy a ticket as Ana.',
+                why: 'tickets has one entry, from Ana’s key. There’s no payer anywhere.',
+                needs: [{ circuit: 'buy', who: 0 }],
+              },
+              {
+                todo: 'Go in as Ana.',
+                why: 'The key opened the door, no matter who paid.',
+                needs: [{ circuit: 'enter', who: 0 }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'The theatre pays. How does the contract know whose ticket it is?',
       options: [
@@ -70,6 +129,24 @@ export default defineLesson({
         'It’s a witness like any other. Use it to send tokens to the caller, never to check permissions.',
     },
     {
+      learn: [
+        {
+          heading: 'Many small batteries',
+          body: [
+            'Your NIGHT lies in the wallet in pieces, and each piece has its own DUST. A fee ties up one of them until the next block.',
+          ],
+          art: String.raw`
+ one piece     [ 10,000 ]
+   «1 fee» at a time
+
+ five pieces   [ 2,000 ]
+               [ 2,000 ]
+               [ 2,000 ]
+               [ 2,000 ]
+               [ 2,000 ]
+   «5 fees» at a time`,
+        },
+      ],
       kind: 'choice',
       prompt:
         'The theatre’s wallet holds its NIGHT in one piece. Five guests want to be sponsored at the same moment. What happens?',
