@@ -5,10 +5,12 @@ export const LESSON_COUNT = 23;
 export const TRACKS = {
   /** After midnight, from 00:10. */
   compact: { base: 100, count: 16, hour: 0 },
+  /** In the small hours, from 03:10: the app around a contract. */
+  app: { base: 400, count: 9, hour: 3 },
   /** At dawn, from 05:10. */
   ecosystem: { base: 200, count: 8, hour: 5 },
-  /** In the morning, from 07:10: one for every path. */
-  project: { base: 300, count: 3, hour: 7 },
+  /** In the morning, from 07:10: one at the end of every path. */
+  project: { base: 300, count: 4, hour: 7 },
 } as const;
 export type TrackId = keyof typeof TRACKS;
 export const TRACK_IDS = Object.keys(TRACKS) as TrackId[];

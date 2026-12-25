@@ -1,0 +1,88 @@
+import { defineLesson } from '../types';
+
+export default defineLesson({
+  id: 409,
+  title: 'After the launch',
+  summary: 'Decide who may maintain the contract, and keep the versions together.',
+  docs: 'https://docs.midnight.network/guides/deploy-and-operate',
+  steps: [
+    {
+      kind: 'read',
+      heading: 'Someone holds the spare key',
+      body: [
+        'Midnight’s proof system keeps developing, and one day a circuit may need a new key on the network.',
+        'Whoever is the contract’s maintenance authority can swap it. That can be one person, several together, or nobody.',
+      ],
+      art: String.raw`
+ «MAINTENANCE AUTHORITY»
+
+ may      add a circuit’s key
+          remove a circuit’s key
+          hand over the job
+
+ one key    quick, but risky
+ several    sign together
+ nobody     fixed for good`,
+    },
+    {
+      kind: 'sort',
+      prompt: 'Can the maintenance authority do this directly?',
+      labels: ['Yes', 'No'],
+      items: [
+        ['Switch off a circuit', 0],
+        ['Read a guest’s secret key', 1],
+        ['Pass the job on to someone else', 0],
+        ['Type a new number into sold', 1],
+      ],
+      explain:
+        'It manages keys, not data. But whoever may add a circuit can bring in new rules, so choose carefully.',
+    },
+    {
+      kind: 'choice',
+      prompt:
+        'You deploy with Midnight.js and don’t say anything about maintenance. Who gets the job?',
+      options: [
+        'A new key that is saved in your browser or on your server',
+        'The Midnight Foundation',
+        'Nobody',
+        'The first person who buys a ticket',
+      ],
+      explain: 'Back it up. If you lose it, you can’t maintain the contract any more.',
+    },
+    {
+      kind: 'choice',
+      prompt: 'You promise that nobody can ever change the rules, not even you. What do you do?',
+      options: [
+        'Give up the maintenance authority',
+        'Keep the key a secret',
+        'Delete the source code',
+        'Write it on the website',
+      ],
+      explain:
+        'That’s final. If the proof system changes later, you’ll have to move to a new contract.',
+    },
+    {
+      kind: 'choice',
+      prompt: 'A new compiler is out. Where do you check whether it fits your network?',
+      options: [
+        'In the support matrix in Midnight’s docs',
+        'In the newest video',
+        'You just try it on Mainnet',
+        'In the wallet’s settings',
+      ],
+      explain:
+        'The newest version isn’t always the right one. Compiler, runtime and Midnight.js belong together.',
+    },
+    {
+      kind: 'order',
+      prompt: 'What’s a safe way to Mainnet?',
+      lines: [
+        'Tests in memory',
+        'A network on your own computer',
+        'Preprod, with test tokens',
+        'Mainnet',
+      ],
+      explain: 'Each step finds different mistakes, and the early ones cost the least.',
+    },
+  ],
+});

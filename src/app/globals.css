@@ -723,10 +723,78 @@ button.leave {
   font-size: clamp(13px, 1.2vw, 16px);
   line-height: 1.7;
   overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   margin-bottom: 18px;
 }
 .codebox mark {
   padding: 0 6px;
+}
+/* exercises inside a lesson */
+.run .tasks {
+  margin-bottom: 12px;
+}
+.run .outcome {
+  min-height: 120px;
+}
+.run .outcome > p {
+  margin-bottom: 10px;
+}
+.run .views + p {
+  margin-top: 20px;
+}
+.side .ledger {
+  align-self: start;
+  justify-self: start;
+  font-size: min(22px, calc(100cqi / 25));
+  line-height: 1.5;
+}
+.side > div > h2 {
+  margin-bottom: 14px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.typing .said {
+  min-height: 1.6em;
+  margin: 14px 0;
+}
+.typing .said code {
+  font-family: var(--mono);
+}
+/* a walk through code: the part being explained stands out */
+.codebox.walk {
+  color: var(--mut);
+}
+.codebox.walk mark {
+  padding: 0;
+  background: none;
+  color: #fff;
+}
+.notes {
+  margin: 0 0 18px;
+}
+.notes > div {
+  display: grid;
+  grid-template-columns: minmax(7em, 11em) 1fr;
+  gap: 4px 20px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ln);
+}
+.notes dt {
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.notes dd {
+  margin: 0;
+  color: #e4e4e4;
+}
+.again {
+  min-height: 44px;
+  color: var(--mut);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .write pre,
 .write textarea {
@@ -957,6 +1025,162 @@ button.leave {
 .side.countdown pre {
   font-size: min(30px, calc(100cqi / 24));
   line-height: 1.1;
+}
+
+/* lab */
+.lab .side {
+  grid-template-rows: auto auto auto 1fr;
+}
+.lab .side h2 {
+  font-size: 16px;
+  font-weight: 400;
+}
+.lab .ledger {
+  align-self: start;
+  justify-self: start;
+  font-size: min(22px, calc(100cqi / 25));
+  line-height: 1.5;
+}
+.lab .prog {
+  justify-content: space-between;
+}
+.lab .stage {
+  align-self: start;
+}
+.lab .stage h2 {
+  font-size: clamp(24px, 2.2vw, 32px);
+  margin-bottom: 12px;
+}
+.lab .stage > h3 {
+  margin: 28px 0 8px;
+  font-size: 19px;
+  font-weight: 500;
+}
+.tasks {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  color: var(--mut);
+}
+.tasks li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 17px;
+}
+.tasks li > span {
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.tasks .at {
+  color: #fff;
+}
+.tasks small {
+  display: block;
+  margin-top: 4px;
+  color: #e4e4e4;
+  font-size: 16px;
+}
+.circuit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ln);
+}
+.circuit .srow {
+  flex: 1 1 100%;
+  padding: 6px 0;
+}
+.circuit .srow {
+  border: 0;
+}
+.circuit .srow > span {
+  font-family: var(--mono);
+  font-size: 15px;
+}
+.circuit input {
+  width: 12em;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  outline: 1px solid #6b6b6b;
+  background: #1a1a1a;
+  color: #fff;
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 16px;
+}
+.circuit input:focus {
+  outline: 2px solid #6b6bff;
+}
+.outcome {
+  min-height: 210px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ln);
+}
+.outcome code {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 15px;
+}
+.views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.views > div:first-child {
+  padding: 14px 16px;
+  background: var(--bl);
+}
+.views > div:last-child {
+  padding: 14px 16px;
+  outline: 1px solid var(--ln);
+}
+.views h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.views dl {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.views dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+.views dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.views p {
+  margin: 0;
+  font-size: 15px;
+}
+.lab details {
+  margin: 20px 0;
+}
+.lab summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
+@media (max-width: 560px) {
+  .views {
+    gap: 8px;
+  }
+  .views > div:is(:first-child, :last-child) {
+    padding: 10px 12px;
+  }
 }
 
 /* share card */
@@ -1501,6 +1725,9 @@ footer p {
   .codebox {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+  .notes > div {
+    grid-template-columns: 1fr;
   }
   /* long lines wrap, and the field grows with them */
   .write textarea {

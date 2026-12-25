@@ -1,5 +1,6 @@
 import type {
   ExamQuestion,
+  Page,
   PickStep,
   PracticeQuestion,
   QuestionStep,
@@ -11,6 +12,12 @@ import { compareCode } from './compact';
 export type Session = {
   steps: Step[];
   exam: boolean;
+  /** Lessons explain things first. Exams and practice don't. */
+  teach: boolean;
+  /** The page of the explanation. Past the last one comes the step itself. */
+  page: number;
+  /** Pages whose exercise is done, as `step.page`. */
+  did: string[];
   salt: number;
   /** Equals `steps.length` once finished. */
   index: number;
@@ -90,6 +97,7 @@ function at(s: Session, index: number): Session {
   return {
     ...s,
     index,
+    page: 0,
     view: viewOf(s.steps[index], s.salt),
     pick: null,
     order: [],
@@ -104,12 +112,12 @@ function at(s: Session, index: number): Session {
   };
 }
 
-function create(steps: Step[], exam: boolean, salt: number): Session {
-  const blank = { steps, exam, salt, earned: 0, right: 0, missed: [], failed: [] };
+function create(steps: Step[], exam: boolean, salt: number, teach = false): Session {
+  const blank = { steps, exam, teach, salt, did: [], earned: 0, right: 0, missed: [], failed: [] };
   return at(blank as unknown as Session, 0);
 }
 
-export const startLesson = (steps: Step[]) => create(steps, false, 0);
+export const startLesson = (steps: Step[]) => create(steps, false, 0, true);
 /** Plays like a lesson, with questions drawn from several of them. */
 export const startDaily = (questions: PracticeQuestion[], salt: number) =>
   create(questions, false, salt);
@@ -117,6 +125,21 @@ export const startExam = (pool: ExamQuestion[], count: number, salt: number) =>
   create(shuffle(pool, salt).slice(0, count), true, salt);
 
 export const stepOf = (s: Session): Step | undefined => s.steps[s.index];
+const pagesOf = (s: Session, step = stepOf(s)) => (s.teach && step?.learn) || [];
+/** The explanation on screen, if there is one. */
+export const pageOf = (s: Session): Page | undefined => pagesOf(s)[s.page];
+/** Everything seen so far, newest last: pages and steps. */
+export const seen = (s: Session): (Page | Step)[] =>
+  s.steps
+    .slice(0, s.index + 1)
+    .flatMap((step, i) =>
+      i < s.index
+        ? [...pagesOf(s, step), step]
+        : [...pagesOf(s, step).slice(0, s.page + 1), ...(pageOf(s) ? [] : [step])],
+    );
+/** How many screens the whole run has. */
+export const screens = (s: Session) =>
+  s.steps.reduce((n, step) => n + 1 + pagesOf(s, step).length, 0);
 export const isDone = (s: Session) => s.index >= s.steps.length;
 const fail = (s: Session) => (s.failed.includes(s.index) ? s.failed : [...s.failed, s.index]);
 
@@ -134,12 +157,14 @@ export function answersOf(s: Session, keyOf: (step: Step, index: number) => stri
 export const keyInPool = (step: Step) => (step as ExamQuestion).key;
 
 function question(s: Session): QuestionStep | null {
-  const step = stepOf(s);
+  const step = pageOf(s) ? undefined : stepOf(s);
   return step && step.kind !== 'read' ? step : null;
 }
 
 /** Enough has been filled in for the answer to be checked. */
 export function isReady(s: Session): boolean {
+  const page = pageOf(s);
+  if (page) return !(page.run || page.type) || s.did.includes(pageKey(s));
   const q = question(s);
   if (!q) return true;
   if (q.kind === 'sort') return q.items.every((_, i) => s.sorted[i] !== undefined);
@@ -278,8 +303,18 @@ export function show(s: Session): Session {
   return { ...s, text: q.answers[0], solved: true, failed: fail(s), feedback: 'shown' };
 }
 
-/** Moves on from a reading step or a solved question. */
+const pageKey = (s: Session) => `${s.index}.${s.page}`;
+/** The exercise on this page is done. */
+export const practised = (s: Session): Session =>
+  !pageOf(s) || s.did.includes(pageKey(s)) ? s : { ...s, did: [...s.did, pageKey(s)] };
+
+/** One page back in the explanation. What was already answered stays. */
+export const canGoBack = (s: Session) => pagesOf(s).length > 0 && s.page > 0;
+export const back = (s: Session): Session => (canGoBack(s) ? { ...s, page: s.page - 1 } : s);
+
+/** Moves on from a page, a reading step or a solved question. */
 export function next(s: Session): Session {
+  if (pageOf(s)) return { ...s, page: s.page + 1 };
   const step = stepOf(s);
   if (!step || (step.kind !== 'read' && !s.solved)) return s;
   return at(s, s.index + 1);

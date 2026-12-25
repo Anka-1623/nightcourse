@@ -23,6 +23,7 @@ export function Header({ page, path, lang }: Props) {
       {page === 'home' ? (
         <nav className="toplinks">
           <Link href="/course">{nav.course}</Link>
+          <Link href="/lab">{nav.lab}</Link>
           <Link href="/daily">{nav.daily}</Link>
           {ACCOUNTS && <Link href="/league">{nav.league}</Link>}
         </nav>

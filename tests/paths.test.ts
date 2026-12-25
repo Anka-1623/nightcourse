@@ -15,16 +15,21 @@ describe('paths', () => {
     expect(all[0]).toBe(1);
   });
   it('cover what they promise and end with a project', () => {
-    const [vote, firstDay, tickets] = trackIds('project');
+    const [vote, firstDay, tickets, online] = trackIds('project');
     expect(pathLessons('midnight', 'new')).toEqual([...CORE_IDS, vote]);
     expect(pathLessons('all', 'new')).toEqual(ALL_IDS);
     for (const [track, project] of [
       ['compact', tickets],
+      ['app', online],
       ['ecosystem', firstDay],
     ] as const) {
       const end = [...trackIds(track), project];
       expect(pathLessons(track, 'known').slice(-end.length)).toEqual(end);
     }
+  });
+  it('teach contracts before the app around them', () => {
+    const compact = pathLessons('compact', 'known');
+    expect(pathLessons('app', 'known').slice(0, compact.length)).toEqual(compact);
   });
   it('have words in every language', () => {
     for (const lang of LANGS) {

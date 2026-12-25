@@ -23,6 +23,34 @@ export default defineLesson({
  visits = 28`,
     },
     {
+      learn: [
+        {
+          heading: 'Let them collide',
+          body: ['This contract counts visitors with an ordinary number.'],
+          run: {
+            bench: 'visits',
+            race: true,
+            tasks: [
+              {
+                todo: 'Send Ana and Ben at the same moment.',
+                why: 'Both proofs said “I read 0”. When Ben’s arrived, the ledger already said 1. Two visitors, and one was counted.',
+                needs: [{ circuit: 'visit', who: 1, refused: 'late' }],
+              },
+            ],
+          },
+        },
+        {
+          heading: 'What the proof is tied to',
+          body: [
+            'Read the line from right to left: take the number, add one, write the result. The proof says exactly that, including the number it took.',
+          ],
+          code: '  visits = «visits» + 1 as Uint<64>;',
+          notes: [
+            ['visits + 1', 'Reads the current value. From here on it has to stay the same.'],
+            ['as Uint<64>', 'After adding, you say again which type you want.'],
+          ],
+        },
+      ],
       kind: 'choice',
       prompt: 'Ana and Bo both read 27. Ana’s transaction lands first. What happens to Bo’s?',
       options: [
@@ -34,6 +62,33 @@ export default defineLesson({
       explain: 'Bo proved something about 27. The ledger now says 28.',
     },
     {
+      learn: [
+        {
+          heading: 'Ask for one more',
+          body: [
+            'increment doesn’t say “the new value is 28”. It says “one more”. That’s right no matter what the number is by then.',
+          ],
+          code: '  visits.increment(1);',
+        },
+        {
+          heading: 'The same rush, with a Counter',
+          body: ['Only the type of visits is different here.'],
+          run: {
+            bench: 'visits-counter',
+            race: true,
+            tasks: [
+              {
+                todo: 'Send both at the same moment again.',
+                why: 'Both got through, and visits is 2. Nobody had to wait.',
+                needs: [
+                  { circuit: 'visit', who: 0 },
+                  { circuit: 'visit', who: 1 },
+                ],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Here two people can go at the same time. Why?',
       code: '  round.increment(1);',
@@ -58,6 +113,15 @@ export default defineLesson({
       explain: 'On a Counter, += is a short way to write increment.',
     },
     {
+      learn: [
+        {
+          heading: 'If it happens anyway',
+          body: [
+            'Some rules have to look at the current value, like “is there a seat left?”. Then two people can still collide.',
+            'That’s no disaster. The proof was right when it was made, it’s just out of date.',
+          ],
+        },
+      ],
       kind: 'choice',
       prompt: 'Bo’s transaction was rejected. What should the app do?',
       options: [
@@ -75,6 +139,17 @@ export default defineLesson({
       explain: '16 bits go from 0 to 65,535. The counter itself can grow far beyond that.',
     },
     {
+      learn: [
+        {
+          heading: 'Count without reading',
+          body: ['visits is a Counter. Add one visit.'],
+          type: {
+            code: 'export circuit visit(): [] {\n  ____\n}',
+            answers: ['visits.increment(1);', 'visits += 1;'],
+            explain: 'Both ways only ask for one more.',
+          },
+        },
+      ],
       kind: 'write',
       prompt: 'Two visitors at once should both get through. Change the type of visits',
       code: '____\n\nexport circuit visit(): [] {\n  visits.increment(1);\n}',

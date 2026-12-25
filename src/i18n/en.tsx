@@ -17,6 +17,7 @@ export const en = {
     daily: 'Daily',
     question: 'Question',
     practice: 'Practice',
+    lab: 'Lab',
     league: 'League',
     signIn: 'Sign in',
     account: 'Account',
@@ -62,6 +63,10 @@ export const en = {
       compact: {
         name: 'Write contracts',
         text: 'Learn Compact, Midnight’s contract language.',
+      },
+      app: {
+        name: 'Build an app',
+        text: 'Compact first, then the TypeScript around it: tests, wallet and network.',
       },
       all: { name: 'All of it', text: 'Every lesson, one after the other.' },
     },
@@ -116,7 +121,7 @@ export const en = {
   course: {
     title: 'The course',
     description:
-      '23 short lessons on blockchains, zero-knowledge proofs, NIGHT and DUST, with two practice exams and a final, plus 16 on Compact, 8 on using Midnight and 3 projects.',
+      '23 short lessons on blockchains, zero-knowledge proofs, NIGHT and DUST, with two practice exams and a final, plus 16 on Compact, 9 on building an app, 8 on using Midnight, 4 projects and a lab.',
     intro: (n: number) => `${n} lessons, one for each hour. Most take a few minutes.`,
     progress: (done: number, n: number) => `${done} of ${n} lessons done.`,
     startAt: (hour: string) => `Start at ${hour}`,
@@ -130,6 +135,8 @@ export const en = {
     toPractise: (n: number) => (n ? `${n} to go over` : ''),
     ready: 'Ready',
     leagueRow: 'This week’s table',
+    labsText: 'Real contracts from the lessons, running in your browser. Try to break them.',
+    labDone: (done: number, n: number) => (done === n ? 'Done' : done ? `${done} of ${n}` : ''),
     best: (score: number) => `Best ${score}%`,
     questions: (n: number) => `${n} questions`,
     again: (score: number) => `Best ${score}%. Try again`,
@@ -141,6 +148,11 @@ export const en = {
         title: 'After midnight: Compact',
         text: (n: number) =>
           `${n} lessons on Midnight’s contract language. All the code was checked with the real compiler.`,
+      },
+      app: {
+        title: 'In the small hours: build an app',
+        text: (n: number) =>
+          `${n} lessons on the TypeScript between a button and your contract: witnesses, tests, wallet, deploy and fees.`,
       },
       ecosystem: {
         title: 'At dawn: using Midnight',
@@ -162,6 +174,10 @@ export const en = {
     hint: 'Hint, 1 DUST',
     refilling: 'DUST refilling',
     continue: 'Continue',
+    back: 'Back',
+    skip: 'Skip',
+    fresh: 'Start over',
+    again: 'Explain it again',
     answer: 'Answer',
     show: 'Show the answer',
     yourCode: 'Your code',
@@ -206,6 +222,14 @@ export const en = {
     full: 'Read the full lesson on midnightlife.net',
     contract: 'Your contract',
     contractNote: 'It compiles with toolchain 0.37.0. Copy it and build on it.',
+    app: 'Your app',
+    appNote: (example: string) => (
+      <>
+        This is the whole file. The rest of the app is <a href={example}>on GitHub</a>. It was
+        type-checked with Midnight.js 6.0.0 but never run on a public network, so try it on Preprod
+        first.
+      </>
+    ),
     copyCode: 'Copy the code',
     card: 'I can read Compact',
     cardLine: (n: number) => `${n} lessons on Midnight’s contract language`,
@@ -226,6 +250,11 @@ export const en = {
       card: 'I wrote a Compact contract',
       line: 'Tickets without names, sold on Midnight',
       post: 'I wrote a Compact contract on Nightcourse: it sells one ticket each, never more than there are seats, and keeps names off the chain.',
+    },
+    {
+      card: 'I connected a contract to an app',
+      line: 'From a button to Midnight and back',
+      post: 'I went from a Compact contract to the app around it on Nightcourse: secrets, tests, wallet, deploy and fees, in TypeScript.',
     },
   ],
   exam: {
@@ -297,6 +326,40 @@ export const en = {
     clean: 'All right on the first try.',
     again: 'The ones that didn’t work stay on your list.',
     back: 'Back to practice',
+  },
+  lab: {
+    title: 'The lab',
+    description:
+      'Run real Compact contracts in your browser. Be Ana, Ben or Cem, and see what the network sees.',
+    link: 'Try this contract in the lab',
+    loading: 'Starting the contract.',
+    failed: 'The contract didn’t start. Refresh the page to try again.',
+    ledger: 'The ledger, for everyone',
+    empty: 'empty',
+    answers: 'What you know so far',
+    tasks: 'Try this',
+    allDone: 'You tried everything here. The contract is still yours to play with.',
+    who: 'You are',
+    device: 'The device',
+    honest: 'Honest',
+    lying: 'Lying',
+    yes: 'yes',
+    no: 'no',
+    call: (circuit: string) => `Call ${circuit}`,
+    accepted: (who: string, circuit: string) => `${who} called ${circuit}, and it went through.`,
+    refused: (who: string) => `Refused on ${who}’s device. Nothing was sent.`,
+    late: (who: string) => `The network refused ${who}. The number in that proof is out of date.`,
+    gave: 'The app gets:',
+    together: (a: string, b: string, circuit: string) => `${a} and ${b} at once: ${circuit}`,
+    sees: 'Everyone sees',
+    keeps: (who: string) => `Stays with ${who}`,
+    theCall: 'the call',
+    nothing: 'nothing',
+    reset: 'Start over',
+    source: 'Read the contract',
+    note: 'This is what the 0.37.0 compiler made of the contract, run by Midnight’s own runtime. There’s no network here, no proof and no fee.',
+    toLesson: 'Go to the lesson',
+    number: 'That isn’t a whole number from 0 to 1,000,000.',
   },
   numbers: {
     title: 'Numbers',
@@ -399,6 +462,7 @@ export const en = {
       midnight: { name: 'All 23 hours', how: 'Finish the 23 hours of the clock.' },
       compact: { name: 'Contract reader', how: 'Finish 10 Compact lessons.' },
       writer: { name: 'Contract writer', how: 'Finish every Compact lesson.' },
+      builder: { name: 'App builder', how: 'Finish the lessons on building an app.' },
       local: { name: 'At home here', how: 'Finish the lessons on using Midnight.' },
       maker: { name: 'Morning shift', how: 'Finish a project.' },
       e1: { name: 'Foundations', how: 'Pass the first practice exam.' },
@@ -415,6 +479,7 @@ export const en = {
     numbers: 'Numbers',
     lessons: 'Lessons',
     compactLessons: 'Compact lessons',
+    appLessons: 'Lessons on building an app',
     ecosystemLessons: 'Lessons on using Midnight',
     projects: 'Projects',
     dailies: 'Daily Fives played',
@@ -511,7 +576,7 @@ export const en = {
     description: 'What this site stores and how to delete it.',
     without: 'Without an account',
     withoutText:
-      'Lessons, XP, streak, DUST and the path you chose are saved in your browser and nowhere else. There are no ads and no cookies, and nobody follows what you do. The site runs on Vercel, which handles your requests and sees your IP address like any web host. “Reset my progress” on the course page erases what is saved.',
+      'Lessons, lab tasks, XP, streak, DUST and the path you chose are saved in your browser and nowhere else. There are no ads and no cookies, and nobody follows what you do. The site runs on Vercel, which handles your requests and sees your IP address like any web host. “Reset my progress” on the course page erases what is saved.',
     with: 'With an account',
     providers:
       'You sign in through Discord or GitHub. They pass on your account id, name, picture and email address, and our database at Supabase keeps them as part of the sign-in. We never show them to anyone.',

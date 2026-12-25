@@ -21,6 +21,50 @@ export const compact: Record<number, LessonText> = {
             gizli veriyi getirir`,
       },
       {
+        learn: [
+          {
+            heading: 'Durum: ledger',
+            body: ['Sözleşmenin neyi hatırladığını tek satır söyler.'],
+            notes: [
+              'Uygulaman onu adıyla okuyabilir.',
+              'Zincirde durur, yani herkes görebilir.',
+              'Adı. Onu sen seçersin.',
+              'Türü: artıp azalan bir sayaç.',
+            ],
+          },
+          {
+            heading: 'Kural: circuit',
+            body: [
+              'Ledger’a kimse öylece yazamaz. Bir devre (circuit) çağırmak gerekir ve her çağrı, kurala uyulduğunun kanıtıyla gelir.',
+            ],
+            notes: [
+              'Adı. Girdiler parantezin içine yazılır, bunda girdi yok.',
+              'Geriye ne döndüğü: hiçbir şey.',
+              'round’a bir ekler.',
+            ],
+          },
+          {
+            heading: 'Şimdi çalıştır',
+            body: ['Bu, tarayıcında çalışan gerçek sözleşme. Yanında ledger’ı görüyorsun.'],
+            tasks: [
+              {
+                todo: 'Ana olarak bir ekle.',
+                why: 'round arttı. Ağın bilmesi gereken tek şey bu.',
+              },
+              {
+                todo: 'Şimdi Ben olarak bir ekle.',
+                why: 'Bu da oldu. Sözleşmenin hiçbir satırı kimin çağırdığını sormuyor.',
+              },
+            ],
+          },
+          {
+            heading: 'Üçüncü parça: witness',
+            body: [
+              'Bazı sözleşmelere gizli bir şey gerekir, örneğin bir anahtar. witness onu kullanıcının cihazından getirir.',
+              'Bu sayaçta gerek yok. İlk witness’ınla 00:30’da tanışacaksın.',
+            ],
+          },
+        ],
         prompt: 'Nereye ait?',
         items: [
           'Herkesin okuyabildiği bir sayı',
@@ -54,6 +98,15 @@ export const compact: Record<number, LessonText> = {
         explain: 'Dil sürümü, kütüphane, durum, sonra durumu değiştiren kural.',
       },
       {
+        learn: [
+          {
+            heading: 'İlk satırı kendin yaz',
+            body: [
+              'Devre hazır ama sayacı eksik. Ledger’da round adında bir Counter tanımla, uygulaman da onu okuyabilsin.',
+            ],
+            explain: 'export, ledger, ad, tür. Neredeyse her sözleşme böyle başlar.',
+          },
+        ],
         prompt: 'Sıra sende. Bu devre round’a bir eklesin',
         explain: 'Counter += yazımını da kabul eder, ikisi aynı işi yapar.',
       },
@@ -77,6 +130,39 @@ export const compact: Record<number, LessonText> = {
  but is not`,
       },
       {
+        learn: [
+          {
+            heading: 'Derleyici ne gördü?',
+            body: [
+              'Başka yerde sızıntıyı iş işten geçince fark edersin. Compact daha sözleşme çalışmadan bakar: gizli bir şey ledger’a çıkabilir mi?',
+            ],
+            notes: [
+              'Çağırandan gelir, bu yüzden gizli sayılır.',
+              'Bir metin. Sözleşme onu saklayabilir ama içine bakamaz.',
+              'Ledger, yani herkesin okuduğu yer.',
+            ],
+          },
+          {
+            heading: 'Bilerek yaptığını söyle',
+            body: [
+              'disclose() derleyiciye şunu der: bu herkese açık olabilir. Bu bir izindir, kendisi bir şey göndermez. Yayınlayan, önündeki = işaretidir.',
+            ],
+          },
+          {
+            heading: 'Zincire yaz',
+            body: ['Bir mesaj yaz ve herkesin ne gördüğüne bak.'],
+            tasks: [
+              {
+                todo: 'Ana olarak bir mesaj kaydet.',
+                why: 'Metnin “Herkes görür” altında, kelimesi kelimesine. İzin verdiğin şey buydu.',
+              },
+              {
+                todo: 'Ben olarak üstüne yaz.',
+                why: 'Ledger’da artık yeni metin var. Eskisi zincirin geçmişinde hâlâ bulunabilir.',
+              },
+            ],
+          },
+        ],
         prompt: 'Derlenir hale getir',
         explain: 'disclose(), derleyiciye bu değerin herkese açık olmasını istediğini söyler.',
       },
@@ -101,6 +187,19 @@ export const compact: Record<number, LessonText> = {
         explain: 'Çok erken açılan bir değer, aklına gelmeyen bir yoldan sızabilir.',
       },
       {
+        learn: [
+          {
+            heading: 'Gizlilik bulaşır',
+            body: [
+              'Gizli bir değerden hesapladığın şey de gizlidir. Yoksa bir sır parça parça dışarı sızabilirdi.',
+            ],
+            notes: [
+              'Cihazdan gelir: gizli.',
+              'Ondan üretildi: hâlâ gizli.',
+              'Cevap ancak şimdi dışarı çıkabilir.',
+            ],
+          },
+        ],
         prompt: 'Derleyici bunu gizli sayar mı?',
         labels: ['Gizli', 'Açık'],
         items: [
@@ -138,6 +237,41 @@ export const compact: Record<number, LessonText> = {
                      kanıt`,
       },
       {
+        learn: [
+          {
+            heading: 'Birinin cevap vermesi gerek',
+            body: [
+              'Sözleşme, witness’ın adını ve nasıl bir cevap geleceğini bilir. Cevabı nasıl bulacağı uygulamaya kalmış.',
+            ],
+            notes: [
+              'Arkasında { } yok: kodu burada değil.',
+              'Soru.',
+              'Cevabın türü: 0 ya da daha büyük bir tam sayı.',
+            ],
+            art: String.raw`
+ devre     "getBalance?"
+               |
+ uygulama  bakar        «64»
+               |
+ devre     64 > 20 ?    «evet»`,
+          },
+          {
+            heading: 'Ana’nın cihazına sor',
+            body: [
+              'Sen bir uygulamasın. Ana’nın bakiyesini göremezsin, yalnızca seçtiğin sayıdan büyük mü öğrenirsin.',
+            ],
+            tasks: [
+              {
+                todo: 'n = 20 ile sor.',
+                why: 'Bakiyeyi cihaz getirdi, devre karşılaştırdı, sana tek kelime geldi. Sayının kendisi ###### arkasında.',
+              },
+              {
+                todo: 'Şimdi cevabın hayır olduğu bir sayı bul.',
+                why: 'Bakiye hâlâ ortada yok. Ama öncekinden biraz daha fazlasını biliyorsun.',
+              },
+            ],
+          },
+        ],
         prompt: 'Sözleşme, witness’ın döndürdüğüne neden güvenemez?',
         options: [
           'Kullanıcılar arkasında istedikleri kodu çalıştırabilir',
@@ -148,11 +282,49 @@ export const compact: Record<number, LessonText> = {
         explain: 'Kanıt devreyi kapsar. witness’ın arkasındaki kod onun dışındadır.',
       },
       {
+        learn: [
+          {
+            heading: 'Bu yüzden devre denetler',
+            body: [
+              'Cihazdan her şey gelebilir. Sözleşme güvende kalır, çünkü cevabı kullanmadan önce sınar.',
+            ],
+            notes: [
+              'Cihazın cevabı. Yalan da olabilir.',
+              'Cevaptan bir parmak izi çıkarır.',
+              'Saklananla karşılaştırır. Uymuyorsa çağrı burada biter.',
+            ],
+          },
+          {
+            heading: 'Cihaza yalan söylet',
+            body: [
+              'Bu sözleşme bir tutarı kişilere paylaştırıyor. Bölmeyi cihaz yapar, sonucu devre denetler.',
+            ],
+            tasks: [
+              {
+                todo: '17’yi 5 kişiye dürüstçe böl.',
+                why: 'each ve rest cihazdan geldi, denetimden de geçti.',
+              },
+              {
+                todo: 'Cihazı “Yalancı” yap ve yeniden böl.',
+                why: 'Cihaz yanlış bir şey söyledi, assert yakaladı. witness ile böyle çalışılır.',
+              },
+            ],
+          },
+        ],
         prompt: 'Denetimi hangi satır yapıyor?',
         explain:
           'Yanlış anahtarla karşılaştırma tutmaz, ortada gönderilecek geçerli bir kanıt da olmaz.',
       },
       {
+        learn: [
+          {
+            heading: 'Kılık değiştirmiş bir witness',
+            body: [
+              'Compact’te ownPublicKey() var. Kimin çağırdığını öğrenmenin güvenli yolu gibi duruyor. Ama buna da kullanıcının cihazı cevap verir ve istediğini söyleyebilir.',
+              'Kimin çağırdığı önemliyse gizli anahtarı iste ve parmak izini karşılaştır.',
+            ],
+          },
+        ],
         prompt: 'ownPublicKey() kimin çağırdığını kanıtlar mı?',
         options: [
           'Hayır. O da bir witness, çağıranı başka yolla denetle',
@@ -198,6 +370,32 @@ export const compact: Record<number, LessonText> = {
                   +--> «02ab...»`,
       },
       {
+        learn: [
+          {
+            heading: 'Zarfa ne giriyor?',
+            body: ['İçine iki şey girer, tek bir hash çıkar. Hash’i gören ikisini de öğrenemez.'],
+            notes: [
+              'Tutarın.',
+              'Yalnızca cihazının bildiği 32 rastgele bayt.',
+              'Mühürlediğin değerin türü.',
+              'Ledger’a yalnızca hash gider.',
+            ],
+          },
+          {
+            heading: 'Teklif mühürle',
+            body: ['Tuzu senin yerine cihaz seçiyor.'],
+            tasks: [
+              {
+                todo: 'Ana olarak 40’ı mühürle.',
+                why: 'Ledger’da bir hash var. Tutar ve tuz Ana’da kaldı.',
+              },
+              {
+                todo: 'Şimdi 41’i mühürle ve hash’e bak.',
+                why: 'Yalnızca bir fazla, ama hash bambaşka. Tekliflerin yakın olduğunu kimse anlayamaz.',
+              },
+            ],
+          },
+        ],
         prompt: 'Burada neden disclose() yok?',
         options: [
           'Derleyici, tuzlu bir taahhüdü yeterince gizli sayar',
@@ -208,6 +406,21 @@ export const compact: Record<number, LessonText> = {
         explain: 'Bu yalnızca tuz gerçekten rastgeleyse geçerli.',
       },
       {
+        learn: [
+          {
+            heading: 'Düz hash neden yetmez?',
+            body: [
+              'Hash’ten geriye kimse hesap yapamaz, ama herkes tahmin edebilir. 1’in, 2’nin, 3’ün hash’ini alır, biri tutana kadar sürdürür. Teklifler için bir bilgisayara saniyeler yeter.',
+              'Tuz buna son verir. 32 rastgele bayt tahmin edilemez.',
+            ],
+            art: String.raw`
+ zincirde       «7c41...»
+
+ hash(38)  -->  05fd...
+ hash(39)  -->  e09a...
+ hash(40)  -->  «7c41...»  buldum!`,
+          },
+        ],
         prompt: 'Derleyici bu hali reddediyor. Risk ne?',
         options: [
           'Herkes olası teklifleri hash’leyip eşleşeni bulabilir',
@@ -218,6 +431,29 @@ export const compact: Record<number, LessonText> = {
         explain: 'Tuz yoksa tahmini kolay değerler, hepsi denenerek bulunabilir.',
       },
       {
+        learn: [
+          {
+            heading: 'Zarfı açmadan kanıtla',
+            body: [
+              'Teklifini kanıtlamak için devre onu ikinci kez mühürler ve karşılaştırır. Aynı teklif ile aynı tuz aynı hash’i verir.',
+            ],
+          },
+          {
+            heading: 'Hile yapmayı dene',
+            body: ['Ana 40’ı çoktan mühürledi.'],
+            tasks: [
+              {
+                todo: 'Ana olarak 50’yi kanıtla.',
+                why: 'Başka tutar, başka hash. Mühürledikten sonra teklif değişmez.',
+              },
+              {
+                todo: 'Ben tahmin etti. Ben olarak 40’ı kanıtla.',
+                why: 'Tutar doğru, ama Ana’nın tuzu yok.',
+              },
+              { todo: 'Ana olarak 40’ı kanıtla.', why: 'Kanıtlandı ve tutar hâlâ zincirde değil.' },
+            ],
+          },
+        ],
         prompt: 'Mühürlediğin teklif olduğunu kanıtla',
         explain: 'Devre taahhüdü yeniden hesaplar ve karşılaştırır. Teklif hiçbir yerde görünmez.',
       },
@@ -232,6 +468,15 @@ export const compact: Record<number, LessonText> = {
         explain: 'Her seferinde yeni bir rastgele değer kullan.',
       },
       {
+        learn: [
+          {
+            heading: 'Denetimi yaz',
+            body: [
+              'sealedBid’i, bid ve salt’tan yeniden yaptığın mühürle karşılaştır. Farklıysa bir mesajla dur.',
+            ],
+            explain: 'assert(koşul, "mesaj"). Bu kalıp sana sürekli lazım olacak.',
+          },
+        ],
         prompt: 'bid değerini salt ile mühürle ve sealedBid’e yaz',
         explain: 'Açılı parantezdeki tür, mühürlediğin değerin türüdür.',
       },
@@ -256,6 +501,16 @@ export const compact: Record<number, LessonText> = {
    n'den büyük? «evet»`,
       },
       {
+        learn: [
+          {
+            heading: 'Her satıra üç soru',
+            body: [
+              'Şu devreyi al. İçinden ne çıkıyor? Bir evet ya da hayır.',
+              'Kime gidiyor? Soran uygulamaya. Ledger’a yazılmıyor.',
+              'Bundan ne çıkarabilir? Bakiyenin n’den büyük olduğunu ya da olmadığını.',
+            ],
+          },
+        ],
         prompt: 'Burada devreden ne çıkıyor?',
         options: [
           'Bakiyenin n’den büyük olup olmadığı',
@@ -267,6 +522,20 @@ export const compact: Record<number, LessonText> = {
           'Yalnızca karşılaştırma, o da yalnızca çağıran uygulamaya veya sözleşmeye. Zincire yazılmaz.',
       },
       {
+        learn: [
+          {
+            heading: 'Casus ol',
+            body: [
+              'Ana’nın bakiyesi 1 ile 100 arasında. Her cevap tek başına zararsız. Sayıyı bulana kadar sor.',
+            ],
+            tasks: [
+              {
+                todo: 'İki komşu sayı bul: birinde evet, bir sonrakinde hayır.',
+                why: 'Bakiye 73. 100’e kadar her sayıyı bulmaya yedi iyi soru yeter.',
+              },
+            ],
+          },
+        ],
         prompt: 'Bir uygulama farklı n değerleriyle tekrar tekrar soruyor. Ne olur?',
         options: [
           'Cevaplar bakiyeyi giderek daraltır',
@@ -277,6 +546,28 @@ export const compact: Record<number, LessonText> = {
         explain: 'Her evet veya hayır küçüktür. Birlikte sayıya yaklaşabilirler.',
       },
       {
+        learn: [
+          {
+            heading: 'Dallanma da konuşur',
+            body: [
+              'Bu sözleşme kimin ne seçtiğini hiçbir yere yazmaz. Ama iki sayaçtan birini seçmek zorunda ve herkes hangisi olduğunu görür.',
+            ],
+          },
+          {
+            heading: 'Sayaçları izle',
+            body: ['Düğmeleri bir an unut, bir yabancı gibi yalnızca ledger’a bak.'],
+            tasks: [
+              {
+                todo: 'Ana olarak evet oyu ver.',
+                why: 'Tam bu çağrıda yes arttı. Demek ki oy buydu.',
+              },
+              {
+                todo: 'Ben olarak hayır oyu ver.',
+                why: 'Yine aynı. İki sayaç var ve her oy kendini ele veriyor.',
+              },
+            ],
+          },
+        ],
         prompt: 'Bu oy gizli mi?',
         options: [
           'Hayır. Hangi sayacın arttığını herkes görür',
@@ -322,6 +613,71 @@ export const compact: Record<number, LessonText> = {
               round + 1`,
       },
       {
+        learn: [
+          {
+            heading: 'Zincir neyi hatırlıyor?',
+            body: ['Sözleşme ledger’da dört şey tutuyor. Bunları herkes okuyabilir.'],
+            notes: [
+              'Birinin sakladığı sayı.',
+              'Kilit boş mu (UNSET), dolu mu (SET).',
+              'Kilitleyen kişinin parmak izi. Adı da değil, anahtarı da.',
+              'Kilidin kaç kez yeniden açıldığı. 0’dan başlar.',
+            ],
+          },
+          {
+            heading: 'Sırrı cihazdan iste',
+            body: [
+              'Sahibi, kim olduğunu gizli bir anahtarla kanıtlar. Anahtar onun cihazında durur, bu yüzden sözleşme onu istemek zorunda.',
+            ],
+            notes: [
+              'Kullanıcının cihazındaki uygulamaya sorar. Bu yüzden arkasından { } gelmez.',
+              'Sorarken kullandığın ad.',
+              'Gelen cevap: 32 bayt. Sen yazmadıkça zincire çıkmaz.',
+            ],
+          },
+          {
+            heading: 'Parmak izini çıkar',
+            body: [
+              'Anahtarın kendisi gizli kalmalı. Sözleşme bu yüzden onu bir hash’e çevirir: aynı girdi hep aynı 32 baytı verir, o bayttan geriye dönülemez.',
+            ],
+            notes: [
+              'Parmak izini çıkarır.',
+              'İçine üç şey girer, hepsi 32 bayt.',
+              'Bir etiket. Aynı anahtar başka bir sözleşmede bu sayede farklı görünür.',
+              'Gizli anahtar (secret key).',
+            ],
+            art: String.raw`
+ anahtar      ####  --+
+ round        0     --+--> «7c41...»
+ etiket       lock  --+
+
+ aynı girdi,  aynı parmak izi
+ anahtara geri dönüş yok`,
+          },
+          {
+            heading: 'Kilitle',
+            body: ['Biri bir değer sakladığında set çalışır. Yukarıdan aşağıya oku.'],
+            notes: [
+              'Kilit boş mu? Değilse her şey burada durur ve hiçbir şey değişmez.',
+              'Anahtarı ister, parmak izini çıkarır, yalnızca onu saklar.',
+              'Kilit artık dolu.',
+            ],
+          },
+          {
+            heading: 'Kilidi dene',
+            body: ['Şimdi sıra sende. Ledger’a ne düştüğüne, cihazda ne kaldığına bak.'],
+            tasks: [
+              {
+                todo: 'Ana olarak bir sayı kilitle.',
+                why: 'authority artık parmak izini tutuyor. Anahtarın kendisi Ana’da kaldı.',
+              },
+              {
+                todo: 'Ben olarak bir şey kilitlemeyi dene.',
+                why: 'İlk assert onu Ben’in cihazında durdurdu. Hiçbir şey gönderilmedi.',
+              },
+            ],
+          },
+        ],
         prompt: 'ledger, sahibi hakkında ne saklıyor?',
         options: [
           'round ile gizli anahtardan üretilmiş bir hash',
@@ -333,10 +689,63 @@ export const compact: Record<number, LessonText> = {
           'Buradaki publicKey yalnızca bir hash. Ondan anahtarı bulmak pratikte mümkün değil.',
       },
       {
+        learn: [
+          {
+            heading: 'Sahibini nasıl tanıyor?',
+            body: [
+              'Kilidi açmak için anahtarını göstermezsin. Sözleşme onu yeniden ister, parmak izini yeniden çıkarır ve karşılaştırır.',
+              'Yani clear için sırayla üç şey gerekir: dolu bir kilit, doğru parmak izi ve ancak ondan sonra değişiklik.',
+            ],
+            art: String.raw`
+ saklanan           «7c41...»
+
+ sahibi   ####  -->  7c41...  tamam
+ yabancı  ####  -->  e09a...  dur`,
+          },
+          {
+            heading: 'İçeri girmeyi dene',
+            body: ['Ana 7 sayısını kilitledi.'],
+            tasks: [
+              {
+                todo: 'Ben olarak açmayı dene.',
+                why: 'Ben’in anahtarı başka bir parmak izi verir, denetim takılır.',
+              },
+              {
+                todo: 'Ana olarak aç.',
+                why: 'Doğru anahtar, aynı parmak izi. Anahtar cihazdan hiç çıkmadı.',
+              },
+            ],
+          },
+        ],
         prompt: 'clear devresini sıraya koy',
         explain: 'Durumu denetle, sahibini denetle, sonra değiştir.',
       },
       {
+        learn: [
+          {
+            heading: 'round ne işe yarıyor?',
+            body: [
+              'Aynı kişinin yarın yeniden kilitlediğini düşün. Anahtar aynı, etiket aynı, zincirde de aynı parmak izi çıkardı. Herkes aynı kişi olduğunu anlardı.',
+              'Bu yüzden clear, round’u bir artırır. round da parmak izinin bir parçası.',
+            ],
+            art: String.raw`
+ aynı kişi, aynı anahtar
+
+ round 0  -->  «7c41...»
+ round 1  -->  «b2e8...»
+ round 2  -->  «05fd...»`,
+          },
+          {
+            heading: 'Değiştiğini gör',
+            body: ['Ana bir şey kilitledi. authority’nin ilk harflerini aklında tut.'],
+            tasks: [
+              {
+                todo: 'Ana olarak aç ve yeniden kilitle.',
+                why: 'Aynı kişi, aynı anahtar, ama parmak izi başka. Çünkü round bir arttı.',
+              },
+            ],
+          },
+        ],
         prompt: 'round neden hash’e karıştırılıyor?',
         options: [
           'Aynı sahip her turda farklı görünsün diye',
@@ -351,6 +760,20 @@ export const compact: Record<number, LessonText> = {
         explain: 'set yalnızca kilit boşken çalışır.',
       },
       {
+        learn: [
+          {
+            heading: 'disclose senin onayın',
+            body: [
+              'Bir witness’tan gelen ya da devreye verilen her şey gizli sayılır. Ledger’a çıkacak olursa derleyici seni durdurur.',
+              'disclose ile şunu dersin: bunun herkese açık olacağını biliyorum.',
+            ],
+            notes: [
+              'Çağıran kişiden gelir, yani önce gizlidir.',
+              'Herkese açık olmasına izin verirsin.',
+              'Artık ledger’da, herkes görür.',
+            ],
+          },
+        ],
         prompt: 'Bu sözleşmede neler hâlâ herkese açık?',
         options: ['Saklanan değer', 'Gizli anahtar', 'witness’ın arkasındaki kod', 'Hiçbir şey'],
         explain: 'value, disclose(v) ile ledger’a gider. Yalnızca sahibinin anahtarı gizli kalır.',
@@ -381,6 +804,18 @@ export const compact: Record<number, LessonText> = {
                      +--> başkası`,
       },
       {
+        learn: [
+          {
+            heading: 'Token üretmek',
+            body: ['Token’ları tek bir çağrı yaratır. Üç şeyi bilmek ister.'],
+            notes: [
+              'Etiketin, 32 bayta tamamlanmış hali.',
+              'Kaç tane. Bunu herkes bilebilir.',
+              'Kime gidecekleri.',
+              'Geriye renk gelir, sözleşme onu hatırlar.',
+            ],
+          },
+        ],
         prompt: 'Biri sözleşmeni etiketiyle birlikte kopyalayıp token basıyor. Aynı token mı?',
         options: [
           'Hayır. Onun sözleşmesinin adresi başka, renk de farklı olur',
@@ -391,6 +826,15 @@ export const compact: Record<number, LessonText> = {
         explain: 'Renk ikisinden üretilir. Kimse senin token’ını başka bir sözleşmeden basamaz.',
       },
       {
+        learn: [
+          {
+            heading: 'Solda sözleşme, sağda insan',
+            body: [
+              'Alıcı ya bir sözleşmedir ya bir kullanıcı. left sözleşme, right kullanıcı demek.',
+              'kernel.self() bu sözleşmenin kendi adresidir. Burada ise token’lar bir kullanıcıya gidiyor:',
+            ],
+          },
+        ],
         prompt: 'Burada yeni token’ları kim alıyor?',
         options: [
           'Sözleşmenin kendisi',
@@ -401,10 +845,39 @@ export const compact: Record<number, LessonText> = {
         explain: 'kernel.self() sözleşmenin kendi adresi. Dağıtımı daha sonra transfer yapar.',
       },
       {
+        learn: [
+          {
+            heading: 'Kim basabilir?',
+            body: ['Bu sözleşmeyi Ana ağa koydu. owner, Ana’nın anahtarının parmak izini tutuyor.'],
+            tasks: [
+              {
+                todo: 'Ben olarak basmayı dene.',
+                why: 'mint’in ilk satırı parmak izlerini karşılaştırır. Ben sahibi değil.',
+              },
+              { todo: 'Ana olarak bas.', why: 'Token artık var, hangisi olduğunu color söylüyor.' },
+            ],
+          },
+        ],
         prompt: 'Yabancıların token basmasını engelle',
         explain: 'Sahip, sırrı bildiğini kanıtlar. Bu satır olmasa herkes yeni token basabilirdi.',
       },
       {
+        learn: [
+          {
+            heading: 'Açık ya da gizli',
+            body: [
+              'Unshielded token’lar çoğu zincirdeki gibidir: kimde ne kadar olduğunu herkes görebilir.',
+              'Shielded token’lar sahibini ve tutarı gizler. Zincir yalnızca commitment’ları (mühürlü notlar) ve nullifier’ları (notun harcandığını gösteren işaretler) tutar.',
+            ],
+            art: String.raw`
+ unshielded    Ana    «120»
+               Ben     «45»
+
+ shielded      9f3c...  mühürlü
+               51d0...  mühürlü
+               e771...  harcandı`,
+          },
+        ],
         prompt: 'Ne tür token?',
         labels: ['Açık (unshielded)', 'Gizli (shielded)'],
         items: [
@@ -443,6 +916,53 @@ export const compact: Record<number, LessonText> = {
            sen          gizli`,
       },
       {
+        learn: [
+          {
+            heading: 'Yapraklardan köke',
+            body: [
+              'Her üye en altta bir hash’tir. İki komşu birlikte hash’lenir, sonra onların sonuçları, ta ki tek bir hash kalana kadar: kök (root).',
+              'Tek bir yaprak değişse kök de değişir.',
+            ],
+            art: String.raw`
+ «kök»  =  hash( A , B )
+
+ A  =  hash( 1 , 2 )
+ B  =  hash( 3 , 4 )
+
+ 1 Ana  2 «sen»  3 Cem  4 boş`,
+          },
+          {
+            heading: 'Kanıtın, yolun',
+            body: [
+              'Yukarı çıkarken yalnızca komşular gerekir. Devre kökü onlardan kendisi hesaplar.',
+            ],
+            notes: [
+              'Yolundan kökü hesaplar.',
+              'Kök herkese açık olabilir, çünkü bütün üyelerde aynı.',
+              'Ledger’daki ağacın kökü bu mu?',
+            ],
+            art: String.raw`
+ sen     2
+ komşu   1  -->  A
+ komşu   B  -->  «kök»
+
+ ledger’daki kök mü?   «evet»`,
+          },
+          {
+            heading: 'Kapıdan geç',
+            body: ['Listeyi Ana yönetiyor. Şu an boş.'],
+            tasks: [
+              {
+                todo: 'Cem olarak girmeyi dene.',
+                why: 'Cem ağaçta yok, köke giden bir yolu da yok.',
+              },
+              {
+                todo: 'Ana olarak Cem’i ekle. Sonra Cem olarak gir.',
+                why: 'Herkes bir üyenin girdiğini görüyor. Hangisi olduğu yazmıyor. (used ne işe yarar, 01:30’da.)',
+              },
+            ],
+          },
+        ],
         prompt: 'Bir gözlemci bu denetimden ne öğrenir?',
         options: [
           'Üyelerden birinin işlem yaptığını',
@@ -453,6 +973,18 @@ export const compact: Record<number, LessonText> = {
         explain: 'Yalnızca kök açılır, o da bütün üyelerde ortaktır.',
       },
       {
+        learn: [
+          {
+            heading: 'Yol tek başına yetmez',
+            body: [
+              'Ledger herkese açık, yani yaprağına giden yolu herkes çıkarabilir. Bu yüzden devre sırrını da ister.',
+            ],
+            notes: [
+              'Yolun başladığı yaprak.',
+              'Sırrından üretilir. Onu yalnızca sen çıkarabilirsin.',
+            ],
+          },
+        ],
         prompt: 'Bu satırı çıkarırsan ne ters gider?',
         options: [
           'Bir yabancı, bir üyenin yolunu kullanabilir',
@@ -463,6 +995,22 @@ export const compact: Record<number, LessonText> = {
         explain: 'Yollar ledger’dan hesaplanabilir. Bu satır, yolu senin sırrına bağlar.',
       },
       {
+        learn: [
+          {
+            heading: 'Kök durmadan değişir',
+            body: [
+              'Her yeni üye kökü değiştirir. Sen kanıtını hazırlarken biri katılırsa elinde eski kök kalır.',
+              'HistoricMerkleTree eski kökleri hatırlar ve kabul eder. Adındaki Historic bunu anlatır.',
+            ],
+            art: String.raw`
+ 10:00  kök «7c41...»  kanıtın
+ 10:01  kök  b2e8...   Cem katıldı
+ 10:02  sen «7c41...» ile geldin
+
+ MerkleTree           ret
+ HistoricMerkleTree   «kabul»`,
+          },
+        ],
         prompt: 'Sen kanıtını hazırlarken biri üye oldu. Kanıtın neden hâlâ geçerli?',
         options: [
           'HistoricMerkleTree eski kökleri de kabul eder',
@@ -483,6 +1031,15 @@ export const compact: Record<number, LessonText> = {
         explain: 'Üyelerin arasında saklanırsın. Ne kadar çok olurlarsa o kadar iyi.',
       },
       {
+        learn: [
+          {
+            heading: 'Ağacı dik',
+            body: [
+              'Ledger’da members’ı tanımla, uygulaman okuyabilsin. 10 katlı bir HistoricMerkleTree, yaprakları Bytes<32> türünde.',
+            ],
+            explain: '10 kat 1.024 üyeye yer açar: 2’nin kendisiyle on kez çarpımı.',
+          },
+        ],
         prompt: 'member değerini members adlı ağaca ekle',
         explain: 'Eklenen değer bir hash. Herkese açık, ama kimsenin adını söylemiyor.',
       },
@@ -509,10 +1066,48 @@ export const compact: Record<number, LessonText> = {
  kimin?  bilinmiyor`,
       },
       {
+        learn: [
+          {
+            heading: 'Koçanı üret',
+            body: ['Koçan, sırrının hash’idir. Yalnızca senindir ama kimin olduğunu göstermez.'],
+            notes: [
+              'Sırrın.',
+              'Bir etiket: bu hash bilet için.',
+              'Aynı sır, aynı koçan. Her seferinde.',
+            ],
+          },
+          {
+            heading: 'Kullanılan koçanların kutusu',
+            body: [
+              'Sözleşme hangi koçanları gördüğünü hatırlamalı. Set bunun için var: bir değer içinde ya bir kez vardır ya hiç yoktur.',
+            ],
+            notes: ['x içinde var mı?', 'x’i içine koyar.'],
+          },
+          {
+            heading: 'İki kez gir',
+            body: ['Ben bir üye.'],
+            tasks: [
+              {
+                todo: 'Ben olarak gir.',
+                why: 'used içinde artık bir koçan var. Ben’in olduğunu söyleyen bir şey yok.',
+              },
+              { todo: 'Ben olarak bir daha gir.', why: 'Aynı sır, aynı koçan ve o zaten kutuda.' },
+            ],
+          },
+        ],
         prompt: 'Giriş denetimini sıraya koy',
         explain: 'Koçanı üret, yeni olduğuna bak, sonra sakla.',
       },
       {
+        learn: [
+          {
+            heading: 'Sormak da ele verir',
+            body: [
+              'Koçanın kutuda mı diye bakmak için işlemin onu söylemesi gerekir. Ledger’a sorulan soru da kayıt kadar açıktır.',
+              'Bu yüzden derleyici yalnızca yazarken değil, burada da disclose() ister.',
+            ],
+          },
+        ],
         prompt: 'Derleyici bu satırı reddediyor. Neden?',
         options: [
           'Ledger’da bir şey aramak, ne aradığını gösterir',
@@ -524,6 +1119,19 @@ export const compact: Record<number, LessonText> = {
           'nul senin sırrından üretildi. Derleyici bunu disclose() ile açıkça söylemeni istiyor.',
       },
       {
+        learn: [
+          {
+            heading: 'İki etiket onları ayırır',
+            body: [
+              'Sırrın iki hash üretir: biri üye listesi, biri bilet için. Etiketler sayesinde kimse ikisinin aynı kişiye ait olduğunu göremez.',
+            ],
+            art: String.raw`
+ sır + "member" --> 9f3c...
+ sır + "ticket" --> «51d0...»
+
+ aynı kişi mi?  «kimse bilemez»`,
+          },
+        ],
         prompt: 'Üye kaydın ile biletin hash’te farklı etiketler kullanıyor. Neden?',
         options: [
           'Etiket aynı olsa iki hash tutar ve seni gösterirdi',
@@ -546,6 +1154,13 @@ export const compact: Record<number, LessonText> = {
           'Böylece her etkinliğin ayrı koçanı olur. Rastgele değer, tekrar tekrar girmeye izin verirdi.',
       },
       {
+        learn: [
+          {
+            heading: 'Önce yalnızca denetim',
+            body: ['used içinde zaten varsa nul’u reddet. Koşulun önündeki ! “değil” demek.'],
+            explain: 'Sesli oku: used içinde nul olmadığından emin ol.',
+          },
+        ],
         prompt: 'İki satır: nul daha önce used’a girdiyse reddet, sonra onu used’a ekle',
         explain: 'Önce denetle, sonra kaydet. İkinci satırı unutursan bilet sonsuza kadar geçer.',
       },
@@ -573,6 +1188,38 @@ export const compact: Record<number, LessonText> = {
                          «adres»`,
       },
       {
+        learn: [
+          {
+            heading: 'Kilidi derle',
+            body: [
+              'Komut compact compile. Arkasından dosyan, sonra sonucun gideceği klasör gelir.',
+              'Dosyan lock.compact, klasör managed/lock. Komutun tamamını yaz.',
+            ],
+            explain: 'compile’dan sonra +0.37.0 yazarak belirli bir sürümü isteyebilirsin.',
+          },
+          {
+            heading: 'Klasörde ne var?',
+            body: [
+              'contract/ uygulaman için. keys/ her devre için iki anahtar tutar: prover key kanıt üretir, verifier key denetler.',
+              'Ağa yalnızca verifier key’ler ve ilk durum gider.',
+            ],
+            art: String.raw`
+ managed/lock/
+   contract/   JavaScript
+   keys/       set.prover
+               «set.verifier»
+               clear.prover
+               «clear.verifier»
+   zkir/       kanıtlayıcı için`,
+          },
+          {
+            heading: 'DUST yoksa hareket yok',
+            body: [
+              'Ağa koymak bir işlemdir ve işlemler DUST harcar. DUST satın alınmaz, onu NIGHT üretir.',
+              'Preprod’da bir faucet sana bedava tNIGHT verir. Onu kaydet, biraz DUST birikmesini bekle, sonra sözleşmeni koy.',
+            ],
+          },
+        ],
         prompt: 'Preprod’daki ilk sözleşmen',
         lines: [
           'Faucet’ten tNIGHT iste',
@@ -584,6 +1231,17 @@ export const compact: Record<number, LessonText> = {
         explain: 'DUST yoksa işlem de yok. Bu yüzden faucet en başta.',
       },
       {
+        learn: [
+          {
+            heading: 'Çalışacak üç yer',
+            body: ['Aynı sözleşme hepsinde çalışabilir.'],
+            notes: [
+              'Bilgisayarında. Hızlıdır, istediğin zaman baştan başlarsın.',
+              'Herkese açık test ağı. Token’larının değeri yoktur.',
+              'Gerçek ağ. Burada hatalar para kaybettirir.',
+            ],
+          },
+        ],
         prompt: 'Hangi ağ uyar?',
         labels: ['Yerel', 'Preprod', 'Mainnet'],
         items: [
@@ -595,6 +1253,24 @@ export const compact: Record<number, LessonText> = {
         explain: 'Yerelde başla, Preprod’da bitir, Mainnet’e bilerek geç.',
       },
       {
+        learn: [
+          {
+            heading: 'Kanıtlayan her şeyi görür',
+            body: [
+              'Kanıt üretmek için gizli girdilerin gerekir: anahtar, teklif, tuz. Bunu yapan programın adı proof server.',
+              'Ağ onları hiç görmez, ama proof server görür.',
+            ],
+            art: String.raw`
+ anahtar, teklif, tuz
+       |
+       v
+ «proof server»   hepsini görür
+       |
+     kanıt
+       v
+ ağ             bunu görür`,
+          },
+        ],
         prompt: 'Proof server nerede çalışmalı?',
         options: [
           'Kullanıcının kendi makinesinde',
@@ -615,6 +1291,15 @@ export const compact: Record<number, LessonText> = {
         explain: 'Düğümlerin yalnızca denetlemesi gerekir. Kanıt, kullanıcının tarafında üretilir.',
       },
       {
+        learn: [
+          {
+            heading: 'Sürümün ne?',
+            body: [
+              'Ağa koymadan önce derleyicini dokümandaki destek tablosuyla karşılaştır. compact compile komutunun arkasına --version ekle.',
+            ],
+            explain: 'Tabloda her ağ için hangi sürümlerin birlikte çalıştığı yazar.',
+          },
+        ],
         prompt: 'Derleniyor, ama ağ işlemlerini reddediyor. Önce neye bakarsın?',
         options: [
           'Derleyici, Midnight.js ve ağ sürümlerinin birbirine uyup uymadığına',
@@ -648,15 +1333,61 @@ export const compact: Record<number, LessonText> = {
  lookup(51d0...)  -->  «55»`,
       },
       {
+        learn: [
+          {
+            heading: 'Tablo nasıl tanımlanır?',
+            body: ['Bir satırın nasıl göründüğünü açılı ayraçların içine yazarsın.'],
+            notes: [
+              'Bir tablo: önce anahtarın, sonra değerin türü.',
+              'Anahtar: puan kimin?',
+              'Değer: kaç puan?',
+            ],
+          },
+          {
+            heading: 'Satır yazmak',
+            body: [
+              'Önce anahtar, sonra değer gelir. İkisi de ledger’a gider, bu yüzden ikisine de disclose() gerekir.',
+            ],
+          },
+        ],
         prompt: 'Tabloya bir puan yaz',
         explain: 'insert önce anahtarı, sonra değeri alır.',
       },
       {
+        learn: [
+          {
+            heading: 'Tabloyu doldur',
+            body: ['Her satır bir oyuncuya ait.'],
+            tasks: [
+              { todo: 'Ana için 40 puan kaydet.', why: 'Yeni bir satır: anahtar Ana, değer 40.' },
+              {
+                todo: 'Şimdi Ana için 55 puan kaydet.',
+                why: 'Dikkatli bak: Ana için hâlâ tek satır var.',
+              },
+            ],
+          },
+        ],
         prompt: 'Luna önce 40, sonra 55 kaydediyor. Map’te Luna için ne var?',
         options: ['55', '95', '40', 'İkisi de, arka arkaya'],
         explain: 'Bir anahtarın tek değeri olur. Yeniden yazınca eskisinin yerine geçer.',
       },
       {
+        learn: [
+          {
+            heading: 'Okumadan önce bak',
+            body: ['Şu ana kadar yalnızca Ana’nın puanı var.'],
+            tasks: [
+              {
+                todo: 'Ben’in puanını sor.',
+                why: 'Ben için satır yok, sözleşme de bunu açıkça söylüyor.',
+              },
+              {
+                todo: 'Ben için bir puan kaydet ve yeniden sor.',
+                why: 'lookup artık bir şey buluyor, uygulamaya da sayı geliyor.',
+              },
+            ],
+          },
+        ],
         prompt: 'Puanı olmayan bir oyuncuda bu satır ne yapar?',
         options: [
           'Çağrıyı anlaşılır bir mesajla durdurur',
@@ -667,6 +1398,20 @@ export const compact: Record<number, LessonText> = {
         explain: 'Önce member() ile sor, sonra oku. Böylece olmayan bir satıra güvenmezsin.',
       },
       {
+        learn: [
+          {
+            heading: 'Anahtarlar da açık',
+            body: [
+              'İnsanın aklına yalnızca değerler gelir. Oysa anahtar hemen yanında durur ve herkes ikisini de okur.',
+            ],
+            art: String.raw`
+ herkesin gördüğü
+
+ anahtar      değer
+ «Ana»             55
+ «Ben»            120`,
+          },
+        ],
         prompt: 'Derleyici bu satırı reddediyor. Neden?',
         options: [
           'Anahtar da ledger’a yazılıyor, bu yüzden disclose() ister',
@@ -687,6 +1432,15 @@ export const compact: Record<number, LessonText> = {
         explain: 'Oyuncu satırın kendisine ait olduğunu kanıtlar, tablo ise kim olduğunu söylemez.',
       },
       {
+        learn: [
+          {
+            heading: 'Önce denetimi yaz',
+            body: [
+              'scores içinde player için satır yoksa bir mesajla dur. Olup olmadığını member() söyler.',
+            ],
+            explain: 'player’ı sormak player’ı gösterir, bu yüzden burada da disclose() gerekir.',
+          },
+        ],
         prompt: 'player için kayıtlı puanı döndür',
         explain: 'Okurken de disclose() gerekir: hangi satıra baktığını herkes görür.',
       },
@@ -713,6 +1467,26 @@ export const compact: Record<number, LessonText> = {
    STANDARD | STUDENT`,
       },
       {
+        learn: [
+          {
+            heading: 'struct: birbirine ait şeyler',
+            body: [
+              'Bilet, bir koltuk ve bir türdür. struct ile ikisini tek değer olarak taşırsın.',
+            ],
+            notes: [
+              'Yeni türünün adı.',
+              'Bir alan: ad, iki nokta, tür.',
+              'Alanın türü kendi yazdığın bir tür olabilir.',
+            ],
+          },
+          {
+            heading: 'enum: listeden biri',
+            body: [
+              'Türü sayıyla da yazabilirdin, ama 1’in ne olduğunu kim hatırlar? enum seçeneklere ad verir, başkasına da izin vermez.',
+            ],
+            notes: ['Türün adı.', 'Birini böyle seçersin.'],
+          },
+        ],
         prompt: 'struct mı, enum mu?',
         items: [
           'Bir isim ve son kullanma tarihi',
@@ -723,10 +1497,36 @@ export const compact: Record<number, LessonText> = {
         explain: 'Aynı anda birkaç değer: struct. Listeden tek biri: enum.',
       },
       {
+        learn: [
+          {
+            heading: 'Bir tane yap ve sakla',
+            body: ['Her alana bir değer vererek bilet oluşturursun.'],
+            notes: [
+              'Solda alan, sağda devrenin girdisi.',
+              'Biletin tamamı holder anahtarıyla tabloya girer.',
+            ],
+          },
+        ],
         prompt: 'Bir öğrenci bileti oluştur',
         explain: 'Her alanın adını yazar, değerini verirsin.',
       },
       {
+        learn: [
+          {
+            heading: 'Koltuk ayır',
+            body: ['tickets bir Map: her kişiye bir bilet.'],
+            tasks: [
+              {
+                todo: 'Ana’ya 12 numaralı koltuğu ayır.',
+                why: 'Ledger’da tek bir değer var, iki alan da içinde.',
+              },
+              {
+                todo: 'Ana’nın koltuğunu sor.',
+                why: 'lookup() bileti buldu, ama geriye yalnızca numara geldi.',
+              },
+            ],
+          },
+        ],
         prompt: 'Sondaki .seat ne yapar?',
         options: [
           'Biletin içinden tek bir alanı alır',
@@ -737,6 +1537,13 @@ export const compact: Record<number, LessonText> = {
         explain: 'lookup biletin tamamını getirir, .seat içinden numarayı alır.',
       },
       {
+        learn: [
+          {
+            heading: 'Bileti oluştur',
+            body: ['t adında bir sabit yap: girdideki seat ile STUDENT türünde bir Ticket.'],
+            explain: 'const bir değere ad verir. Sonradan değiştirilemez.',
+          },
+        ],
         prompt: 'Bu satırdan sonra herkes ne görür?',
         options: [
           'Biletin bütün alanlarını',
@@ -781,6 +1588,28 @@ export const compact: Record<number, LessonText> = {
  visits = 28`,
       },
       {
+        learn: [
+          {
+            heading: 'Çarpıştır',
+            body: ['Bu sözleşme ziyaretçileri sıradan bir sayıyla sayıyor.'],
+            tasks: [
+              {
+                todo: 'Ana ile Ben’i aynı anda gönder.',
+                why: 'İki kanıt da “0 okudum” diyordu. Ben’inki vardığında ledger’da çoktan 1 yazıyordu. İki ziyaretçi geldi, biri sayıldı.',
+              },
+            ],
+          },
+          {
+            heading: 'Kanıt neye bağlı?',
+            body: [
+              'Satırı sağdan sola oku: sayıyı al, bir ekle, sonucu yaz. Kanıt tam olarak bunu söyler, aldığı sayı da içinde.',
+            ],
+            notes: [
+              'O anki değeri okur. Bundan sonra değişmemesi gerekir.',
+              'Topladıktan sonra hangi türü istediğini yeniden söylersin.',
+            ],
+          },
+        ],
         prompt: 'Ana ile Bo ikisi de 27’yi okudu. Ana’nın işlemi önce ulaştı. Bo’nunki ne olur?',
         options: [
           'Reddedilir, çünkü sayı artık 27 değil',
@@ -791,6 +1620,24 @@ export const compact: Record<number, LessonText> = {
         explain: 'Bo 27 hakkında bir şey kanıtladı. Ledger’da ise artık 28 yazıyor.',
       },
       {
+        learn: [
+          {
+            heading: 'Bir tane daha iste',
+            body: [
+              'increment “yeni değer 28” demez, “bir tane daha” der. O sırada sayı kaç olursa olsun bu doğrudur.',
+            ],
+          },
+          {
+            heading: 'Aynı kalabalık, bu kez Counter ile',
+            body: ['Burada yalnızca visits’in türü farklı.'],
+            tasks: [
+              {
+                todo: 'İkisini yine aynı anda gönder.',
+                why: 'İkisi de geçti, visits 2 oldu. Kimse beklemedi.',
+              },
+            ],
+          },
+        ],
         prompt: 'Burada iki kişi aynı anda işlem yapabiliyor. Neden?',
         options: [
           'Sayıyı okumadan bir artmasını ister',
@@ -813,6 +1660,15 @@ export const compact: Record<number, LessonText> = {
         explain: 'Counter’da +=, increment yazmanın kısa yoludur.',
       },
       {
+        learn: [
+          {
+            heading: 'Yine de olursa',
+            body: [
+              'Bazı kurallar o anki değere bakmak zorunda, örneğin “yer kaldı mı?”. O zaman iki kişi yine çarpışabilir.',
+              'Bu bir felaket değil. Kanıt yapıldığında doğruydu, yalnızca eskidi.',
+            ],
+          },
+        ],
         prompt: 'Bo’nun işlemi reddedildi. Uygulama ne yapmalı?',
         options: [
           'Yeni sayıyı okuyup yeni bir kanıt üretmeli',
@@ -828,6 +1684,13 @@ export const compact: Record<number, LessonText> = {
         explain: '16 bit 0’dan 65.535’e kadar gider. Sayacın kendisi bunun çok üstüne çıkabilir.',
       },
       {
+        learn: [
+          {
+            heading: 'Okumadan say',
+            body: ['visits bir Counter. Bir ziyaret ekle.'],
+            explain: 'İki yazım da yalnızca bir tane daha ister.',
+          },
+        ],
         prompt: 'Aynı anda gelen iki ziyaretçi de geçebilsin. visits’in türünü değiştir',
         explain: 'increment() yalnızca Counter’da vardır. Düz bir sayıda derleyici seni durdurur.',
       },
@@ -853,6 +1716,47 @@ export const compact: Record<number, LessonText> = {
  hep «4», asla fazlası değil`,
       },
       {
+        learn: [
+          {
+            heading: 'Fiyatlar sırayla',
+            body: [
+              'prices bir Vector<4, …>: tam dört değerlik bir sıra. Döngü onları tek tek alır.',
+            ],
+            notes: [
+              'Sırası gelen değerin adı.',
+              'Değerlerin geldiği yer.',
+              'Her fiyat için bir kez çalışır.',
+            ],
+          },
+          {
+            heading: 'Derleyici bunu neye çevirir?',
+            body: [
+              'Devre başa dönemez. Bu yüzden derleyici her turu açıkça yazar, döngü ortadan kalkar.',
+              'Bunun için tur sayısını bilmesi gerekir.',
+            ],
+            art: String.raw`
+ «4 tur» 4 satıra dönüşür
+
+ assert(fiyat 1 > 0)
+ assert(fiyat 2 > 0)
+ assert(fiyat 3 > 0)
+ assert(fiyat 4 > 0)`,
+          },
+          {
+            heading: 'Sepeti denetle',
+            body: ['Dört yer, dört fiyat.'],
+            tasks: [
+              {
+                todo: 'Fiyatları olduğu gibi denetle.',
+                why: 'Dördü de geçti, hiçbiri cihazdan çıkmadı.',
+              },
+              {
+                todo: 'Bir fiyatı 0 yap ve yeniden denetle.',
+                why: 'Tek bir kötü fiyat bütün çağrıyı durdurmaya yeter.',
+              },
+            ],
+          },
+        ],
         prompt: 'n, devrenin bir girdisi. Bu neden derlenmiyor?',
         options: [
           'Tur sayısı derleme anında belli olmalı',
@@ -874,6 +1778,19 @@ export const compact: Record<number, LessonText> = {
         explain: 'Kodda yazan baştan bellidir. Kullanıcının getirdiği sonradan belli olur.',
       },
       {
+        learn: [
+          {
+            heading: 'fold bir şeyi yanında taşır',
+            body: [
+              'Toplam için o ana kadar ne biriktiğini hatırlaman gerekir. fold bunu yapar. Ona her değerde ne olacağını söyleyen küçük bir devre verirsin.',
+            ],
+            notes: [
+              'Şimdiye kadar biriken.',
+              'Sıradaki değer.',
+              'Yeni toplam. Bir sonraki tura geçer.',
+            ],
+          },
+        ],
         prompt: 'fold, bir devreyi bütün fiyatlarda çalıştırır. Hangisi onları toplar?',
         explain: 'fold sırayla devreyi, başlangıç değerini ve Vector’ü alır.',
       },
@@ -882,6 +1799,22 @@ export const compact: Record<number, LessonText> = {
         explain: '0’dan başlar, toplamı taşıyarak gider: 3, 8, 10, 14.',
       },
       {
+        learn: [
+          {
+            heading: 'Kasada öde',
+            body: ['checkout dört fiyatı fold ile toplar.'],
+            tasks: [
+              {
+                todo: '3, 5, 2 ve 4 ile kasaya git.',
+                why: '14, tam hesapladığın gibi. Ledger’da yalnızca toplam var.',
+              },
+              {
+                todo: 'Yalnızca iki şey al: son iki fiyatı 0 yap.',
+                why: 'Yine dört yerin hepsinden geçer. Sıfırlar toplamı değiştirmez.',
+              },
+            ],
+          },
+        ],
         prompt: 'Sepet on ürün alıyor, bugün üç ürün var. Nasıl toplarsın?',
         options: [
           'On yer kullanır, yedisini 0 bırakırım',
@@ -892,6 +1825,15 @@ export const compact: Record<number, LessonText> = {
         explain: 'Her seferinde on yeri kanıtlarsın. Boş olanlar toplama bir şey katmaz.',
       },
       {
+        learn: [
+          {
+            heading: 'fold’u yaz',
+            body: [
+              'prices’ı add ile topla, 0’dan başla, sonucu total’a yaz. Toplam herkese açık olabilir.',
+            ],
+            explain: 'Devre, başlangıç değeri, vektör. Sonra disclose(), çünkü total ledger’da.',
+          },
+        ],
         prompt: 'prices içinde gez, her price’ın 0’dan büyük olduğunu denetle',
         explain: 'Dört fiyat, dört denetim. Derleyici hepsini devreye yazar.',
       },
@@ -917,6 +1859,24 @@ export const compact: Record<number, LessonText> = {
  «sealed»            değişebilir`,
       },
       {
+        learn: [
+          {
+            heading: 'Bir kez, en başta',
+            body: ['constructor bir devre değildir. Sonradan kimse çağıramaz.'],
+            notes: [
+              'Sözleşme ağa konurken çalışır, sonra bir daha asla.',
+              'Buna sözleşmeyi ağa koyan karar verir.',
+              'Ledger’daki ilk değer.',
+            ],
+          },
+          {
+            heading: 'Bir kelime onu kesinleştirir',
+            body: [
+              'sealed olmadan, yazdığın herhangi bir devre capacity’yi sonradan değiştirebilirdi. sealed varsa derleyici öyle bir devreyi reddeder.',
+              'İnsanlar bilet almadan önce bunu koddan görebilir.',
+            ],
+          },
+        ],
         prompt: 'Koltuk sayısını yüklemeden sonra kilitle',
         explain: 'sealed, export ile ledger arasına yazılır.',
       },
@@ -931,6 +1891,31 @@ export const compact: Record<number, LessonText> = {
         explain: 'Hatayı yayından önce görürsün, kızgın bir kullanıcıdan duymazsın.',
       },
       {
+        learn: [
+          {
+            heading: 'Bilet satmak',
+            body: ['İki satır yeter: denetle, sonra say.'],
+            notes: [
+              'sold hâlâ capacity’den küçük mü?',
+              'Değilse alıcının uygulamasına giden mesaj.',
+              'Bir bilet daha satıldı.',
+            ],
+          },
+          {
+            heading: 'Hepsini sat',
+            body: ['Bunu ağa koyan kişi 2 koltuk seçmiş.'],
+            tasks: [
+              {
+                todo: 'Ana olarak bir bilet, Ben olarak bir bilet al.',
+                why: 'sold, capacity’ye yetişti.',
+              },
+              {
+                todo: 'Şimdi Cem de istiyor.',
+                why: '2, 2’den küçük değil. Artık kimse koltuk da ekleyemez.',
+              },
+            ],
+          },
+        ],
         prompt: 'capacity 100 ve 100 bilet satıldı. buy() ne yapar?',
         options: [
           '“Sold out” diyerek durur',
@@ -941,6 +1926,13 @@ export const compact: Record<number, LessonText> = {
         explain: '100, 100’den küçük değil. Denetim tutmaz.',
       },
       {
+        learn: [
+          {
+            heading: 'Başlangıç değerini ver',
+            body: ['constructor içinde seats’i capacity’ye yaz. Bu bir girdi, derleyiciyi unutma.'],
+            explain: 'constructor’ın girdileri de sen aksini söyleyene kadar gizli sayılır.',
+          },
+        ],
         prompt: 'Kilitli mi olsun, açık mı?',
         labels: ['sealed', 'Açık'],
         items: [
@@ -986,6 +1978,39 @@ export const compact: Record<number, LessonText> = {
            2 < 5            tamam`,
       },
       {
+        learn: [
+          {
+            heading: 'Kim ne yapıyor?',
+            body: ['Cihazın bölmede iyi. Devre denetlemede iyi. İşi paylaşırlar.'],
+            notes: [
+              'Cihazına sorulan soru: total bölü people?',
+              'Bir arada iki cevap: kişi başına düşen ve kalan.',
+            ],
+          },
+          {
+            heading: 'Tersinden denetle',
+            body: ['3’ün doğru olduğunu çarparak görürsün: 3 kere 5, artı 2, 17 eder.'],
+            notes: [
+              'İki cevabı ayırır.',
+              'Gereğinden fazla artırılmamış olmalı.',
+              'Geri çarpınca toplamı vermeli.',
+            ],
+          },
+          {
+            heading: 'Böl, sonra yalan söyle',
+            body: ['Cihaz dürüst de olabilir, hile de yapabilir.'],
+            tasks: [
+              {
+                todo: '17’yi 5 kişiye dürüstçe böl.',
+                why: 'Kişi başı 3, kalan 2. Ledger’a yalnızca share gitti.',
+              },
+              {
+                todo: 'Aynısını yalancı bir cihazla yap.',
+                why: 'Getirdiği sayılara bak. Toplamı 17 ediyor ama kalan fazla büyük.',
+              },
+            ],
+          },
+        ],
         prompt: 'Bölmeyi cihazına yaptıran kelime hangisi?',
         explain: 'witness’ın sözleşmede gövdesi yoktur. Cevabı uygulama getirir.',
       },
@@ -1010,11 +2035,40 @@ export const compact: Record<number, LessonText> = {
         explain: '2 * 5 + 7 de 17 eder. O satır olmasa hileci herkese daha az dağıtabilirdi.',
       },
       {
+        learn: [
+          {
+            heading: 'Virgülsüz yüzde',
+            body: [
+              'Compact’te 2,5 yoktur. Bu yüzden daha küçük parçalarla sayarsın, kuruş gibi: 2,50 değil, 250.',
+              'Yüzdelerde bütün 10.000 parçaya bölünür.',
+            ],
+            art: String.raw`
+ %100     10.000 parça
+ %10       1.000
+ %1          100
+ %0,5         50`,
+          },
+        ],
         prompt: '%2,5’lik bir ücreti ondalık kullanmadan nasıl yazarsın?',
         options: ['10.000’de 250', '100’de 2,5', '100’de 25', '0,025'],
         explain: 'Yüzdenin yüzde birine baz puan denir. 10.000 tanesi %100 eder.',
       },
       {
+        learn: [
+          {
+            heading: 'Her bölme bir şey atar',
+            body: [
+              'Tam sayılar artanı tutamaz. 90 bölü 10.000, 0 verir. Sıfırı sonradan çarpmak da kurtarmaz.',
+              'Bu yüzden sayıları olabildiğince uzun süre büyük tut.',
+            ],
+            art: String.raw`
+ 90’ın %10’u
+
+ 90 / 10.000      =  «0»   gitti
+ 90 * 1.000       =  90.000
+      / 10.000    =  «9»   doğru`,
+          },
+        ],
         prompt: '90’ın %2,5’ini alıyorsun. Önce ne yaparsın?',
         options: [
           '90’ı 250 ile çarpar, sonra 10.000’e bölerim',
@@ -1025,6 +2079,13 @@ export const compact: Record<number, LessonText> = {
         explain: 'Tam sayılarda kalan atılır. 90 bölü 10.000 sıfırdır ve sıfır kalır.',
       },
       {
+        learn: [
+          {
+            heading: 'Kalanı küçük tut',
+            body: ['rest’in people’dan küçük olduğunu denetle.'],
+            explain: 'Bu satır people = 0 durumunu da reddeder: hiçbir kalan 0’dan küçük değildir.',
+          },
+        ],
         prompt: 'each ve rest gerçekten total ediyor mu, denetle',
         explain: 'Devrede çarpmak ucuzdur. Bölmek zor olsa da sonucu denetlemek kolaydır.',
       },

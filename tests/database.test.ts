@@ -56,7 +56,7 @@ describe('database', () => {
       id: l.id,
       max_xp: l.steps.filter((s) => s.kind !== 'read').length * FIRST_TRY_XP,
     }));
-    expect(rows).toEqual(wanted);
+    expect(rows).toEqual(wanted.sort((a, b) => a.id - b.id));
   });
 
   it.each(['learners', 'xp_events', 'lesson_xp', 'counts', 'question_votes', 'question_reports'])(
@@ -142,6 +142,7 @@ describe('database', () => {
       xp: 75,
       lessons: 3,
       compact: 0,
+      app: 0,
       ecosystem: 0,
       projects: 0,
       dailies: 0,
@@ -154,7 +155,7 @@ describe('database', () => {
 
   it('counts each track on its own', async () => {
     await sync(4, {
-      done: [1, 101, 116, 201, 202, 208, 303],
+      done: [1, 101, 116, 201, 202, 208, 303, 401, 409],
       earned: { 1: 10, 101: 10, 116: 50, 201: 40 },
     });
     await as(4, 'select public.set_name($1)', ['Tracks']);
@@ -163,6 +164,7 @@ describe('database', () => {
     expect(r).toMatchObject({
       lessons: 1,
       compact: 2,
+      app: 2,
       ecosystem: 3,
       projects: 1,
       pins: ['writer', 'local'],

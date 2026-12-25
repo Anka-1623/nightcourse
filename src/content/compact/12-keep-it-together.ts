@@ -25,6 +25,31 @@ export default defineLesson({
    STANDARD | STUDENT`,
     },
     {
+      learn: [
+        {
+          heading: 'struct: things that belong together',
+          body: [
+            'A ticket is a seat and a kind. With a struct you carry both around as one value.',
+          ],
+          code: 'struct Ticket {\n  seat: Uint<16>,\n  kind: Kind,\n}',
+          notes: [
+            ['Ticket', 'The name of your new type.'],
+            ['seat: Uint<16>', 'A field: name, colon, type.'],
+            ['kind: Kind', 'The type of a field can be one of your own.'],
+          ],
+        },
+        {
+          heading: 'enum: one out of a list',
+          body: [
+            'You could write the kind as a number, but who remembers what 1 stood for? An enum gives the choices names, and nothing else is allowed.',
+          ],
+          code: 'enum Kind { STANDARD, STUDENT }',
+          notes: [
+            ['Kind', 'The name of the type.'],
+            ['Kind.STUDENT', 'That’s how you pick one.'],
+          ],
+        },
+      ],
       kind: 'sort',
       prompt: 'struct or enum?',
       labels: ['struct', 'enum'],
@@ -37,6 +62,17 @@ export default defineLesson({
       explain: 'Several values at once: struct. One out of a list: enum.',
     },
     {
+      learn: [
+        {
+          heading: 'Make one and store it',
+          body: ['You build a ticket by giving every field a value.'],
+          code: 'export circuit book(holder: Bytes<32>, seat: Uint<16>): [] {\n  «const t = Ticket { seat: seat, kind: Kind.STUDENT };»\n  tickets.insert(disclose(holder), disclose(t));\n}',
+          notes: [
+            ['seat: seat', 'On the left the field, on the right the input of the circuit.'],
+            ['tickets.insert(…)', 'The whole ticket goes into the table, under the key holder.'],
+          ],
+        },
+      ],
       kind: 'fill',
       prompt: 'Make a student ticket',
       code: '  const t = Ticket { seat: seat, ____: Kind.STUDENT };',
@@ -44,6 +80,27 @@ export default defineLesson({
       explain: 'You name each field and give it a value.',
     },
     {
+      learn: [
+        {
+          heading: 'Book a seat',
+          body: ['tickets is a Map: one ticket per holder.'],
+          run: {
+            bench: 'ticket-office',
+            tasks: [
+              {
+                todo: 'Book seat 12 for Ana.',
+                why: 'One value on the ledger, with both fields in it.',
+                needs: [{ circuit: 'book', args: { holder: 0, seat: 12 } }],
+              },
+              {
+                todo: 'Ask for Ana’s seat.',
+                why: 'lookup() found the ticket, but only the number came back.',
+                needs: [{ circuit: 'seatOf', args: { holder: 0 } }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'What does .seat do at the end?',
       code: '  return tickets.lookup(disclose(holder)).seat;',
@@ -56,6 +113,21 @@ export default defineLesson({
       explain: 'lookup gives you the whole ticket, .seat picks the number.',
     },
     {
+      learn: [
+        {
+          heading: 'Build the ticket',
+          body: ['Make a constant t: a Ticket with the seat from the input and the kind STUDENT.'],
+          type: {
+            code: 'export circuit book(holder: Bytes<32>, seat: Uint<16>): [] {\n  ____\n  tickets.insert(disclose(holder), disclose(t));\n}',
+            answers: [
+              'const t = Ticket { seat: seat, kind: Kind.STUDENT };',
+              'const t = Ticket { kind: Kind.STUDENT, seat: seat };',
+              'const t: Ticket = Ticket { seat: seat, kind: Kind.STUDENT };',
+            ],
+            explain: 'const gives a value a name. It can’t be changed afterwards.',
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'What does everyone see after this line?',
       code: '  tickets.insert(disclose(holder), disclose(t));',

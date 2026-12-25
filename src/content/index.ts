@@ -37,6 +37,15 @@ import c13 from './compact/13-count-without-colliding';
 import c14 from './compact/14-loops-that-always-end';
 import c15 from './compact/15-set-it-once';
 import c16 from './compact/16-divide-without-dividing';
+import a01 from './app/01-what-the-compiler-gives-you';
+import a02 from './app/02-answer-the-contract';
+import a03 from './app/03-test-it-without-a-network';
+import a04 from './app/04-meet-the-wallet';
+import a05 from './app/05-six-helpers';
+import a06 from './app/06-open-the-show';
+import a07 from './app/07-buy-enter-read';
+import a08 from './app/08-let-someone-else-pay';
+import a09 from './app/09-after-the-launch';
 import n01 from './ecosystem/01-one-wallet-three-addresses';
 import n02 from './ecosystem/02-fill-a-test-wallet';
 import n03 from './ecosystem/03-keep-your-dust-alive';
@@ -49,6 +58,7 @@ import type { Lang } from '../i18n';
 import p01 from './project/01-a-vote-without-names';
 import p02 from './project/02-a-friends-first-day';
 import p03 from './project/03-sell-tickets-without-names';
+import p04 from './project/04-put-the-tickets-online';
 import { EXAMS, TRACK_IDS, TRACKS, type TrackId } from './course';
 import { TR } from './tr';
 import { translate } from './translate';
@@ -100,19 +110,29 @@ export const COMPACT_LESSONS: Lesson[] = [
   c16,
 ];
 
+/** Building an app around a contract, in TypeScript. */
+export const APP_LESSONS: Lesson[] = [a01, a02, a03, a04, a05, a06, a07, a08, a09];
+
 /** Using Midnight: wallets, networks and staying safe. */
 export const ECOSYSTEM_LESSONS: Lesson[] = [n01, n02, n03, n04, n05, n06, n07, n08];
 
 /** A bigger task at the end of a path. */
-export const PROJECTS: Lesson[] = [p01, p02, p03];
+export const PROJECTS: Lesson[] = [p01, p02, p03, p04];
 
 export const TRACK_LESSONS: Record<TrackId, Lesson[]> = {
   compact: COMPACT_LESSONS,
+  app: APP_LESSONS,
   ecosystem: ECOSYSTEM_LESSONS,
   project: PROJECTS,
 };
 
-export const ALL_LESSONS = [...LESSONS, ...COMPACT_LESSONS, ...ECOSYSTEM_LESSONS, ...PROJECTS];
+export const ALL_LESSONS = [
+  ...LESSONS,
+  ...COMPACT_LESSONS,
+  ...APP_LESSONS,
+  ...ECOSYSTEM_LESSONS,
+  ...PROJECTS,
+];
 
 /** One lesson in the given language. */
 export function getLesson(lang: Lang, id: number): Lesson | undefined {

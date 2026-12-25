@@ -19,22 +19,25 @@ const good = read('contracts');
 /** Each try at a typing exercise, put into the contract its code comes from. */
 const words = (code: string) => code.trim().split(/\s+/);
 const escape = (word: string) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const tries = [...COMPACT_LESSONS, ...PROJECTS].flatMap((l) =>
-  l.steps.flatMap((s, i) => {
-    if (s.kind !== 'write') return [];
-    const own = new RegExp(
-      words(s.code.replace('____', () => s.answers[0]))
-        .map(escape)
-        .join('\\s+'),
-    );
-    const source = good.find(([, code]) => own.test(code))![1];
-    const put = (text: string) => source.replace(own, () => s.code.replace('____', () => text));
-    const at = `${l.id}.${i + 1}`;
-    return [
-      ...s.answers.map((a): [string, string, boolean] => [`${at}: ${a}`, put(a), true]),
-      ...(s.start ? [[`${at}: ${s.start}`, put(s.start), false] as [string, string, boolean]] : []),
-    ];
-  }),
+const tries = [...COMPACT_LESSONS, ...PROJECTS.filter((l) => l.resultIs !== 'app')].flatMap((l) =>
+  l.steps.flatMap((step, i) =>
+    [step, ...(step.learn ?? []).flatMap((page) => page.type ?? [])].flatMap((s) => {
+      if (!('answers' in s) || ('shell' in s && s.shell)) return [];
+      const start = 'start' in s ? s.start : undefined;
+      const own = new RegExp(
+        words(s.code.replace('____', () => s.answers[0]))
+          .map(escape)
+          .join('\\s+'),
+      );
+      const source = good.find(([, code]) => own.test(code))![1];
+      const put = (text: string) => source.replace(own, () => s.code.replace('____', () => text));
+      const at = `${l.id}.${i + 1}`;
+      return [
+        ...s.answers.map((a): [string, string, boolean] => [`${at}: ${a}`, put(a), true]),
+        ...(start ? [[`${at}: ${start}`, put(start), false] as [string, string, boolean]] : []),
+      ];
+    }),
+  ),
 );
 
 describe.skipIf(!compactc).concurrent('the Compact compiler', () => {
@@ -54,6 +57,19 @@ describe.skipIf(!compactc).concurrent('the Compact compiler', () => {
     'accepts %s',
     async (_, code) => {
       expect(await compiles(code)).toBe(true);
+    },
+    60_000,
+  );
+  it.each(readdirSync('contracts/compiled'))(
+    'makes exactly what the lab runs in %s',
+    async (file) => {
+      const name = file.replace('.js', '');
+      const out = join(dir, `lab-${name}`);
+      await run(compactc!, ['--skip-zk', `contracts/${name}.compact`, out]);
+      const js = readFileSync(`${out}/contract/index.js`, 'utf8');
+      expect(readFileSync(`contracts/compiled/${file}`, 'utf8')).toBe(
+        js.replace(/^\/\/# sourceMappingURL.*\n?/m, ''),
+      );
     },
     60_000,
   );

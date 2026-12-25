@@ -1,8 +1,57 @@
+import type { Args, BenchId } from './labs';
+
 /** Diagrams are at most 36 columns wide. Text between « and » is highlighted. */
 type Art = { art?: string };
 
 /** Compact code. Every snippet must appear in `contracts/`, which the compiler checks. */
 type Code = { code?: string };
+
+/**
+ * Explains something before a step asks about it. Only lessons show pages: exams and practice
+ * go straight to the question. In the code, «these» parts are what the page is about.
+ */
+export type Page = {
+  heading: string;
+  body: string[];
+  /** Pieces of the code, each with what it does. */
+  notes?: [code: string, text: string][];
+  /** Something to do. The page can be left once it's done, or skipped. It pays no XP. */
+  run?: Run;
+  type?: Typing;
+} & Art &
+  Code;
+
+/** A press of a button that has to happen for a task. Whatever is left out doesn't matter. */
+export type Goal = {
+  circuit: string;
+  who?: number;
+  args?: Args;
+  cheat?: boolean;
+  /** The call must be refused, with these words in the message. */
+  refused?: string;
+  /** What the circuit must return. */
+  gives?: string;
+};
+export type Task = { todo: string; why: string; needs: Goal[] };
+/** A compiled contract, running in the lesson. */
+export type Run = {
+  bench: BenchId;
+  /** Which circuits can be called. All of them if left out. */
+  circuits?: string[];
+  /** Calls that have already happened when the page opens. */
+  before?: { who: number; circuit: string; args?: Args }[];
+  /** Ana and Ben call it at the same moment, both starting from the same ledger. */
+  race?: boolean;
+  tasks: Task[];
+};
+/** Code to type, like a `write` step. `shell` is a command and not part of a contract. */
+export type Typing = {
+  code: string;
+  answers: string[];
+  shell?: boolean;
+  explain: string;
+};
+type Taught = { learn?: Page[] };
 
 export type ReadStep = { kind: 'read'; heading: string; body: string[] } & Art & Code;
 
@@ -61,8 +110,8 @@ export type WriteStep = {
 } & Art;
 
 export type PickStep = ChoiceStep | FillStep | CalcStep;
-export type QuestionStep = PickStep | SortStep | OrderStep | WriteStep;
-export type Step = ReadStep | QuestionStep;
+export type QuestionStep = (PickStep | SortStep | OrderStep | WriteStep) & Taught;
+export type Step = (ReadStep | QuestionStep) & Taught;
 
 export type Lesson = {
   id: number;
@@ -73,6 +122,8 @@ export type Lesson = {
   steps: Step[];
   /** The whole contract, shown at the end to take away. */
   result?: string;
+  /** What the result is. A contract if left out. */
+  resultIs?: 'app';
 };
 
 export const EXAM_IDS = ['e1', 'e2', 'e3'] as const;

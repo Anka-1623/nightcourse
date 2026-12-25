@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { projectCard } from '@/content/cards';
+import { labHref, labOf } from '@/content/labs';
 import {
   CORE_IDS,
   examHref,
@@ -19,11 +20,13 @@ import { count } from '@/lib/api';
 import { finishLesson, firstOpen, pathOf, trackDone, type Progress } from '@/lib/progress';
 import { answersOf, isDone, startLesson, type Session } from '@/lib/session';
 import { getProgress, updateProgress, useProgress } from '@/lib/use-progress';
-import { useDict } from './lang';
+import { Link, useDict } from './lang';
 import { CopyButton } from './copy-button';
 import { afterPath } from './next-link';
 import { Player } from './player';
 import { ShareCard } from './share-card';
+
+const EXAMPLE = 'https://github.com/Anka-1623/nightcourse/tree/main/examples/ticket-app';
 
 /** Along the path. A lesson from outside it leads on through its own part of the course. */
 function whereNext(p: Progress, id: number, words: Dict) {
@@ -56,6 +59,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
   const [gained, setGained] = useState(0);
   const track = trackOf(lesson.id);
   const compact = track === 'compact';
+  const lab = labOf(lesson.id);
   const project = track === 'project' && words.projects[trackIds('project').indexOf(lesson.id)];
   const keyOf = (_: Step, i: number) => `${lesson.id}:${i}`;
 
@@ -89,10 +93,15 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
             <h2 className="score">{gained ? `+${gained} XP` : t.done}</h2>
             <p>{lesson.summary}</p>
             {!gained && <p>{t.practice}</p>}
+            {lab && (
+              <p>
+                <Link href={labHref(lab)}>{words.lab.link}</Link>
+              </p>
+            )}
             {lesson.result && (
               <>
-                <h3>{t.contract}</h3>
-                <p>{t.contractNote}</p>
+                <h3>{lesson.resultIs === 'app' ? t.app : t.contract}</h3>
+                <p>{lesson.resultIs === 'app' ? t.appNote(EXAMPLE) : t.contractNote}</p>
                 <pre className="codebox whole">{lesson.result}</pre>
                 <CopyButton label={t.copyCode} text={() => lesson.result!} />
               </>

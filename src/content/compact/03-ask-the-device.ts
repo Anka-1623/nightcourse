@@ -25,6 +25,47 @@ export default defineLesson({
                      proof`,
     },
     {
+      learn: [
+        {
+          heading: 'Someone has to answer',
+          body: [
+            'The contract knows the name of the witness and what kind of answer it gets. How the answer comes about is up to the app.',
+          ],
+          code: 'witness getBalance(): Uint<64>;',
+          notes: [
+            ['witness', 'No { } after it: the code isn’t here.'],
+            ['getBalance()', 'The question.'],
+            ['Uint<64>', 'The kind of answer: a whole number, 0 or more.'],
+          ],
+          art: String.raw`
+ circuit   "getBalance?"
+               |
+ app       looks it up  «64»
+               |
+ circuit   64 > 20 ?    «yes»`,
+        },
+        {
+          heading: 'Ask Ana’s device',
+          body: [
+            'You are an app. You don’t get to see Ana’s balance, only whether it’s above a number you choose.',
+          ],
+          run: {
+            bench: 'balance',
+            tasks: [
+              {
+                todo: 'Ask with n = 20.',
+                why: 'The device brought the balance, the circuit compared, and you got one word. The number itself is hidden behind ######.',
+                needs: [{ circuit: 'balanceExceeds', args: { n: 20 } }],
+              },
+              {
+                todo: 'Now find a number where the answer is no.',
+                why: 'Still no balance in sight. But you do know a little more than before.',
+                needs: [{ circuit: 'balanceExceeds', gives: 'false' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Why can’t a contract trust what a witness returns?',
       options: [
@@ -36,6 +77,41 @@ export default defineLesson({
       explain: 'The proof covers the circuit. The code behind the witness is outside it.',
     },
     {
+      learn: [
+        {
+          heading: 'So the circuit checks',
+          body: [
+            'Anything can come back from a device. The contract stays safe because it tests the answer before it uses it.',
+          ],
+          code: '  const pk = publicKey(round as Field, secretKey());\n  «assert(authority == pk, "Not the owner");»',
+          notes: [
+            ['secretKey()', 'The device’s answer. It may be a lie.'],
+            ['publicKey(…)', 'Turns the answer into a fingerprint.'],
+            ['assert(…)', 'Compares it with the stored one. If they differ, the call ends here.'],
+          ],
+        },
+        {
+          heading: 'Let the device lie',
+          body: [
+            'This contract shares an amount between people. The device divides, the circuit checks the result.',
+          ],
+          run: {
+            bench: 'split',
+            tasks: [
+              {
+                todo: 'Split 17 between 5, honestly.',
+                why: 'each and rest came from the device, and they passed the check.',
+                needs: [{ circuit: 'split', cheat: false, args: { total: 17, people: 5 } }],
+              },
+              {
+                todo: 'Set the device to “Lying” and split again.',
+                why: 'The device claimed something wrong, and an assert caught it. That’s how you work with witnesses.',
+                needs: [{ circuit: 'split', cheat: true, refused: '' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Which line does the checking?',
       code: '  const pk = publicKey(round as Field, secretKey());\n  assert(authority == pk, "Not the owner");',
@@ -48,6 +124,15 @@ export default defineLesson({
       explain: 'With the wrong key the comparison fails, and there is no valid proof to submit.',
     },
     {
+      learn: [
+        {
+          heading: 'A witness in disguise',
+          body: [
+            'Compact has ownPublicKey(). It sounds like a safe way to learn who’s calling. But the user’s device answers this one too, and it can say what it likes.',
+            'If it matters who’s calling, ask for a secret key and compare fingerprints.',
+          ],
+        },
+      ],
       kind: 'choice',
       prompt: 'Can ownPublicKey() prove who is calling?',
       options: [

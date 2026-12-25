@@ -222,4 +222,65 @@ export const project: Record<number, LessonText> = {
       },
     ],
   },
+  304: {
+    title: 'Biletleri internete taşı',
+    summary: 'Sözleşmenin artık bir uygulaması var, ikisini bağlayan satırları sen yazdın.',
+    steps: [
+      {
+        heading: 'Sözleşmeden uygulamaya',
+        body: [
+          '“İsimsiz bilet sat” projesindeki sözleşme hazır. Şimdi sıra insanların gördüğü kısımda: gösteri aç, katıl, bilet al, gir, koltuk say.',
+          'Hepsi TypeScript ile yazılmış tek dosya. En çok hata yapılan satırları sen yazıyorsun.',
+        ],
+        art: String.raw`
+ «tickets.ts»
+
+   openShow     tiyatro, bir kez
+   joinShow     her misafir
+   buyTicket    kanıt ve ücret
+   enterShow    kanıt ve ücret
+   seatsLeft    yalnızca okur`,
+      },
+      {
+        prompt: 'openShow: gösteri ağda. Misafirler bulabilsin diye adresini döndür',
+        explain:
+          'deployTxData.public, bu işlem hakkında herkesin bilebileceği şeyleri tutar. Adres de onlardan biri.',
+      },
+      {
+        prompt:
+          'joinShow: bu cihazda önceden kalan bir sır var mı diye store’a bak, adını saved koy',
+        explain: 'İlk ziyarette null gelir.',
+      },
+      {
+        prompt: 'saved null geldi. joinShow ne yapar?',
+        options: [
+          'Yeni bir sır üretip saklar',
+          'Hata verip durur',
+          'Bilet alır',
+          'Sırrı tiyatrodan ister',
+        ],
+        explain: 'Bir sır varsa ona dokunmaz. Böylece insanların elindeki biletler korunur.',
+      },
+      {
+        prompt: 'enterShow: kapıdaki devreyi çağır, sonucu tx olarak sakla',
+        explain: 'Fonksiyonun adı doğrudan sözleşmeden geliyor.',
+      },
+      {
+        prompt: 'seatsLeft: bu adreste sözleşme yoksa read null olur. O zaman null döndür',
+        explain:
+          'Biri adresi yanlış yazacaktır. “Gösteri bulunamadı” demek, bozulan bir sayfadan iyidir.',
+      },
+      {
+        prompt: 'Biri bileti dizüstünde aldı, kapıda telefonuyla duruyor. Girebilir mi?',
+        options: [
+          'Hayır, sır dizüstünde',
+          'Evet, cüzdan aynı',
+          'Evet, bilet zincirde',
+          'Ancak yeni bir biletle',
+        ],
+        explain:
+          'Zincir bileti tanıyor, ama onu yalnızca dizüstü kanıtlayabilir. Sırrı taşımanın bir yolunu düşün.',
+      },
+    ],
+  },
 };

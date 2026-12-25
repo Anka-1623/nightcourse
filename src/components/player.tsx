@@ -2,8 +2,8 @@
 
 import { useRouter } from 'next/navigation';
 import { useAnimate, useReducedMotion } from 'motion/react';
-import { useEffect, useRef, type ReactNode } from 'react';
-import type { Step } from '@/content/types';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type { Page, Step } from '@/content/types';
 import { localize } from '@/i18n';
 import { bigTime, flatMoon } from '@/lib/ascii';
 import { spendDust } from '@/lib/progress';
@@ -14,12 +14,13 @@ import { AsciiArt } from './ascii-art';
 import { Link, useDict, useLang } from './lang';
 import { PillButton } from './motion';
 import { Report } from './report';
-import { StepView } from './step-view';
+import { Practice } from './practice';
+import { PageView, StepView } from './step-view';
 
 const BAR = 20;
 /** The end of the line that was right, so people see where to look. */
 const lastPart = (code: string) => code.split('\n').at(-1)!.trim().slice(-28);
-const headingOf = (step: Step) => (step.kind === 'read' ? step.heading : step.prompt);
+const headingOf = (step: Step | Page) => ('heading' in step ? step.heading : step.prompt);
 
 type Props = {
   /** Names a question, so that people can report it. */
@@ -41,15 +42,22 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
   const router = useRouter();
   const { dust } = useProgress();
   const step = quiz.stepOf(s);
-  const total = s.steps.length;
-  const filled = Math.round((s.index / total) * BAR);
+  const page = quiz.pageOf(s);
+  const reading = !!page || step?.kind === 'read';
+  const now = page ?? step;
+  const seen = quiz.seen(s);
+  const total = quiz.screens(s);
+  const filled = Math.round((step ? (seen.length - 1) / total : 1) * BAR);
+  /** Where an exercise shows its ledger. */
+  const [board, setBoard] = useState<HTMLElement | null>(null);
+  const screen = `${s.index}.${s.page}`;
 
   /* lessons keep the last diagram on screen; exams and the end fall back to the moon */
-  const shown = s.exam || !step ? step : s.steps.slice(0, s.index + 1).findLast((x) => x.art);
+  const shown = s.exam || !step ? step : seen.findLast((x) => x.art);
 
   function advance() {
     if (!step) return end.onClick ? end.onClick() : router.push(localize(lang, end.href!));
-    onChange(step.kind === 'read' || s.solved ? quiz.next(s) : quiz.check(s));
+    onChange(reading || s.solved ? quiz.next(s) : quiz.check(s));
   }
   function takeHint() {
     if (!dust) return;
@@ -68,7 +76,7 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
       const command = e.ctrlKey || e.metaKey;
       const target = e.target as HTMLElement;
       if (e.key === 'Enter') {
-        if (!canAdvance || target.closest('a, .btns, .aside')) return;
+        if (!canAdvance || target.closest('a, .btns, .aside, .run')) return;
         /* code with several lines needs the key for itself */
         const long = target.matches('textarea') && target.dataset.lines !== '1';
         if (long && !s.solved && !command) return;
@@ -77,7 +85,7 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
         return;
       }
       if (command || e.key.length !== 1 || target.matches('input, textarea')) return;
-      if (!step || !quiz.isPick(step)) return;
+      if (!step || page || !quiz.isPick(step)) return;
       const slot = Math.max('1234'.indexOf(e.key), 'abcd'.indexOf(e.key.toLowerCase()));
       if (slot >= 0 && slot < s.view.length) onChange(quiz.pick(s, s.view[slot]));
     }
@@ -88,14 +96,14 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
   /* a new step starts at the top, with focus on it */
   const work = useRef<HTMLElement>(null);
   const [stage, animate] = useAnimate<HTMLDivElement>();
-  const lastIndex = useRef(s.index);
+  const lastScreen = useRef(screen);
   useEffect(() => {
-    if (lastIndex.current === s.index) return;
-    lastIndex.current = s.index;
+    if (lastScreen.current === screen) return;
+    lastScreen.current = screen;
     stage.current.focus({ preventScroll: true });
     work.current!.scrollTop = 0;
     scrollTo(0, 0);
-  }, [s.index, stage]);
+  }, [screen, stage]);
 
   /* right answers pop, wrong ones shake */
   const still = useReducedMotion();
@@ -103,7 +111,7 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
   useEffect(() => {
     const before = last.current;
     last.current = s;
-    if (still || before.index !== s.index) return;
+    if (still || before.index !== s.index || before.page !== s.page) return;
     if (s.solved && !before.solved) {
       const good = stage.current.querySelectorAll('.opt.ok, .done .tag.sel');
       if (good.length)
@@ -115,12 +123,14 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
 
   return (
     <div className="player">
-      <section className={`side ${step && !step.art ? 'slim' : ''}`}>
+      <section className={`side ${now && !now.art && !page?.run ? 'slim' : ''}`}>
         <pre className="clock" aria-hidden="true">
           {bigTime(time)}
         </pre>
         <h1>{title}</h1>
-        {shown?.art ? (
+        {page?.run ? (
+          <div ref={setBoard} />
+        ) : shown?.art ? (
           <AsciiArt
             key={shown.art}
             className="art"
@@ -144,15 +154,26 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
             {step ? '>' : '='}
             {'.'.repeat(BAR - filled)}]
           </pre>
-          <span>{step && t.of(s.index + 1, total)}</span>
+          <span>{step && t.of(seen.length, total)}</span>
         </div>
-        <div className="stage" key={s.index} ref={stage} tabIndex={-1}>
-          {step ? (
+        <div className="stage" key={screen} ref={stage} tabIndex={-1}>
+          {page ? (
+            <>
+              <h2>{page.heading}</h2>
+              <PageView page={page} />
+              <Practice page={page} board={board} onDone={() => onChange(quiz.practised(s))} />
+            </>
+          ) : step ? (
             <>
               <h2>{headingOf(step)}</h2>
               <StepView step={step} session={s} onChange={onChange} />
               {step.kind !== 'read' && (s.solved || s.exam || s.tries > 0) && (
                 <Report question={keyOf(step, s.index)} />
+              )}
+              {quiz.canGoBack(s) && !s.solved && (
+                <button className="again" onClick={() => onChange(quiz.back(s))}>
+                  {t.again}
+                </button>
               )}
             </>
           ) : (
@@ -161,7 +182,7 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
         </div>
         <div className="act">
           <p className="fb" role="status">
-            {s.feedback && (
+            {s.feedback && !page && (
               <>
                 {lead && <b>{lead} </b>}
                 {s.solved && step && 'explain' in step ? step.explain : text}
@@ -170,8 +191,18 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
             )}
           </p>
           <div className="btns">
+            {page && quiz.canGoBack(s) && (
+              <PillButton ghost onClick={() => onChange(quiz.back(s))}>
+                {t.back}
+              </PillButton>
+            )}
+            {page && !canAdvance && (
+              <PillButton ghost onClick={() => onChange(quiz.next(s))}>
+                {t.skip}
+              </PillButton>
+            )}
             {step &&
-              step.kind !== 'read' &&
+              !reading &&
               !s.exam &&
               !s.solved &&
               (quiz.canShow(s) ? (
@@ -184,13 +215,7 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
                 </PillButton>
               ))}
             <PillButton className="go" disabled={!canAdvance} onClick={advance}>
-              {!step
-                ? end.label
-                : step.kind === 'read' || s.solved
-                  ? t.continue
-                  : s.exam
-                    ? t.answer
-                    : t.check}
+              {!step ? end.label : reading || s.solved ? t.continue : s.exam ? t.answer : t.check}
             </PillButton>
           </div>
         </div>

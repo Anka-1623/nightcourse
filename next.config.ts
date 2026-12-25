@@ -4,7 +4,9 @@ const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
 
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'", // Next inlines its bootstrap data into static pages
+  /* Next inlines its bootstrap data into static pages. The lab runs contracts in WebAssembly,
+     and that word allows nothing else: JavaScript still can't use eval. */
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   `connect-src 'self' ${supabase}`.trim(),

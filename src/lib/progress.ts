@@ -1,5 +1,6 @@
 import { ALL_IDS, CORE_IDS, trackIds, type TrackId } from '../content/course';
 import { GOALS, LEVELS, pathLessons, type GoalId, type LevelId } from '../content/paths';
+import { isTaskKey } from '../content/labs';
 import { EXAM_IDS, type ExamId } from '../content/types';
 
 /** What someone wants to learn, what they already know, and when they said so, in ms. */
@@ -38,6 +39,8 @@ export type Progress = {
   path: Path | null;
   /** The last question of the day they answered. The day is in UTC. */
   asked: Asked | null;
+  /** Finished tasks in the lab, as `lab:task`. */
+  labs: string[];
 };
 
 export const MAX_DUST = 5;
@@ -67,6 +70,7 @@ export const FRESH: Progress = {
   night: 100,
   path: null,
   asked: null,
+  labs: [],
 };
 
 /* ---------- days and streak ---------- */
@@ -172,6 +176,12 @@ export function finishQuestion(p: Progress, asked: Asked, now: Date): Progress {
 export const finishPractice = (p: Progress, now: Date, answers: Answers): Progress =>
   touchDay(remember(p, answers), now);
 
+/** Tasks in the lab pay no XP, but the day counts. */
+export function finishTasks(p: Progress, keys: string[], now: Date): Progress {
+  const fresh = keys.filter((k) => !p.labs.includes(k));
+  return fresh.length ? touchDay({ ...p, labs: [...p.labs, ...fresh] }, now) : p;
+}
+
 /* ---------- DUST ---------- */
 
 /** One DUST comes back every minute, up to the cap. */
@@ -275,6 +285,7 @@ export function clean(raw: unknown): Progress {
     night: Math.max(100, num(d.night, 100, 2000)),
     path: cleanPath(d.path),
     asked: cleanAsked(d.asked),
+    labs: [...new Set(list(d.labs))].filter(isTaskKey),
   };
 }
 
@@ -317,5 +328,6 @@ export function merge(local: Progress, remote: Progress): Progress {
     missed: union(remote.missed, local.missed).slice(-KEEP_MISSED),
     path: (local.path?.at ?? -1) >= (remote.path?.at ?? -1) ? local.path : remote.path,
     asked: (local.asked?.day ?? '') >= (remote.asked?.day ?? '') ? local.asked : remote.asked,
+    labs: union(remote.labs, local.labs),
   };
 }

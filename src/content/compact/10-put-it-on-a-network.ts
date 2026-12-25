@@ -25,6 +25,46 @@ export default defineLesson({
                        «address»`,
     },
     {
+      learn: [
+        {
+          heading: 'Compile the lock',
+          body: [
+            'The command is compact compile. After it comes your file, then the folder for the result.',
+            'Your file is lock.compact, the folder managed/lock. Type the whole command.',
+          ],
+          type: {
+            code: '$ ____',
+            answers: [
+              'compact compile lock.compact managed/lock',
+              'compact compile +0.37.0 lock.compact managed/lock',
+            ],
+            shell: true,
+            explain: 'With +0.37.0 after compile you can ask for one particular version.',
+          },
+        },
+        {
+          heading: 'What’s in the folder',
+          body: [
+            'contract/ is for your app. keys/ holds two keys for every circuit: the prover key makes proofs, the verifier key checks them.',
+            'Only the verifier keys and the first state go to the network.',
+          ],
+          art: String.raw`
+ managed/lock/
+   contract/   JavaScript
+   keys/       set.prover
+               «set.verifier»
+               clear.prover
+               «clear.verifier»
+   zkir/       for the prover`,
+        },
+        {
+          heading: 'Without DUST nothing moves',
+          body: [
+            'Deploying is a transaction, and transactions cost DUST. You can’t buy it: NIGHT generates it.',
+            'On Preprod a faucet gives you tNIGHT for free. Register it, wait until some DUST has come together, then deploy.',
+          ],
+        },
+      ],
       kind: 'order',
       prompt: 'Your first contract on Preprod',
       lines: [
@@ -37,6 +77,17 @@ export default defineLesson({
       explain: 'No DUST, no transaction. That’s why the faucet comes first.',
     },
     {
+      learn: [
+        {
+          heading: 'Three places to run',
+          body: ['The same contract can run on all of them.'],
+          notes: [
+            ['Local', 'On your computer. Fast, and you can start over whenever you like.'],
+            ['Preprod', 'A public test network. Its tokens are worth nothing.'],
+            ['Mainnet', 'The real one. Mistakes cost money here.'],
+          ],
+        },
+      ],
       kind: 'sort',
       prompt: 'Which network fits?',
       labels: ['Local', 'Preprod', 'Mainnet'],
@@ -49,6 +100,24 @@ export default defineLesson({
       explain: 'Start locally, finish on Preprod, and treat Mainnet as a decision.',
     },
     {
+      learn: [
+        {
+          heading: 'The one who proves sees everything',
+          body: [
+            'Making a proof takes your private inputs: the key, the bid, the salt. The program that does this is the proof server.',
+            'The network never sees them, but the proof server does.',
+          ],
+          art: String.raw`
+ key, bid, salt
+       |
+       v
+ «proof server»   sees them
+       |
+     proof
+       v
+ network        sees only this`,
+        },
+      ],
       kind: 'choice',
       prompt: 'Where should the proof server run?',
       options: [
@@ -71,6 +140,20 @@ export default defineLesson({
       explain: 'Nodes only need to check. Making proofs happens on the user’s side.',
     },
     {
+      learn: [
+        {
+          heading: 'Which version do you have?',
+          body: [
+            'Before you deploy, compare your compiler with the support matrix in the docs. Put --version after compact compile.',
+          ],
+          type: {
+            code: '$ ____',
+            answers: ['compact compile --version'],
+            shell: true,
+            explain: 'The matrix lists which versions work together on each network.',
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'It compiles, but the network rejects your transactions. What do you check first?',
       options: [

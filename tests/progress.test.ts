@@ -15,6 +15,13 @@ describe('saved data', () => {
     for (const path of ['{"goal":"x","level":"new","at":1}', '{"goal":"all"}', '"all"', '[]'])
       expect(p.parse(`{"path":${path}}`).path).toBeNull();
   });
+  it('keeps lab tasks, adds no XP for them and drops unknown ones', () => {
+    const saved = p.finishTasks(p.FRESH, ['show:0', 'show:1'], day(1));
+    expect(saved).toMatchObject({ labs: ['show:0', 'show:1'], xp: 0, streak: 1 });
+    expect(p.finishTasks(saved, ['show:0'], day(1))).toEqual(saved);
+    expect(p.parse(JSON.stringify(saved))).toEqual(saved);
+    expect(p.parse('{"labs":["show:0","show:99","nope:0",3]}').labs).toEqual(['show:0']);
+  });
   it.each([null, '', 'nope', 'null', '[]', '{"done":"x","dust":"y"}'])(
     'falls back on %s',
     (raw) => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_LESSONS, examPool } from '../src/content';
-import type { Step } from '../src/content/types';
+import type { PracticeQuestion, Step } from '../src/content/types';
 import * as quiz from '../src/lib/session';
 import type { Session } from '../src/lib/session';
 
@@ -29,11 +29,50 @@ function solve(s: Session): Session {
   return s.exam ? s : quiz.next(s);
 }
 
+describe('explanations', () => {
+  const learn = [
+    { heading: 'one', body: ['1'] },
+    { heading: 'two', body: ['2'] },
+  ];
+  const taught: Step = { ...choice, learn };
+  it('come before the question, and can be read again', () => {
+    let s = quiz.startLesson([taught, choice]);
+    expect([quiz.pageOf(s)?.heading, quiz.canGoBack(s), quiz.screens(s)]).toEqual([
+      'one',
+      false,
+      4,
+    ]);
+    expect(quiz.check(quiz.pick(s, 0))).toMatchObject({ solved: false, earned: 0 });
+    expect(quiz.hint(s)).toBe(s);
+    s = quiz.next(quiz.next(s));
+    expect([quiz.pageOf(s), quiz.seen(s).length]).toEqual([undefined, 3]);
+    s = quiz.check(quiz.pick(s, 1));
+    expect(quiz.pageOf(quiz.back(s))?.heading).toBe('two');
+    expect(quiz.next(quiz.back(s))).toEqual(s);
+    s = quiz.next(quiz.check(quiz.pick(s, 0)));
+    expect([s.index, s.page, quiz.seen(s).length]).toEqual([1, 0, 4]);
+  });
+  it('wait for an exercise, which pays nothing and can be skipped', () => {
+    const type = { code: '____', answers: ['a'], explain: 'why' };
+    const s = quiz.startLesson([{ ...choice, learn: [{ heading: 'do', body: [], type }] }]);
+    expect(quiz.isReady(s)).toBe(false);
+    const did = quiz.practised(s);
+    expect([quiz.isReady(did), did.earned, quiz.practised(did)]).toEqual([true, 0, did]);
+    expect(quiz.pageOf(quiz.next(s))).toBeUndefined();
+    expect(quiz.isReady(quiz.back(quiz.next(did)))).toBe(true);
+  });
+  it('stay out of practice', () => {
+    const s = quiz.startDaily([{ ...taught, from: 1, key: '1:1' } as PracticeQuestion], 1);
+    expect([quiz.pageOf(s), quiz.screens(s), quiz.canGoBack(s)]).toEqual([undefined, 1, false]);
+  });
+});
+
 describe('lessons', () => {
   it.each(ALL_LESSONS.map((l) => [l.id, l] as const))('lesson %i can be finished', (_, lesson) => {
     let s = quiz.startLesson(lesson.steps);
     while (!quiz.isDone(s)) {
       const before = s.index;
+      while (quiz.pageOf(s)) s = quiz.next(s);
       s = solve(s);
       expect(s.index).toBe(before + 1);
     }

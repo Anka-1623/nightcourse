@@ -22,6 +22,49 @@ export default defineLesson({
  but is not`,
     },
     {
+      learn: [
+        {
+          heading: 'What the compiler saw',
+          body: [
+            'Elsewhere you notice a leak when it’s too late. Compact looks for it before the contract ever runs: can something private get onto the ledger?',
+          ],
+          code: 'export circuit storeMessage(newMessage: Opaque<"string">): [] {\n  «message = newMessage;»\n}',
+          notes: [
+            ['newMessage', 'Comes from the caller, so it counts as private.'],
+            [
+              'Opaque<"string">',
+              'A piece of text. The contract can store it, but can’t look inside.',
+            ],
+            ['message = …', 'The ledger, where everyone reads along.'],
+          ],
+        },
+        {
+          heading: 'Say that you mean it',
+          body: [
+            'disclose() tells the compiler: this may become public. It’s a permission and doesn’t send anything. The = in front of it does the publishing.',
+          ],
+          code: 'export circuit storeMessage(newMessage: Opaque<"string">): [] {\n  message = «disclose(newMessage)»;\n}',
+        },
+        {
+          heading: 'Put it on the chain',
+          body: ['Type any message and look at what everyone sees.'],
+          run: {
+            bench: 'message',
+            tasks: [
+              {
+                todo: 'Store a message as Ana.',
+                why: 'Your text is under “Everyone sees”, word for word. That’s what you allowed.',
+                needs: [{ circuit: 'storeMessage', who: 0 }],
+              },
+              {
+                todo: 'Overwrite it as Ben.',
+                why: 'The ledger holds the new text now. The old one can still be found in the chain’s history.',
+                needs: [{ circuit: 'storeMessage', who: 1 }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'fill',
       prompt: 'Make it compile',
       code: 'export circuit storeMessage(newMessage: Opaque<"string">): [] {\n  message = ____(newMessage);\n}',
@@ -52,6 +95,20 @@ export default defineLesson({
       explain: 'Disclosed too early, a value can slip out along a path you didn’t think of.',
     },
     {
+      learn: [
+        {
+          heading: 'Private rubs off',
+          body: [
+            'Calculate something from a private value, and the result is private too. Otherwise a secret could slip out in pieces.',
+          ],
+          code: '  return disclose(getBalance() > n);',
+          notes: [
+            ['getBalance()', 'From the device: private.'],
+            ['… > n', 'Made from it: still private.'],
+            ['disclose(…)', 'Only now may the answer get out.'],
+          ],
+        },
+      ],
       kind: 'sort',
       prompt: 'Does the compiler treat it as private?',
       labels: ['Private', 'Public'],

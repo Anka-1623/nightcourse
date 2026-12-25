@@ -1,9 +1,9 @@
 import { ALL_IDS, CORE_IDS, trackIds } from './course';
 
-const [VOTE, FIRST_DAY, TICKETS] = trackIds('project');
+const [VOTE, FIRST_DAY, TICKETS, ONLINE] = trackIds('project');
 
 /** What people come for. Names are in `src/i18n`. */
-export const GOALS = ['midnight', 'ecosystem', 'compact', 'all'] as const;
+export const GOALS = ['midnight', 'ecosystem', 'compact', 'app', 'all'] as const;
 export type GoalId = (typeof GOALS)[number];
 /** What they already know. */
 export const LEVELS = ['new', 'known'] as const;
@@ -23,6 +23,8 @@ export function pathLessons(goal: GoalId, level: LevelId): number[] {
         ...trackIds('compact'),
         TICKETS,
       ];
+    case 'app':
+      return [...pathLessons('compact', level), ...trackIds('app'), ONLINE];
     case 'all':
       return known ? ALL_IDS.slice(11) : ALL_IDS;
   }

@@ -25,6 +25,25 @@ export default defineLesson({
  lookup(51d0...)  -->  «55»`,
     },
     {
+      learn: [
+        {
+          heading: 'How to declare a table',
+          body: ['In the angle brackets you say what a row looks like.'],
+          code: 'export ledger scores: Map<Bytes<32>, Uint<64>>;',
+          notes: [
+            ['Map<…, …>', 'A table: first the type of the key, then of the value.'],
+            ['Bytes<32>', 'The key: whose score is it?'],
+            ['Uint<64>', 'The value: how many points?'],
+          ],
+        },
+        {
+          heading: 'Writing a row',
+          body: [
+            'The key comes first, then the value. Both end up on the ledger, so both need disclose().',
+          ],
+          code: 'export circuit save(player: Bytes<32>, score: Uint<64>): [] {\n  «scores.insert(disclose(player), disclose(score));»\n}',
+        },
+      ],
       kind: 'fill',
       prompt: 'Write a score into the table',
       code: '  scores.____(disclose(player), disclose(score));',
@@ -32,12 +51,59 @@ export default defineLesson({
       explain: 'insert takes the key first, then the value.',
     },
     {
+      learn: [
+        {
+          heading: 'Fill the table',
+          body: ['Each row belongs to one player.'],
+          run: {
+            bench: 'scores',
+            circuits: ['save'],
+            tasks: [
+              {
+                todo: 'Save 40 points for Ana.',
+                why: 'A new row: key Ana, value 40.',
+                needs: [{ circuit: 'save', args: { player: 0, score: 40 } }],
+              },
+              {
+                todo: 'Now save 55 points for Ana.',
+                why: 'Look closely: there is still one row for Ana.',
+                needs: [{ circuit: 'save', args: { player: 0, score: 55 } }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Luna saves 40, and later 55. What does the map hold for Luna?',
       options: ['55', '95', '40', 'Both, one after the other'],
       explain: 'A key has one value. Writing again replaces it.',
     },
     {
+      learn: [
+        {
+          heading: 'Look before you read',
+          body: ['Only Ana has a score so far.'],
+          run: {
+            bench: 'scores',
+            before: [{ who: 0, circuit: 'save', args: { player: 0, score: 120 } }],
+            tasks: [
+              {
+                todo: 'Ask for Ben’s score.',
+                why: 'There’s no row for Ben, and the contract says so in plain words.',
+                needs: [{ circuit: 'scoreOf', args: { player: 1 }, refused: 'No score yet' }],
+              },
+              {
+                todo: 'Save a score for Ben and ask again.',
+                why: 'Now lookup has something to find, and the app gets the number.',
+                needs: [
+                  { circuit: 'save', args: { player: 1 } },
+                  { circuit: 'scoreOf', args: { player: 1 } },
+                ],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'What does this line do for a player without a score?',
       code: '  assert(scores.member(disclose(player)), "No score yet");',
@@ -50,6 +116,20 @@ export default defineLesson({
       explain: 'Ask member() first, then look up. That way you never build on a missing row.',
     },
     {
+      learn: [
+        {
+          heading: 'Keys are public too',
+          body: [
+            'It’s easy to think only of the values. But the key stands right next to it, and everyone reads both.',
+          ],
+          art: String.raw`
+ what everyone sees
+
+ key          value
+ «Ana»             55
+ «Ben»            120`,
+        },
+      ],
       kind: 'choice',
       prompt: 'The compiler rejects this line. Why?',
       code: '  scores.insert(player, disclose(score));',
@@ -73,6 +153,19 @@ export default defineLesson({
       explain: 'The player can prove the row is theirs, and the table never says who they are.',
     },
     {
+      learn: [
+        {
+          heading: 'Write the check first',
+          body: [
+            'Stop with a message if scores has no row for player. member() tells you whether there is one.',
+          ],
+          type: {
+            code: 'export circuit scoreOf(player: Bytes<32>): Uint<64> {\n  ____\n  return scores.lookup(disclose(player));\n}',
+            answers: ['assert(scores.member(disclose(player)), "No score yet");'],
+            explain: 'Asking for player shows player, so disclose() belongs here as well.',
+          },
+        },
+      ],
       kind: 'write',
       prompt: 'Return the score saved for player',
       code: '  assert(scores.member(disclose(player)), "No score yet");\n  ____',

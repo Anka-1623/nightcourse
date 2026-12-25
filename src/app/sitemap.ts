@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { ALL_LESSONS } from '@/content';
 import { lessonHref } from '@/content/course';
+import { LAB_IDS, labHref } from '@/content/labs';
 import { LANGS, localize } from '@/i18n';
 import { SITE_URL } from '@/lib/site';
 
@@ -12,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/daily',
     '/question',
     '/practice',
+    '/lab',
+    ...LAB_IDS.map(labHref),
     ...ALL_LESSONS.map((l) => lessonHref(l.id)),
   ];
   return paths.flatMap((path) => {

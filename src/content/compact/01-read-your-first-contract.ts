@@ -24,6 +24,60 @@ export default defineLesson({
             brings private data`,
     },
     {
+      learn: [
+        {
+          heading: 'The state: ledger',
+          body: ['One line says what the contract remembers.'],
+          code: 'export ledger round: Counter;',
+          notes: [
+            ['export', 'Lets your app read it by its name.'],
+            ['ledger', 'It lives on the chain, so everyone can see it.'],
+            ['round', 'The name. You choose it.'],
+            ['Counter', 'The type: a number that counts up and down.'],
+          ],
+        },
+        {
+          heading: 'The rule: circuit',
+          body: [
+            'Nobody can simply write to the ledger. They have to call a circuit, and every call brings a proof that the rule was followed.',
+          ],
+          code: 'export circuit increment(): [] {\n  round.increment(1);\n}',
+          notes: [
+            [
+              'increment()',
+              'The name. Inputs would go between the brackets, but this one needs none.',
+            ],
+            [': []', 'What comes back: nothing.'],
+            ['round.increment(1)', 'Adds one to round.'],
+          ],
+        },
+        {
+          heading: 'Now run it',
+          body: ['This is the real contract, running in your browser. The ledger is next to it.'],
+          run: {
+            bench: 'counter',
+            tasks: [
+              {
+                todo: 'Add one as Ana.',
+                why: 'round went up. That’s all the network needs to know.',
+                needs: [{ circuit: 'increment', who: 0 }],
+              },
+              {
+                todo: 'Now add one as Ben.',
+                why: 'That works too. No line in this contract asks who’s calling.',
+                needs: [{ circuit: 'increment', who: 1 }],
+              },
+            ],
+          },
+        },
+        {
+          heading: 'The third part: witness',
+          body: [
+            'Some contracts need something private, like a secret key. A witness gets it from the user’s device.',
+            'The counter doesn’t need one. You’ll meet your first witness at 00:30.',
+          ],
+        },
+      ],
       kind: 'sort',
       prompt: 'Where does it belong?',
       labels: ['ledger', 'circuit', 'witness'],
@@ -72,6 +126,19 @@ export default defineLesson({
       explain: 'Language version, library, state, then the rule that changes it.',
     },
     {
+      learn: [
+        {
+          heading: 'Write the first line yourself',
+          body: [
+            'The circuit is there, but its counter is missing. Declare round as a Counter on the ledger, and let your app read it.',
+          ],
+          type: {
+            code: '____\n\nexport circuit increment(): [] {\n  round.increment(1);\n}',
+            answers: ['export ledger round: Counter;'],
+            explain: 'export, ledger, name, type. Nearly every contract starts like this.',
+          },
+        },
+      ],
       kind: 'write',
       prompt: 'Your turn. Make this circuit add one to round',
       code: 'export circuit increment(): [] {\n  ____\n}',

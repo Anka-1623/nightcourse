@@ -63,6 +63,7 @@ export function FeatRows({ feats }: { feats: Feats }) {
   const rows: [string, string][] = [
     [t.lessons, `${feats.lessons} / ${LESSON_COUNT}`],
     [t.compactLessons, `${feats.compact} / ${TRACKS.compact.count}`],
+    [t.appLessons, `${feats.app} / ${TRACKS.app.count}`],
     [t.ecosystemLessons, `${feats.ecosystem} / ${TRACKS.ecosystem.count}`],
     [t.projects, `${feats.projects} / ${TRACKS.project.count}`],
     [t.dailies, String(feats.dailies)],

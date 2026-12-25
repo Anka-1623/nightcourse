@@ -1,0 +1,31 @@
+{
+  "name": "ticket-app",
+  "private": true,
+  "type": "module",
+  "description": "The app side of the ticket contract from Nightcourse. Every snippet in the app lessons comes from here.",
+  "license": "MIT",
+  "scripts": {
+    "compile": "compact compile +0.37.0 ../../contracts/show.compact managed/show",
+    "compile:fast": "compact compile +0.37.0 --skip-zk ../../contracts/show.compact managed/show",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@midnight-ntwrk/compact-runtime": "0.22.0",
+    "@midnightntwrk/dapp-connector-api": "4.1.0",
+    "@midnightntwrk/midnight-js-contracts": "6.0.0",
+    "@midnightntwrk/midnight-js-dapp-connector-proof-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-fetch-zk-config-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-indexer-public-data-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-level-private-state-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-protocol": "6.0.0",
+    "@midnightntwrk/midnight-js-types": "6.0.0",
+    "@midnightntwrk/midnight-js-utils": "6.0.0",
+    "buffer": "^6.0.3",
+    "events": "^3.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

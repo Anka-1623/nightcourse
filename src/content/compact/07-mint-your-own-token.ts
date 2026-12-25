@@ -24,6 +24,19 @@ export default defineLesson({
                      +--> another`,
     },
     {
+      learn: [
+        {
+          heading: 'Making tokens',
+          body: ['One call creates the tokens. It wants to know three things.'],
+          code: '  color = mintUnshieldedToken(\n    pad(32, "nightcourse:token"),\n    disclose(amount),\n    left<ContractAddress, UserAddress>(kernel.self()));',
+          notes: [
+            ['pad(32, …)', 'Your label, filled up to 32 bytes.'],
+            ['disclose(amount)', 'How many. Everyone may know that.'],
+            ['left<…>(…)', 'Who gets them.'],
+            ['color = …', 'The color comes back, and the contract remembers it.'],
+          ],
+        },
+      ],
       kind: 'choice',
       prompt: 'Someone copies your contract, label included, and mints. Is it the same token?',
       options: [
@@ -35,6 +48,16 @@ export default defineLesson({
       explain: 'The color is made from both, so nobody can mint your token from another contract.',
     },
     {
+      learn: [
+        {
+          heading: 'Left for contracts, right for people',
+          body: [
+            'A receiver is either a contract or a user. left means contract, right means user.',
+            'kernel.self() is the address of this very contract. Here tokens go to a user instead:',
+          ],
+          code: '  sendUnshielded(color, disclose(amount), «right<ContractAddress, UserAddress>(disclose(to))»);',
+        },
+      ],
       kind: 'choice',
       prompt: 'Who receives the new tokens here?',
       code: '    left<ContractAddress, UserAddress>(kernel.self()));',
@@ -47,6 +70,27 @@ export default defineLesson({
       explain: 'kernel.self() is the contract’s own address. transfer hands tokens out later.',
     },
     {
+      learn: [
+        {
+          heading: 'Who may mint?',
+          body: ['Ana deployed this contract. owner holds the fingerprint of Ana’s key.'],
+          run: {
+            bench: 'token',
+            tasks: [
+              {
+                todo: 'Try to mint as Ben.',
+                why: 'The first line of mint compares fingerprints. Ben isn’t the owner.',
+                needs: [{ circuit: 'mint', who: 1, refused: 'Only the owner' }],
+              },
+              {
+                todo: 'Mint as Ana.',
+                why: 'The token exists, and color says which one it is.',
+                needs: [{ circuit: 'mint', who: 0 }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'fill',
       prompt: 'Keep strangers from minting',
       code: '  assert(owner == ownerKey(____()), "Only the owner can mint");',
@@ -55,6 +99,22 @@ export default defineLesson({
         'The owner proves they know the secret. Without this line anyone could create more tokens.',
     },
     {
+      learn: [
+        {
+          heading: 'Open or hidden',
+          body: [
+            'Unshielded tokens work like on most chains: everyone can look up who holds how much.',
+            'Shielded tokens hide owner and amount. The chain only keeps commitments, which are sealed notes, and nullifiers, which mark a note as spent.',
+          ],
+          art: String.raw`
+ unshielded    Ana    «120»
+               Ben     «45»
+
+ shielded      9f3c...  sealed
+               51d0...  sealed
+               e771...  spent`,
+        },
+      ],
       kind: 'sort',
       prompt: 'Which kind of token?',
       labels: ['Unshielded', 'Shielded'],

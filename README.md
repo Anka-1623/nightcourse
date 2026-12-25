@@ -87,7 +87,8 @@ Every lesson sits on the clock. Start at 01:00 or jump to what you came for.
 Sixteen lessons on Midnight's contract language, from [`00:10`](https://nightcourse.vercel.app/compact/1)
 to [`02:40`](https://nightcourse.vercel.app/compact/16). In the first ten you read contracts: a lock, a
 token, a member list that names nobody. The last six are about writing your own, with maps, structs,
-loops and sealed fields. Fifteen of them end with a line you type yourself. This one doesn't compile.
+loops and sealed fields. Each lesson explains the code piece by piece and then hands it to you: you run
+the real contract, try to break it, and type the lines yourself. This one doesn't compile.
 Can you see why?
 
 ```ts
@@ -108,6 +109,20 @@ say you mean it: `message = disclose(newMessage);`
 The contracts behind the lessons are in [`contracts`](contracts). They were compiled with toolchain
 0.37.0, and the ones in `contracts/rejected` are meant to fail.
 
+## In the small hours: build an app
+
+A contract needs an app around it. Nine lessons from [`03:10`](https://nightcourse.vercel.app/app/1) to
+[`04:30`](https://nightcourse.vercel.app/app/9) follow one ticket shop from the compiler's output to a
+running contract: witnesses, tests, the wallet, deploying, calling, sponsored fees and maintenance. The
+TypeScript is in [`examples/ticket-app`](examples/ticket-app).
+
+## The lab
+
+[Eight contracts from the lessons](https://nightcourse.vercel.app/lab) run right in your browser. Be Ana,
+Ben or Cem, call a circuit and see what everyone gets to see and what stays on the device. Buy a second
+ticket, let a device lie, find out who voted for what. It's the compiler's real output on Midnight's own
+runtime, without a network, proofs or fees.
+
 ## At dawn: using Midnight
 
 Eight lessons for everyone who wants to try it out, from
@@ -119,22 +134,23 @@ going, networks, who can see what, block explorers and staying safe.
 
 Every path ends with a bigger task: plan
 [a vote without names](https://nightcourse.vercel.app/project/1), help
-[a friend through their first day](https://nightcourse.vercel.app/project/2), or write
-[a contract that sells tickets](https://nightcourse.vercel.app/project/3) and take the code with you.
+[a friend through their first day](https://nightcourse.vercel.app/project/2), write
+[a contract that sells tickets](https://nightcourse.vercel.app/project/3), or
+[put those tickets online](https://nightcourse.vercel.app/project/4). You can take the code with you.
 
 ## What's inside
 
 - **A path of your own.** Two questions, and you know [where to start](https://nightcourse.vercel.app/start):
-  understand Midnight, use it, write contracts, or all of it
+  understand Midnight, use it, write contracts, build an app, or all of it
 - **You write code too.** Fix a broken line or type the missing one. The site knows several right ways
-  to write each, and every one of them went through the real compiler
+  to write each, and every one of them went through the real compiler or type checker
 - **A question of the day.** [The same one for everyone](https://nightcourse.vercel.app/question). Answer
   it and see what the others said
 - **The Daily Five.** New questions every midnight, and the ones you missed come back. You can also
   [go over them](https://nightcourse.vercel.app/practice) at any time
 - **A weekly league**, if you want one. Sign in, pick a name, and delete it all whenever you like
 - **Cards to share** when you pass an exam, finish a project, play the Daily Five or make the weekly table
-- **A profile of your own**: draw a moon, collect 15 badges, and open your page to others if you like
+- **A profile of your own**: draw a moon, collect 16 badges, and open your page to others if you like
 - **English and Turkish**, with the same progress in both
 - **You answer, not just read.** Quizzes, sorting, ordering, a DUST calculator and a little Compact
 - **Two practice exams and a final**, with questions drawn at random
@@ -181,7 +197,8 @@ pays once. Answers are checked in the browser, so treat the league as a game, no
 
 Spotted a mistake or have a better question? You can flag it under the question itself. Each lesson is one plain file in
 [`src/content/lessons`](src/content/lessons), [`src/content/compact`](src/content/compact),
-[`src/content/ecosystem`](src/content/ecosystem) or [`src/content/project`](src/content/project), so you don't need to know React.
+[`src/content/app`](src/content/app), [`src/content/ecosystem`](src/content/ecosystem) or
+[`src/content/project`](src/content/project), so you don't need to know React.
 
 ```ts
 {
@@ -192,15 +209,8 @@ Spotted a mistake or have a better question? You can flag it under the question 
 }
 ```
 
-The Turkish words are in [`src/content/tr`](src/content/tr), step by step in the same order. Code and
-right answers come from the English file, and the tests tell you if a step is missing.
-
-Diagrams are at most 36 characters wide, and `«text»` is highlighted. Run `npm run check` before you
-open a pull request: it makes sure every lesson can be finished, every diagram fits and all Compact
-code comes from a file in `contracts`. If you change code that people type, run the real compiler on
-every accepted answer as well: `COMPACTC=/path/to/compactc npx vitest run tests/compiler.test.ts`.
-Please link a source for technical claims, preferably
-[docs.midnight.network](https://docs.midnight.network).
+[CONTRIBUTING.md](CONTRIBUTING.md) has the rest: Turkish, diagrams, code that has to compile, and pull
+requests. If an AI agent did the work, the pull request or issue says which tool and model it was.
 
 <details>
 <summary><b>How the code is organized</b></summary>
@@ -215,6 +225,7 @@ Next.js (App Router), React, TypeScript and [Motion](https://motion.dev). Every 
 | `src/lib/session.ts`  | The quiz engine: pure functions, no React         |
 | `src/lib/progress.ts` | XP, streak and DUST rules                         |
 | `src/lib/compact.ts`  | Compares typed code with the accepted answers     |
+| `src/lib/lab.ts`      | Runs the compiled contracts for the lab           |
 | `src/lib/daily.ts`    | Picks the five questions of the day               |
 | `src/lib/api.ts`      | Votes, reports and counting                       |
 | `src/lib/account.ts`  | Sign-in, saving and the league                    |

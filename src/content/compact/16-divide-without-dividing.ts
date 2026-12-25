@@ -23,6 +23,55 @@ export default defineLesson({
             2 < 5            ok`,
     },
     {
+      learn: [
+        {
+          heading: 'Who does what',
+          body: [
+            'Your device is good at dividing. The circuit is good at checking. So they share the work.',
+          ],
+          code: 'witness divide(total: Uint<64>, people: Uint<32>): [Uint<64>, Uint<32>];',
+          notes: [
+            ['divide(…)', 'The question to your device: total by people?'],
+            ['[…, …]', 'Two answers in one: what each gets, and the rest.'],
+          ],
+        },
+        {
+          heading: 'Check it backwards',
+          body: ['Whether 3 is right, you see by multiplying: 3 times 5, plus 2, is 17.'],
+          code: '  const [each, rest] = divide(total, people);\n  assert(rest < people, "Remainder too large");\n  assert(each * people + rest == total, "Wrong division");',
+          notes: [
+            ['const [each, rest]', 'Unpacks the two answers.'],
+            ['rest < people', 'Nobody left more over than necessary.'],
+            ['… == total', 'Multiplied back, it has to give the total.'],
+          ],
+        },
+        {
+          heading: 'Divide, then lie',
+          body: ['The device can be honest, or it can cheat.'],
+          run: {
+            bench: 'split',
+            tasks: [
+              {
+                todo: 'Split 17 between 5, honestly.',
+                why: '3 each and 2 left over. Only share went to the ledger.',
+                needs: [{ circuit: 'split', cheat: false, args: { total: 17, people: 5 } }],
+              },
+              {
+                todo: 'Do the same with a lying device.',
+                why: 'Look at the numbers it brought. They add up to 17, but the rest is too large.',
+                needs: [
+                  {
+                    circuit: 'split',
+                    cheat: true,
+                    args: { total: 17, people: 5 },
+                    refused: 'Remainder too large',
+                  },
+                ],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'fill',
       prompt: 'Which word lets your device do the division?',
       code: '____ divide(total: Uint<64>, people: Uint<32>): [Uint<64>, Uint<32>];',
@@ -43,12 +92,41 @@ export default defineLesson({
       explain: '2 * 5 + 7 is 17 as well. Without the line, a cheat could hand out less.',
     },
     {
+      learn: [
+        {
+          heading: 'Percent without a decimal point',
+          body: [
+            'There’s no 2.5 in Compact. So you count in smaller pieces, the way shops count cents: not 2.50, but 250.',
+            'For percentages, people cut the whole into 10,000 parts.',
+          ],
+          art: String.raw`
+ 100 %    10,000 parts
+  10 %     1,000
+   1 %       100
+ 0.5 %        50`,
+        },
+      ],
       kind: 'choice',
       prompt: 'How do you write a fee of 2.5% without decimals?',
       options: ['250 out of 10,000', '2.5 out of 100', '25 out of 100', '0.025'],
       explain: 'Hundredths of a percent are called basis points. 10,000 of them make 100%.',
     },
     {
+      learn: [
+        {
+          heading: 'Every division drops something',
+          body: [
+            'Whole numbers can’t keep what’s left over. 90 divided by 10,000 gives 0, and a 0 can’t be saved by multiplying it later.',
+            'So keep the numbers large for as long as you can.',
+          ],
+          art: String.raw`
+ 10 % of 90
+
+ 90 / 10,000      =  «0»   gone
+ 90 * 1,000       =  90,000
+      / 10,000    =  «9»   right`,
+        },
+      ],
       kind: 'choice',
       prompt: 'You take 2.5% of 90. What comes first?',
       options: [
@@ -60,6 +138,20 @@ export default defineLesson({
       explain: 'Whole numbers drop the rest. 90 divided by 10,000 is 0, and it stays 0.',
     },
     {
+      learn: [
+        {
+          heading: 'Keep the rest small',
+          body: ['Make sure that rest is smaller than people.'],
+          type: {
+            code: '  const [each, rest] = divide(total, people);\n  ____\n  assert(each * people + rest == total, "Wrong division");',
+            answers: [
+              'assert(rest < people, "Remainder too large");',
+              'assert(people > rest, "Remainder too large");',
+            ],
+            explain: 'This also refuses people = 0: no rest is smaller than 0.',
+          },
+        },
+      ],
       kind: 'write',
       prompt: 'Check that each and rest really add up to total',
       code: '  const [each, rest] = divide(total, people);\n  assert(rest < people, "Remainder too large");\n  ____',

@@ -21,6 +21,89 @@ export default defineLesson({
               round + 1`,
     },
     {
+      learn: [
+        {
+          heading: 'What the chain remembers',
+          body: ['The contract keeps four things on the ledger. Everyone can read them.'],
+          code: '«export ledger authority: Bytes<32>;\nexport ledger value: Uint<64>;\nexport ledger state: State;\nexport ledger round: Counter;»',
+          notes: [
+            ['value', 'The number someone stores.'],
+            ['state', 'Whether the lock is empty (UNSET) or taken (SET).'],
+            [
+              'authority',
+              'A fingerprint of the person who locked it. Not their name and not their key.',
+            ],
+            ['round', 'How often the lock has been opened again. It starts at 0.'],
+          ],
+        },
+        {
+          heading: 'Ask the device for the secret',
+          body: [
+            'The owner proves who they are with a secret key. It lives on their device, so the contract has to ask for it.',
+          ],
+          code: '«witness secretKey(): Bytes<32>;»',
+          notes: [
+            ['witness', 'Asks the app on the user’s device. That’s why there is no { } after it.'],
+            ['secretKey()', 'The name you use to ask.'],
+            [
+              'Bytes<32>',
+              'The answer: 32 bytes. They don’t end up on the chain unless you put them there.',
+            ],
+          ],
+        },
+        {
+          heading: 'Make a fingerprint of it',
+          body: [
+            'The key itself must stay secret. So the contract turns it into a hash: the same input always gives the same 32 bytes, and nobody can work backwards from them.',
+          ],
+          code: 'circuit publicKey(round: Field, sk: Bytes<32>): Bytes<32> {\n  return persistentHash<Vector<3, Bytes<32>>>(\n    [pad(32, "nightcourse:lock:pk"), round as Bytes<32>, sk]);\n}',
+          notes: [
+            ['persistentHash', 'Makes the fingerprint.'],
+            ['Vector<3, …>', 'Three things go in, all 32 bytes long.'],
+            ['pad(32, "…")', 'A label. With it, the same key looks different in another contract.'],
+            ['sk', 'The secret key.'],
+          ],
+          art: String.raw`
+ secret key   ####  --+
+ round        0     --+--> «7c41...»
+ label        lock  --+
+
+ same input,  same fingerprint
+ no way back to the key`,
+        },
+        {
+          heading: 'Lock it',
+          body: ['set runs when someone stores a value. Read it from top to bottom.'],
+          code: 'export circuit set(v: Uint<64>): [] {\n  «assert(state == State.UNSET, "Already set");»\n  «authority = disclose(publicKey(round as Field, secretKey()));»\n  value = disclose(v);\n  «state = State.SET;»\n}',
+          notes: [
+            ['assert(…)', 'Is the lock empty? If not, everything stops here and nothing changes.'],
+            ['authority = …', 'Fetches the key, makes the fingerprint and stores only that.'],
+            ['state = …', 'From now on the lock is taken.'],
+          ],
+        },
+        {
+          heading: 'Try the lock',
+          body: [
+            'Now it’s your turn. Watch what lands on the ledger and what stays on the device.',
+          ],
+          run: {
+            bench: 'lock',
+            circuits: ['set'],
+            tasks: [
+              {
+                todo: 'Lock a number as Ana.',
+                why: 'authority holds the fingerprint now. The key itself stayed with Ana.',
+                needs: [{ circuit: 'set', who: 0 }],
+              },
+              {
+                todo: 'Try to lock something as Ben.',
+                why: 'The first assert stopped it on Ben’s device. Nothing was sent.',
+                needs: [{ circuit: 'set', who: 1, refused: 'Already set' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'What does the ledger store about the owner?',
       code: '  authority = disclose(publicKey(round as Field, secretKey()));',
@@ -33,6 +116,41 @@ export default defineLesson({
       explain: 'publicKey here is just a hash. Finding the key from it isn’t practical.',
     },
     {
+      learn: [
+        {
+          heading: 'How it recognises the owner',
+          body: [
+            'To open the lock you don’t show your key. The contract asks for it again, makes the fingerprint again and compares.',
+            'So clear needs three things: a lock that is taken, the right fingerprint, and only then the change.',
+          ],
+          art: String.raw`
+ stored             «7c41...»
+
+ owner    ####  -->  7c41...  ok
+ stranger ####  -->  e09a...  stop`,
+        },
+        {
+          heading: 'Break in',
+          body: ['Ana has locked the number 7.'],
+          run: {
+            bench: 'lock',
+            circuits: ['clear'],
+            before: [{ who: 0, circuit: 'set', args: { v: 7 } }],
+            tasks: [
+              {
+                todo: 'Try to open it as Ben.',
+                why: 'Ben’s key gives another fingerprint, so the check fails.',
+                needs: [{ circuit: 'clear', who: 1, refused: 'Not the owner' }],
+              },
+              {
+                todo: 'Open it as Ana.',
+                why: 'Right key, same fingerprint. The key never left the device.',
+                needs: [{ circuit: 'clear', who: 0 }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'order',
       prompt: 'Put the clear circuit in order',
       mono: true,
@@ -46,6 +164,39 @@ export default defineLesson({
       explain: 'Check the state, check the owner, then change things.',
     },
     {
+      learn: [
+        {
+          heading: 'What round is good for',
+          body: [
+            'Imagine the same person locks it again tomorrow. Same key, same label, so the same fingerprint would show up on the chain. Everyone could tell it’s the same person.',
+            'clear therefore adds one to round, and round is part of the fingerprint.',
+          ],
+          art: String.raw`
+ same person, same key
+
+ round 0  -->  «7c41...»
+ round 1  -->  «b2e8...»
+ round 2  -->  «05fd...»`,
+        },
+        {
+          heading: 'See it change',
+          body: ['Ana has locked something. Remember the first characters of authority.'],
+          run: {
+            bench: 'lock',
+            before: [{ who: 0, circuit: 'set', args: { v: 7 } }],
+            tasks: [
+              {
+                todo: 'As Ana, open it and lock again.',
+                why: 'Same person, same key, but another fingerprint, because round is one higher.',
+                needs: [
+                  { circuit: 'clear', who: 0 },
+                  { circuit: 'set', who: 0 },
+                ],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Why mix round into the hash?',
       options: [
@@ -64,6 +215,21 @@ export default defineLesson({
       explain: 'set only works while the lock is empty.',
     },
     {
+      learn: [
+        {
+          heading: 'disclose is your OK',
+          body: [
+            'Whatever comes from a witness or into a circuit counts as private. If it would end up on the ledger, the compiler stops you.',
+            'With disclose you say: I know this becomes public.',
+          ],
+          code: 'export circuit set(v: Uint<64>): [] {\n  assert(state == State.UNSET, "Already set");\n  authority = disclose(publicKey(round as Field, secretKey()));\n  «value = disclose(v);»\n  state = State.SET;\n}',
+          notes: [
+            ['v', 'Comes from the caller, so it’s private at first.'],
+            ['disclose(v)', 'You allow it to become public.'],
+            ['value = …', 'Now it’s on the ledger, for everyone to see.'],
+          ],
+        },
+      ],
       kind: 'choice',
       prompt: 'What is still public in this contract?',
       options: [

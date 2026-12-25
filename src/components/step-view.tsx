@@ -1,10 +1,39 @@
-import type { OrderStep, PickStep, SortStep, Step } from '@/content/types';
+import type { OrderStep, Page, PickStep, SortStep, Step } from '@/content/types';
+import { artParts } from '@/lib/ascii';
 import { isPick, pick, place, tapLine, type Session } from '@/lib/session';
 import { DustCalculator } from './dust-calculator';
 import { useDict } from './lang';
 import { Write } from './write-step';
 
 type Props<S> = { step: S; session: Session; onChange: (next: Session) => void };
+
+/** An explanation. The code it is about stands out from the rest. */
+export function PageView({ page }: { page: Page }) {
+  return (
+    <>
+      {page.body.map((p) => (
+        <p key={p}>{p}</p>
+      ))}
+      {page.code && (
+        <pre className={`codebox ${page.code.includes('«') ? 'walk' : ''}`}>
+          {artParts(page.code).map((part, i) =>
+            part.mark ? <mark key={i}>{part.text}</mark> : part.text,
+          )}
+        </pre>
+      )}
+      {page.notes && (
+        <dl className="notes">
+          {page.notes.map(([code, text]) => (
+            <div key={code}>
+              <dt>{code}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </>
+  );
+}
 
 export function StepView({ step, ...rest }: Props<Step>) {
   if (step.kind === 'read')

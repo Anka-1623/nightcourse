@@ -1,0 +1,84 @@
+import { defineLesson } from '../types';
+
+export default defineLesson({
+  id: 401,
+  title: 'What the compiler gives you',
+  summary: 'One contract becomes JavaScript for your app and keys for the proofs.',
+  docs: 'https://docs.midnight.network/guides/compact-javascript-runtime',
+  steps: [
+    {
+      kind: 'read',
+      heading: 'A contract is half an app',
+      body: [
+        'You wrote a contract that sells tickets. People need a page with a button, and the button has to reach the contract.',
+        'The compiler builds the bridge. It turns your file into a folder, and your app works with what’s inside.',
+      ],
+      art: String.raw`
+ show.compact
+      |
+      |  compact compile
+      v
+ managed/show/
+   «contract/»  JavaScript and types
+   «keys/»      make and check proofs
+   «zkir/»      circuits for proving
+   «compiler/»  a list of what belongs
+              together`,
+    },
+    {
+      kind: 'sort',
+      prompt: 'Which folder is it in?',
+      labels: ['contract/', 'keys/', 'zkir/'],
+      items: [
+        ['The code your app imports', 0],
+        ['What the network needs to check a proof', 1],
+        ['The TypeScript types', 0],
+        ['The circuit, written for the prover', 2],
+      ],
+      explain: 'Your app imports the first folder. The other two are there for the proofs.',
+    },
+    {
+      kind: 'choice',
+      prompt: 'Your contract has a Uint<32>. What do you get in TypeScript?',
+      options: ['A bigint, like 40n', 'A number, like 40', 'A string, like "40"', 'A Uint8Array'],
+      explain:
+        'Compact’s numbers can be larger than a JavaScript number can hold, so all of them arrive as bigint.',
+    },
+    {
+      kind: 'choice',
+      prompt: 'And a Bytes<32>?',
+      options: [
+        'A Uint8Array with 32 entries',
+        'A string with 32 letters',
+        'A bigint',
+        'An array of 32 strings',
+      ],
+      explain:
+        'Bytes stay bytes. If you want to show them on a page, turn them into text yourself.',
+    },
+    {
+      kind: 'choice',
+      prompt: 'With --skip-zk the compiler is much faster. What can’t you do with the result?',
+      options: [
+        'Make real proofs',
+        'Call the circuits in a test',
+        'Use the TypeScript types',
+        'Read the ledger in a test',
+      ],
+      explain: 'It leaves out the keys. That’s fine while you test, but not for a network.',
+    },
+    {
+      kind: 'choice',
+      prompt:
+        'You change the contract and compile again. You copy the new keys/ to your website, but forget compiler/. What happens?',
+      options: [
+        'Midnight.js sees that the keys aren’t on the list and won’t use them',
+        'The network accepts both versions',
+        'The missing list is made in the browser',
+        'Only the page looks out of date',
+      ],
+      explain:
+        'It compares every key with the list in compiler/. Copy keys/, zkir/ and compiler/ together.',
+    },
+  ],
+});

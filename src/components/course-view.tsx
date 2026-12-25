@@ -1,5 +1,6 @@
 'use client';
 
+import { Fragment } from 'react';
 import {
   CORE_IDS,
   EXAMS,
@@ -12,6 +13,7 @@ import {
   TRACK_IDS,
   trackIds,
 } from '@/content/course';
+import type { LabId } from '@/content/labs';
 import type { ExamId } from '@/content/types';
 import { bigTime } from '@/lib/ascii';
 import { currentStreak, nextLesson, pathDone, pathOf, playedToday } from '@/lib/progress';
@@ -19,13 +21,16 @@ import { utcDay } from '@/lib/question';
 import { ACCOUNTS } from '@/lib/site';
 import { useProgress } from '@/lib/use-progress';
 import { Dial, type DialHour } from './dial';
+import { LabRows } from './lab-rows';
 import { Link, useDict } from './lang';
 import { NextLink } from './next-link';
 import { PillLink } from './motion';
 import { PathPart } from './path-part';
 
-export function CourseView({ titles }: { titles: Record<number, string> }) {
-  const { course: t, start, nav, player, exams, modules: names } = useDict();
+type Props = { titles: Record<number, string>; labs: Record<LabId, string> };
+
+export function CourseView({ titles, labs }: Props) {
+  const { course: t, start, nav, player, exams, lab, modules: names } = useDict();
   const p = useProgress();
   const next = nextLesson(p);
   const total = pathOf(p).length;
@@ -139,13 +144,24 @@ export function CourseView({ titles }: { titles: Record<number, string> }) {
           </PillLink>
         </div>
         {TRACK_IDS.map((id) => (
-          <div key={id} className="mod" id={id}>
-            <div>
-              <h2>{t.tracks[id].title}</h2>
-              <p>{t.tracks[id].text(trackIds(id).length)}</p>
+          <Fragment key={id}>
+            <div className="mod" id={id}>
+              <div>
+                <h2>{t.tracks[id].title}</h2>
+                <p>{t.tracks[id].text(trackIds(id).length)}</p>
+              </div>
+              <div className="rows">{trackIds(id).map(lessonRow)}</div>
             </div>
-            <div className="rows">{trackIds(id).map(lessonRow)}</div>
-          </div>
+            {id === 'compact' && (
+              <div className="mod" id="lab">
+                <div>
+                  <h2>{lab.title}</h2>
+                  <p>{t.labsText}</p>
+                </div>
+                <LabRows titles={labs} />
+              </div>
+            )}
+          </Fragment>
         ))}
       </section>
     </>

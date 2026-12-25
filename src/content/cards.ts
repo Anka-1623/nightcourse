@@ -3,7 +3,7 @@ import { EXAMS, examHref, lessonHref, timeOf, trackEnd, trackIds } from './cours
 import { EXAM_IDS, type ExamId } from './types';
 
 /** Pages that shared posts link to, one per milestone. */
-const PROJECT_CARDS = ['p1', 'p2', 'p3'] as const;
+const PROJECT_CARDS = ['p1', 'p2', 'p3', 'p4'] as const;
 export const CARD_IDS = [...EXAM_IDS, 'compact', ...PROJECT_CARDS] as const;
 /** The card for finishing a project. */
 export const projectCard = (id: number) => PROJECT_CARDS[trackIds('project').indexOf(id)];

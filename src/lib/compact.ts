@@ -1,16 +1,18 @@
-/** Compares typed Compact code with the accepted answers. Spaces, line breaks and comments don't count. */
+/** Compares typed Compact or TypeScript code with the accepted answers. Spaces, line breaks and comments don't count. */
 
 type Token = { text: string; end: number };
 const TOKEN =
-  /\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:[^"\\\n]|\\.)*"|[A-Za-z_$][\w$]*|\d+|\.\.\.?|[=!<>+-]=|&&|\|\||=>|\S/g;
+  /\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|[A-Za-z_$][\w$]*|\d+|\.\.\.?|[=!<>+-]=|&&|\|\||=>|\S/g;
 
 /** Phones like to type curly quotes. */
-const straight = (code: string) => code.replace(/[“”„]/g, '"');
+const straight = (code: string) => code.replace(/[“”„]/g, '"').replace(/[‘’]/g, "'");
+/** TypeScript takes both kinds of quotes. */
+const sameQuotes = (text: string) => text.replace(/^'(.*)'$/, '"$1"');
 
 function tokens(code: string): Token[] {
   return [...straight(code).matchAll(TOKEN)]
     .filter(([text]) => !text.startsWith('//') && !text.startsWith('/*'))
-    .map((m) => ({ text: m[0], end: m.index + m[0].length }));
+    .map((m) => ({ text: sameQuotes(m[0]), end: m.index + m[0].length }));
 }
 
 /** The message at the end of an assert. People may word it as they like. */

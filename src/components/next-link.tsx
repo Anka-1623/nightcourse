@@ -29,7 +29,7 @@ export function afterPath(
   goal: GoalId | null,
   { nav, start }: Pick<Dict, 'nav' | 'start'>,
 ): { href: string; label: string } {
-  return goal === 'ecosystem' || goal === 'compact'
+  return goal === 'ecosystem' || goal === 'compact' || goal === 'app'
     ? { href: '/start', label: start.chooseNext }
     : { href: examHref('e3'), label: nav.finalExam };
 }

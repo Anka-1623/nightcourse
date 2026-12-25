@@ -41,11 +41,13 @@ describe('course structure', () => {
   });
   it('has an address and a time for every lesson', () => {
     expect(ALL.map((l) => l.id)).toEqual(ALL_IDS);
-    expect([23, 101, 110, 116, 201, 208, 301].map(timeOf)).toEqual([
+    expect([23, 101, 110, 116, 401, 409, 201, 208, 301].map(timeOf)).toEqual([
       '23:00',
       '00:10',
       '01:40',
       '02:40',
+      '03:10',
+      '04:30',
       '05:10',
       '06:20',
       '07:10',
@@ -92,6 +94,15 @@ describe('Turkish', () => {
     expect(words.steps).toHaveLength(lesson.steps.length);
     lesson.steps.forEach((step, i) => {
       const text = words.steps[i];
+      expect(text.learn?.length).toBe(step.learn?.length);
+      step.learn?.forEach((page, n) => {
+        const said = text.learn![n];
+        expect(said.body).toHaveLength(page.body.length);
+        expect(said.notes?.length).toBe(page.notes?.length);
+        expect(!!said.art).toBe(!!page.art);
+        expect(said.tasks?.length).toBe(page.run?.tasks.length);
+        expect(!!said.explain).toBe(!!page.type);
+      });
       if (step.kind === 'read') {
         expect(text.heading).toBeTruthy();
         expect(text.body).toHaveLength(step.body.length);
@@ -114,10 +125,11 @@ describe('Turkish', () => {
 
 describe.each(steps)('step %s', (_, step) => {
   it('has a diagram that fits and closes its highlights', () => {
-    if (!step.art) return;
-    for (const line of plainArt(step.art).split('\n')) expect(line.length).toBeLessThanOrEqual(36);
-    for (const line of step.art.split('\n'))
-      expect(line.replace(/«[^«»]*»/g, '')).not.toMatch(/[«»]/);
+    for (const { art } of [step, ...(step.learn ?? [])]) {
+      if (!art) continue;
+      for (const line of plainArt(art).split('\n')) expect(line.length).toBeLessThanOrEqual(36);
+      for (const line of art.split('\n')) expect(line.replace(/«[^«»]*»/g, '')).not.toMatch(/[«»]/);
+    }
   });
   it('can be answered', () => {
     switch (step.kind) {

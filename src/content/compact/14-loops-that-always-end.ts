@@ -24,6 +24,54 @@ export default defineLesson({
  always «4», never more`,
     },
     {
+      learn: [
+        {
+          heading: 'One price after the other',
+          body: [
+            'prices is a Vector<4, …>: a row of exactly four values. The loop takes them one by one.',
+          ],
+          code: '  for (const price of prices) {\n    assert(price > 0, "Nothing is free");\n  }',
+          notes: [
+            ['const price', 'The name for the value whose turn it is.'],
+            ['of prices', 'Where the values come from.'],
+            ['assert(…)', 'Runs once for every price.'],
+          ],
+        },
+        {
+          heading: 'What the compiler makes of it',
+          body: [
+            'A circuit can’t jump back to the start. So the compiler writes out every round, and the loop is gone.',
+            'That only works if it knows the number of rounds.',
+          ],
+          art: String.raw`
+ «4 rounds» become 4 lines
+
+ assert(price 1 > 0)
+ assert(price 2 > 0)
+ assert(price 3 > 0)
+ assert(price 4 > 0)`,
+        },
+        {
+          heading: 'Check a basket',
+          body: ['Four places, four prices.'],
+          run: {
+            bench: 'basket',
+            circuits: ['checkPrices'],
+            tasks: [
+              {
+                todo: 'Check the prices as they are.',
+                why: 'All four passed, and none of them left the device.',
+                needs: [{ circuit: 'checkPrices' }],
+              },
+              {
+                todo: 'Set one price to 0 and check again.',
+                why: 'One bad price is enough to stop the whole call.',
+                needs: [{ circuit: 'checkPrices', refused: 'Nothing is free' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'n is an argument of the circuit. Why doesn’t this compile?',
       code: '  for (const i of 0 .. n) {',
@@ -48,6 +96,20 @@ export default defineLesson({
       explain: 'What’s written in the code is known early. What a user brings is known late.',
     },
     {
+      learn: [
+        {
+          heading: 'fold carries something along',
+          body: [
+            'For a sum you have to remember what you have so far. fold does that. You give it a small circuit that says what happens with each value.',
+          ],
+          code: 'circuit add(sum: Uint<64>, price: Uint<32>): Uint<64> {\n  return sum + price as Uint<64>;\n}',
+          notes: [
+            ['sum', 'What has come together so far.'],
+            ['price', 'The next value.'],
+            ['return …', 'The new sum, handed on to the next round.'],
+          ],
+        },
+      ],
       kind: 'fill',
       prompt: 'fold runs a circuit over all prices. Which one adds them up?',
       code: '  total = disclose(fold(____, 0, prices));',
@@ -62,6 +124,33 @@ export default defineLesson({
       explain: 'It starts at 0 and carries the sum along: 3, 8, 10, 14.',
     },
     {
+      learn: [
+        {
+          heading: 'Pay at the till',
+          body: ['checkout adds up the four prices with fold.'],
+          run: {
+            bench: 'basket',
+            circuits: ['checkout'],
+            tasks: [
+              {
+                todo: 'Check out with 3, 5, 2 and 4.',
+                why: '14, just as you worked out. Only the total is on the ledger.',
+                needs: [
+                  {
+                    circuit: 'checkout',
+                    args: { 'price 1': 3, 'price 2': 5, 'price 3': 2, 'price 4': 4 },
+                  },
+                ],
+              },
+              {
+                todo: 'Buy only two things: set the last two prices to 0.',
+                why: 'It still goes through four places. The zeros don’t change the sum.',
+                needs: [{ circuit: 'checkout', args: { 'price 3': 0, 'price 4': 0 } }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'A basket can hold ten items, and today there are three. How do you add them up?',
       options: [
@@ -73,6 +162,20 @@ export default defineLesson({
       explain: 'You always prove ten places. The empty ones add nothing to the sum.',
     },
     {
+      learn: [
+        {
+          heading: 'Write the fold',
+          body: [
+            'Add up prices with add, starting at 0, and store the result in total. The total may be public.',
+          ],
+          type: {
+            code: 'export circuit checkout(prices: Vector<4, Uint<32>>): [] {\n  ____\n}',
+            answers: ['total = disclose(fold(add, 0, prices));'],
+            explain:
+              'Circuit, start value, vector. Then disclose(), because total is on the ledger.',
+          },
+        },
+      ],
       kind: 'write',
       prompt: 'Go through prices and make sure that every price is above 0',
       code: 'export circuit checkPrices(prices: Vector<4, Uint<32>>): [] {\n  ____\n}',

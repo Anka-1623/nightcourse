@@ -22,6 +22,17 @@ export default defineLesson({
    above n?   «yes»`,
     },
     {
+      learn: [
+        {
+          heading: 'Three questions for every line',
+          body: [
+            'Take this circuit. What leaves it? A yes or no.',
+            'Who gets it? The app that asked. It isn’t stored on the ledger.',
+            'What can they work out? That the balance is above n, or that it isn’t.',
+          ],
+          code: 'export circuit balanceExceeds(n: Uint<64>): Boolean {\n  return «disclose(getBalance() > n)»;\n}',
+        },
+      ],
       kind: 'choice',
       prompt: 'What leaves the circuit here?',
       code: 'export circuit balanceExceeds(n: Uint<64>): Boolean {\n  return disclose(getBalance() > n);\n}',
@@ -35,6 +46,27 @@ export default defineLesson({
         'Only the comparison, and only to the app or contract that called. It isn’t written to the chain.',
     },
     {
+      learn: [
+        {
+          heading: 'Be the spy',
+          body: [
+            'Ana’s balance is between 1 and 100. Each answer is harmless. Keep asking until you know the number.',
+          ],
+          run: {
+            bench: 'balance',
+            tasks: [
+              {
+                todo: 'Find two neighbours: yes for one number, no for the next.',
+                why: 'The balance is 73. Seven good questions are enough to find any number up to 100.',
+                needs: [
+                  { circuit: 'balanceExceeds', args: { n: 72 }, gives: 'true' },
+                  { circuit: 'balanceExceeds', args: { n: 73 }, gives: 'false' },
+                ],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'An app asks again and again with different n. What then?',
       options: [
@@ -46,6 +78,36 @@ export default defineLesson({
       explain: 'Each yes or no is small. Together they can close in on the number.',
     },
     {
+      learn: [
+        {
+          heading: 'A branch talks too',
+          body: [
+            'This contract never writes down who chose what. But it has to pick one of two counters, and everyone sees which.',
+          ],
+          code: 'export circuit vote(choice: Boolean): [] {\n  if («disclose(choice)») {\n    yes.increment(1);\n  } else {\n    no.increment(1);\n  }\n}',
+        },
+        {
+          heading: 'Watch the counters',
+          body: [
+            'Forget the buttons for a moment and look only at the ledger, like a stranger would.',
+          ],
+          run: {
+            bench: 'vote',
+            tasks: [
+              {
+                todo: 'Vote yes as Ana.',
+                why: 'yes went up in exactly this call. So that was the vote.',
+                needs: [{ circuit: 'vote', who: 0, args: { choice: true } }],
+              },
+              {
+                todo: 'Vote no as Ben.',
+                why: 'Same thing. Two counters, and each vote gives itself away.',
+                needs: [{ circuit: 'vote', who: 1, args: { choice: false } }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'Is this vote secret?',
       code: '  if (disclose(choice)) {\n    yes.increment(1);\n  } else {\n    no.increment(1);\n  }',

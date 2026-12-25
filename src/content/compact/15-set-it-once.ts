@@ -24,6 +24,26 @@ export default defineLesson({
  «sealed»            can change`,
     },
     {
+      learn: [
+        {
+          heading: 'Once, at the very beginning',
+          body: ['The constructor isn’t a circuit. Nobody can call it later.'],
+          code: 'constructor(seats: Uint<32>) {\n  capacity = disclose(seats);\n}',
+          notes: [
+            ['constructor', 'Runs when the contract is deployed, and then never again.'],
+            ['seats', 'Whoever deploys the contract decides.'],
+            ['capacity = …', 'The first value on the ledger.'],
+          ],
+        },
+        {
+          heading: 'One word makes it final',
+          body: [
+            'Without sealed, any circuit you write could change capacity later. With it, the compiler refuses such a circuit.',
+            'People can check that in the code before they buy a ticket.',
+          ],
+          code: 'export «sealed» ledger capacity: Uint<32>;\nexport ledger sold: Counter;',
+        },
+      ],
       kind: 'fill',
       prompt: 'Lock the number of seats after launch',
       code: 'export ____ ledger capacity: Uint<32>;',
@@ -43,6 +63,40 @@ export default defineLesson({
       explain: 'You find out before launch, not from an angry user.',
     },
     {
+      learn: [
+        {
+          heading: 'Selling a ticket',
+          body: ['Two lines are enough: check, then count.'],
+          code: 'export circuit buy(): [] {\n  assert(sold.lessThan(capacity), "Sold out");\n  sold.increment(1);\n}',
+          notes: [
+            ['lessThan(capacity)', 'Is sold still smaller than capacity?'],
+            ['"Sold out"', 'What the buyer’s app gets to hear if not.'],
+            ['increment(1)', 'One more ticket sold.'],
+          ],
+        },
+        {
+          heading: 'Sell out',
+          body: ['Whoever deployed this one chose 2 seats.'],
+          run: {
+            bench: 'event',
+            tasks: [
+              {
+                todo: 'Buy a ticket as Ana and one as Ben.',
+                why: 'sold has caught up with capacity.',
+                needs: [
+                  { circuit: 'buy', who: 0 },
+                  { circuit: 'buy', who: 1 },
+                ],
+              },
+              {
+                todo: 'Now Cem wants one too.',
+                why: '2 isn’t less than 2. And nobody can add a seat any more.',
+                needs: [{ circuit: 'buy', who: 2, refused: 'Sold out' }],
+              },
+            ],
+          },
+        },
+      ],
       kind: 'choice',
       prompt: 'capacity is 100 and 100 tickets are sold. What does buy() do?',
       code: '  assert(sold.lessThan(capacity), "Sold out");',
@@ -55,6 +109,19 @@ export default defineLesson({
       explain: '100 isn’t less than 100, so the check fails.',
     },
     {
+      learn: [
+        {
+          heading: 'Set the starting value',
+          body: [
+            'Inside the constructor, store seats in capacity. It’s an input, so think of the compiler.',
+          ],
+          type: {
+            code: 'constructor(seats: Uint<32>) {\n  ____\n}',
+            answers: ['capacity = disclose(seats);'],
+            explain: 'Constructor inputs count as private too, until you say otherwise.',
+          },
+        },
+      ],
       kind: 'sort',
       prompt: 'Sealed or not?',
       labels: ['Sealed', 'Open'],
