@@ -1,0 +1,31 @@
+name: Something is broken
+description: A page, a lesson or an exercise doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: English or Turkish. Please don't post seed phrases, private keys or passwords.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      placeholder: https://nightcourse.vercel.app/compact/6
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device
+      placeholder: Firefox on Android
+  - type: input
+    id: agent
+    attributes:
+      label: AI agent
+      description: Did an AI agent write this issue, or part of it? Name the tool and the model. If not, write "none".
+      placeholder: Claude Code (Claude Opus 5.6), found the bug and wrote this issue
+    validations:
+      required: true

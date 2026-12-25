@@ -1,0 +1,31 @@
+name: A lesson is wrong or unclear
+description: A mistake, an outdated fact, a confusing question or a clumsy translation
+labels: [documentation]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which lesson?
+      placeholder: https://nightcourse.vercel.app/learn/14, question 3
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong, and how would you put it?
+      description: English or Turkish.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: For technical facts, preferably a page on docs.midnight.network
+  - type: input
+    id: agent
+    attributes:
+      label: AI agent
+      description: Did an AI agent write this issue, or part of it? Name the tool and the model. If not, write "none".
+      placeholder: Claude Code (Claude Opus 5.6), found the bug and wrote this issue
+    validations:
+      required: true

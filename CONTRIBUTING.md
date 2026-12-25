@@ -1,0 +1,113 @@
+# Contributing
+
+Thanks for helping. A fixed typo, a better question or a clearer Turkish sentence is as welcome as code.
+You can write issues and pull requests in English or Turkish.
+
+## If an AI agent did the work
+
+AI agents are welcome here, as long as you say so. **Every pull request and every issue that an AI agent
+wrote, or wrote part of, ends with this line:**
+
+```text
+AI agent: <tool> (<model>), <what it did>
+```
+
+For example:
+
+```text
+AI agent: Claude Code (Claude Opus 5.6), wrote the code and this description
+AI agent: Cursor (GPT-5), wrote the tests, I wrote the rest
+AI agent: none
+```
+
+- Name the tool **and** the model. "AI-assisted" isn't enough. If you don't know the model, write
+  `model unknown`.
+- Used more than one? Give each its own line.
+- It's always the last thing in the description, so it's easy to find.
+- Autocomplete and spell checkers don't count.
+- You're still the author. Read what the agent wrote, run it, and be ready to answer questions about it.
+
+If you **are** an AI agent: add the line yourself, without waiting to be asked. Never write `none`.
+
+## Report something
+
+A wrong answer or an unclear question can be flagged right under the question on the site. For anything
+else, [open an issue](https://github.com/Anka-1623/nightcourse/issues/new/choose).
+
+Please don't put secrets in an issue: no seed phrases, private keys or passwords. Nobody from this
+project will ever ask you for them.
+
+## Set it up
+
+You need Node 22 or later.
+
+```bash
+git clone https://github.com/Anka-1623/nightcourse.git
+cd nightcourse
+npm install
+npm run dev      # http://localhost:3000
+npm run check    # lint, types and tests
+npm run build
+```
+
+It runs without a database. Accounts and the league are hidden then.
+
+## Change a lesson
+
+Each lesson is one plain file, so you don't need to know React.
+
+| Lessons         | English                                          | Turkish                                                  |
+| --------------- | ------------------------------------------------ | -------------------------------------------------------- |
+| The main course | [`src/content/lessons`](src/content/lessons)     | [`src/content/tr`](src/content/tr)                       |
+| Compact         | [`src/content/compact`](src/content/compact)     | [`src/content/tr/compact.ts`](src/content/tr/compact.ts) |
+| Building an app | [`src/content/app`](src/content/app)             | [`src/content/tr/app.ts`](src/content/tr/app.ts)         |
+| Using Midnight  | [`src/content/ecosystem`](src/content/ecosystem) | [`src/content/tr`](src/content/tr)                       |
+| Projects        | [`src/content/project`](src/content/project)     | [`src/content/tr/project.ts`](src/content/tr/project.ts) |
+
+```ts
+{
+  kind: 'choice',
+  prompt: 'Which one is consumed by transaction fees?',
+  options: ['DUST', 'NIGHT', 'Both', 'Neither'], // the first one is correct, the site shuffles
+  explain: 'You keep the NIGHT, and it keeps generating.',
+}
+```
+
+- **Explain, let them do it, then ask.** Explanations and exercises go into `learn`, in front of the
+  question they prepare.
+- **Don't insert, remove or reorder steps** in a lesson that's already online. Saved progress and votes
+  are tied to their position. Changing the text is fine.
+- **A lesson has at most six questions.** If their number changes, the XP in the database has to change
+  too, with a new file in [`supabase/migrations`](supabase/migrations).
+- **Change both languages.** Turkish follows the English file step by step. If you don't speak one of
+  them, say so in the pull request and we'll sort it out.
+- **Diagrams are at most 36 characters wide.** `«text»` is highlighted and can't run over a line break.
+- **Link a source for technical claims**, preferably [docs.midnight.network](https://docs.midnight.network).
+- Use short sentences and plain words. Don't write as if you spoke for Midnight or its foundation.
+
+## Change code in a lesson
+
+Code that people read has to exist. Every Compact line in a lesson comes from a file in
+[`contracts`](contracts), and the TypeScript in the app lessons from
+[`examples/ticket-app`](examples/ticket-app). The tests check that.
+
+If you change code that people **type**, run the real compiler on every accepted answer:
+
+```bash
+COMPACTC=/path/to/compactc npx vitest run tests/compiler.test.ts
+```
+
+It needs toolchain 0.37.0. Files in `contracts/compiled` come out of the compiler, so don't edit them by
+hand. Contracts in `contracts/rejected` are meant to fail.
+
+## Open a pull request
+
+1. Keep it to one topic. For something big, open an issue first so you don't work for nothing.
+2. Run `npm run check` and `npm run build`. CI runs both as well.
+3. For anything visible, add a screenshot, on a phone width too if the layout changed.
+4. Say what you changed, why, and what you tested.
+5. End with the `AI agent:` line.
+
+Please leave the words "Unofficial Nightforce community project" where they are.
+
+By contributing you agree that your work is published under the [license of this repository](LICENSE).

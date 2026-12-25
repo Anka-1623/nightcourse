@@ -1,0 +1,19 @@
+name: An idea
+description: A new lesson, exercise or feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like, and who does it help?
+      description: English or Turkish.
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: AI agent
+      description: Did an AI agent write this issue, or part of it? Name the tool and the model. If not, write "none".
+      placeholder: Claude Code (Claude Opus 5.6), found the bug and wrote this issue
+    validations:
+      required: true
