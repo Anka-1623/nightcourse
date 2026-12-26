@@ -8,7 +8,7 @@ export const workshopEn = {
     'Fill a room and let people live Midnight instead of hearing about it. They play in teams on their phones, and you lead from yours.',
   haveCode: 'Got a code?',
   code: 'Code',
-  codeNote: 'It’s on the big screen. You don’t need an account.',
+  codeNote: 'It’s on the big screen. To join you sign in, or make an account.',
   join: 'Join',
   joining: 'Joining',
   goBack: 'Go back to your room',
@@ -19,7 +19,10 @@ export const workshopEn = {
   how: 'How it goes',
   howSteps: [
     ['Open a room', 'You get a code. Put the big screen on a projector.'],
-    ['People scan it', 'They get a made-up name. No account, nothing to install.'],
+    [
+      'People scan it',
+      'They sign in, or make an account, and join under their own name. Nothing to install.',
+    ],
     ['Teams form', 'Phones show a table number. Everyone finds their team.'],
     ['You lead', 'Tap to go on. Everyone’s phone moves along.'],
     ['Take it home', 'Everyone gets a card, and you get a report.'],
@@ -53,8 +56,15 @@ export const workshopEn = {
 
   play: {
     title: 'In the workshop',
+    signIn: 'Sign in to join',
+    signInText: (code: string) =>
+      `You’re on your way to room ${code}. Sign in, or make an account if you don’t have one, and you’ll be right back here.`,
     ready: (code: string) => `Join room ${code}`,
-    readyText: 'Tap to come in. You’ll get a name from us.',
+    nameText: 'Choose a name. Everyone in the room can see it, also on the big screen.',
+    nameShown: 'Everyone in the room can see your name, also on the big screen.',
+    joinAs: (name: string) => `Join as ${name}`,
+    rename: 'Change the name',
+    again: 'Try again',
     lobby: 'You’re in',
     lobbyText: 'Leave this page open. It starts as soon as everyone is here.',
     held: 'Eyes to the front',
@@ -178,8 +188,7 @@ export const workshopEn = {
   host: {
     title: 'Lead a workshop',
     signIn: 'Sign in to open a room',
-    signInText:
-      'You need an account to lead, so that nobody else can take over your room. The people who join don’t need one.',
+    signInText: 'You need an account to lead, so that nobody else can take over your room.',
     theme: 'Theme',
     minutes: (n: number) => `${n} minutes`,
     size: 'People in a team',
@@ -229,6 +238,7 @@ export const workshopEn = {
     kit: 'Before it starts',
     kitSteps: [
       'Open the big screen and check from the last row that you can read the code.',
+      'Ask people to make their account at home. In the room it takes time, and the Wi-Fi is busy.',
       'Join with your own phone, over the Wi-Fi in the room.',
       'Put a number on every table: 1, 2, 3 and so on.',
       'Tell your helpers: ask questions, don’t type for people.',
@@ -263,7 +273,7 @@ export const workshopTr: Words = {
     'Salonunu topla, Midnight’ı anlatmak yerine yaşat. Katılanlar telefonlarından takım halinde oynar, sen kendi telefonundan yönetirsin.',
   haveCode: 'Kodun var mı?',
   code: 'Kod',
-  codeNote: 'Kod büyük ekranda yazıyor. Hesap gerekmiyor.',
+  codeNote: 'Kod büyük ekranda yazıyor. Katılmak için giriş yaparsın ya da hesap açarsın.',
   join: 'Katıl',
   joining: 'Giriliyor',
   goBack: 'Odana dön',
@@ -274,7 +284,10 @@ export const workshopTr: Words = {
   how: 'Nasıl işliyor',
   howSteps: [
     ['Odayı aç', 'Bir kod alırsın. Büyük ekranı projektöre yansıt.'],
-    ['Kodu okuturlar', 'Herkese hazır bir isim verilir. Hesap yok, kurulum yok.'],
+    [
+      'Kodu okuturlar',
+      'Giriş yapar ya da hesap açarlar, kendi isimleriyle katılırlar. Kurulum yok.',
+    ],
     ['Takımlar kurulur', 'Telefonlarda masa numarası çıkar, herkes takımını bulur.'],
     ['Sen yönetirsin', 'Dokunursun, bütün telefonlar birlikte ilerler.'],
     ['Eve götürürler', 'Herkese bir kart, sana bir rapor kalır.'],
@@ -308,8 +321,15 @@ export const workshopTr: Words = {
 
   play: {
     title: 'Workshop’tasın',
+    signIn: 'Katılmak için giriş yap',
+    signInText: (code) =>
+      `${code} odasına gidiyorsun. Giriş yap, hesabın yoksa hemen aç. Bitince seni buraya geri getireceğiz.`,
     ready: (code) => `${code} odasına katıl`,
-    readyText: 'Girmek için dokun. İsmini biz vereceğiz.',
+    nameText: 'Bir isim seç. Salondaki herkes görür, büyük ekranda da çıkar.',
+    nameShown: 'İsmini salondaki herkes görür, büyük ekranda da çıkar.',
+    joinAs: (name) => `${name} olarak katıl`,
+    rename: 'İsmi değiştir',
+    again: 'Yeniden dene',
     lobby: 'İçeridesin',
     lobbyText: 'Bu sayfayı açık bırak. Herkes gelince başlıyor.',
     held: 'Şimdi öne bak',
@@ -433,8 +453,7 @@ export const workshopTr: Words = {
   host: {
     title: 'Workshop yönet',
     signIn: 'Oda açmak için giriş yap',
-    signInText:
-      'Yönetmek için hesap gerekir, böylece odanı başkası ele geçiremez. Katılanların hesaba ihtiyacı yok.',
+    signInText: 'Yönetmek için hesap gerekir, böylece odanı başkası ele geçiremez.',
     theme: 'Tema',
     minutes: (n) => `${n} dakika`,
     size: 'Takımda kaç kişi olsun',
@@ -483,6 +502,7 @@ export const workshopTr: Words = {
     kit: 'Başlamadan önce',
     kitSteps: [
       'Büyük ekranı aç, kod en arka sıradan okunuyor mu bak.',
+      'İnsanlardan hesaplarını evde açmalarını iste. Salonda zaman alır, Wi-Fi da yoğun olur.',
       'Kendi telefonunla, salonun Wi-Fi’ı üzerinden katıl.',
       'Her masaya bir numara koy: 1, 2, 3 diye.',
       'Yardımcılarına söyle: soru sorsunlar, kimsenin yerine yazmasınlar.',

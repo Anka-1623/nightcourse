@@ -14,7 +14,7 @@ import {
   type Vault,
   type Way,
 } from '@/lib/vault';
-import { breakSeal, insist, mark, nameOf, sendSeal, type Me } from '@/lib/workshop';
+import { breakSeal, insist, mark, nameIn, sendSeal, type Me } from '@/lib/workshop';
 import { useDict, useLang } from '../lang';
 import { PillButton } from '../motion';
 import { Practice, TypeIt } from '../practice';
@@ -58,7 +58,7 @@ function Hands({ me }: { me: Me }) {
   const lang = useLang();
   const hands = handsOf(me);
   return (
-    <p className="hands">{hands === me.number ? t.yourHands : t.hands(nameOf(hands, lang))}</p>
+    <p className="hands">{hands === me.number ? t.yourHands : t.hands(nameIn(me, hands, lang))}</p>
   );
 }
 

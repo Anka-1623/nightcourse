@@ -8,12 +8,12 @@ import { ownRpc, useAccount } from '@/lib/account';
 import { allSeals } from '@/lib/vault';
 import {
   clock,
-  codeInAddress,
-  nameOf,
+  nameIn,
   playLink,
   useAwake,
   useLeft,
   useLive,
+  useRoomCode,
   type Mine,
   type Panel,
   type WorkshopReport,
@@ -22,6 +22,7 @@ import { useMounted } from '@/lib/use-progress';
 import { CopyButton } from '../copy-button';
 import { Link, useDict, useLang } from '../lang';
 import { PillButton, PillLink } from '../motion';
+import { SignIn } from '../sign-in';
 import { bar, SureButton } from './parts';
 
 const EVERY_MS = 2500;
@@ -30,24 +31,26 @@ const SIZES = [2, 3, 4, 5, 6];
 type Props = { themes: WorkshopTheme[] };
 
 /** Everything for the person who leads. Without a code in the address: rooms and reports. */
-export function WorkshopHost({ themes }: Props) {
+export function WorkshopHost(props: Props) {
+  return useMounted() ? <Host {...props} /> : <section className="panel" />;
+}
+
+function Host({ themes }: Props) {
   const t = useDict().workshop;
-  const mounted = useMounted();
+  const room = useRoomCode();
   const { status } = useAccount();
   const [code, setCode] = useState<string | null>(null);
-  const at = code ?? (mounted ? codeInAddress() : '');
-  if (!mounted || status === 'loading') return <section className="panel" />;
+  const at = code ?? room;
+  if (status === 'loading') return <section className="panel" />;
   if (status === 'out')
     return (
       <section className="panel">
-        <h1>{t.host.signIn}</h1>
-        <p>{t.host.signInText}</p>
-        <PillLink href="/account">{t.host.signIn}</PillLink>
+        <SignIn title={t.host.signIn} text={t.host.signInText} />
       </section>
     );
   function go(next: string) {
     const url = new URL(location.href);
-    url.search = next ? `?code=${next}` : '';
+    url.search = next ? `?room=${next}` : '';
     history.replaceState(null, '', url);
     setCode(next);
     scrollTo(0, 0);
@@ -327,7 +330,7 @@ function Lead({ code, themes, onLeave }: Props & { code: string; onLeave: () => 
   const next = stages[s.stage + 1];
   const quiet = !stage || stage.kind === 'seats' || stage.kind === 'talk';
   const undone = quiet ? 0 : s.teams.filter((x) => x.done < 100).length;
-  const screen = `/workshop/screen?code=${s.code}`;
+  const screen = `/workshop/screen?room=${s.code}`;
   const lobby = s.stage < 0;
   return (
     <section className="lead">
@@ -428,7 +431,7 @@ function Lead({ code, themes, onLeave }: Props & { code: string; onLeave: () => 
         <p>{t.host.peopleNote}</p>
         <ul className="tables">
           {s.people.map((p) => {
-            const name = nameOf(p.number, lang);
+            const name = nameIn(s, p.number, lang);
             return (
               <li key={p.number}>
                 <b>{name}</b>

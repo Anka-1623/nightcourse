@@ -17,7 +17,7 @@ export async function openDatabase() {
       $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
     grant usage on schema auth to anon, authenticated;
     insert into auth.users select ('00000000-0000-0000-0000-00000000000' || n)::uuid
-      from generate_series(1, 5) n;
+      from generate_series(1, 9) n;
   `);
   for (const f of readdirSync('supabase/migrations').sort())
     await db.exec(readFileSync(`supabase/migrations/${f}`, 'utf8'));

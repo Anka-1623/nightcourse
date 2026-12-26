@@ -1,5 +1,6 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { localize, type Lang } from '../i18n';
 import { rpc } from './api';
@@ -20,6 +21,8 @@ type View = {
   left: number | null;
   here: number;
   top: { team: number; points: number }[];
+  /** By number. Made-up people have none. */
+  names?: Record<string, string> | null;
 };
 export type Target = { team: number; way: Way; seal: string; open: boolean };
 export type Me = View & {
@@ -66,7 +69,7 @@ export type Mine = {
 
 /* ---------- names ---------- */
 
-/** People don't type a name, so nothing rude ends up on the big screen. */
+/** For the made-up people in a rehearsal. Everyone else has a name of their own. */
 const NAMES: Record<Lang, [string[], string[]]> = {
   en: [
     'Purple,Quiet,Brave,Silver,Sleepy,Golden,Swift,Curious,Blue,Gentle,Lucky,Frosty,Clever,Red,Dancing,Green,Patient,Orange,Tiny,Bright'.split(
@@ -85,8 +88,10 @@ const NAMES: Record<Lang, [string[], string[]]> = {
     ),
   ],
 };
+export const nameIn = (room: View, number: number, lang: Lang) =>
+  room.names?.[number] ?? madeUpName(number, lang);
 /** Different for the first 400 people in a room. */
-export function nameOf(number: number, lang: Lang): string {
+export function madeUpName(number: number, lang: Lang): string {
   const [first, second] = NAMES[lang];
   return `${first[number % 20]} ${second[(number * 7 + Math.floor(number / 20)) % 20]}`;
 }
@@ -95,7 +100,8 @@ export function nameOf(number: number, lang: Lang): string {
 
 const PLAYER_KEY = 'nightcourse-workshop';
 const WEEK_KEY = 'nightcourse-workshop-week';
-export type Seat = { code: string; token: string };
+/** `name` is whose seat it is: somebody else may sign in on the same phone. */
+export type Seat = { code: string; token: string; name: string };
 
 function load<T>(key: string): T | null {
   try {
@@ -119,15 +125,18 @@ export const cleanCode = (text: string) =>
     .toUpperCase()
     .replace(/[^A-Z0-9]/g, '')
     .slice(0, 5);
-export const codeInAddress = () =>
-  cleanCode(new URLSearchParams(location.search).get('code') ?? '');
-export const playPath = (code: string) => `/workshop/play?code=${code}`;
+/* not `?code=`, because that's how a sign-in comes back */
+/**
+ * Asks the router: after a click inside the site, `location` still holds the old address while the
+ * new page renders. Only for components that show up after mounting, or the build complains.
+ */
+export const useRoomCode = () => cleanCode(useSearchParams().get('room') ?? '');
+export const playPath = (code: string) => `/workshop/play?room=${code}`;
 export const playLink = (lang: Lang, code: string) =>
   location.origin + localize(lang, playPath(code));
 
 /* ---------- calls ---------- */
 
-export const join = (code: string) => rpc<Seat>('workshop_join', { room_code: code });
 export const getMe = (token: string) => rpc<Me>('workshop_me', { player: token });
 export const getScreen = (code: string) => rpc<Screen>('workshop_screen', { room_code: code });
 export const mark = (token: string, stage: number, part = 0, value = 0) =>

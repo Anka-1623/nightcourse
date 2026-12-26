@@ -3,8 +3,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { encode } from 'uqr';
 import { moon } from '@/lib/ascii';
-import { isAnswer, join, type Seat } from '@/lib/workshop';
-import { useDict } from '../lang';
 import { PillButton } from '../motion';
 
 /** A button that asks for a second tap when the first one could be a slip. */
@@ -73,22 +71,3 @@ export function Moon({ share, cols }: { share: number; cols: number }) {
 const BAR = 20;
 export const bar = (percent: number, width = BAR) =>
   '#'.repeat(Math.round((Math.min(100, percent) / 100) * width)).padEnd(width, '.');
-
-/** Takes a seat in a room, and says why if that didn't work. */
-export function useJoin(onSeat: (seat: Seat) => void) {
-  const t = useDict().workshop.problems;
-  const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState('');
-  async function enter(code: string) {
-    setBusy(true);
-    setProblem('');
-    try {
-      onSeat(await join(code));
-    } catch (e) {
-      const said = e instanceof Error ? e.message : '';
-      setProblem(isAnswer(said) ? t[said] : t.failed);
-      setBusy(false);
-    }
-  }
-  return { busy, problem, enter };
-}

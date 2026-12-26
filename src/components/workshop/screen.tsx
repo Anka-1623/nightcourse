@@ -7,13 +7,13 @@ import { bigTime } from '@/lib/ascii';
 import { useMounted } from '@/lib/use-progress';
 import {
   clock,
-  codeInAddress,
   getScreen,
-  nameOf,
+  nameIn,
   playLink,
   useAwake,
   useLeft,
   useLive,
+  useRoomCode,
   type Screen,
 } from '@/lib/workshop';
 import { AsciiArt } from '../ascii-art';
@@ -29,7 +29,7 @@ export function WorkshopScreen({ themes }: { themes: WorkshopTheme[] }) {
 
 function Big({ themes }: { themes: WorkshopTheme[] }) {
   const t = useDict().workshop;
-  const [code] = useState(codeInAddress);
+  const code = useRoomCode();
   const live = useLive(
     useCallback(() => getScreen(code), [code]),
     EVERY_MS,
@@ -86,7 +86,7 @@ function Lobby({ s }: { s: Screen }) {
         <p>{t.here(s.here)}</p>
         <ul className="arrived">
           {s.arrived?.slice(0, 24).map((n) => (
-            <li key={n}>{nameOf(n, lang)}</li>
+            <li key={n}>{nameIn(s, n, lang)}</li>
           ))}
         </ul>
       </div>

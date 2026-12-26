@@ -34,14 +34,17 @@ const act = (room_code: string, action: string, value?: number, other?: number) 
   call(HOST, 'workshop_control', { room_code, action, value: value ?? null, other: other ?? null });
 const panel = (room_code: string) => call<Panel>(HOST, 'workshop_panel', { room_code });
 const screen = (room_code: string) => call<Screen>(null, 'workshop_screen', { room_code });
-const join = async (room_code: string) =>
-  (await call<{ token: string }>(null, 'workshop_join', { room_code })).token;
+/** User n takes a seat, by default somebody who isn't the host. */
+const join = async (room_code: string, n = 2) =>
+  (await call<{ token: string }>(n, 'workshop_join', { room_code })).token;
 const look = (player: string) => call<Me>(null, 'workshop_me', { player });
 const mark = (player: string, at_stage: number, part = 0, value = 0) =>
   call(null, 'workshop_mark', { player, at_stage, part, value });
 
 beforeAll(async () => {
   [{ db, as }, books] = await Promise.all([openDatabase(), allSeals()]);
+  /* user 9 has an account, but no name yet */
+  for (let n = 1; n <= 8; n++) await call(n, 'set_name', { new_name: `user_${n}` });
 }, 60_000);
 
 describe('who may do what', () => {
@@ -62,9 +65,11 @@ describe('who may do what', () => {
       from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'workshop\\_%'`);
     const names = (key: 'anon' | 'user') =>
       rows.flatMap((r) => (r[key] ? [r.f.replace('workshop_', '')] : [])).sort();
-    const anyone = 'break help join mark me numbers screen seal week'.split(' ');
+    const anyone = 'break help mark me numbers screen seal week'.split(' ');
     expect(names('anon')).toEqual(anyone);
-    expect(names('user')).toEqual([...anyone, 'control', 'forget', 'mine', 'open', 'panel'].sort());
+    expect(names('user')).toEqual(
+      [...anyone, 'control', 'forget', 'join', 'mine', 'open', 'panel'].sort(),
+    );
   });
   it('lets only the host lead', async () => {
     const code = await open([stage('seats')]);
@@ -107,7 +112,7 @@ it('plays a whole evening', async () => {
   await expect(act(code, 'next', -1)).rejects.toThrow('nobody');
 
   const people: string[] = [];
-  for (let i = 0; i < 5; i++) people.push(await join(code.toLowerCase()));
+  for (let i = 0; i < 5; i++) people.push(await join(code.toLowerCase(), i + 2));
   expect(await look(people[4])).toMatchObject({ number: 4, team: null, stage: -1, here: 5 });
   expect((await screen(code)).arrived).toHaveLength(5);
   await expect(mark(people[0], 0)).rejects.toThrow('too_late');
@@ -120,7 +125,7 @@ it('plays a whole evening', async () => {
   expect((await panel(code)).teams).toHaveLength(3);
   expect(all.map((m) => m.team).sort()).toEqual([1, 1, 2, 2, 3]);
   /* a sixth person joins the team that's one short */
-  people.push(await join(code));
+  people.push(await join(code, 7));
   expect((await look(people[5])).team).toBe(3);
   all = await Promise.all(people.map(look));
   const team = (n: number) => people.filter((_, i) => all[i].team === n);
@@ -248,7 +253,8 @@ it('plays a whole evening', async () => {
   expect(reports[0].stages[2].done).toBe(67);
   expect(JSON.stringify(reports)).not.toContain('host');
   expect((await call<Mine>(2, 'workshop_mine', {})).reports).toEqual([]);
-  await expect(join(code)).rejects.toThrow('over');
+  await expect(join(code, 8)).rejects.toThrow('over');
+  expect(await join(code, 2)).toBe(people[0]); // back to the card at the end
   await expect(act(code, 'back', 7)).rejects.toThrow('over');
 
   const week = (finished: boolean) =>
@@ -298,7 +304,7 @@ it('rehearses the real plan with made-up people, and leaves nothing behind', asy
 
 it('counts only people whose phone was heard from lately', async () => {
   const code = await open([stage('seats'), stage('crack')]);
-  const [a, b] = [await join(code), await join(code)];
+  const [a, b] = [await join(code), await join(code, 3)];
   await act(code, 'next', -1);
   await db.query(
     `update public.workshop_players set seen_at = now() - interval '4 minutes' where token = $1`,
@@ -307,5 +313,25 @@ it('counts only people whose phone was heard from lately', async () => {
   expect((await look(a)).mates).toHaveLength(1);
   expect((await look(b)).number).toBe(1); // back again
   expect((await look(a)).mates).toHaveLength(2);
+  await act(code, 'end');
+});
+
+it('seats people with their account, once, and under their own name', async () => {
+  const code = await open([stage('seats'), stage('crack')]);
+  await expect(call(null, 'workshop_join', { room_code: code })).rejects.toThrow(
+    'permission denied',
+  );
+  await expect(join(code, 9)).rejects.toThrow('no_name');
+  const [a, b] = [await join(code, 2), await join(code, 3)];
+  expect(await join(code, 2)).toBe(a);
+  expect(await look(a)).toMatchObject({ number: 0, here: 2, names: { 0: 'user_2' } });
+  expect((await screen(code)).names).toEqual({ 0: 'user_2', 1: 'user_3' });
+  expect((await panel(code)).names).toEqual({ 0: 'user_2', 1: 'user_3' });
+  await act(code, 'next', -1);
+  expect((await look(b)).names).toEqual({ 0: 'user_2', 1: 'user_3' });
+  expect((await screen(code)).names).toBeNull();
+  /* whoever deletes their account is gone from the room as well */
+  await call(3, 'delete_account', {});
+  await expect(look(b)).rejects.toThrow('no_room');
   await act(code, 'end');
 });

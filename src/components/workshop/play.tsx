@@ -1,22 +1,28 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import type { Stage, WorkshopTheme } from '@/content/workshops/types';
+import { localize } from '@/i18n';
+import { getAccount, ownRpc, useAccount } from '@/lib/account';
 import { openVault } from '@/lib/vault';
 import {
   askHelp,
   clock,
-  codeInAddress,
   getMe,
+  getScreen,
   getWeek,
   insist,
+  isAnswer,
   keepSeat,
   keepTicket,
   loadSeat,
-  nameOf,
+  nameIn,
   useAwake,
   useLeft,
   useLive,
+  useRoomCode,
+  type Answer,
   type Me,
   type Seat,
   type Week,
@@ -26,7 +32,8 @@ import { AsciiArt } from '../ascii-art';
 import { useDict, useLang } from '../lang';
 import { PillButton, PillLink } from '../motion';
 import { ShareCard } from '../share-card';
-import { SureButton, useJoin } from './parts';
+import { NameForm, SignIn } from '../sign-in';
+import { SureButton } from './parts';
 import {
   Crack,
   Pieces,
@@ -51,59 +58,116 @@ export function WorkshopPlay({ themes }: { themes: WorkshopTheme[] }) {
 }
 
 function Seated({ themes }: { themes: WorkshopTheme[] }) {
+  const code = useRoomCode();
   const [seat, setSeat] = useState<Seat | null>(() => {
     const saved = loadSeat();
-    const code = codeInAddress();
     /* a new code on the wall means a new room */
     return saved && (!code || code === saved.code) ? saved : null;
   });
+  const account = useAccount();
   function take(next: Seat | null) {
     keepSeat(next);
     setSeat(next);
   }
-  return seat ? (
-    <Room key={seat.token} seat={seat} themes={themes} onLeave={() => take(null)} />
+  /* when the account can't be loaded, the seat is still good */
+  const mine =
+    account.status !== 'out' && (account.name === null || account.name === seat?.name) && seat;
+  return mine ? (
+    <Room key={mine.token} seat={mine} themes={themes} />
   ) : (
-    <Door onSeat={take} />
+    <Door code={code} onSeat={take} />
   );
 }
 
-/** A tap, and not just opening the link: apps that preview links would take seats otherwise. */
-function Door({ onSeat }: { onSeat: (seat: Seat) => void }) {
+/** Sign in or make an account, choose a name if there's none yet, and take a seat. */
+function Door({ code, onSeat }: { code: string; onSeat: (seat: Seat) => void }) {
   const t = useDict().workshop;
-  const [code] = useState(codeInAddress);
-  const { busy, problem, enter } = useJoin(onSeat);
-  if (!code)
+  const { status, name, unsaved } = useAccount();
+  const [renaming, setRenaming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<Answer | 'failed' | null>(code ? null : 'no_room');
+
+  /* nobody should make an account for a room that doesn't exist */
+  useEffect(() => {
+    if (!code) return;
+    getScreen(code).catch((e: Error) => {
+      if (isAnswer(e.message)) setProblem(e.message);
+    });
+  }, [code]);
+
+  async function enter() {
+    setBusy(true);
+    setProblem(null);
+    try {
+      const { token } = await ownRpc<{ token: string }>('workshop_join', { room_code: code });
+      const { name: mine } = getAccount();
+      onSeat({ code, token, name: mine ?? '' });
+    } catch (e) {
+      const said = e instanceof Error ? e.message : '';
+      setProblem(isAnswer(said) ? said : 'failed');
+      setBusy(false);
+    }
+  }
+  if (problem === 'no_room')
     return (
       <section className="panel">
         <h1>{t.title}</h1>
-        <p>{t.problems.no_room}</p>
+        <p role="alert">{t.problems.no_room}</p>
         <PillLink href="/workshop">{t.haveCode}</PillLink>
+      </section>
+    );
+  if (status === 'loading') return <section className="panel" />;
+  if (status === 'out')
+    return (
+      <section className="panel">
+        <SignIn title={t.play.signIn} text={t.play.signInText(code)} />
       </section>
     );
   return (
     <section className="panel">
       <h1>{t.play.ready(code)}</h1>
-      <p>{t.play.readyText}</p>
-      <PillButton disabled={busy} onClick={() => void enter(code)}>
-        {busy ? t.joining : t.join}
-      </PillButton>
-      {problem && <p role="alert">{problem}</p>}
+      {!name && unsaved ? (
+        <>
+          <p role="alert">{t.problems.failed}</p>
+          <PillButton onClick={() => location.reload()}>{t.play.again}</PillButton>
+        </>
+      ) : !name || renaming ? (
+        <>
+          <p>{t.play.nameText}</p>
+          <NameForm
+            current={name}
+            onSaved={() => {
+              setRenaming(false);
+              void enter();
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <p>{t.play.nameShown}</p>
+          <div className="ctas">
+            <PillButton disabled={busy} onClick={() => void enter()}>
+              {busy ? t.joining : t.play.joinAs(name)}
+            </PillButton>
+            <PillButton ghost disabled={busy} onClick={() => setRenaming(true)}>
+              {t.play.rename}
+            </PillButton>
+          </div>
+        </>
+      )}
+      {problem && <p role="alert">{t.problems[problem]}</p>}
     </section>
   );
 }
 
-function Room({
-  seat,
-  themes,
-  onLeave,
-}: {
-  seat: Seat;
-  themes: WorkshopTheme[];
-  onLeave: () => void;
-}) {
+function Room({ seat, themes }: { seat: Seat; themes: WorkshopTheme[] }) {
   const t = useDict().workshop;
   const lang = useLang();
+  const router = useRouter();
+  function onLeave() {
+    keepSeat(null);
+    router.push(localize(lang, '/workshop'));
+  }
   const live = useLive(
     useCallback(() => getMe(seat.token), [seat.token]),
     EVERY_MS,
@@ -136,7 +200,7 @@ function Room({
     );
   if (!me) return <div className="player" />;
 
-  const name = nameOf(me.number, lang);
+  const name = nameIn(me, me.number, lang);
   if (me.ended) return <Over me={me} name={name} onLeave={onLeave} />;
   const live_ = stage?.kind === 'try' && !!(stage.page.run || stage.page.toy);
   return (
@@ -250,7 +314,7 @@ function StageView({ own, onSealed, ...props }: ViewProps) {
         <p>
           {mates.length ? (
             <>
-              {t.with} <b>{mates.map((n) => nameOf(n, lang)).join(', ')}</b>
+              {t.with} <b>{mates.map((n) => nameIn(me, n, lang)).join(', ')}</b>
             </>
           ) : (
             t.alone

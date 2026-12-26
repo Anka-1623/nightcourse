@@ -76,6 +76,7 @@ const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => void listeners.delete(l);
 };
+export const getAccount = () => account;
 export const useAccount = () =>
   useSyncExternalStore(
     subscribe,
@@ -236,7 +237,9 @@ export function returnToLanguage() {
 
 export async function signIn(provider: Provider) {
   try {
-    sessionStorage.setItem(BACK_KEY, location.pathname);
+    /* on the account page itself, the address can hold an old error */
+    const { pathname, search } = location;
+    sessionStorage.setItem(BACK_KEY, pathname.endsWith('/account') ? pathname : pathname + search);
   } catch {}
   const sb = await client();
   const { error } = await sb.auth.signInWithOAuth({

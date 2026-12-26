@@ -1,27 +1,16 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState } from 'react';
 import { localize } from '@/i18n';
-import {
-  changeProfile,
-  deleteAccount,
-  getSignIn,
-  PROVIDERS,
-  returnToLanguage,
-  setName,
-  signIn,
-  signOut,
-  useAccount,
-  type Provider,
-} from '@/lib/account';
+import { changeProfile, deleteAccount, returnToLanguage, signOut, useAccount } from '@/lib/account';
 import { readLook } from '@/lib/avatar';
 import { BADGES, earnedBadges, featsOf, MAX_PINS, pinned, togglePin } from '@/lib/badges';
 import { leagueOf } from '@/lib/league';
 import type { Progress } from '@/lib/progress';
 import { useProgress } from '@/lib/use-progress';
 import { Avatar } from './avatar';
-import { EmailForm, NewPassword } from './email-form';
-import { Link, useDict, useLang } from './lang';
+import { NewPassword } from './email-form';
+import { useDict, useLang } from './lang';
 import { MoonEditor } from './moon-editor';
 import { PillButton, PillLink } from './motion';
 import { NextLink } from './next-link';
@@ -29,10 +18,12 @@ import { PathPart } from './path-part';
 import { PathPicker } from './path-picker';
 import { Activity, BadgeWall, FeatRows } from './profile-parts';
 import { Pins } from './public-profile';
+import { NameForm, SignIn } from './sign-in';
 
 type Titles = Record<number, string>;
 
 export function AccountView({ titles }: { titles: Titles }) {
+  const t = useDict().account;
   const { status, recovering } = useAccount();
   const p = useProgress();
   useEffect(() => {
@@ -42,46 +33,14 @@ export function AccountView({ titles }: { titles: Titles }) {
   if (status === 'in' && !recovering) return <SignedIn titles={titles} />;
   return (
     <>
-      <section className="panel">{recovering ? <NewPassword /> : <SignedOut />}</section>
+      <section className="panel">
+        {recovering ? <NewPassword /> : <SignIn title={t.signIn} text={t.intro} />}
+      </section>
       {!recovering && p.done.length > 0 && (
         <section className="course">
           <Record p={p} />
         </section>
       )}
-    </>
-  );
-}
-
-function SignedOut() {
-  const t = useDict().account;
-  const [ways, setWays] = useState<{ providers: Provider[]; email: boolean } | null>(null);
-  const [failed, setFailed] = useState(false);
-  /* a cancelled sign-in or an expired link comes back with ?error */
-  const [returned] = useState(() => new URLSearchParams(location.search).has('error'));
-  useEffect(() => {
-    getSignIn().then(setWays, () => setFailed(true));
-  }, []);
-
-  return (
-    <>
-      <h1>{t.signIn}</h1>
-      <p>{t.intro}</p>
-      {returned && <p role="alert">{t.cancelled}</p>}
-      <div className="ctas">
-        {ways?.providers.map((id) => (
-          <PillButton key={id} onClick={() => signIn(id).catch(() => setFailed(true))}>
-            {t.continueWith(PROVIDERS[id])}
-          </PillButton>
-        ))}
-      </div>
-      {ways?.email && <EmailForm />}
-      {ways && !ways.email && !ways.providers.length && <p role="status">{t.closed}</p>}
-      {failed && <p role="alert">{t.notLoaded}</p>}
-      <p className="src">
-        {t.privacy((text) => (
-          <Link href="/privacy">{text}</Link>
-        ))}
-      </p>
     </>
   );
 }
@@ -231,42 +190,5 @@ function Settings() {
         </button>
       </div>
     </div>
-  );
-}
-
-function NameForm({ current }: { current: string | null }) {
-  const { account: t, errors } = useDict();
-  const [value, setValue] = useState(current ?? '');
-  const [note, setNote] = useState('');
-  const [busy, setBusy] = useState(false);
-
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    setBusy(true);
-    const error = await setName(value.trim()).catch(() => 'failed' as const);
-    setNote(error ? errors[error] : t.savedNote);
-    setBusy(false);
-  }
-  return (
-    <form className="nameform" onSubmit={submit}>
-      <label htmlFor="name">{t.leagueName}</label>
-      <div>
-        <input
-          id="name"
-          value={value}
-          maxLength={20}
-          autoComplete="nickname"
-          spellCheck={false}
-          onChange={(e) => {
-            setValue(e.target.value);
-            setNote('');
-          }}
-        />
-        <PillButton type="submit" disabled={busy || !value.trim() || value.trim() === current}>
-          {t.save}
-        </PillButton>
-      </div>
-      <p role="status">{note || t.nameRule}</p>
-    </form>
   );
 }

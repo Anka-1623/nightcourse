@@ -8,7 +8,7 @@ import { workshopEn, workshopTr } from '../src/i18n/workshop';
 import { plainArt } from '../src/lib/ascii';
 import { compareCode } from '../src/lib/compact';
 import { allSeals, CODES, newSalt, openVault, shareOf, tryAll } from '../src/lib/vault';
-import { cleanCode, clock, nameOf } from '../src/lib/workshop';
+import { cleanCode, clock, madeUpName } from '../src/lib/workshop';
 
 const contracts = readdirSync('contracts')
   .filter((f) => f.endsWith('.compact'))
@@ -117,7 +117,7 @@ describe('codes and seals', () => {
 
 describe('names and codes', () => {
   it.each(LANGS)('gives 400 people different names in %s', (lang) => {
-    const names = Array.from({ length: 400 }, (_, n) => nameOf(n, lang));
+    const names = Array.from({ length: 400 }, (_, n) => madeUpName(n, lang));
     expect(new Set(names).size).toBe(400);
     for (const name of names) expect(name).not.toContain('undefined');
   });

@@ -148,8 +148,8 @@ Every path ends with a bigger task: plan
 
 ## Together: a workshop
 
-Fill a room and [run a workshop](https://nightcourse.vercel.app/workshop). People scan a code, get a name and
-a table, and play in teams on their phones: they crack a code, repair a real contract, seal a secret of their
+Fill a room and [run a workshop](https://nightcourse.vercel.app/workshop). People scan a code, sign in, get a
+table, and play in teams on their phones: they crack a code, repair a real contract, seal a secret of their
 own and try to open everybody else's. You lead from your phone, a projector shows the room how it's going, and
 the site tells you what to say. Rehearse it alone first, with made-up people. Workshops have themes, and
 [you can write one](CONTRIBUTING.md#add-a-workshop-theme).

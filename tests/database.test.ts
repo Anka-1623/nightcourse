@@ -281,6 +281,6 @@ describe('database', () => {
       (select count(*)::int from auth.users) as users,
       (select count(*)::int from public.learners) as learners,
       (select count(*)::int from public.xp_events where user_id = '${id(1)}') as events`);
-    expect(rows).toEqual([{ users: 4, learners: 2, events: 0 }]);
+    expect(rows).toEqual([{ users: 8, learners: 2, events: 0 }]);
   });
 });
