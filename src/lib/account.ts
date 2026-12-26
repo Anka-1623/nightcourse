@@ -5,6 +5,7 @@ import { useSyncExternalStore } from 'react';
 import { dict, type Dict } from '@/i18n';
 import type { BadgeId, Feats } from './badges';
 import { clean, FRESH, merge, type Progress } from './progress';
+import { stopReminder } from './remind';
 import { ACCOUNTS, EMAIL_SENDING, SUPABASE_KEY, SUPABASE_URL } from './site';
 import { getProgress, onProgress, updateProgress } from './use-progress';
 
@@ -293,6 +294,7 @@ export async function deleteAccount() {
   const { error } = await sb.rpc('delete_account');
   if (error) throw error;
   await sb.auth.signOut({ scope: 'local' });
+  void stopReminder().catch(() => {});
   updateProgress(() => FRESH);
 }
 

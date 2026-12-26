@@ -9,6 +9,7 @@ import { updateProgress, useMounted, useProgress } from '@/lib/use-progress';
 import { Played } from './countdown';
 import { useDict, useLang } from './lang';
 import { Player } from './player';
+import { ReminderSwitch } from './reminder';
 import { ShareCard } from './share-card';
 
 type Props = { pool: ExamQuestion[] };
@@ -71,6 +72,7 @@ function Result({ p }: { p: Progress }) {
       </p>
       <Week p={p} />
       <p className="src">{p.freezes ? t.freezes(p.freezes) : t.noFreeze}</p>
+      <ReminderSwitch />
       <ShareCard
         card={{
           time: '00:00',

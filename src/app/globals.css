@@ -1513,6 +1513,9 @@ button.leave {
   gap: 16px;
   cursor: pointer;
 }
+.stage .switch {
+  margin: 24px 0;
+}
 .switch input {
   appearance: none;
   flex: none;

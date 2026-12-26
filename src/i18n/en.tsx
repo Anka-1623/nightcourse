@@ -387,6 +387,14 @@ export const en = {
     failed: 'The numbers didn’t load. Refresh the page to try again.',
     loading: 'Loading the numbers.',
   },
+  reminder: {
+    title: 'Remind me in the evening',
+    note: 'A notification around 7 pm on this device, only if you haven’t studied that day.',
+    on: 'On. You’ll hear from us around 7 pm on days you haven’t studied. After a week without you it goes quiet.',
+    denied: 'Your browser blocks notifications from this site. Allow them in its site settings.',
+    failed: 'That didn’t work. Try again.',
+    unable: 'This browser can’t show notifications from this site.',
+  },
   stats: {
     streak: days,
     dust: 'Hints cost 1 DUST. One comes back every minute.',
@@ -586,7 +594,7 @@ export const en = {
     description: 'What this site stores and how to delete it.',
     without: 'Without an account',
     withoutText:
-      'Lessons, lab tasks, XP, streak, DUST and the path you chose are saved in your browser and nowhere else. There are no ads and no cookies, and nobody follows what you do. The site runs on Vercel, which handles your requests and sees your IP address like any web host. “Reset my progress” on the course page erases what is saved.',
+      'Lessons, lab tasks, XP, streak, DUST and the path you chose are saved in your browser and nowhere else, unless you turn on the reminder below. There are no ads and no cookies, and nobody follows what you do. The site runs on Vercel, which handles your requests and sees your IP address like any web host. “Reset my progress” on the course page erases what is saved.',
     with: 'With an account',
     providers:
       'You sign in through Discord or GitHub. They pass on your account id, name, picture and email address, and our database at Supabase keeps them as part of the sign-in. We never show them to anyone.',
@@ -599,6 +607,9 @@ export const en = {
     deleting: 'Deleting it',
     deletingText:
       '“Delete my account” on the account page removes your sign-in, email address, progress, league name and place in the league right away, and clears this browser too. Another device keeps its own copy until you reset it there.',
+    reminder: 'Evening reminder',
+    reminderText:
+      'It’s off until you turn it on, and you don’t need an account. Then our database keeps three things: the address your browser’s maker (Google, Mozilla, Apple or Microsoft) gives out for notifications to this browser, your time zone and the last day you studied. We also note the day of the last reminder. None of it is linked to your account or your name. The notification travels through that company without any content. Switching it off, resetting your progress or deleting your account here erases it, and so do 90 days without studying.',
     counting: 'What we count',
     countingText: (numbers: Wrap) => (
       <>

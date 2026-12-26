@@ -377,6 +377,14 @@ export const tr: Dict = {
     failed: 'Sayılar yüklenmedi. Sayfayı yenileyip yeniden dene.',
     loading: 'Sayılar yükleniyor.',
   },
+  reminder: {
+    title: 'Akşam hatırlat',
+    note: 'Bu cihaza saat 19.00 civarında bildirim gelir, yalnızca o gün çalışmadıysan.',
+    on: 'Açık. Çalışmadığın günlerde saat 19.00 civarında haber veririz. Bir hafta uğramazsan susar.',
+    denied: 'Tarayıcın bu sitenin bildirimlerini engelliyor. Site ayarlarından izin verebilirsin.',
+    failed: 'Olmadı. Yeniden dene.',
+    unable: 'Bu tarayıcı bu siteden bildirim gösteremiyor.',
+  },
   stats: {
     streak: (n) => `${n} gün`,
     dust: 'Bir ipucu 1 DUST. Her dakika bir tane geri gelir.',
@@ -585,7 +593,7 @@ export const tr: Dict = {
     description: 'Bu site neyi saklıyor, nasıl silinir.',
     without: 'Hesap açmadan',
     withoutText:
-      'Dersler, laboratuvar görevleri, XP, seri, DUST ve seçtiğin yol yalnızca tarayıcında saklanır. Reklam ve çerez yok, kimse ne yaptığını izlemiyor. Site Vercel’de çalışıyor. Vercel isteklerini işler ve her barındırıcı gibi IP adresini görür. Dersler sayfasındaki “İlerlememi sıfırla” kayıtlı olanları siler.',
+      'Dersler, laboratuvar görevleri, XP, seri, DUST ve seçtiğin yol yalnızca tarayıcında saklanır. Tek istisna, açarsan aşağıdaki hatırlatmadır. Reklam ve çerez yok, kimse ne yaptığını izlemiyor. Site Vercel’de çalışıyor. Vercel isteklerini işler ve her barındırıcı gibi IP adresini görür. Dersler sayfasındaki “İlerlememi sıfırla” kayıtlı olanları siler.',
     with: 'Hesap açınca',
     providers:
       'Discord veya GitHub ile giriş yaparsın. Bize hesap kimliğini, adını, resmini ve e-posta adresini iletirler. Supabase’deki veritabanımız bunları giriş bilgisinin parçası olarak tutar. Kimseye göstermeyiz.',
@@ -598,6 +606,9 @@ export const tr: Dict = {
     deleting: 'Silmek',
     deletingText:
       'Hesap sayfasındaki “Hesabımı sil” düğmesi giriş bilgini, e-posta adresini, ilerlemeni, lig ismini ve ligdeki yerini hemen siler, bu tarayıcıyı da temizler. Başka bir cihaz, orada sıfırlayana kadar kendi kopyasını tutar.',
+    reminder: 'Akşam hatırlatması',
+    reminderText:
+      'Sen açana kadar kapalıdır, hesap da gerekmez. Açarsan veritabanımız üç şey tutar: tarayıcını yapan şirketin (Google, Mozilla, Apple veya Microsoft) bu tarayıcıya bildirim için verdiği adres, saat dilimin ve en son çalıştığın gün. Son hatırlatmanın gününü de not ederiz. Bunların hiçbiri hesabına ya da ismine bağlı değildir. Bildirim o şirketin üzerinden içeriksiz geçer. Kapatınca, ilerlemeni sıfırlayınca ya da hesabını buradan silince bunlar silinir. 90 gün çalışmazsan da silinir.',
     counting: 'Neyi sayıyoruz',
     countingText: (numbers) => (
       <>

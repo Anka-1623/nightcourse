@@ -11,6 +11,9 @@ describe('question of the day', () => {
     expect(DAY_QUESTIONS.filter((k) => !keys.includes(k))).toEqual([]);
     expect(new Set(DAY_QUESTIONS).size).toBe(DAY_QUESTIONS.length);
   });
+  it('meets newcomers on 1 January with something easy', () => {
+    expect(questionOf('2027-01-01').key).toBe('501:1');
+  });
   it('changes every day at midnight UTC and starts over at the end', () => {
     expect(questionOf(FIRST_DAY)).toEqual({ number: 1, key: DAY_QUESTIONS[0] });
     expect(questionOf('2026-12-24').number).toBe(1);

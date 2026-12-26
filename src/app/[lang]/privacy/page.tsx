@@ -3,6 +3,7 @@ import { Footer } from '@/components/footer';
 import { CountSwitch } from '@/components/counting';
 import { Header } from '@/components/header';
 import { Link } from '@/components/lang';
+import { ReminderSwitch } from '@/components/reminder';
 import { alternates, asLang, dict } from '@/i18n';
 import { ACCOUNTS, EMAIL_SENDING, REPO_URL } from '@/lib/site';
 
@@ -39,6 +40,9 @@ export default async function PrivacyPage({ params }: Props) {
           )}
           {ACCOUNTS && (
             <>
+              <h2>{t.reminder}</h2>
+              <p>{t.reminderText}</p>
+              <ReminderSwitch always />
               <h2>{t.counting}</h2>
               <p>
                 {t.countingText((text) => (

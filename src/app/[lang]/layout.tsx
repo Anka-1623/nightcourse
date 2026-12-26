@@ -4,6 +4,7 @@ import { AccountStarter } from '@/components/account-link';
 import { VisitCounter } from '@/components/counting';
 import { LangProvider } from '@/components/lang';
 import { MotionProvider } from '@/components/motion';
+import { ReminderUpdater } from '@/components/reminder';
 import { asLang, dict, LANGS } from '@/i18n';
 import { fonts } from '@/lib/fonts';
 import { ACCOUNTS, SITE_NAME, SITE_URL } from '@/lib/site';
@@ -40,6 +41,7 @@ export default async function RootLayout({ params, children }: Props) {
         <LangProvider lang={lang}>
           {ACCOUNTS && <AccountStarter />}
           <VisitCounter />
+          {ACCOUNTS && <ReminderUpdater />}
           <MotionProvider>{children}</MotionProvider>
         </LangProvider>
       </body>

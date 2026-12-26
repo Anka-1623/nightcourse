@@ -154,6 +154,7 @@ Every path ends with a bigger task: plan
   to write each, and every one of them went through the real compiler or type checker
 - **A question of the day.** [The same one for everyone](https://nightcourse.vercel.app/question). Answer
   it and see what the others said
+- **An evening reminder**, if you turn it on: a notification on days you haven’t studied yet. No account needed
 - **The Daily Five.** New questions every midnight, and the ones you missed come back. You can also
   [go over them](https://nightcourse.vercel.app/practice) at any time
 - **A weekly league**, if you want one. Sign in, pick a name, and delete it all whenever you like
@@ -196,6 +197,15 @@ under the question of the day. Everything else works. To turn them on:
 4. For email and password, turn off "Confirm email" in Supabase. Nobody can reset a forgotten
    password then. To allow resets, set up custom SMTP, keep "Confirm email" on and set
    `NEXT_PUBLIC_EMAIL_SENDING=1`.
+5. For the evening reminder, deploy [`supabase/functions/remind`](supabase/functions/remind) without
+   JWT verification (it checks a token of its own), change `CONTACT` in it to your site, and run this in
+   the SQL editor. The first call makes the keys.
+
+   ```sql
+   update public.reminder_setup set url = 'https://<project>.supabase.co/functions/v1/remind';
+   select net.http_post(url := url, headers := jsonb_build_object('x-token', token))
+   from public.reminder_setup;
+   ```
 
 Browsers can't write to the tables. Database functions decide how much XP a lesson pays, and each one
 pays once. Answers are checked in the browser, so treat the league as a game, not as proof.
@@ -239,6 +249,7 @@ Next.js (App Router), React, TypeScript and [Motion](https://motion.dev). Every 
 | `src/lib/api.ts`      | Votes, reports and counting                       |
 | `src/lib/account.ts`  | Sign-in, saving and the league                    |
 | `supabase/migrations` | Tables and the functions browsers may call        |
+| `supabase/functions`  | Sends the evening reminder                        |
 | `src/lib/scene.ts`    | The WebGL2 scene                                  |
 | `src/components`      | The interface                                     |
 | `tests`               | Content, quiz engine, progress and database rules |

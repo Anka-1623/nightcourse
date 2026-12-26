@@ -33,7 +33,7 @@ const board = (n: number | null) => as(n, 'select * from public.leaderboard()');
 
 beforeAll(async () => {
   await db.exec(`
-    create role anon; create role authenticated;
+    create role anon; create role authenticated; create role service_role;
     grant usage on schema public to anon, authenticated;
     alter default privileges in schema public grant all on tables to anon, authenticated;
     alter default privileges in schema public grant execute on functions to anon, authenticated;
@@ -59,15 +59,21 @@ describe('database', () => {
     expect(rows).toEqual(wanted.sort((a, b) => a.id - b.id));
   });
 
-  it.each(['learners', 'xp_events', 'lesson_xp', 'counts', 'question_votes', 'question_reports'])(
-    'keeps browsers out of %s',
-    async (table) => {
-      for (const who of [null, 1]) {
-        await expect(as(who, `select * from public.${table}`)).rejects.toThrow('permission denied');
-        await expect(as(who, `delete from public.${table}`)).rejects.toThrow('permission denied');
-      }
-    },
-  );
+  it.each([
+    'learners',
+    'xp_events',
+    'lesson_xp',
+    'counts',
+    'question_votes',
+    'question_reports',
+    'reminders',
+    'reminder_setup',
+  ])('keeps browsers out of %s', async (table) => {
+    for (const who of [null, 1]) {
+      await expect(as(who, `select * from public.${table}`)).rejects.toThrow('permission denied');
+      await expect(as(who, `delete from public.${table}`)).rejects.toThrow('permission denied');
+    }
+  });
 
   it('lets visitors read the league and nothing else', async () => {
     expect(await board(null)).toEqual([]);
@@ -239,6 +245,62 @@ describe('database', () => {
       lessons: [{ id: 303, started: 2, done: 1 }],
       reports: [{ question: '3:1', lang: 'tr', reason: 'typo', n: 2 }],
     });
+  });
+
+  it('reminds people in their evening, once, until they are gone for a week', async () => {
+    const at = (iso: string) =>
+      db
+        .query<{ e: string }>('select public.take_reminders($1) as e', [iso])
+        .then((r) => r.rows.map((x) => x.e));
+    const set = (endpoint: string, offset: number, day: string) =>
+      as(null, 'select public.set_reminder($1, $2, $3)', [endpoint, offset, day]);
+    const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+    const istanbul = 'https://fcm.googleapis.com/fcm/send/istanbul';
+    const mumbai = 'https://updates.push.services.mozilla.com/wpush/v2/mumbai';
+
+    for (const bad of [
+      'http://fcm.googleapis.com/x',
+      'https://example.com/x',
+      'https://fcm.googleapis.com.example.com/x',
+      'https://fcm.googleapis.com@example.com/x',
+      'https://evilpush.apple.com/x',
+      'https://localhost/x',
+    ])
+      await expect(set(bad, 0, today)).rejects.toThrow('reminders_endpoint_check');
+    await expect(set(istanbul, 9999, today)).rejects.toThrow();
+    for (const good of ['https://jmt17.google.com/fcm/send/x', 'https://web.push.apple.com/x']) {
+      await set(good, 0, today);
+      await as(null, 'select public.stop_reminder($1)', [good]);
+    }
+
+    /* fixed dates from here on: the real clock only decides what a browser may send */
+    await set(istanbul, 180, '2000-01-01');
+    await set(mumbai, 330, '2099-01-01');
+    const { rows } = await db.query<{ last: string }>(
+      `select last_day::text as last from public.reminders order by utc_offset`,
+    );
+    expect([day(-1), today]).toContain(rows[0].last);
+    expect([today, day(1)]).toContain(rows[1].last);
+    await db.exec(`update public.reminders set last_day = '2027-01-01'`);
+
+    expect(await at('2027-01-01T16:00:00Z')).toEqual([]); // both studied today
+    expect(await at('2027-01-02T12:00:00Z')).toEqual([]); // 15:00 and 17:30
+    expect(await at('2027-01-02T14:00:00Z')).toEqual([mumbai]); // 19:30 there
+    expect(await at('2027-01-02T15:00:00Z')).toEqual([]);
+    expect(await at('2027-01-02T16:00:00Z')).toEqual([istanbul]);
+    expect(await at('2027-01-02T17:00:00Z')).toEqual([]);
+    expect(await at('2027-01-08T16:00:00Z')).toEqual([istanbul]);
+    expect(await at('2027-01-09T16:00:00Z')).toEqual([]);
+
+    await as(null, 'select public.stop_reminder($1)', [istanbul]);
+    const left = () => db.query('select endpoint from public.reminders').then((r) => r.rows);
+    expect(await left()).toEqual([{ endpoint: mumbai }]);
+    await at('2027-05-01T00:00:00Z');
+    expect(await left()).toEqual([]);
+
+    for (const f of ['take_reminders()', 'is_due(null, now())'])
+      await expect(as(1, `select public.${f}`)).rejects.toThrow('permission denied');
+    expect(await as(null, 'select public.reminder_key() as key')).toEqual([{ key: null }]);
   });
 
   it('deletes only the caller, with everything they had', async () => {

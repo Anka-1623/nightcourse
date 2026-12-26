@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { FRESH } from '@/lib/progress';
+import { stopReminder } from '@/lib/remind';
 import { updateProgress } from '@/lib/use-progress';
 import { localize } from '@/i18n';
 import { useDict, useLang } from './lang';
@@ -21,6 +22,7 @@ export function ResetButton() {
 
   function onClick() {
     if (!sure) return setSure(true);
+    void stopReminder().catch(() => {});
     updateProgress(() => FRESH);
     router.push(localize(lang, '/'));
   }

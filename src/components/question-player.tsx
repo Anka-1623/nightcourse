@@ -13,6 +13,7 @@ import { updateProgress, useMounted, useProgress } from '@/lib/use-progress';
 import { Played } from './countdown';
 import { Link, useDict } from './lang';
 import { Player } from './player';
+import { ReminderSwitch } from './reminder';
 import { Report } from './report';
 import { ShareCard } from './share-card';
 
@@ -130,6 +131,7 @@ function Result({ number, question: q, pick, votes, lesson }: ResultProps) {
       <p className="src">
         {t.source} <Link href={lessonHref(q.from)}>{lesson}</Link>. {t.streak}
       </p>
+      <ReminderSwitch />
       <ShareCard
         card={{
           time: String(number),
