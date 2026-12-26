@@ -146,6 +146,14 @@ Every path ends with a bigger task: plan
 [a contract that sells tickets](https://nightcourse.vercel.app/project/3), or
 [put those tickets online](https://nightcourse.vercel.app/project/4). You can take the code with you.
 
+## Together: a workshop
+
+Fill a room and [run a workshop](https://nightcourse.vercel.app/workshop). People scan a code, get a name and
+a table, and play in teams on their phones: they crack a code, repair a real contract, seal a secret of their
+own and try to open everybody else's. You lead from your phone, a projector shows the room how it's going, and
+the site tells you what to say. Rehearse it alone first, with made-up people. Workshops have themes, and
+[you can write one](CONTRIBUTING.md#add-a-workshop-theme).
+
 ## What's inside
 
 - **A path of your own.** Two questions, and you know [where to start](https://nightcourse.vercel.app/start):
@@ -237,22 +245,24 @@ requests. If an AI agent did the work, the pull request or issue says which tool
 
 Next.js (App Router), React, TypeScript and [Motion](https://motion.dev). Every page is static.
 
-| Path                  | What it holds                                     |
-| --------------------- | ------------------------------------------------- |
-| `src/content`         | Lessons, modules, paths and exams. Plain data     |
-| `src/i18n`            | What the interface says, in English and Turkish   |
-| `src/lib/session.ts`  | The quiz engine: pure functions, no React         |
-| `src/lib/progress.ts` | XP, streak and DUST rules                         |
-| `src/lib/compact.ts`  | Compares typed code with the accepted answers     |
-| `src/lib/lab.ts`      | Runs the compiled contracts for the lab           |
-| `src/lib/daily.ts`    | Picks the five questions of the day               |
-| `src/lib/api.ts`      | Votes, reports and counting                       |
-| `src/lib/account.ts`  | Sign-in, saving and the league                    |
-| `supabase/migrations` | Tables and the functions browsers may call        |
-| `supabase/functions`  | Sends the evening reminder                        |
-| `src/lib/scene.ts`    | The WebGL2 scene                                  |
-| `src/components`      | The interface                                     |
-| `tests`               | Content, quiz engine, progress and database rules |
+| Path                    | What it holds                                     |
+| ----------------------- | ------------------------------------------------- |
+| `src/content`           | Lessons, modules, paths and exams. Plain data     |
+| `src/i18n`              | What the interface says, in English and Turkish   |
+| `src/lib/session.ts`    | The quiz engine: pure functions, no React         |
+| `src/lib/progress.ts`   | XP, streak and DUST rules                         |
+| `src/lib/compact.ts`    | Compares typed code with the accepted answers     |
+| `src/content/workshops` | Workshop themes, one file each                    |
+| `src/lib/workshop.ts`   | Rooms, seats and the clock of a workshop          |
+| `src/lib/lab.ts`        | Runs the compiled contracts for the lab           |
+| `src/lib/daily.ts`      | Picks the five questions of the day               |
+| `src/lib/api.ts`        | Votes, reports and counting                       |
+| `src/lib/account.ts`    | Sign-in, saving and the league                    |
+| `supabase/migrations`   | Tables and the functions browsers may call        |
+| `supabase/functions`    | Sends the evening reminder                        |
+| `src/lib/scene.ts`      | The WebGL2 scene                                  |
+| `src/components`        | The interface                                     |
+| `tests`                 | Content, quiz engine, progress and database rules |
 
 </details>
 

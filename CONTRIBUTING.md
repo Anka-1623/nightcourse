@@ -100,6 +100,33 @@ COMPACTC=/path/to/compactc npx vitest run tests/compiler.test.ts
 It needs toolchain 0.37.0. Files in `contracts/compiled` come out of the compiler, so don't edit them by
 hand. Contracts in `contracts/rejected` are meant to fail.
 
+## Add a workshop theme
+
+A theme is one file with the whole evening in it: the stages, what the phones and the big screen say, and
+what the host can say. Everything else works by itself.
+
+1. Copy [`src/content/workshops/open-night.ts`](src/content/workshops/open-night.ts), and give it an `id`, a
+   name and a line about it.
+2. Change the stages. You can use each kind as often as you like, except `crack`, `seal` and `raid`:
+
+   | Kind       | What people do                                                           |
+   | ---------- | ------------------------------------------------------------------------ |
+   | `seats`    | Find their table. Always the first stage                                 |
+   | `talk`     | Look up and listen                                                       |
+   | `try`      | Play with an exercise from a lesson, each on their own phone             |
+   | `quiz`     | Answer questions from the lessons, each for the team                     |
+   | `pieces`   | Solve a riddle. Every phone has another clue                             |
+   | `crack`    | Find the team's code by trying all 256                                   |
+   | `write`    | Write the missing lines of a contract, everyone a different one          |
+   | `seal`     | Seal a code of their own: only a hash, a public salt or a secret salt    |
+   | `raid`     | Try to open the seals of the other teams. Needs a `seal` stage before it |
+   | `together` | Answer a question each until the whole room has lit the moon             |
+
+3. Add it to `THEMES` in [`src/content/workshops/index.ts`](src/content/workshops/index.ts).
+4. Run `npm test`. It tells you if a text, a language or a line of code is missing, or if a drawing is too wide.
+
+Then rehearse it at `/workshop/host`, all the way through. That's the only way to find out if it's any fun.
+
 ## Open a pull request
 
 1. Keep it to one topic. For something big, open an issue first so you don't work for nothing.

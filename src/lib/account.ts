@@ -310,3 +310,10 @@ export async function getBoard(): Promise<BoardRow[]> {
   if (error) throw error;
   return data as BoardRow[];
 }
+
+/** Calls a database function as the person who is signed in. */
+export async function ownRpc<T>(name: string, args: Record<string, unknown> = {}): Promise<T> {
+  const { data, error } = await (await client()).rpc(name, args);
+  if (error) throw new Error(error.message);
+  return data as T;
+}

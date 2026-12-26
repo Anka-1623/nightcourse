@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { workshopEn } from './workshop';
 
 /** Turns a piece of a sentence into a link. */
 type Wrap = (text: string) => ReactNode;
@@ -18,6 +19,7 @@ export const en = {
     question: 'Question',
     practice: 'Practice',
     lab: 'Lab',
+    workshop: 'Workshop',
     league: 'League',
     signIn: 'Sign in',
     account: 'Account',
@@ -138,6 +140,7 @@ export const en = {
     toPractise: (n: number) => (n ? `${n} to go over` : ''),
     ready: 'Ready',
     leagueRow: 'This week’s table',
+    workshopRow: 'Learn together, in one room',
     labsText: 'Real contracts from the lessons, running in your browser. Try to break them.',
     labDone: (done: number, n: number) => (done === n ? 'Done' : done ? `${done} of ${n}` : ''),
     best: (score: number) => `Best ${score}%`,
@@ -378,6 +381,8 @@ export const en = {
     learners: 'Accounts',
     done: 'Lessons finished',
     answers: 'Answers to the question of the day',
+    workshops: 'Workshops',
+    people: 'People at workshops',
     perDay: 'Visits per day',
     from: 'Where links were shared',
     lessons: 'Lessons',
@@ -387,6 +392,7 @@ export const en = {
     failed: 'The numbers didn’t load. Refresh the page to try again.',
     loading: 'Loading the numbers.',
   },
+  workshop: workshopEn,
   reminder: {
     title: 'Remind me in the evening',
     note: 'A notification around 7 pm on this device, only if you haven’t studied that day.',
@@ -610,14 +616,18 @@ export const en = {
     reminder: 'Evening reminder',
     reminderText:
       'It’s off until you turn it on, and you don’t need an account. Then our database keeps three things: the address your browser’s maker (Google, Mozilla, Apple or Microsoft) gives out for notifications to this browser, your time zone and the last day you studied. We also note the day of the last reminder. None of it is linked to your account or your name. The notification travels through that company without any content. Switching it off, resetting your progress or deleting your account here erases it, and so do 90 days without studying.',
+    workshop: 'Workshops',
+    workshopText:
+      'You take part without an account and under a made-up name. While a workshop runs, our database keeps your number in the room, your team, what the team has finished and when your phone was last there. What you type stays on your phone, apart from a code that you find or guess in the game. The room is deleted within about a day of being opened. Your browser remembers your place in the room, and for a week which team’s goal your finished lessons count towards. Only a total is kept for that. Whoever opened the room needs an account and keeps a report with totals: the date, how many people and teams, and how much got done. It’s deleted with the account, or earlier if they want.',
     counting: 'What we count',
     countingText: (numbers: Wrap) => (
       <>
-        We count visits, started and finished lessons, answers to the question of the day and
-        reports about a question. Only totals are stored: nothing that says who or where you are. So
-        that nobody counts twice, your browser remembers the date of your last visit. If a link to
-        us ends in something like <span className="whole-word">?from=discord</span>, that counts
-        too. Everyone can see the {numbers('numbers')}.
+        We count visits, started and finished lessons, answers to the question of the day, reports
+        about a question, workshops and how many people came. Only totals are stored: nothing that
+        says who or where you are. So that nobody counts twice, your browser remembers the date of
+        your last visit. If a link to us ends in something like{' '}
+        <span className="whole-word">?from=discord</span>, that counts too. Everyone can see the{' '}
+        {numbers('numbers')}.
       </>
     ),
     counted: 'Count me',

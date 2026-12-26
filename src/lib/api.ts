@@ -1,6 +1,9 @@
 import { ACCOUNTS, SUPABASE_KEY, SUPABASE_URL } from './site';
 
-/** Calls a public database function without loading the account library. */
+/**
+ * Calls a public database function without loading the account library. If the function refuses, the
+ * message is its word for it, such as `too_late`. If nothing came back, it's the function's name.
+ */
 export async function rpc<T>(name: string, args: Record<string, unknown> = {}): Promise<T> {
   if (!ACCOUNTS) throw new Error('offline');
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
@@ -9,7 +12,10 @@ export async function rpc<T>(name: string, args: Record<string, unknown> = {}): 
     body: JSON.stringify(args),
     keepalive: true,
   });
-  if (!res.ok) throw new Error(name);
+  if (!res.ok) {
+    const said = (await res.json().catch(() => null)) as { message?: string } | null;
+    throw new Error(said?.message ?? name);
+  }
   const text = await res.text();
   return (text ? JSON.parse(text) : null) as T;
 }
@@ -73,6 +79,9 @@ export type Numbers = {
   learners: number;
   visits: number;
   answers: number;
+  workshops: number;
+  /** At workshops. */
+  people: number;
   days: { day: string; n: number }[];
   from: Record<string, number>;
   lessons: { id: number; started: number; done: number }[];

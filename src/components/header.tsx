@@ -24,6 +24,7 @@ export function Header({ page, path, lang }: Props) {
         <nav className="toplinks">
           <Link href="/course">{nav.course}</Link>
           <Link href="/lab">{nav.lab}</Link>
+          {ACCOUNTS && <Link href="/workshop">{nav.workshop}</Link>}
           <Link href="/daily">{nav.daily}</Link>
           {ACCOUNTS && <Link href="/league">{nav.league}</Link>}
         </nav>

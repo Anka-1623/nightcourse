@@ -1,0 +1,486 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import { planOf } from '@/content/workshops/plan';
+import type { WorkshopTheme } from '@/content/workshops/types';
+import { localize } from '@/i18n';
+import { ownRpc, useAccount } from '@/lib/account';
+import { allSeals } from '@/lib/vault';
+import {
+  clock,
+  codeInAddress,
+  nameOf,
+  playLink,
+  useAwake,
+  useLeft,
+  useLive,
+  type Mine,
+  type Panel,
+  type WorkshopReport,
+} from '@/lib/workshop';
+import { useMounted } from '@/lib/use-progress';
+import { CopyButton } from '../copy-button';
+import { Link, useDict, useLang } from '../lang';
+import { PillButton, PillLink } from '../motion';
+import { bar, SureButton } from './parts';
+
+const EVERY_MS = 2500;
+const BOTS_MS = 3000;
+const SIZES = [2, 3, 4, 5, 6];
+type Props = { themes: WorkshopTheme[] };
+
+/** Everything for the person who leads. Without a code in the address: rooms and reports. */
+export function WorkshopHost({ themes }: Props) {
+  const t = useDict().workshop;
+  const mounted = useMounted();
+  const { status } = useAccount();
+  const [code, setCode] = useState<string | null>(null);
+  const at = code ?? (mounted ? codeInAddress() : '');
+  if (!mounted || status === 'loading') return <section className="panel" />;
+  if (status === 'out')
+    return (
+      <section className="panel">
+        <h1>{t.host.signIn}</h1>
+        <p>{t.host.signInText}</p>
+        <PillLink href="/account">{t.host.signIn}</PillLink>
+      </section>
+    );
+  function go(next: string) {
+    const url = new URL(location.href);
+    url.search = next ? `?code=${next}` : '';
+    history.replaceState(null, '', url);
+    setCode(next);
+    scrollTo(0, 0);
+  }
+  return at ? (
+    <Lead key={at} code={at} themes={themes} onLeave={() => go('')} />
+  ) : (
+    <Rooms themes={themes} onOpen={go} />
+  );
+}
+
+/* ---------- rooms and reports ---------- */
+
+function Rooms({ themes, onOpen }: Props & { onOpen: (code: string) => void }) {
+  const t = useDict().workshop;
+  const [mine, setMine] = useState<Mine | 'failed' | null>(null);
+  const [theme, setTheme] = useState(themes[0].id);
+  const [size, setSize] = useState(4);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState('');
+  useEffect(() => {
+    let live = true;
+    ownRpc<Mine>('workshop_mine').then(
+      (m) => live && setMine(m),
+      () => live && setMine('failed'),
+    );
+    return () => void (live = false);
+  }, []);
+
+  async function open(rehearsal: boolean) {
+    setBusy(true);
+    setProblem('');
+    try {
+      const chosen = themes.find((x) => x.id === theme)!;
+      onOpen(
+        await ownRpc<string>('workshop_open', {
+          theme,
+          plan: planOf(chosen),
+          books: await allSeals(),
+          team_size: size,
+          rehearsal,
+        }),
+      );
+    } catch (e) {
+      const full = e instanceof Error && e.message === 'too_many_rooms';
+      setProblem(full ? t.host.tooMany : t.host.failed);
+      setBusy(false);
+    }
+  }
+  const rooms = mine && mine !== 'failed' ? mine.rooms : [];
+  const reports = mine && mine !== 'failed' ? mine.reports : [];
+  return (
+    <section className="course hosting">
+      <div className="mod">
+        <div>
+          <h1>{t.host.title}</h1>
+          <p>{t.hostText}</p>
+        </div>
+        <div>
+          <h3>{t.host.theme}</h3>
+          <div role="radiogroup" aria-label={t.host.theme}>
+            {themes.map((x, i) => (
+              <button
+                key={x.id}
+                role="radio"
+                aria-checked={x.id === theme}
+                className={`opt big ${x.id === theme ? 'was' : ''}`}
+                onClick={() => setTheme(x.id)}
+              >
+                <span>{i + 1}</span>
+                <span className="words">
+                  <b>{x.name}</b>
+                  <small>
+                    {x.about} {t.host.minutes(x.stages.reduce((sum, s) => sum + s.minutes, 0))}.
+                  </small>
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="srow">
+            <span>{t.host.size}</span>
+            <div role="radiogroup" aria-label={t.host.size}>
+              {SIZES.map((n) => (
+                <button
+                  key={n}
+                  role="radio"
+                  aria-checked={n === size}
+                  className={`tag ${n === size ? 'sel' : ''}`}
+                  onClick={() => setSize(n)}
+                >
+                  {t.host.sizes(n)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="ctas">
+            <PillButton disabled={busy} onClick={() => void open(false)}>
+              {busy ? t.host.opening : t.host.open}
+            </PillButton>
+            <PillButton ghost disabled={busy} onClick={() => void open(true)}>
+              {t.host.rehearse}
+            </PillButton>
+          </div>
+          {problem && <p role="alert">{problem}</p>}
+          <p>{t.host.rehearseNote}</p>
+        </div>
+      </div>
+      {rooms.length > 0 && (
+        <div className="mod">
+          <h2>{t.host.running}</h2>
+          <div className="rows">
+            {rooms.map((r) => {
+              const x = themes.find((y) => y.id === r.theme);
+              return (
+                <button key={r.code} className="row" onClick={() => onOpen(r.code)}>
+                  <time>{r.code}</time>
+                  <span>
+                    {x?.name ?? r.theme}
+                    {r.rehearsal && <small>{t.screen.rehearsal}</small>}
+                  </span>
+                  <i>{x?.stages[r.stage]?.title ?? t.host.lobby}</i>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      <div className="mod">
+        <h2>{t.host.past}</h2>
+        <div>
+          {mine === 'failed' && <p role="alert">{t.host.notLoaded}</p>}
+          {mine && mine !== 'failed' && !reports.length && <p>{t.host.none}</p>}
+          {reports.map((r) => (
+            <Report
+              key={r.id}
+              report={r}
+              theme={themes.find((x) => x.id === r.theme)}
+              onGone={() =>
+                setMine((m) =>
+                  m && m !== 'failed'
+                    ? { ...m, reports: m.reports.filter((x) => x.id !== r.id) }
+                    : m,
+                )
+              }
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Report({
+  report: r,
+  theme,
+  onGone,
+}: {
+  report: WorkshopReport;
+  theme: WorkshopTheme | undefined;
+  onGone: () => void;
+}) {
+  const t = useDict().workshop;
+  const lang = useLang();
+  /* a theme may have changed since then */
+  const same = theme?.stages.length === r.stages.length;
+  const stages = r.stages.flatMap(({ kind, done }, i) =>
+    done === null || kind === 'seats' || kind === 'talk'
+      ? []
+      : [{ title: same ? theme!.stages[i].title : kind, done }],
+  );
+  const hardest = stages.toSorted((a, b) => a.done - b.done)[0];
+  const date = new Date(`${r.held_on}T12:00:00Z`).toLocaleDateString(lang, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+  const line = t.report.line(r.people, r.teams, r.minutes);
+  const name = theme?.name ?? r.theme;
+  return (
+    <article className="report-card">
+      <h3>{date}</h3>
+      <p>
+        {name}. {line}
+        {r.lessons > 0 && `, ${t.report.lessons(r.lessons)}`}.
+      </p>
+      <pre className="bars">
+        {stages
+          .map((s) => `${bar(s.done, 10)} ${String(s.done).padStart(3)}%  ${s.title}`)
+          .join('\n')}
+      </pre>
+      {hardest && hardest.done < 100 && <p>{t.report.hardest(hardest.title, hardest.done)}</p>}
+      <div className="ctas">
+        <CopyButton
+          label={t.report.copy}
+          text={() =>
+            t.report.text(date, name, line, stages.map((s) => `${s.title}: ${s.done}%`).join('\n'))
+          }
+        />
+        <SureButton
+          ghost
+          sure={t.report.removeSure}
+          onSure={() => void ownRpc('workshop_forget', { report: r.id }).then(onGone, () => {})}
+        >
+          {t.report.remove}
+        </SureButton>
+      </div>
+    </article>
+  );
+}
+
+/* ---------- leading ---------- */
+
+function Lead({ code, themes, onLeave }: Props & { code: string; onLeave: () => void }) {
+  const t = useDict().workshop;
+  const lang = useLang();
+  const live = useLive(
+    useCallback(() => ownRpc<Panel>('workshop_panel', { room_code: code }), [code]),
+    EVERY_MS,
+  );
+  const left = useLeft(live);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+  const s = live.data;
+  const { refresh } = live;
+  useAwake(!!s && !s.ended);
+
+  const act = useCallback(
+    (action: string, value?: number, other?: number) =>
+      ownRpc('workshop_control', { room_code: code, action, value, other }),
+    [code],
+  );
+  /* made-up people only move while somebody leads them */
+  const bots = !!s?.rehearsal && s.stage >= 0 && !s.held && !s.ended;
+  useEffect(() => {
+    if (!bots) return;
+    const timer = setInterval(() => void act('bots').catch(() => {}), BOTS_MS);
+    return () => clearInterval(timer);
+  }, [bots, act]);
+
+  async function run(action: string, value?: number, other?: number) {
+    setBusy(true);
+    setNote('');
+    try {
+      await act(action, value, other);
+      if (action === 'end' && s?.stage === -1) return onLeave();
+    } catch (e) {
+      setNote(e instanceof Error && e.message === 'nobody' ? t.host.nobody : t.problems.failed);
+    }
+    await refresh();
+    setBusy(false);
+  }
+
+  if (!s)
+    return (
+      <section className="panel">
+        {live.problem && (
+          <>
+            <h1>{t.host.room(code)}</h1>
+            <p role="alert">{t.problems[live.problem]}</p>
+            <PillButton onClick={onLeave}>{t.host.title}</PillButton>
+          </>
+        )}
+      </section>
+    );
+
+  if (s.ended)
+    return (
+      <section className="panel">
+        <h1>{t.host.over}</h1>
+        {s.rehearsal && <p>{t.host.overRehearsal}</p>}
+        <PillButton onClick={onLeave}>{s.report ? t.host.toReports : t.host.title}</PillButton>
+      </section>
+    );
+
+  const stages = themes.find((x) => x.id === s.theme)?.stages ?? [];
+  const stage = stages[s.stage];
+  const next = stages[s.stage + 1];
+  const quiet = !stage || stage.kind === 'seats' || stage.kind === 'talk';
+  const undone = quiet ? 0 : s.teams.filter((x) => x.done < 100).length;
+  const screen = `/workshop/screen?code=${s.code}`;
+  const lobby = s.stage < 0;
+  return (
+    <section className="lead">
+      <div className="leadhead">
+        <p>
+          {t.host.room(s.code)}
+          {s.rehearsal && `, ${t.screen.rehearsal}`}
+          {!lobby && `, ${t.stageOf(s.stage + 1, stages.length)}`}
+        </p>
+        <h1>{lobby ? t.screen.here(s.here) : stage?.title}</h1>
+        {left !== null && !lobby && (
+          <p className="left">{s.held ? t.play.held : left ? clock(left) : t.timeUp}</p>
+        )}
+        {live.lost && <p role="alert">{t.lost}</p>}
+      </div>
+
+      <div className="steer">
+        <SureButton
+          key={s.stage}
+          disabled={busy || (lobby && s.here === 0)}
+          sure={!next ? t.host.sureFinish : undone > 0 && left !== 0 ? t.host.sure(undone) : null}
+          onSure={() => void run('next', s.stage)}
+        >
+          {lobby ? t.host.start : next ? t.host.nextStage(next.title) : t.host.finish}
+        </SureButton>
+        {!lobby && (
+          <>
+            <PillButton ghost disabled={busy} onClick={() => void run(s.held ? 'go' : 'hold')}>
+              {s.held ? t.host.go : t.host.hold}
+            </PillButton>
+            <PillButton ghost disabled={busy} onClick={() => void run('more')}>
+              {t.host.more}
+            </PillButton>
+          </>
+        )}
+      </div>
+      {note && <p role="alert">{note}</p>}
+
+      {lobby && (
+        <>
+          <div className="ctas">
+            <PillLink ghost href={screen}>
+              {t.host.showScreen}
+            </PillLink>
+            <CopyButton label={t.host.copyLink} text={() => playLink(lang, s.code)} />
+          </div>
+          <p>
+            {t.host.screenHint} <b>{location.host + localize(lang, screen)}</b>
+          </p>
+          <h2>{t.host.kit}</h2>
+          <ol className="tips">
+            {t.host.kitSteps.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ol>
+        </>
+      )}
+      {stage && (
+        <>
+          <h2>{t.host.say}</h2>
+          <ul className="tips">
+            {stage.say.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {s.teams.length > 0 && (
+        <>
+          <h2>{t.host.tables}</h2>
+          <ul className="tables">
+            {/* whoever asked for help comes first */}
+            {s.teams
+              .toSorted((a, b) => Number(b.help) - Number(a.help) || a.team - b.team)
+              .map((x) => (
+                <li key={x.team} className={x.help ? 'at' : ''}>
+                  <b>{t.team(x.team)}</b>
+                  <span>{x.help ? t.host.needHelp : t.points(x.points)}</span>
+                  {!quiet && <pre aria-label={`${x.done}%`}>{bar(x.done, 10)}</pre>}
+                  {x.help ? (
+                    <button className="tag" onClick={() => void run('helped', x.team)}>
+                      {t.host.going}
+                    </button>
+                  ) : (
+                    <button className="tag" onClick={() => void run('thank', x.team)}>
+                      {t.host.thank}
+                    </button>
+                  )}
+                </li>
+              ))}
+          </ul>
+        </>
+      )}
+
+      <details>
+        <summary>{t.host.people(s.people.length)}</summary>
+        <p>{t.host.peopleNote}</p>
+        <ul className="tables">
+          {s.people.map((p) => {
+            const name = nameOf(p.number, lang);
+            return (
+              <li key={p.number}>
+                <b>{name}</b>
+                <span>{p.here ? '' : t.host.away}</span>
+                {s.teams.length > 0 && (
+                  <select
+                    value={p.team ?? ''}
+                    aria-label={t.host.moveTo(name)}
+                    onChange={(e) => void run('move', p.number, Number(e.target.value))}
+                  >
+                    {p.team === null && <option value="" />}
+                    {s.teams.map((x) => (
+                      <option key={x.team} value={x.team}>
+                        {t.team(x.team)}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                <button className="tag" onClick={() => void run('drop', p.number)}>
+                  {t.host.remove}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </details>
+
+      <div className="ctas">
+        {s.stage > 0 && (
+          <SureButton
+            ghost
+            disabled={busy}
+            sure={t.host.backSure}
+            onSure={() => void run('back', s.stage)}
+          >
+            {t.host.back}
+          </SureButton>
+        )}
+        {!lobby && (
+          <PillLink ghost href={screen}>
+            {t.host.showScreen}
+          </PillLink>
+        )}
+        <SureButton ghost disabled={busy} sure={t.host.endSure} onSure={() => void run('end')}>
+          {lobby ? t.host.close : t.host.end}
+        </SureButton>
+      </div>
+      <p className="src">
+        <Link href="/workshop/host" onClick={onLeave}>
+          {t.host.title}
+        </Link>
+      </p>
+    </section>
+  );
+}

@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { afterAll, describe, expect, it } from 'vitest';
 import { COMPACT_LESSONS, PROJECTS } from '../src/content';
+import type { Typing } from '../src/content/types';
+import { readThemes } from '../src/content/workshops';
 
 /* Slow, and needs the real compiler: COMPACTC=/path/to/compactc npx vitest run tests/compiler.test.ts */
 const compactc = process.env.COMPACTC;
@@ -19,24 +21,36 @@ const good = read('contracts');
 /** Each try at a typing exercise, put into the contract its code comes from. */
 const words = (code: string) => code.trim().split(/\s+/);
 const escape = (word: string) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const own = (s: Typing) =>
+  new RegExp(
+    words(s.code.replace('____', () => s.answers[0]))
+      .map(escape)
+      .join('\\s+'),
+  );
+/** The source with the line of an exercise replaced by what somebody could write there. */
+function put(s: Typing, text: string) {
+  const [, source] = good.find(([, code]) => own(s).test(code))!;
+  return source.replace(own(s), () => s.code.replace('____', () => text));
+}
+type Try = [string, string, boolean];
 const tries = [...COMPACT_LESSONS, ...PROJECTS.filter((l) => l.resultIs !== 'app')].flatMap((l) =>
   l.steps.flatMap((step, i) =>
-    [step, ...(step.learn ?? []).flatMap((page) => page.type ?? [])].flatMap((s) => {
+    [step, ...(step.learn ?? []).flatMap((page) => page.type ?? [])].flatMap((s): Try[] => {
       if (!('answers' in s) || ('shell' in s && s.shell)) return [];
       const start = 'start' in s ? s.start : undefined;
-      const own = new RegExp(
-        words(s.code.replace('____', () => s.answers[0]))
-          .map(escape)
-          .join('\\s+'),
-      );
-      const source = good.find(([, code]) => own.test(code))![1];
-      const put = (text: string) => source.replace(own, () => s.code.replace('____', () => text));
       const at = `${l.id}.${i + 1}`;
       return [
-        ...s.answers.map((a): [string, string, boolean] => [`${at}: ${a}`, put(a), true]),
-        ...(start ? [[`${at}: ${start}`, put(start), false] as [string, string, boolean]] : []),
+        ...s.answers.map((a): Try => [`${at}: ${a}`, put(s, a), true]),
+        ...(start ? [[`${at}: ${start}`, put(s, start), false] satisfies Try] : []),
       ];
     }),
+  ),
+);
+const together = readThemes('en').flatMap((t) =>
+  t.stages.flatMap((s) =>
+    s.kind === 'write'
+      ? s.lines.flatMap((l) => l.answers.map((a): Try => [`${t.id}: ${a}`, put(l, a), true]))
+      : [],
   ),
 );
 
@@ -80,7 +94,7 @@ describe.skipIf(!compactc).concurrent('the Compact compiler', () => {
     },
     60_000,
   );
-  it.each(tries)(
+  it.each([...tries, ...together])(
     '%s',
     async (_, code, ok) => {
       expect(await compiles(code)).toBe(ok);

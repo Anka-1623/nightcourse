@@ -147,6 +147,13 @@ export function CourseView({ titles, labs }: Props) {
                 <i />
               </Link>
             )}
+            {ACCOUNTS && (
+              <Link className="row" href="/workshop">
+                <time>{nav.workshop}</time>
+                <span>{t.workshopRow}</span>
+                <i />
+              </Link>
+            )}
           </div>
         </div>
         {trackPart('basics')}

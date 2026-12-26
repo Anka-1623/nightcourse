@@ -20,6 +20,7 @@ import { count } from '@/lib/api';
 import { finishLesson, firstOpen, pathOf, trackDone, type Progress } from '@/lib/progress';
 import { answersOf, isDone, startLesson, type Session } from '@/lib/session';
 import { getProgress, updateProgress, useProgress } from '@/lib/use-progress';
+import { countForTeam } from '@/lib/workshop';
 import { Link, useDict } from './lang';
 import { CopyButton } from './copy-button';
 import { afterPath } from './next-link';
@@ -70,7 +71,10 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
 
   function change(next: Session) {
     if (isDone(next) && !isDone(session)) {
-      if (!progress.done.includes(lesson.id)) count(`done:${lesson.id}`);
+      if (!progress.done.includes(lesson.id)) {
+        count(`done:${lesson.id}`);
+        countForTeam();
+      }
       setGained(progress.done.includes(lesson.id) ? 0 : next.earned);
       const answers = answersOf(next, (step, i) => (step.kind === 'read' ? null : keyOf(step, i)));
       updateProgress((p) => finishLesson(p, lesson.id, next.earned, new Date(), answers));

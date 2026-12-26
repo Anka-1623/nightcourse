@@ -13,8 +13,11 @@ export function NumbersView({ titles }: { titles: Record<number, string> }) {
   const [got, setGot] = useState<Numbers | 'failed' | null>(null);
   useEffect(() => {
     let live = true;
-    rpc<Numbers>('public_numbers').then(
-      (n) => live && setGot(n),
+    Promise.all([
+      rpc<Numbers>('public_numbers'),
+      rpc<Pick<Numbers, 'workshops' | 'people'>>('workshop_numbers'),
+    ]).then(
+      ([n, w]) => live && setGot({ ...n, ...w }),
       () => live && setGot('failed'),
     );
     return () => void (live = false);
@@ -34,6 +37,8 @@ export function NumbersView({ titles }: { titles: Record<number, string> }) {
     [t.learners, got.learners],
     [t.done, got.lessons.reduce((sum, l) => sum + l.done, 0)],
     [t.answers, got.answers],
+    [t.workshops, got.workshops],
+    [t.people, got.people],
   ];
   const places = Object.entries(got.from).sort((a, b) => b[1] - a[1]);
   const none = <p className="note">{t.none}</p>;

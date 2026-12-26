@@ -43,6 +43,8 @@ export default async function PrivacyPage({ params }: Props) {
               <h2>{t.reminder}</h2>
               <p>{t.reminderText}</p>
               <ReminderSwitch always />
+              <h2>{t.workshop}</h2>
+              <p>{t.workshopText}</p>
               <h2>{t.counting}</h2>
               <p>
                 {t.countingText((text) => (

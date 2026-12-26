@@ -1,4 +1,5 @@
 import type { Dict } from './en';
+import { workshopTr } from './workshop';
 
 export const tr: Dict = {
   site: {
@@ -13,6 +14,7 @@ export const tr: Dict = {
     question: 'Soru',
     practice: 'Tekrar',
     lab: 'Laboratuvar',
+    workshop: 'Workshop',
     league: 'Lig',
     signIn: 'Giriş yap',
     account: 'Hesap',
@@ -131,6 +133,7 @@ export const tr: Dict = {
     toPractise: (n) => (n ? `${n} soru bekliyor` : ''),
     ready: 'Hazır',
     leagueRow: 'Bu haftanın tablosu',
+    workshopRow: 'Aynı salonda, birlikte öğren',
     labsText: 'Derslerdeki gerçek sözleşmeler tarayıcında çalışıyor. Bozmayı dene.',
     labDone: (done, n) => (done === n ? 'Bitti' : done ? `${done} / ${n}` : ''),
     best: (score) => `En iyi %${score}`,
@@ -368,6 +371,8 @@ export const tr: Dict = {
     learners: 'Hesap',
     done: 'Bitirilen ders',
     answers: 'Günün sorusuna verilen cevap',
+    workshops: 'Workshop',
+    people: 'Workshop’lara katılanlar',
     perDay: 'Günlük ziyaret',
     from: 'Bağlantı nereden geldi',
     lessons: 'Dersler',
@@ -377,6 +382,7 @@ export const tr: Dict = {
     failed: 'Sayılar yüklenmedi. Sayfayı yenileyip yeniden dene.',
     loading: 'Sayılar yükleniyor.',
   },
+  workshop: workshopTr,
   reminder: {
     title: 'Akşam hatırlat',
     note: 'Bu cihaza saat 19.00 civarında bildirim gelir, yalnızca o gün çalışmadıysan.',
@@ -609,14 +615,18 @@ export const tr: Dict = {
     reminder: 'Akşam hatırlatması',
     reminderText:
       'Sen açana kadar kapalıdır, hesap da gerekmez. Açarsan veritabanımız üç şey tutar: tarayıcını yapan şirketin (Google, Mozilla, Apple veya Microsoft) bu tarayıcıya bildirim için verdiği adres, saat dilimin ve en son çalıştığın gün. Son hatırlatmanın gününü de not ederiz. Bunların hiçbiri hesabına ya da ismine bağlı değildir. Bildirim o şirketin üzerinden içeriksiz geçer. Kapatınca, ilerlemeni sıfırlayınca ya da hesabını buradan silince bunlar silinir. 90 gün çalışmazsan da silinir.',
+    workshop: 'Workshop’lar',
+    workshopText:
+      'Hesap açmadan ve hazır bir isimle katılırsın. Workshop sürerken veritabanımız odadaki numaranı, takımını, takımın neleri bitirdiğini ve telefonunun en son ne zaman orada olduğunu tutar. Yazdıkların telefonunda kalır. Tek istisna, oyunda bulduğun ya da tahmin ettiğin koddur. Oda, açıldıktan sonra yaklaşık bir gün içinde silinir. Tarayıcın odadaki yerini, bir hafta boyunca da bitirdiğin derslerin hangi takımın hedefine sayılacağını hatırlar. Bunun için yalnızca bir toplam tutulur. Odayı açan kişinin hesabı olmalıdır. Ona toplamlardan oluşan bir rapor kalır: tarih, kaç kişi ve takım olduğu, ne kadarının bitirildiği. Rapor hesapla birlikte, isterse daha önce silinir.',
     counting: 'Neyi sayıyoruz',
     countingText: (numbers) => (
       <>
-        Ziyaretleri, başlanan ve bitirilen dersleri, günün sorusuna verilen cevapları ve sorularla
-        ilgili bildirimleri sayıyoruz. Yalnızca toplamlar saklanır, kim ya da nerede olduğunu
-        söyleyen bir şey yazılmaz. Kimse iki kez sayılmasın diye tarayıcın son ziyaret gününü
-        hatırlar. Siteye <span className="whole-word">?from=discord</span> gibi biten bir
-        bağlantıyla geldiysen o da sayılır. {numbers('Sayıları')} herkes görebilir.
+        Ziyaretleri, başlanan ve bitirilen dersleri, günün sorusuna verilen cevapları, sorularla
+        ilgili bildirimleri, workshop’ları ve katılanların sayısını sayıyoruz. Yalnızca toplamlar
+        saklanır, kim ya da nerede olduğunu söyleyen bir şey yazılmaz. Kimse iki kez sayılmasın diye
+        tarayıcın son ziyaret gününü hatırlar. Siteye{' '}
+        <span className="whole-word">?from=discord</span> gibi biten bir bağlantıyla geldiysen o da
+        sayılır. {numbers('Sayıları')} herkes görebilir.
       </>
     ),
     counted: 'Beni say',

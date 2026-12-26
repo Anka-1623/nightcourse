@@ -282,7 +282,7 @@ function RunIt({
 const TRIES_TO_SHOW = 2;
 
 /** Types a piece of the contract. The answer appears after a few tries. */
-function TypeIt({ typing, onDone }: { typing: Typing; onDone: () => void }) {
+export function TypeIt({ typing, onDone }: { typing: Typing; onDone: () => void }) {
   const t = useDict().player;
   const [text, setText] = useState('');
   const [tries, setTries] = useState(0);

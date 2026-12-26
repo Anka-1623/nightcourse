@@ -1,27 +1,13 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { PGlite } from '@electric-sql/pglite';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ALL_LESSONS } from '../src/content';
 import { BADGES } from '../src/lib/badges';
 import { FIRST_TRY_XP } from '../src/lib/session';
+import { id, openDatabase } from './postgres';
 
-/* Runs the real migrations in a Postgres that lives in memory, with a stand-in for Supabase Auth. */
-const db = new PGlite();
-const id = (n: number) => `00000000-0000-0000-0000-00000000000${n}`;
 const today = new Date().toISOString().slice(0, 10);
+let db: Awaited<ReturnType<typeof openDatabase>>['db'];
+let as: Awaited<ReturnType<typeof openDatabase>>['as'];
 
-/** Runs a query the way a browser would: as `anon`, or signed in as user n. */
-async function as<T = Record<string, unknown>>(
-  n: number | null,
-  sql: string,
-  args: unknown[] = [],
-) {
-  return db.transaction(async (tx) => {
-    await tx.query(`select set_config('test.uid', $1, true)`, [n ? id(n) : '']);
-    await tx.exec(`set local role ${n ? 'authenticated' : 'anon'}`);
-    return (await tx.query<T>(sql, args)).rows;
-  });
-}
 type Synced = { name: string | null; progress: Record<string, unknown>; xp: number };
 const sync = async (n: number, p: unknown) =>
   (
@@ -32,21 +18,7 @@ const sync = async (n: number, p: unknown) =>
 const board = (n: number | null) => as(n, 'select * from public.leaderboard()');
 
 beforeAll(async () => {
-  await db.exec(`
-    create role anon; create role authenticated; create role service_role;
-    grant usage on schema public to anon, authenticated;
-    alter default privileges in schema public grant all on tables to anon, authenticated;
-    alter default privileges in schema public grant execute on functions to anon, authenticated;
-    create schema auth;
-    create table auth.users (id uuid primary key);
-    create function auth.uid() returns uuid language sql stable as
-      $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
-    grant usage on schema auth to anon, authenticated;
-    insert into auth.users select ('00000000-0000-0000-0000-00000000000' || n)::uuid
-      from generate_series(1, 5) n;
-  `);
-  for (const f of readdirSync('supabase/migrations').sort())
-    await db.exec(readFileSync(`supabase/migrations/${f}`, 'utf8'));
+  ({ db, as } = await openDatabase());
 }, 60_000);
 
 describe('database', () => {
