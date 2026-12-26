@@ -552,7 +552,7 @@ export const en = {
     create: 'Create an account',
     createButton: 'Create account',
     created:
-      'Check your email and open the link in this browser. Already have an account? Sign in instead.',
+      'We sent you an email. Open the link in it, then come back here and sign in. Nothing there? Look in spam, or maybe you already have an account.',
     forgot: 'Forgot your password?',
     forgotButton: 'Email me a reset link',
     forgotSent: 'If that address has an account, a link is on its way. Open it in this browser.',
@@ -603,7 +603,7 @@ export const en = {
       'Lessons, lab tasks, XP, streak, DUST and the path you chose are saved in your browser and nowhere else, unless you turn on the reminder below. There are no ads and no cookies, and nobody follows what you do. The site runs on Vercel, which handles your requests and sees your IP address like any web host. “Reset my progress” on the course page erases what is saved.',
     with: 'With an account',
     providers:
-      'You sign in through Discord or GitHub. They pass on your account id, name, picture and email address, and our database at Supabase keeps them as part of the sign-in. We never show them to anyone.',
+      'You sign in through Google, Discord or GitHub. They pass on your account id, name, picture and email address, and our database at Supabase keeps them as part of the sign-in. We never show them to anyone.',
     password:
       'You can also use an email address and a password. Supabase stores the password only as a hash, so we can’t read it.',
     sends: 'We email you to confirm the address or to reset the password, and for nothing else.',
@@ -618,7 +618,7 @@ export const en = {
       'It’s off until you turn it on, and you don’t need an account. Then our database keeps three things: the address your browser’s maker (Google, Mozilla, Apple or Microsoft) gives out for notifications to this browser, your time zone and the last day you studied. We also note the day of the last reminder. None of it is linked to your account or your name. The notification travels through that company without any content. Switching it off, resetting your progress or deleting your account here erases it, and so do 90 days without studying.',
     workshop: 'Workshops',
     workshopText:
-      'You take part with your account and under the name you chose for the league. Everyone in the room can see it, also on the big screen. While a workshop runs, our database keeps that your account is in the room, your number there, your team, what the team has finished and when your phone was last there. What you type stays on your phone, apart from a code that you find or guess in the game. The room is deleted within about a day of being opened. Your browser remembers your place in the room, and for a week which team’s goal your finished lessons count towards. Only a total is kept for that. Whoever opened the room needs an account and keeps a report with totals: the date, how many people and teams, and how much got done. It’s deleted with the account, or earlier if they want.',
+      'You take part with your account and under the name you chose for the league. Everyone in the room can see it, also on the big screen. While a workshop runs, our database keeps that your account is in the room, your number there, your team, what the team has finished, which hints it opened and when your phone was last there. What you type stays on your phone, apart from a code that you find or guess in the game. The room is deleted within about a day of being opened. Your browser remembers your place in the room, and for a week which team’s goal your finished lessons count towards. Only a total is kept for that. Whoever opened the room needs an account and keeps a report with totals: the date, how many people and teams, and how much got done. It’s deleted with the account, or earlier if they want.',
     counting: 'What we count',
     countingText: (numbers: Wrap) => (
       <>

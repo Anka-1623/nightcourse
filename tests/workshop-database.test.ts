@@ -48,7 +48,7 @@ beforeAll(async () => {
 }, 60_000);
 
 describe('who may do what', () => {
-  it.each(['rooms', 'teams', 'players', 'marks', 'breaks', 'scores', 'reports', 'weeks'])(
+  it.each(['rooms', 'teams', 'players', 'marks', 'breaks', 'scores', 'reports', 'weeks', 'extras'])(
     'keeps browsers out of workshop_%s',
     async (table) => {
       for (const who of [null, 1])
@@ -65,7 +65,7 @@ describe('who may do what', () => {
       from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'workshop\\_%'`);
     const names = (key: 'anon' | 'user') =>
       rows.flatMap((r) => (r[key] ? [r.f.replace('workshop_', '')] : [])).sort();
-    const anyone = 'break help mark me numbers screen seal week'.split(' ');
+    const anyone = 'break extra help hint mark me numbers screen seal wave week'.split(' ');
     expect(names('anon')).toEqual(anyone);
     expect(names('user')).toEqual(
       [...anyone, 'control', 'forget', 'join', 'mine', 'open', 'panel'].sort(),
@@ -334,4 +334,67 @@ it('seats people with their account, once, and under their own name', async () =
   await call(3, 'delete_account', {});
   await expect(look(b)).rejects.toThrow('no_room');
   await act(code, 'end');
+});
+
+describe('hints, extra tasks and stars', () => {
+  const hint = (player: string, at_stage: number, n: number | null) =>
+    call(null, 'workshop_hint', { player, at_stage, hint: n });
+  const extra = (player: string, at_stage: number, good: boolean) =>
+    call(null, 'workshop_extra', { player, at_stage, good });
+
+  it('opens a hint for the whole team, once, and takes 10 points for it', async () => {
+    const code = await open([stage('seats'), stage('write', 2), stage('talk')]);
+    const [a, b] = [await join(code, 2), await join(code, 4)];
+    await act(code, 'next', -1);
+    await expect(hint(a, 0, 1)).rejects.toThrow('too_late'); // nothing to be stuck on yet
+    await act(code, 'next', 0);
+    expect(await look(a)).toMatchObject({ hints: 0, extra: null, points: 0 });
+    await hint(a, 1, 1);
+    await hint(b, 1, 1); // at the same time
+    expect(await look(b)).toMatchObject({ hints: 1, points: 0 }); // never below zero
+    await hint(b, 1, 3); // no skipping
+    expect((await look(a)).hints).toBe(2);
+    for (const wrong of [0, 4, null]) await expect(hint(a, 1, wrong)).rejects.toThrow('bad_part');
+    await mark(a, 1, 0);
+    await mark(b, 1, 1);
+    expect((await look(a)).points).toBe(130 - 20);
+    await act(code, 'next', 1);
+    expect(await look(a)).toMatchObject({ points: 110, hints: 0 });
+    await act(code, 'end');
+  });
+  it('lets people do more once their part is done', async () => {
+    const code = await open([stage('seats'), stage('try'), stage('write', 2)]);
+    const [a, b] = [await join(code, 2), await join(code, 4)];
+    await act(code, 'next', -1);
+    await act(code, 'next', 0);
+    await expect(extra(a, 1, true)).rejects.toThrow('too_early');
+    await mark(a, 1);
+    await expect(extra(b, 1, true)).rejects.toThrow('too_early'); // everyone for themselves
+    await extra(a, 1, true);
+    await extra(a, 1, false); // one try
+    expect(await look(a)).toMatchObject({ extra: 1, points: 50 + 10 });
+    expect((await look(b)).extra).toBeNull();
+    await act(code, 'next', 1);
+    await mark(a, 2, 0);
+    await expect(extra(a, 2, true)).rejects.toThrow('too_early'); // here the whole team counts
+    await mark(a, 2, 1);
+    await extra(a, 2, true);
+    await extra(b, 2, false);
+    expect((await look(a)).points).toBe(60 + 130 + 10);
+    await act(code, 'end');
+  });
+  it('sends a star to the big screen, but not too often', async () => {
+    const code = await open([stage('seats')]);
+    const a = await join(code, 2);
+    expect((await screen(code)).waves).toEqual([]);
+    await call(null, 'workshop_wave', { player: a });
+    const [first] = (await screen(code)).waves!;
+    expect(first.number).toBe(0);
+    expect(Math.abs(Date.now() - first.at)).toBeLessThan(60_000);
+    await call(null, 'workshop_wave', { player: a });
+    expect((await screen(code)).waves).toEqual([first]);
+    await act(code, 'next', -1);
+    expect((await screen(code)).waves).toBeNull();
+    await act(code, 'end');
+  });
 });

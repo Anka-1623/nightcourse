@@ -34,6 +34,10 @@ export type Me = View & {
   /** Finished parts and their value. When everyone works alone, a part is a person's number. */
   done?: Record<string, number>;
   help?: boolean;
+  /** How many hints the team has opened. */
+  hints?: number;
+  /** 1 or 0 once this person has answered the extra task. */
+  extra?: number | null;
   sealed?: Way | null;
   open?: boolean;
   ticket?: string | null;
@@ -44,6 +48,8 @@ export type Me = View & {
 export type Screen = View & {
   teams: { team: number; done: number; sealed: boolean; open: boolean }[];
   arrived: number[] | null;
+  /** People who sent a shooting star just now. */
+  waves?: { number: number; at: number }[] | null;
   lit: number;
   right: number | null;
 };
@@ -125,8 +131,9 @@ export const cleanCode = (text: string) =>
     .toUpperCase()
     .replace(/[^A-Z0-9]/g, '')
     .slice(0, 5);
-/* not `?code=`, because that's how a sign-in comes back */
 /**
+ * The room in the address. It isn't `?code=`, because that's how a sign-in comes back.
+ *
  * Asks the router: after a click inside the site, `location` still holds the old address while the
  * new page renders. Only for components that show up after mounting, or the build complains.
  */
@@ -147,6 +154,12 @@ export const breakSeal = (token: string, stage: number, target: number, guess: n
   rpc('workshop_break', { player: token, at_stage: stage, target, guess });
 export const askHelp = (token: string, needed: boolean) =>
   rpc('workshop_help', { player: token, needed });
+
+export const openHint = (token: string, stage: number, hint: number) =>
+  rpc('workshop_hint', { player: token, at_stage: stage, hint });
+export const sendExtra = (token: string, stage: number, good: boolean) =>
+  rpc('workshop_extra', { player: token, at_stage: stage, good });
+export const sendStar = (token: string) => rpc('workshop_wave', { player: token });
 
 /** Keeps trying: in a full room the connection comes and goes. */
 export async function insist(call: () => Promise<unknown>, tries = 5): Promise<boolean> {

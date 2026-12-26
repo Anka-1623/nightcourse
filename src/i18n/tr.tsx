@@ -551,7 +551,7 @@ export const tr: Dict = {
     create: 'Hesap oluştur',
     createButton: 'Hesap oluştur',
     created:
-      'E-postana bak ve bağlantıyı bu tarayıcıda aç. Zaten hesabın var mı? O zaman giriş yap.',
+      'Sana bir e-posta gönderdik. İçindeki bağlantıyı aç, sonra buraya dönüp giriş yap. Gelmediyse spam klasörüne bak, belki de zaten hesabın var.',
     forgot: 'Şifreni mi unuttun?',
     forgotButton: 'Sıfırlama bağlantısı gönder',
     forgotSent: 'Bu adresin hesabı varsa bağlantı yolda. Bu tarayıcıda aç.',
@@ -602,7 +602,7 @@ export const tr: Dict = {
       'Dersler, laboratuvar görevleri, XP, seri, DUST ve seçtiğin yol yalnızca tarayıcında saklanır. Tek istisna, açarsan aşağıdaki hatırlatmadır. Reklam ve çerez yok, kimse ne yaptığını izlemiyor. Site Vercel’de çalışıyor. Vercel isteklerini işler ve her barındırıcı gibi IP adresini görür. Dersler sayfasındaki “İlerlememi sıfırla” kayıtlı olanları siler.',
     with: 'Hesap açınca',
     providers:
-      'Discord veya GitHub ile giriş yaparsın. Bize hesap kimliğini, adını, resmini ve e-posta adresini iletirler. Supabase’deki veritabanımız bunları giriş bilgisinin parçası olarak tutar. Kimseye göstermeyiz.',
+      'Google, Discord veya GitHub ile giriş yaparsın. Bize hesap kimliğini, adını, resmini ve e-posta adresini iletirler. Supabase’deki veritabanımız bunları giriş bilgisinin parçası olarak tutar. Kimseye göstermeyiz.',
     password:
       'E-posta adresi ve şifre de kullanabilirsin. Supabase şifreni yalnızca hash olarak saklar, biz okuyamayız.',
     sends: 'Sana yalnızca adresini doğrulamak veya şifreni sıfırlamak için e-posta göndeririz.',
@@ -617,7 +617,7 @@ export const tr: Dict = {
       'Sen açana kadar kapalıdır, hesap da gerekmez. Açarsan veritabanımız üç şey tutar: tarayıcını yapan şirketin (Google, Mozilla, Apple veya Microsoft) bu tarayıcıya bildirim için verdiği adres, saat dilimin ve en son çalıştığın gün. Son hatırlatmanın gününü de not ederiz. Bunların hiçbiri hesabına ya da ismine bağlı değildir. Bildirim o şirketin üzerinden içeriksiz geçer. Kapatınca, ilerlemeni sıfırlayınca ya da hesabını buradan silince bunlar silinir. 90 gün çalışmazsan da silinir.',
     workshop: 'Workshop’lar',
     workshopText:
-      'Hesabınla ve lig için seçtiğin isimle katılırsın. Bu ismi salondaki herkes görür, büyük ekranda da çıkar. Workshop sürerken veritabanımız hesabının o odada olduğunu, odadaki numaranı, takımını, takımın neleri bitirdiğini ve telefonunun en son ne zaman orada olduğunu tutar. Yazdıkların telefonunda kalır. Tek istisna, oyunda bulduğun ya da tahmin ettiğin koddur. Oda, açıldıktan sonra yaklaşık bir gün içinde silinir. Tarayıcın odadaki yerini, bir hafta boyunca da bitirdiğin derslerin hangi takımın hedefine sayılacağını hatırlar. Bunun için yalnızca bir toplam tutulur. Odayı açan kişinin hesabı olmalıdır. Ona toplamlardan oluşan bir rapor kalır: tarih, kaç kişi ve takım olduğu, ne kadarının bitirildiği. Rapor hesapla birlikte, isterse daha önce silinir.',
+      'Hesabınla ve lig için seçtiğin isimle katılırsın. Bu ismi salondaki herkes görür, büyük ekranda da çıkar. Workshop sürerken veritabanımız hesabının o odada olduğunu, odadaki numaranı, takımını, takımın neleri bitirdiğini, hangi ipuçlarını açtığını ve telefonunun en son ne zaman orada olduğunu tutar. Yazdıkların telefonunda kalır. Tek istisna, oyunda bulduğun ya da tahmin ettiğin koddur. Oda, açıldıktan sonra yaklaşık bir gün içinde silinir. Tarayıcın odadaki yerini, bir hafta boyunca da bitirdiğin derslerin hangi takımın hedefine sayılacağını hatırlar. Bunun için yalnızca bir toplam tutulur. Odayı açan kişinin hesabı olmalıdır. Ona toplamlardan oluşan bir rapor kalır: tarih, kaç kişi ve takım olduğu, ne kadarının bitirildiği. Rapor hesapla birlikte, isterse daha önce silinir.',
     counting: 'Neyi sayıyoruz',
     countingText: (numbers) => (
       <>

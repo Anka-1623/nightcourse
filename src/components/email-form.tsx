@@ -38,6 +38,8 @@ export function EmailForm() {
     const send = { in: signInWithEmail, up: signUpWithEmail, forgot: sendReset }[mode];
     const error = await send(email.trim(), password).catch(failed);
     setNote(error ? errors[error] : EMAIL_SENDING ? modes[mode].sent : '');
+    /* the address has to be confirmed first, and after that it's an ordinary sign-in */
+    if (!error && mode === 'up' && EMAIL_SENDING) setMode('in');
     setBusy(false);
   }
   const link = (to: Mode, text: string) =>

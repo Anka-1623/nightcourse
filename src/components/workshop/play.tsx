@@ -33,6 +33,7 @@ import { useDict, useLang } from '../lang';
 import { PillButton, PillLink } from '../motion';
 import { ShareCard } from '../share-card';
 import { NameForm, SignIn } from '../sign-in';
+import { Extra, Hints } from './extras';
 import { SureButton } from './parts';
 import {
   Crack,
@@ -48,6 +49,7 @@ import {
   type OwnSeal,
   type TaskProps,
 } from './tasks';
+import { Waiting, WaitingCity } from './waiting';
 
 const EVERY_MS = 2500;
 
@@ -203,9 +205,10 @@ function Room({ seat, themes }: { seat: Seat; themes: WorkshopTheme[] }) {
   const name = nameIn(me, me.number, lang);
   if (me.ended) return <Over me={me} name={name} onLeave={onLeave} />;
   const live_ = stage?.kind === 'try' && !!(stage.page.run || stage.page.toy);
+  const waiting = me.team === null;
   return (
     <div className="player workshop">
-      <section className={`side ${live_ || stage?.kind === 'seats' ? '' : 'slim'}`}>
+      <section className={`side ${live_ || waiting || stage?.kind === 'seats' ? '' : 'slim'}`}>
         <div className="seat">
           <span>
             {t.you} <b>{name}</b>
@@ -220,7 +223,9 @@ function Room({ seat, themes }: { seat: Seat; themes: WorkshopTheme[] }) {
             {t.lost}
           </p>
         )}
-        {me.team !== null && stage?.kind === 'seats' ? (
+        {waiting ? (
+          <WaitingCity me={me} name={name} />
+        ) : stage?.kind === 'seats' ? (
           <p className="teamnumber">{me.team}</p>
         ) : live_ ? (
           <div key={me.stage} ref={setBoard} />
@@ -238,10 +243,7 @@ function Room({ seat, themes }: { seat: Seat; themes: WorkshopTheme[] }) {
         {/* what somebody has typed stays while everyone looks up */}
         <div className="stage" key={me.stage} hidden={me.held}>
           {me.team === null || !stage ? (
-            <>
-              <h2>{t.play.lobby}</h2>
-              <p>{t.play.lobbyText}</p>
-            </>
+            <Waiting me={me} token={seat.token} />
           ) : (
             <StageView
               stage={stage}
@@ -332,6 +334,8 @@ function StageView({ own, onSealed, ...props }: ViewProps) {
       {together && !wasDone && <Together {...together} />}
       {together && <RoomMoon me={me} />}
 
+      {!finished && stage.hints && <Hints {...props} />}
+
       {finished && !quiet && (
         <div className="finished" role="status">
           <h3>{alone ? t.done : t.teamDone}</h3>
@@ -342,6 +346,7 @@ function StageView({ own, onSealed, ...props }: ViewProps) {
           )}
           {seal && own && <SealShown own={own} />}
           {stage.after && <p>{stage.after}</p>}
+          {stage.extra && <Extra {...props} />}
           {!together && !raid && <p>{t.wait}</p>}
         </div>
       )}

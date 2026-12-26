@@ -46,8 +46,13 @@ describe.each(THEMES.map((t) => [t.id, t] as const))('theme %s', (_, theme) => {
         expect(s.clues.length).toBeGreaterThan(1);
         expect(s.answers.length).toBeGreaterThan(0);
       }
-      if (s.kind === 'write')
-        for (const line of s.lines) {
+      expect((s.hints ?? []).length).toBeLessThanOrEqual(3);
+      for (const hint of s.hints ?? []) expect(hint).toBeTruthy();
+      if (s.extra && 'ask' in s.extra) expect(s.extra.ask?.options).toHaveLength(4);
+      const lines = s.kind === 'write' ? [...s.lines] : [];
+      if (s.extra && 'line' in s.extra) lines.push(s.extra.line);
+      if (lines.length)
+        for (const line of lines) {
           expect(line.code.split('____')).toHaveLength(2);
           expect(line.prompt && line.explain).toBeTruthy();
           for (const a of line.answers) expect(compareCode(a, line.answers).ok).toBe(true);
@@ -61,7 +66,14 @@ describe.each(THEMES.map((t) => [t.id, t] as const))('theme %s', (_, theme) => {
   });
   it('says the same in both languages', () => {
     const shape = (lang: 'en' | 'tr') =>
-      readTheme(theme, lang).stages.map((s) => [s.kind, s.body.length, s.say.length, !!s.after]);
+      readTheme(theme, lang).stages.map((s) => [
+        s.kind,
+        s.body.length,
+        s.say.length,
+        !!s.after,
+        s.hints?.length,
+        !!s.extra,
+      ]);
     expect(shape('tr')).toEqual(shape('en'));
   });
   it('makes a plan the database accepts', () => {
@@ -72,6 +84,16 @@ describe.each(THEMES.map((t) => [t.id, t] as const))('theme %s', (_, theme) => {
       expect(s.minutes).toBeLessThanOrEqual(99);
     }
   });
+});
+
+it('asks nobody the same question twice in an evening', () => {
+  for (const theme of THEMES) {
+    const asked = theme.stages.flatMap((s) => [
+      ...(s.kind === 'quiz' || s.kind === 'together' ? s.ask : []),
+      ...(s.extra && 'ask' in s.extra ? [s.extra.ask] : []),
+    ]);
+    expect(new Set(asked).size).toBe(asked.length);
+  }
 });
 
 describe('the clues of the open night', () => {
@@ -128,6 +150,7 @@ describe('names and codes', () => {
 });
 
 it('has the same lists in both languages', () => {
+  expect(workshopTr.meanwhile).toHaveLength(workshopEn.meanwhile.length);
   expect(workshopTr.howSteps).toHaveLength(workshopEn.howSteps.length);
   expect(workshopTr.needs).toHaveLength(workshopEn.needs.length);
   expect(workshopTr.host.kitSteps).toHaveLength(workshopEn.host.kitSteps.length);

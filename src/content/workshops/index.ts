@@ -16,14 +16,16 @@ function speak(value: unknown, lang: Lang): unknown {
 }
 
 function readStage(stage: StageText, lang: Lang): Stage {
+  const pool = dailyPool(lang);
+  const find = (key: string) => pool.find((q) => q.key === key)!;
   const words = speak(stage, lang) as Stage;
+  if (stage.extra && 'ask' in stage.extra) words.extra = { ask: find(stage.extra.ask) };
   if (stage.kind === 'try') {
     const [lesson, step, page] = stage.page;
     return { ...words, page: getLesson(lang, lesson)!.steps[step].learn![page] } as Stage;
   }
   if (stage.kind === 'quiz' || stage.kind === 'together') {
-    const pool = dailyPool(lang);
-    return { ...words, ask: stage.ask.map((key) => pool.find((q) => q.key === key)!) } as Stage;
+    return { ...words, ask: stage.ask.map(find) } as Stage;
   }
   return words;
 }

@@ -18,7 +18,9 @@ import {
 } from '@/lib/workshop';
 import { AsciiArt } from '../ascii-art';
 import { useDict, useLang } from '../lang';
+import { NightCity, type Wish } from './city';
 import { bar, Moon, Qr } from './parts';
+import { Prompts } from './waiting';
 
 const EVERY_MS = 2000;
 
@@ -75,22 +77,51 @@ function Big({ themes }: { themes: WorkshopTheme[] }) {
 function Lobby({ s }: { s: Screen }) {
   const t = useDict().workshop.screen;
   const lang = useLang();
+  const words = useRef<HTMLDivElement>(null);
+  const code = useRef<HTMLDivElement>(null);
+  const here = s.arrived ?? [];
+  const known = useRef<Set<number> | null>(null);
+  const [wishes, setWishes] = useState<Wish[]>([]);
+  /* a star for everyone who came in since the last look, and for everyone who sent one */
+  useEffect(() => {
+    const before = known.current;
+    const now = s.arrived ?? [];
+    known.current = new Set([...(before ?? []), ...now]);
+    const fresh = [
+      ...(before ? now.filter((n) => !before.has(n)).map((n) => [`in-${n}`, n] as const) : []),
+      ...(s.waves ?? []).map((w) => [`${w.number}-${w.at}`, w.number] as const),
+    ].map(([key, n]) => ({ key, text: nameIn(s, n, lang) }));
+    if (fresh.length)
+      setWishes((all) => {
+        const old = new Set(all.map((w) => w.key));
+        return [...all, ...fresh.filter((w) => !old.has(w.key))].slice(-120);
+      });
+  }, [s, lang]);
   return (
-    <div className="lobby">
-      <Qr text={playLink(lang, s.code)} label={s.code} />
-      <div>
-        <p>
-          {t.joinAt} <b>{location.host + localize(lang, '/workshop')}</b> {t.andType}
-        </p>
-        <p className="hugecode">{s.code}</p>
-        <p>{t.here(s.here)}</p>
-        <ul className="arrived">
-          {s.arrived?.slice(0, 24).map((n) => (
-            <li key={n}>{nameIn(s, n, lang)}</li>
-          ))}
-        </ul>
+    <>
+      <NightCity
+        lit={here}
+        wishes={wishes}
+        names={here.map((n) => nameIn(s, n, lang)).join('   ')}
+        front={words}
+        code={code}
+      />
+      <div className="lobby">
+        <div ref={code}>
+          <Qr text={playLink(lang, s.code)} label={s.code} />
+        </div>
+        <div className="joinhere" ref={words}>
+          <p>
+            {t.joinAt} <b>{location.host + localize(lang, '/workshop')}</b>
+            <br />
+            {t.andType}
+          </p>
+          <p className="hugecode">{s.code}</p>
+          <p role="status">{t.here(s.here)}</p>
+          <Prompts />
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

@@ -122,8 +122,10 @@ what the host can say. Everything else works by itself.
    | `raid`     | Try to open the seals of the other teams. Needs a `seal` stage before it |
    | `together` | Answer a question each until the whole room has lit the moon             |
 
-3. Add it to `THEMES` in [`src/content/workshops/index.ts`](src/content/workshops/index.ts).
-4. Run `npm test`. It tells you if a text, a language or a line of code is missing, or if a drawing is too wide.
+3. Give the hard stages up to three `hints`, from a nudge to nearly the answer. A team pays 10 points for each.
+   With `extra` you give people who are done early a question from a lesson or one more line to write.
+4. Add it to `THEMES` in [`src/content/workshops/index.ts`](src/content/workshops/index.ts).
+5. Run `npm test`. It tells you if a text, a language or a line of code is missing, or if a drawing is too wide.
 
 Then rehearse it at `/workshop/host`, all the way through. That's the only way to find out if it's any fun.
 

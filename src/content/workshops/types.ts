@@ -28,6 +28,8 @@ type About<T> = {
   say: T[];
   /** Shown to a team that's done. */
   after?: T;
+  /** For a team that's stuck, at most three, from a nudge to nearly the answer. Each costs 10 points. */
+  hints?: T[];
 };
 type Line<T> = {
   prompt: T;
@@ -36,6 +38,8 @@ type Line<T> = {
   answers: string[];
   explain: T;
 };
+/** For people who are done early: a question from a lesson, or one more line. */
+type Extra<T, Q> = { extra?: { ask: Q } | { line: Line<T> } };
 type Task<T, P, Q> =
   | { kind: 'seats' | 'talk' }
   | { kind: 'crack' }
@@ -49,8 +53,8 @@ type Task<T, P, Q> =
 
 /** A page of a lesson: lesson id, step and page, all counted like in `Progress`. */
 export type PageAt = [lesson: number, step: number, page: number];
-export type StageText = About<Text> & Task<Text, PageAt, string>;
-export type Stage = About<string> & Task<string, Page, ExamQuestion>;
+export type StageText = About<Text> & Extra<Text, string> & Task<Text, PageAt, string>;
+export type Stage = About<string> & Extra<string, ExamQuestion> & Task<string, Page, ExamQuestion>;
 export type StageKind = Stage['kind'];
 
 type Theme<T, S> = {

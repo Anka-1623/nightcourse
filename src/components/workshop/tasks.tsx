@@ -31,7 +31,7 @@ export type TaskProps<K extends Stage['kind'] = Stage['kind']> = {
   board: HTMLElement | null;
 };
 /** Sends something, and says so if it came too late. */
-function useSend({ refresh }: { refresh: () => Promise<void> }) {
+export function useSend({ refresh }: { refresh: () => Promise<void> }) {
   const t = useDict().workshop;
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -89,7 +89,7 @@ const shuffled = (n: number) => {
 };
 
 /** One question, one try. */
-function Ask({
+export function Ask({
   question: q,
   onAnswer,
 }: {

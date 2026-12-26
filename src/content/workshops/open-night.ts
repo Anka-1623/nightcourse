@@ -92,6 +92,7 @@ export default defineTheme({
         en: 'That’s SHA-256, the real one, in your browser.',
         tr: 'Bu gerçek SHA-256, tarayıcında çalıştı.',
       },
+      extra: { ask: '6:3' },
     },
     {
       kind: 'crack',
@@ -121,6 +122,17 @@ export default defineTheme({
         en: 'You never turned the hash back. You guessed forwards until one fitted.',
         tr: 'Hash’i geri çevirmediniz. Biri tutana kadar ileriye doğru tahmin ettiniz.',
       },
+      hints: [
+        {
+          en: 'The first characters are enough to compare. Slide over a whole row at once.',
+          tr: 'Karşılaştırmak için ilk karakterler yeter. Parmağını bütün bir satırın üstünde kaydır.',
+        },
+        {
+          en: 'Say out loud who has tried all of their numbers. The code is on the phone of somebody who hasn’t.',
+          tr: 'Bütün sayılarını deneyen sesli söylesin. Kod, henüz bitirmemiş birinin telefonunda.',
+        },
+      ],
+      extra: { ask: '503:5' },
     },
     {
       kind: 'quiz',
@@ -180,6 +192,17 @@ export default defineTheme({
         en: 'One true fact kept the number hidden. Four of them gave it away.',
         tr: 'Tek bir doğru bilgi sayıyı sakladı. Dördü birden ele verdi.',
       },
+      hints: [
+        {
+          en: 'Take two clues first: which numbers between 100 and 130 can be divided by 7?',
+          tr: 'Önce iki ipucunu birleştirin: 100 ile 130 arasında 7’ye bölünen sayılar hangileri?',
+        },
+        {
+          en: 'There are only four: 105, 112, 119 and 126. Now use the other two clues.',
+          tr: 'Yalnızca dört tane var: 105, 112, 119 ve 126. Şimdi diğer iki ipucunu kullanın.',
+        },
+      ],
+      extra: { ask: '14:3' },
     },
     {
       kind: 'talk',
@@ -298,6 +321,34 @@ export default defineTheme({
         en: 'You just wrote a contract in Compact, together.',
         tr: 'Az önce birlikte Compact ile bir sözleşme yazdınız.',
       },
+      hints: [
+        {
+          en: 'Every name you need is already in the code around the gap.',
+          tr: 'İhtiyacın olan bütün isimler, boşluğun etrafındaki kodda zaten var.',
+        },
+        {
+          en: 'Two equal signs compare, a single one stores. A line ends with a semicolon.',
+          tr: 'İki eşittir karşılaştırır, tek eşittir kaydeder. Satır noktalı virgülle biter.',
+        },
+        {
+          en: 'A check looks like this: assert(what has to be true, "message"); and redeemed is either true or false.',
+          tr: 'Bir kontrol şöyle yazılır: assert(doğru olması gereken, "mesaj"); redeemed ise ya true ya da false olur.',
+        },
+      ],
+      extra: {
+        line: {
+          prompt: {
+            en: 'Now an auction. Seal the bid with the salt, the same way as the code',
+            tr: 'Şimdi bir müzayede. Teklifi, koddaki gibi tuzla mühürle',
+          },
+          code: 'export circuit commitBid(bid: Uint<64>, salt: Bytes<32>): [] {\n  sealedBid = ____\n}',
+          answers: ['persistentCommit<Uint<64>>(bid, salt);'],
+          explain: {
+            en: 'The same seal hides a bid, a vote or an age. Only the type in the angle brackets changes.',
+            tr: 'Aynı mühür bir teklifi, oyu ya da yaşı saklar. Yalnızca açılı parantezdeki tür değişir.',
+          },
+        },
+      },
     },
     {
       kind: 'seal',
@@ -323,6 +374,17 @@ export default defineTheme({
         en: 'Only the seal left your phone. The number and the salt stayed on it.',
         tr: 'Telefondan yalnızca mühür çıktı. Sayı ve tuz telefonda kaldı.',
       },
+      hints: [
+        {
+          en: 'Why was it so easy to crack the code earlier?',
+          tr: 'Az önceki kodu kırmak neden bu kadar kolaydı?',
+        },
+        {
+          en: 'Which of the three ways uses something that the other tables can’t know?',
+          tr: 'Üç yoldan hangisi, diğer masaların bilemeyeceği bir şey kullanıyor?',
+        },
+      ],
+      extra: { ask: '104:4' },
     },
     {
       kind: 'raid',

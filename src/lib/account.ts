@@ -48,7 +48,7 @@ export type BoardRow = {
   open: boolean;
 };
 
-export const PROVIDERS = { discord: 'Discord', github: 'GitHub' } as const;
+export const PROVIDERS = { google: 'Google', discord: 'Discord', github: 'GitHub' } as const;
 export type Provider = keyof typeof PROVIDERS;
 
 const STORAGE_KEY = 'nightcourse-auth';
@@ -227,19 +227,25 @@ export async function getSignIn(): Promise<{ providers: Provider[]; email: boole
 
 /* Supabase only sends people back to /account, so other languages remember where they came from */
 const BACK_KEY = 'nightcourse-back';
+const BACK_FOR_MS = 60 * 60_000;
+/* on the account page itself, the address can hold an old error */
+const here = () =>
+  location.pathname.endsWith('/account') ? location.pathname : location.pathname + location.search;
 export function returnToLanguage() {
   try {
-    const back = sessionStorage.getItem(BACK_KEY);
+    /* the link in an email opens a new tab, which only shares `localStorage` */
+    const [path, at] = (localStorage.getItem(BACK_KEY) ?? '').split(' ');
+    const mailed = Date.now() - Number(at) < BACK_FOR_MS ? path : null;
+    const back = sessionStorage.getItem(BACK_KEY) ?? mailed;
     sessionStorage.removeItem(BACK_KEY);
+    localStorage.removeItem(BACK_KEY);
     if (back && back !== location.pathname) location.replace(back);
   } catch {}
 }
 
 export async function signIn(provider: Provider) {
   try {
-    /* on the account page itself, the address can hold an old error */
-    const { pathname, search } = location;
-    sessionStorage.setItem(BACK_KEY, pathname.endsWith('/account') ? pathname : pathname + search);
+    sessionStorage.setItem(BACK_KEY, here());
   } catch {}
   const sb = await client();
   const { error } = await sb.auth.signInWithOAuth({
@@ -263,6 +269,9 @@ export async function signInWithEmail(email: string, password: string) {
 }
 
 export async function signUpWithEmail(email: string, password: string) {
+  try {
+    if (EMAIL_SENDING) localStorage.setItem(BACK_KEY, `${here()} ${Date.now()}`);
+  } catch {}
   await connect();
   const { error } = await (
     await client()
