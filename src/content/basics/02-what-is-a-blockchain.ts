@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'A notebook with many copies, where every page seals the one before.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'The problem: whose copy is right?',
+          body: [
+            'In the last lesson many computers kept one list together. That raises a question: if everyone has a copy, what stops somebody from changing an old line in their own favour?',
+            'You can’t simply ask the boss which copy is right, because there is none. The list itself has to show when somebody has changed it.',
+            'That’s what a blockchain is built for. In a moment you’ll try to cheat yourself and see where it fails.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A notebook for everyone',
       body: [

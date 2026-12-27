@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/compact/reference/explicit-disclosure',
   steps: [
     {
+      learn: [
+        {
+          heading: 'How do secrets get out?',
+          body: [
+            'Most data leaks aren’t clever attacks. Somebody saved a field too many, and nobody noticed. On a blockchain that’s worse, because what’s written there can’t be deleted.',
+            'Compact therefore turns it around. Everything that comes from the user is private to begin with, and you have to say so if something may become public. If you forget it, you get an error message and not a leak.',
+            'You’ll now see that error, understand it, and fix it.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'This contract does not compile',
       body: [
@@ -121,6 +131,15 @@ export default defineLesson({
       explain: 'Anything derived from private data stays private too.',
     },
     {
+      learn: [
+        {
+          heading: 'Why you write this by hand',
+          body: [
+            'The compiler could add disclose() by itself. It doesn’t do that on purpose: only you know whether a message is meant for everyone or slipped in by accident.',
+            'Here the case is clear. The contract is a public notice board, so the message is allowed to be seen. Put your permission around the value, right where it goes to the ledger.',
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'The compiler stopped at this line. Fix it',
       code: 'export circuit storeMessage(newMessage: Opaque<"string">): [] {\n  ____\n}',

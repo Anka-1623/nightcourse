@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'The chain has its own coin. Everything else is made by programs on top.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why do the names matter?',
+          body: [
+            'In the news it’s all just “coins”. But behind the word are very different things: the money a network runs on, points from a café, a ticket for one seat.',
+            'Anyone can make a new token in a few minutes and give it any name. If you can’t tell these things apart, you buy a copy and think it’s the original.',
+            'After this lesson you know which question to ask when somebody offers you a “coin”.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Three words you hear all the time',
       body: [

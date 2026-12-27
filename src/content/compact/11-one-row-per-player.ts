@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/compact/data-types/ledger-adt',
   steps: [
     {
+      learn: [
+        {
+          heading: 'When one number isn’t enough',
+          body: [
+            'The counter knew one number, the lock knew one owner. But a game has a thousand players, and each has a score. You can’t write a thousand ledger lines, and you don’t know beforehand who will play.',
+            'So you need a table that grows while people use it. In Compact that’s a Map.',
+            'It’s handy, and that’s the danger: whatever is in the table is public, including the column you easily forget.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A table on the ledger',
       body: [
@@ -158,12 +168,20 @@ export default defineLesson({
           heading: 'Write the check first',
           body: [
             'Stop with a message if scores has no row for player. member() tells you whether there is one.',
+            'Why not simply read it? If there’s no row, lookup() has nothing to give back, and the call fails with a technical error. With your own check the user learns what’s actually missing.',
           ],
           type: {
             code: 'export circuit scoreOf(player: Bytes<32>): Uint<64> {\n  ____\n  return scores.lookup(disclose(player));\n}',
             answers: ['assert(scores.member(disclose(player)), "No score yet");'],
             explain: 'Asking for player shows player, so disclose() belongs here as well.',
           },
+        },
+        {
+          heading: 'Now give the score back',
+          body: [
+            'Until now your circuits changed something. This one only answers a question: how many points does this player have? For that there’s return.',
+            'After the check you know that the row exists. So you can look it up and hand the number to the app.',
+          ],
         },
       ],
       kind: 'write',

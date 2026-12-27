@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/compact/smart-contract-security',
   steps: [
     {
+      learn: [
+        {
+          heading: 'How do you prove what you haven’t shown?',
+          body: [
+            'At an auction with sealed envelopes nobody may see the bids early, and nobody may change theirs later. With paper that works because the envelope is lying on the table.',
+            'On a blockchain everyone sees everything at once. If you write 40, the next person bids 41. If you write nothing, you can claim anything afterwards.',
+            'You need a digital envelope: closed for everyone, and yet fixed. That’s called a commitment. You’ll find it in votes, in games and in Midnight’s own private tokens.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A sealed bid',
       body: [
@@ -161,6 +171,13 @@ export default defineLesson({
             ],
             explain: 'assert(condition, "message"). You’ll need this shape all the time.',
           },
+        },
+        {
+          heading: 'First seal it',
+          body: [
+            'Every check needs something to compare with. That’s this line: it puts the envelope on the table, before anyone else has bid.',
+            'persistentCommit takes the value and the salt. The result goes into sealedBid. You don’t need disclose(), because the salt already hides the bid.',
+          ],
         },
       ],
       kind: 'write',

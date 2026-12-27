@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/compact/reference/compact-reference',
   steps: [
     {
+      learn: [
+        {
+          heading: 'It works alone, and fails with a crowd',
+          body: [
+            'You test your contract, and everything works. Then a hundred people come at once, and most of them get an error. The code is the same, so what’s different?',
+            'Making a proof takes time, and meanwhile the ledger moves on. If your proof says “the number was 27” and it’s now 28, the network has to reject it.',
+            'You don’t notice this when you test on your own. So here you’ll cause such a collision on purpose, and then change one word so that it can’t happen.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Two people, one number',
       body: [
@@ -148,6 +158,13 @@ export default defineLesson({
             answers: ['visits.increment(1);', 'visits += 1;'],
             explain: 'Both ways only ask for one more.',
           },
+        },
+        {
+          heading: 'One word decides',
+          body: [
+            'The circuit stays as it is. What you change is the type of visits, the line on the ledger. With Uint<64> each visitor has to read the number first. With Counter nobody has to.',
+            'So the choice of type isn’t a detail. It decides whether your contract can cope with a crowd.',
+          ],
         },
       ],
       kind: 'write',

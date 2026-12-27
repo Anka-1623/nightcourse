@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/compact/reference/compact-reference',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why can’t a loop just run on?',
+          body: [
+            'In most languages you write “repeat until done”. Sometimes that never ends, and the program hangs. On a blockchain a contract that hangs would be everybody’s problem.',
+            'For a proof there’s another reason. The keys for making and checking it are built when you compile, and they fit a circuit of exactly one size. A loop of unknown length would have no size.',
+            'That sounds like a severe limit. In practice you plan with a maximum, for example ten items, and leave places empty.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'The compiler counts first',
       body: [
@@ -174,6 +184,13 @@ export default defineLesson({
             explain:
               'Circuit, start value, vector. Then disclose(), because total is on the ledger.',
           },
+        },
+        {
+          heading: 'Four checks in one line',
+          body: [
+            'You could write the same assert four times, once for each price. It would work, but if you change the rule one day, you have to change it in four places, and you’ll forget one.',
+            'A loop says it once. for (const price of prices) takes one price after the other, and what’s between the braces happens to each.',
+          ],
         },
       ],
       kind: 'write',

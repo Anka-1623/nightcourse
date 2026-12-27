@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/security-best-practices',
   steps: [
     {
+      learn: [
+        {
+          heading: '“Until Friday” is a rule as well',
+          body: [
+            'Ticket sales end, votes close, refunds open after 30 days. Many agreements depend on time, and people argue about it: whose watch counts?',
+            'Your own computer’s clock is no help, because you could simply set it back. Everyone needs the same clock, and nobody may turn it alone.',
+            'The network has one: every block carries a time. Here you’ll learn how a contract asks for it, and what happens in the one second that people love to argue about.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A contract has no watch',
       body: [
@@ -128,6 +138,15 @@ export default defineLesson({
         'Whoever makes a block has a little room with its time. For days and hours that doesn’t matter, for luck and split seconds it does.',
     },
     {
+      learn: [
+        {
+          heading: 'The other side of the same line',
+          body: [
+            'buy works before the deadline, enter from the deadline on. Both look at the same moment, but from two sides.',
+            'Which of the four questions fits? If you take “after”, nobody can do anything in the deadline second itself: sales are over and the doors still closed. So it has to include that second.',
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'Let people in from the deadline on',
       code: 'export circuit enter(): [] {\n  ____\n  inside.increment(1);\n}',

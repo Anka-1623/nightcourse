@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/compact/reference/compact-reference',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why reuse instead of copy?',
+          body: [
+            'You’ve now written the owner check in several contracts. Imagine you find a mistake in it. In how many files do you have to repair it, and will you find them all?',
+            'Real projects have this problem on a large scale. That’s why they put parts that everyone needs into one place, test those especially well, and use them everywhere.',
+            'In Compact such a part is called a module. At the end, protecting a circuit takes you a single line.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Don’t write it twice',
       body: [
@@ -128,6 +138,15 @@ export default defineLesson({
         'Its mistakes become yours. OpenZeppelin has modules for Compact, and the Midnight docs note that this library has no security audit yet.',
     },
     {
+      learn: [
+        {
+          heading: 'Use what you’ve built',
+          body: [
+            'Right now anyone can call post and replace the notice. You don’t have to write the owner check again: the module has it ready, under the name assertOwner.',
+            'Because of the prefix you call it Ownable_assertOwner(). It needs nothing in the brackets, since it gets the key from the device by itself.',
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'Let only the owner post',
       code: 'export circuit post(text: Opaque<"string">): [] {\n  ____\n  notice = disclose(text);\n}',

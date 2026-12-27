@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/security-best-practices',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Members only, without a name tag',
+          body: [
+            'A club wants to let only members in. The easy way: everyone says their name, and somebody looks at the list. But then the club knows who came when, and on a blockchain everybody would know.',
+            'Do you really have to say who you are? The door only needs to know that you’re one of them.',
+            'A Merkle tree makes that possible. It’s also behind private votes, private tickets and Midnight’s private tokens, so it’s worth taking your time here.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A guest list nobody can read',
       body: [
@@ -160,12 +170,20 @@ export default defineLesson({
           heading: 'Plant the tree',
           body: [
             'Declare members on the ledger, readable for your app. It’s a HistoricMerkleTree with 10 levels and leaves of type Bytes<32>.',
+            'Why this tree and not a plain list? With a list you’d have to show which entry is yours. And why Historic? Otherwise each new member would spoil the proofs others are just making.',
           ],
           type: {
             code: '____\nexport ledger used: Set<Bytes<32>>;',
             answers: ['export ledger members: HistoricMerkleTree<10, Bytes<32>>;'],
             explain: '10 levels give room for 1,024 members: 2, multiplied by itself ten times.',
           },
+        },
+        {
+          heading: 'How does somebody get onto the list?',
+          body: [
+            'The tree is empty at first, and only the admin may add someone. The first line already checks that.',
+            'What’s added is member, a hash that the new member made from their own secret and sent to the admin. So not even the admin knows the secret. member came in from outside, so the compiler wants your permission before it goes on the ledger.',
+          ],
         },
       ],
       kind: 'write',

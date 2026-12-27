@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/compact/smart-contract-security',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Can you trust a rule that may change?',
+          body: [
+            'You buy one of 100 tickets because only 100 exist. A week later the organiser raises the number to 1,000, and your rare ticket is ordinary.',
+            'On a normal website you can’t prevent that. In a contract you can see beforehand whether it’s possible, provided that the contract says so clearly.',
+            'That’s what the word sealed is for. It’s a promise that even the author of the contract can’t break.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A rule that stays put',
       body: [
@@ -145,6 +155,15 @@ export default defineLesson({
       explain: 'sealed is about writing, not about hiding.',
     },
     {
+      learn: [
+        {
+          heading: 'Why the order matters',
+          body: [
+            'First ask whether a seat is left, then count the ticket. If you count first, sold is already one higher when you compare: with 100 seats, the 100th buyer would be turned away.',
+            'And without the check, nobody is ever turned away. The sealed capacity alone sells nothing and stops nothing, it’s only a number. The assert turns it into a rule.',
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'Two lines for buy: stop if sold has reached capacity, then add one to sold',
       code: 'export circuit buy(): [] {\n  ____\n}',

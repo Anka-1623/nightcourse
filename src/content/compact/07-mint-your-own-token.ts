@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/tokens/unshielded-token',
   steps: [
     {
+      learn: [
+        {
+          heading: 'What do you need your own token for?',
+          body: [
+            'Loyalty points, entrance tickets, shares in a club: whenever something is counted, belongs to somebody and can be passed on, a token fits.',
+            'The hard part isn’t making one. The hard part is that nobody else may make more of them, and that yours can’t be confused with a copy. Otherwise it’s worth nothing.',
+            'Both are decided in a few lines of the contract, and those are what this lesson is about.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Every token has a color',
       body: [
@@ -127,6 +137,15 @@ export default defineLesson({
       explain: 'The choice decides what a contract has to keep track of itself.',
     },
     {
+      learn: [
+        {
+          heading: 'One locked door isn’t enough',
+          body: [
+            'mint checks who’s calling. But the new tokens belong to the contract, and transfer hands them out. If transfer doesn’t check anything, a stranger can’t make tokens but can send all of them to themselves.',
+            'Each exported circuit is a door of its own, and each door needs its own lock. So the same check belongs here, as the first line.',
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'Only the owner may transfer. ownerKey() turns a secret key into the owner’s key',
       code: 'export circuit transfer(to: UserAddress, amount: Uint<128>): [] {\n  ____',

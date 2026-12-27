@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/compact/reference/compact-reference',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Loose values get mixed up',
+          body: [
+            'A ticket has a seat and a kind. You could keep two tables, one for seats and one for kinds. But then sooner or later one of them gets updated and the other doesn’t, and seat 12 suddenly belongs to the wrong ticket.',
+            'What belongs together should be stored together. And where only a few answers make sense, no others should be possible.',
+            'Compact has a tool for each. They don’t make the contract do more, but they make many mistakes impossible.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Your own types',
       body: [
@@ -152,6 +162,15 @@ export default defineLesson({
       explain: 'An enum can have as many names as you list.',
     },
     {
+      learn: [
+        {
+          heading: 'Define the ticket yourself',
+          body: [
+            'All the circuits in this lesson could only work because the type Ticket existed. Now you write it: this is where you decide what every ticket must have.',
+            'Kind is already there in the line above. That’s why you can use it as the type of a field, just like Uint<16>.',
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'Write the struct Ticket: seat is a Uint<16>, kind is a Kind',
       code: 'enum Kind { STANDARD, STUDENT }\n\n____',

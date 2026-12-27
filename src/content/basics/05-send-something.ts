@@ -6,6 +6,15 @@ export default defineLesson({
   summary: 'A transaction is a signed instruction. It costs a fee, and there’s no undo.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why practise with play money first?',
+          body: [
+            'If you send money to the wrong bank account, you can call the bank. On a blockchain there’s nobody who could reverse a payment. That’s on purpose: if someone could undo yours, they could undo everyone’s.',
+            'So the careful part happens before you sign, not after. Here you make the typical mistakes with play money, so that you don’t make them with real money.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'What is a transaction?',
       body: [

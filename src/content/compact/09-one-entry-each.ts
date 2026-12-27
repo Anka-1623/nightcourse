@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/security-best-practices',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Anonymous, but only once',
+          body: [
+            'In the last lesson a member proved to be on the list without saying who they are. That’s good for privacy, and it’s also an invitation: if nobody knows who came in, the same person can come in a hundred times.',
+            'With votes, coupons and tickets that’s fatal. The obvious answer would be to write down who has been here. But then the anonymity is gone.',
+            'So you need something that says “already used” without saying “by whom”. That’s the idea of this lesson, and Midnight’s private tokens use it too, so that no coin is spent twice.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A ticket stub without a name',
       body: [
@@ -154,6 +164,13 @@ export default defineLesson({
             ],
             explain: 'Read it aloud: make sure that used does not contain nul.',
           },
+        },
+        {
+          heading: 'Check, then remember',
+          body: [
+            'Now you write both lines together. The first asks whether the stub was used before. The second puts it into the box, so that the next question gets a different answer.',
+            'nul is made from your secret, and both lines show it to everyone. So disclose() belongs in both. That’s fine here: a stub tells nobody whose it is.',
+          ],
         },
       ],
       kind: 'write',

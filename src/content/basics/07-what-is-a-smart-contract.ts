@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'A program on the chain that follows its rules, no matter who’s asking.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Who makes sure that the rules are kept?',
+          body: [
+            'Think of a concert with 100 seats. You have to trust the organiser not to sell 120 tickets. If they do it anyway, you only notice at the door.',
+            'A blockchain can store more than who has how many coins. It can also store the rule “100 seats and no more”, and refuse everything that breaks it. Then the rule holds even if the organiser would like to break it.',
+            'Such a rule is called a smart contract. All of this course’s later lessons build on it.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A vending machine',
       body: [

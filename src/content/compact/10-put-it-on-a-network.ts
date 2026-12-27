@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/deploy-and-operate',
   steps: [
     {
+      learn: [
+        {
+          heading: 'From your screen into the world',
+          body: [
+            'So far your contracts ran only in this browser. Nobody else could call them, and when you close the page they’re gone. A contract becomes useful when it’s on a network where everyone can reach it.',
+            'This is also where beginners get stuck most often, and it’s seldom the code: a missing DUST balance, versions that don’t fit together, a server in the wrong place.',
+            'That’s why this lesson is about the way there: what’s sent, what it costs, and what must never leave your computer.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'What gets deployed',
       body: [
@@ -31,6 +41,7 @@ export default defineLesson({
           body: [
             'The command is compact compile. After it comes your file, then the folder for the result.',
             'Your file is lock.compact, the folder managed/lock. Type the whole command.',
+            'Why compile at all? The network doesn’t understand Compact. The compiler turns your text into something a computer can run, and also into the keys for making and checking proofs.',
           ],
           type: {
             code: '$ ____',

@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/concepts/how-midnight-works/compact-limits',
   steps: [
     {
+      learn: [
+        {
+          heading: 'How do you split a bill without dividing?',
+          body: [
+            'Three friends share a bill, a shop takes 2.5% commission, a prize goes to five winners. Contracts have to divide all the time, and Compact can’t.',
+            'The reason is the proof. Inside a circuit, adding and multiplying are easy to prove, and dividing whole numbers isn’t.',
+            'The way out is worth knowing beyond this case: some things are hard to do but easy to check. So let the device do them, and let the circuit check.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'There is no / in Compact',
       body: [
@@ -150,6 +160,13 @@ export default defineLesson({
             ],
             explain: 'This also refuses people = 0: no rest is smaller than 0.',
           },
+        },
+        {
+          heading: 'And do the numbers add up at all?',
+          body: [
+            'Your check on rest prevents that too much is left over. But a device could also claim “1000 each, 0 left over”, and that passes the first check.',
+            'So the second question is: if I put everything back together, do I get the total I started with? Only both checks together leave exactly one right answer.',
+          ],
         },
       ],
       kind: 'write',

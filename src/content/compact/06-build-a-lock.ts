@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/compact/reference/writing',
   steps: [
     {
+      learn: [
+        {
+          heading: 'How do you own something without a name?',
+          body: [
+            'Suppose you leave something at a cloakroom and get a numbered tag. Whoever brings the tag gets the coat. Nobody asks for your name.',
+            'A contract has the same task: tomorrow it has to recognise that the same person is back. If it stored your name or address, everyone could read who the owner is. If it stored your key, anyone could pretend to be you.',
+            'The answer is a fingerprint of your key. You’ll meet this pattern in almost every Midnight contract that has an owner, and here you put it together from the parts of the last lessons.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Only the owner can open it',
       body: [
@@ -241,6 +251,15 @@ export default defineLesson({
       explain: 'value goes to the ledger through disclose(v). Only the owner’s key stays private.',
     },
     {
+      learn: [
+        {
+          heading: 'The most important line of the lock',
+          body: [
+            'At this point the circuit has calculated a fingerprint from the caller’s key and put it in pk. On its own that does nothing: without a comparison, anyone could go on and open the lock.',
+            'So compare it with authority, the fingerprint from locking. If they differ, stop. assert is made for this: nothing after it runs unless the condition is true.',
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'pk is the caller’s key. Let only the authority continue',
       code: '  const pk = publicKey(round as Field, secretKey());\n  ____\n  state = State.UNSET;',

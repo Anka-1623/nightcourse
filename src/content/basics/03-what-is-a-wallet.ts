@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'A wallet holds keys and no coins. Whoever has the key can move them.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'How does the network know it’s you?',
+          body: [
+            'At a bank you show your ID or log in with a password, and an employee can help you. A blockchain has no counter and no employees. It doesn’t know your name either.',
+            'Still, only you should be able to spend your coins. So the network needs another way to recognise the owner: whoever can sign with the right key is the owner.',
+            'Most people who lose coins lose them here, because they didn’t know what to keep secret. That’s why this lesson comes before you send anything.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A key ring, not a purse',
       body: [

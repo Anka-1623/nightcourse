@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/compact/smart-contract-security',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Where do secrets come from?',
+          body: [
+            'A lock has to know your key, a payment has to know your balance. But neither may be on the ledger, because everyone reads that. So how does a circuit get at it?',
+            'It asks your device. The answer stays there, and the proof is made there too. In Compact such a question is called a witness.',
+            'There’s a catch: the device belongs to the user, and users can cheat. That’s why this lesson has two parts, asking and checking.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A witness has no body',
       body: [
@@ -156,6 +166,16 @@ export default defineLesson({
         'Private work happens locally. The network only sees the proof and the public result.',
     },
     {
+      learn: [
+        {
+          heading: 'What exactly may get out?',
+          body: [
+            'An app wants to know if somebody has enough money, for example before renting out a car. It doesn’t have to know how much it is.',
+            'So the circuit compares on the device and returns only the result. But the result comes from a secret, so it counts as secret too. You have to allow it to leave.',
+            'Mind where you put disclose(): around getBalance() it would release the whole balance, around the comparison only a yes or no.',
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'This returns a comparison with a secret balance. Say that the answer may be public',
       code: 'export circuit balanceExceeds(n: Uint<64>): Boolean {\n  ____\n}',

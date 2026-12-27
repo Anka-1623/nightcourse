@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Your recovery words are the wallet. Keep them safe, offline and to yourself.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'What if you lose your phone?',
+          body: [
+            'If you forget your bank password, you get a new one. With your own wallet nobody can do that for you, because nobody else has your key. That’s good protection, and it’s also a danger.',
+            'So there has to be a backup that you can keep yourself, without a company and even without a device. That’s what the recovery words are.',
+            'For the same reason they’re what every scammer is after. Here you’ll find out how to use them and how to keep them.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A key you can write down',
       body: [

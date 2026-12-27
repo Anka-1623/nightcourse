@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Money and other things on a list that nobody owns alone.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why start with this?',
+          body: [
+            'When you pay by card, you trust a bank to keep the right number next to your name. That works well most of the time. But the bank can block a payment, make a mistake or close, and not everybody in the world can open an account.',
+            'So people asked: can we keep such a list together, without one company in charge? Crypto is one answer to that question.',
+            'This lesson shows what you really own when you own a coin, and what can go wrong. You need both before you put in a single cent.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Money is already a list',
       body: [

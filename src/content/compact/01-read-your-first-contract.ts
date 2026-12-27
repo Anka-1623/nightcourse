@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/compact/reference/writing',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why does Midnight have its own language?',
+          body: [
+            'On most blockchains, every computer in the network runs a contract again and sees all of its inputs. That’s simple, but nothing can stay secret.',
+            'On Midnight the contract runs on your own device. The network only gets a proof that you followed the rules. Compact is made for this: from the same code it builds both the rules and what’s needed to prove them.',
+            'So when you read Compact, one question comes back again and again: who sees this? Three parts of the language answer it, and you meet them now.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'This is a whole contract',
       body: [
@@ -40,6 +50,7 @@ export default defineLesson({
           heading: 'The rule: circuit',
           body: [
             'Nobody can simply write to the ledger. They have to call a circuit, and every call brings a proof that the rule was followed.',
+            'Why the detour? If anyone could write to the ledger, anyone could set the number to a million. The circuit is the only door, and it only lets through “one more”.',
           ],
           code: 'export circuit increment(): [] {\n  round.increment(1);\n}',
           notes: [
@@ -131,12 +142,20 @@ export default defineLesson({
           heading: 'Write the first line yourself',
           body: [
             'The circuit is there, but its counter is missing. Declare round as a Counter on the ledger, and let your app read it.',
+            'Without this line the circuit would have nothing to add to: a circuit forgets everything when it’s done. Only what’s on the ledger is still there at the next call.',
           ],
           type: {
             code: '____\n\nexport circuit increment(): [] {\n  round.increment(1);\n}',
             answers: ['export ledger round: Counter;'],
             explain: 'export, ledger, name, type. Nearly every contract starts like this.',
           },
+        },
+        {
+          heading: 'And now the rule',
+          body: [
+            'The counter exists, but so far nobody can change it. For that you write the line that does the work, inside the circuit.',
+            'You say what should happen, in this form: name of the counter, a dot, the action, and in brackets by how much. Every line ends with a semicolon, so that the compiler knows where it stops.',
+          ],
         },
       ],
       kind: 'write',

@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/security-best-practices',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Who finds the mistake first?',
+          body: [
+            'Your contract compiles, and all the examples work. So is it finished? You’ve only shown that it works for people who use it the way you meant.',
+            'Others will use it differently. A contract is open to everyone day and night, its code can be read, and often there’s something to gain. A mistake is found, the only question is by whom.',
+            'So in this last Compact lesson you attack first. You’ll break a coupon that looks quite reasonable, then repair it, and take the list of questions with you for your own contracts.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Think like a thief',
       body: [
@@ -118,6 +128,13 @@ export default defineLesson({
               },
             ],
           },
+        },
+        {
+          heading: 'One hole is left',
+          body: [
+            'With the salt nobody can guess the code any more. But the rightful owner could still use the coupon again and again, because nothing stops the second time.',
+            'The last line already sets redeemed to true. What’s missing is somebody who looks at it: a first line that stops if the coupon has been used. A ! in front of a value means “not”.',
+          ],
         },
       ],
       kind: 'write',

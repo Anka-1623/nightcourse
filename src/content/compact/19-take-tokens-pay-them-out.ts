@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/tokens/overview',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Money in the hands of a program',
+          body: [
+            'When you give someone money to look after, you trust that person. A contract can do the same job, and its rules are there for everyone to read: who may pay in, who may take out, and when.',
+            'That makes tip jars, escrow and shared cash boxes possible without a treasurer. It also makes this the most expensive place for mistakes: a missing check here isn’t a wrong number, but lost money.',
+            'So look closely at the order in this lesson: who asks, who pays, and what’s checked before anything leaves.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A jar with rules',
       body: [
@@ -152,6 +162,15 @@ export default defineLesson({
         'The docs warn about this as of December 2026. NIGHT on Cardano makes DUST for fees, but it can’t be paid into a contract. Check again before you launch.',
     },
     {
+      learn: [
+        {
+          heading: 'Before the money leaves',
+          body: [
+            'The first line has made sure that Ana is calling. But even the owner can’t take out more than there is.',
+            'Without your line the network would refuse the payment later on, after time and effort for a proof. With it, the circuit stops on Ana’s own device and says why.',
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'Make sure the jar holds enough',
       code: '  assert(owner == ownerKey(secretKey()), "Not the owner");\n  ____\n  sendUnshielded(\n    nativeToken(),',

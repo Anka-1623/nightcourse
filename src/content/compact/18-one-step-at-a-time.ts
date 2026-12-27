@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/compact/reference/compact-reference',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Right action, wrong moment',
+          body: [
+            'Opening an envelope is fine. Bidding is fine. But if somebody bids after they’ve seen an opened envelope, the auction is a fraud, although every single step was allowed.',
+            'So for many contracts it isn’t enough to check who’s calling and with what. They also have to know what’s allowed right now.',
+            'Votes, games, sales and escrow all have such phases. You build one with the enum from earlier and one assert per circuit.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'An auction has an order',
       body: [
@@ -154,6 +164,15 @@ export default defineLesson({
         'In every phase, ask who can end it. With blockTimeGte, anyone could do it once the time is up.',
     },
     {
+      learn: [
+        {
+          heading: 'Close the back door',
+          body: [
+            'reveal is guarded already. But if bid isn’t, someone waits until all envelopes are open, reads the highest amount and bids one more.',
+            'So the first line of bid has to ask whether it’s still time for bids. Put it at the top, before anything is calculated or stored.',
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'Only accept a bid in the right phase',
       code: 'export circuit bid(amount: Uint<64>): [] {\n  ____\n  const me = disclose(bidderId(secretKey()));',

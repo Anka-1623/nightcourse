@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/compact/reference/explicit-disclosure',
   steps: [
     {
+      learn: [
+        {
+          heading: 'It compiles. Is it safe?',
+          body: [
+            'The compiler asks “did you mean it?”. It can’t ask “was that wise?”. You can write disclose() everywhere, and the code compiles and tells the world everything.',
+            'That happens to experienced people as well, because you look at your own code from the inside. An observer has only the outside: what changes on the ledger, when, and how often.',
+            'In this lesson you change sides. You’ll find out a balance and a vote, although the contract never shows either.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Read it like a stranger',
       body: [
@@ -133,6 +143,15 @@ export default defineLesson({
       explain: 'Ledger changes and calls are public. So is the moment they happen.',
     },
     {
+      learn: [
+        {
+          heading: 'Why does the compiler want disclose() at an if?',
+          body: [
+            'Nothing is stored in this line, so you might think there’s nothing to allow. But the if decides which counter goes up, and everyone sees the counters. So the choice gets out through a side door.',
+            'With disclose() you admit this. For a show of hands that’s fine. For a secret ballot you’d have to build the contract differently, and you’ll do that in the first project.',
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'Which counter goes up will be public. Say so, and it compiles',
       code: 'export circuit vote(choice: Boolean): [] {\n  ____\n    yes.increment(1);\n  } else {\n    no.increment(1);\n  }\n}',

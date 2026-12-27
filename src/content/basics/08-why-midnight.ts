@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Most chains show everything. Midnight lets you prove something and keep the rest.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'The flip side of a public list',
+          body: [
+            'So far it was good that everyone can check the list. But would you want your neighbours to see your salary, your rent and what you buy at the pharmacy? On most blockchains that’s close to normal.',
+            'Companies have the same problem: their competitors could read what they pay and to whom. So many useful things never get built on a blockchain.',
+            'Midnight tries to solve exactly this: others can check that something is right, without seeing your data. How that works is what the rest of the course is about.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A list that everyone reads',
       body: [

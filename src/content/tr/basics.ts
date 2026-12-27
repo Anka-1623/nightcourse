@@ -3,13 +3,24 @@ import type { LessonText } from '../translate';
 export const basics: Record<number, LessonText> = {
   501: {
     title: 'Kripto nedir?',
-    summary: 'Kimsenin tek başına sahip olmadığı bir listede duran para ve başka şeyler.',
+    summary:
+      'Kripto, kimsenin tek başına sahibi olmadığı ortak bir listedir. Para da başka şeyler de bu listede kayıtlıdır.',
     steps: [
       {
-        heading: 'Para zaten bir liste',
+        learn: [
+          {
+            heading: 'Neden buradan başlıyoruz?',
+            body: [
+              'Kartla ödeme yaptığında, adının yanındaki sayıyı doğru tutsun diye bir bankaya güvenirsin. Bu çoğu zaman sorunsuz işler. Ama banka bir ödemeyi engelleyebilir, hata yapabilir ya da kapanabilir. Üstelik dünyada herkes banka hesabı açamıyor.',
+              'Bu yüzden insanlar şunu sordu: Böyle bir listeyi, başında tek bir şirket olmadan hep birlikte tutabilir miyiz? Kripto, bu soruya verilen cevaplardan biri.',
+              'Bu derste bir coin’in olduğunda aslında neye sahip olduğunu ve nelerin ters gidebileceğini göreceksin. Tek kuruş yatırmadan önce ikisini de bilmen gerekir.',
+            ],
+          },
+        ],
+        heading: 'Para zaten bir listeden ibaret',
         body: [
-          'Banka hesabındaki para bir çekmecede durmuyor. Bankanın listesindeki bir sayı ve listeye ne yazılacağına banka karar veriyor.',
-          'Kripto da bir liste. Ama onu dünyanın dört bir yanındaki binlerce bilgisayar birlikte tutuyor ve hiçbiri tek başına yetkili değil.',
+          'Bankadaki paran bir çekmecede durmuyor. O, bankanın tuttuğu listede adının yanında yazan bir sayı. Bu listeye ne yazılacağına da yalnızca banka karar veriyor.',
+          'Kripto da böyle bir liste. Farkı şu: Listeyi tek bir kurum değil, dünyanın dört bir yanındaki binlerce bilgisayar birlikte tutuyor ve hiçbiri tek başına söz sahibi değil.',
         ],
         art: String.raw`
  BANKA
@@ -21,90 +32,105 @@ export const basics: Record<number, LessonText> = {
    aynı liste, «çok bekçi»`,
       },
       {
-        prompt: 'Bir coinin var. Aslında elinde ne var?',
+        prompt: 'Bir coin’in olduğunu düşün. Aslında neye sahipsin?',
         options: [
-          'Ortak listede yalnızca senin taşıyabileceğin bir kayıt',
-          'Telefonunda bir dosya',
-          'Kasada duran metal bir para',
-          'Bankanın verdiği bir söz',
+          'Ortak listede, yalnızca senin başkasına aktarabileceğin bir kayda',
+          'Telefonundaki bir dosyaya',
+          'Kasada duran metal bir paraya',
+          'Bankanın verdiği bir söze',
         ],
-        explain: 'Coin listeden hiç çıkmaz. Sende olan, onu taşıma hakkıdır.',
+        explain:
+          'Coin hiçbir zaman listeden çıkıp sana gelmez. Senin elindeki şey, o kaydı başkasına aktarma hakkıdır.',
       },
       {
         learn: [
           {
             heading: 'Oyun parasıyla dene',
             body: [
-              'Elinde 100 var, bir de uydurma bir coin. 100’ünün günden güne ne ettiğine bak.',
+              '100 liralık oyun paran ve uydurma bir coin var. Coin aldıktan sonra paranın değeri her gün nasıl değişiyor, izle.',
             ],
             tasks: [
               {
-                todo: 'Elindeki her şeyle coin al.',
-                why: 'Paran artık coin oldu. Bundan sonra fiyata bağlısın.',
+                todo: 'Bütün paranla coin al.',
+                why: 'Artık paran yok, coin’in var. Ne kadar zengin olduğunu bundan sonra coin’in fiyatı belirleyecek.',
               },
               {
                 todo: 'Ertesi güne geç.',
-                why: 'Yükseldi! Çoğu kişi tam bu noktada daha fazla alır.',
+                why: 'Fiyat yükseldi! Birçok kişi tam da bu anda heyecanlanıp daha fazla alır.',
               },
               {
-                todo: 'Bir gün daha.',
-                why: 'Artık başladığından az. Bu tek günde olabilir, o yüzden ihtiyacın olan parayı asla koyma.',
+                todo: 'Bir gün daha ilerle.',
+                why: 'Şimdi başladığından daha az paran var. Bu düşüş tek bir günde olabilir. Bu yüzden ihtiyacın olan parayı asla kriptoya yatırma.',
               },
             ],
           },
         ],
-        prompt: 'Pazartesi coinlerin 100 ediyordu, perşembe 60. Ne oldu?',
+        prompt:
+          'Coin’lerin pazartesi günü 100 lira ediyordu, perşembe günü 60 lira ediyor. Ne oldu?',
         options: [
-          'İnsanlar artık onlara daha az ödüyor',
-          'Biri coinlerinin 40’ını aldı',
-          'Ağ ücret kesti',
+          'İnsanlar bu coin’e artık daha az para ödüyor',
+          'Biri coin’lerinin 40 tanesini aldı',
+          'Ağ senden ücret kesti',
           'Cüzdanın bozuldu',
         ],
         explain:
-          'Coinlerin yerinde duruyor. Fiyat, başkalarının o an ne ödediğidir ve kimse onu garanti etmez.',
+          'Coin’lerinin sayısı değişmedi. Fiyat, insanların o anda ödemeye razı olduğu tutardır ve bunu kimse garanti etmez.',
       },
       {
-        prompt: 'Doğru mu, değil mi?',
+        prompt: 'Bu cümleler doğru mu, yanlış mı?',
         labels: ['Doğru', 'Yanlış'],
         items: [
-          'Bir coinin değerini kimse garanti etmez',
-          'Coin almak için banka hesabı gerekir',
-          'Bir coinin küçük bir parçasına sahip olabilirsin',
-          'Anahtarını kaybedersen destek ekibi yenisini verir',
+          'Bir coin’in kaç para edeceğini kimse garanti etmez',
+          'Coin alabilmek için banka hesabın olması şarttır',
+          'Bir coin’in tamamına değil, küçük bir parçasına da sahip olabilirsin',
+          'Anahtarını kaybedersen destek ekibi sana yenisini verir',
         ],
-        explain: 'Coinlerini açabilecek bir destek ekibi yok. Patronsuz olmanın bedeli bu.',
+        explain:
+          'Ortada bir şirket olmadığı için hesabını geri açacak bir destek ekibi de yok. Patronun olmamasının bedeli budur.',
       },
       {
-        prompt: 'Biri yazıyor: “Bana 1 coin yolla, 2 coin geri al.” Bu nedir?',
+        prompt: 'Biri sana “Bana 1 coin gönder, sana 2 coin geri göndereyim” diye yazdı. Bu nedir?',
         options: [
-          'Dolandırıcılık, istisnasız',
-          'Yeni kullanıcı indirimi',
+          'Her zaman dolandırıcılıktır',
+          'Yeni kullanıcılara yapılan bir indirimdir',
           'Madencilik böyle çalışır',
-          'Adı bilinen biriyse sorun yok',
+          'Yazan kişi ünlüyse güvenilirdir',
         ],
-        explain: 'Kimse paranı ikiye katlamaz. Bunun için hep tanınmış adlar ve yüzler kullanılır.',
+        explain:
+          'Kimse paranı ikiye katlamaz. Dolandırıcılar inandırıcı görünmek için sık sık ünlülerin adını ve fotoğrafını kullanır.',
       },
       {
-        prompt: 'Ödeme dışında ne işe yarar?',
+        prompt: 'Kripto, para göndermek dışında ne işe yarar?',
         options: [
-          'Kimsenin gizlice değiştiremeyeceği programlar çalıştırmaya ve kayıtlar tutmaya',
+          'Kimsenin gizlice değiştiremeyeceği kayıtlar tutmaya ve programlar çalıştırmaya',
           'İnternetini hızlandırmaya',
           'Silinen fotoğrafları geri getirmeye',
           'Hiçbir işe yaramaz',
         ],
-        explain: 'Biletler, oylar, üyelikler: bu kursun konusu tam olarak bu.',
+        explain: 'Biletler, oylamalar, üyelikler… Bu kursta en çok bunlarla uğraşacağız.',
       },
     ],
   },
   502: {
     title: 'Blokzincir nedir?',
-    summary: 'Çok kopyalı bir defter. Her sayfa bir öncekini mühürler.',
+    summary:
+      'Blokzincir, herkeste kopyası olan bir defterdir. Her sayfa bir önceki sayfaya bağlı olduğu için eskiler gizlice değiştirilemez.',
     steps: [
       {
-        heading: 'Herkesin defteri',
+        learn: [
+          {
+            heading: 'Sorun şu: Kimin kopyası doğru?',
+            body: [
+              'Önceki derste aynı listeyi birçok bilgisayarın birlikte tuttuğunu gördün. Ama burada bir soru doğuyor: Liste herkeste varsa, birinin eski bir satırı kendi lehine değiştirmesini ne engelliyor?',
+              'Patrona gidip “hangi kopya doğru?” diye soramazsın, çünkü patron yok. Demek ki listenin, üzerinde oynandığını kendisinin belli etmesi gerekiyor.',
+              'Blokzincir tam olarak bunun için tasarlandı. Birazdan sen de hile yapmayı deneyecek ve nerede yakalandığını göreceksin.',
+            ],
+          },
+        ],
+        heading: 'Herkeste kopyası olan bir defter',
         body: [
-          'Bir köyün kimin kime ne verdiğini yazdığı bir defter düşün. Herkeste bir kopyası var ve yeni bir sayfa ancak kurallara uyarsa geçerli.',
-          'Her sayfaya blok denir. Her blok bir öncekine bağlıdır, böylece bir zincir oluşur.',
+          'Bir köy düşün: Kimin kime ne verdiği bir deftere yazılıyor. Defterin bir kopyası herkeste var ve yeni bir sayfa ancak kurallara uyuyorsa kabul ediliyor.',
+          'Blokzincirde bu sayfalara blok denir. Her blok kendinden öncekine bağlanır, böylece bloklardan bir zincir oluşur.',
         ],
         art: String.raw`
  [sayfa 1]-[sayfa 2]-[«sayfa 3»]
@@ -119,100 +145,117 @@ export const basics: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Metnin parmak izi',
-            body: ['Hash her metni 64 karaktere çevirir. Dene. Bu gerçek hesap, adı SHA-256.'],
+            heading: 'Bir metnin parmak izi',
+            body: [
+              'Hash (özet), ne yazarsan yaz onu 64 karakterlik bir koda çeviren hesaplamadır. Aşağıda kendin dene. Bu bir taklit değil, blokzincirlerde de kullanılan SHA-256 hesabının ta kendisi.',
+            ],
             tasks: [
               {
-                todo: 'Tek bir harfi değiştir.',
-                why: 'Yalnızca bir yer değil, her şey değişti. Yani değişiklik gözden kaçmaz.',
+                todo: 'Metnin tek bir harfini değiştir.',
+                why: 'Tek harf değişti ama kodun tamamı bambaşka oldu. Bu sayede en küçük değişiklik bile hemen fark edilir.',
               },
               {
                 todo: 'Şimdi yeniden Hello yaz.',
-                why: 'Baştaki hash’in aynısı. Aynı metnin parmak izi hep aynıdır.',
+                why: 'Baştaki kodun aynısı geri geldi. Aynı metin her zaman aynı parmak izini verir.',
               },
             ],
           },
         ],
-        prompt: 'Bir bloğu öncekine ne bağlar?',
+        prompt: 'Bir bloğu kendinden öncekine bağlayan nedir?',
         options: [
           'Önceki bloğun parmak izi',
-          'Üzerindeki tarih',
+          'Bloğun üzerindeki tarih',
           'Bir şirketin imzası',
-          'Hiçbir şey, yalnızca sıralanırlar',
+          'Hiçbir şey, bloklar yalnızca sıraya dizilir',
         ],
         explain:
-          'Bu parmak izine hash denir. Blok değişirse hash’i de değişir ve sonraki blok artık uymaz.',
+          'Bu parmak izine hash denir. Her blok, öncekinin hash’ini içinde taşır. Eski bir blok değişirse hash’i de değişir ve sonraki bloktaki kayıtla uyuşmaz.',
       },
       {
         learn: [
           {
             heading: 'Hile yapmayı dene',
-            body: ['İşte üç bloklu kopyan. İlk blokta kendine daha çok yaz.'],
+            body: [
+              'Zincirin sendeki kopyasında üç blok var. İlk blokta kendine daha çok para yazmayı dene.',
+            ],
             tasks: [
               {
                 todo: '1. bloktaki tutarı değiştir.',
-                why: '1. bloğun hash’i yeni. 2. blok hâlâ eskisini söylüyor, zincir koptu.',
+                why: '1. bloğun hash’i değişti ama 2. blokta hâlâ eski hash yazıyor. İkisi uyuşmadığı için zincir koptu.',
               },
               {
-                todo: 'Zincir yeniden uyana kadar bağları onar.',
-                why: 'Kopyan yine uyuyor, ama sonundaki hash herkesinkinden farklı. Artık hepsi görüyor.',
+                todo: 'Bütün bloklar yeniden uyuşana kadar bağlantıları onar.',
+                why: 'Kopyan kendi içinde tutarlı oldu ama son hash’i artık herkesinkinden farklı. Yani hile yaptığın hemen görülüyor.',
               },
             ],
           },
         ],
-        prompt: 'Kendi kopyanda eski bir ödemeyi değiştirdin. Diğerleri ne yapar?',
+        prompt:
+          'Kendi kopyandaki eski bir ödemeyi değiştirdin. Ağdaki diğer bilgisayarlar ne yapar?',
         options: [
-          'Kendilerininkini kullanır, çünkü seninki uymuyor',
-          'Senin değişikliğini alırlar',
+          'Seninki onlarınkiyle uyuşmadığı için kendi kopyalarını kullanmaya devam ederler',
+          'Senin değişikliğini kendi kopyalarına geçirirler',
           'Bütün ağ durur',
           'Sana ödeme yapmaları gerekir',
         ],
-        explain: 'Kendi defterine istediğini yazabilirsin. Kimse buna inanmak zorunda değil.',
+        explain: 'Kendi defterine istediğini yazabilirsin ama kimse ona inanmak zorunda değil.',
       },
       {
         prompt: 'Blokzincirin patronu kim?',
         options: [
-          'Tek başına kimse. Herkes aynı kuralları denetler',
+          'Tek bir patronu yok, kurallara uyulup uyulmadığını herkes kontrol eder',
           'Onu icat eden kişi',
           'En zengin kullanıcı',
           'En büyük ülkenin hükümeti',
         ],
         explain:
-          'Farklar var: bazı zincirlerde blokları çok kişi üretir, bazılarında birkaç kişi. Sormaya değer.',
+          'Yine de her zincir aynı değildir: Bazılarında blokları çok sayıda kişi üretir, bazılarında yalnızca birkaç kişi. Bir zincirle tanışırken bunu sormakta fayda var.',
       },
       {
-        prompt: 'Bir ödeme zincire nasıl girer?',
+        prompt: 'Bir ödeme zincire hangi sırayla girer?',
         lines: [
           'Ödemeyi imzalarsın',
-          'Diğer bilgisayarlar denetler',
-          'Bir bloğa girer',
-          'Üstüne yeni bloklar gelir',
+          'Ağdaki bilgisayarlar onu kontrol eder',
+          'Ödeme bir bloğa yazılır',
+          'O bloğun ardından yeni bloklar eklenir',
         ],
-        explain: 'Üstünde ne kadar çok blok varsa değiştirmek o kadar zordur.',
+        explain:
+          'Bir bloğun ardından ne kadar çok blok eklenirse onu değiştirmek o kadar zorlaşır.',
       },
       {
-        prompt: 'Blokzincir gerekir mi?',
-        labels: ['Uygun', 'Gerek yok'],
+        prompt: 'Bu iş için blokzincir gerekir mi?',
+        labels: ['Evet, uygun', 'Hayır, gerekmez'],
         items: [
-          'Birbirine güvenmeyen dükkânlar ortak bir liste tutuyor',
-          'Özel günlüğün',
-          'Kimsenin iki kez satamaması gereken biletler',
+          'Birbirine güvenmeyen dükkânların ortak bir liste tutması',
+          'Kimseye göstermediğin günlüğün',
+          'İki kez satılmaması gereken biletler',
           'Bu akşamın alışveriş listesi',
         ],
         explain:
-          'Birbirine güvenmeyen insanlara aynı gerçek gerektiğinde işe yarar. Yoksa basit bir liste daha iyidir.',
+          'Blokzincir, birbirine güvenmeyen insanların aynı bilgide anlaşması gerektiğinde işe yarar. Bunun dışında basit bir liste daha iyidir.',
       },
     ],
   },
   503: {
     title: 'Cüzdan nedir?',
-    summary: 'Cüzdanda coin değil, anahtar durur. Anahtar kimdeyse coini o taşır.',
+    summary:
+      'Cüzdanın içinde coin değil, anahtar vardır. Anahtar kimdeyse coin’leri o gönderebilir.',
     steps: [
       {
-        heading: 'Para kesesi değil, anahtarlık',
+        learn: [
+          {
+            heading: 'Ağ, sen olduğunu nereden biliyor?',
+            body: [
+              'Bankada kimliğini gösterir ya da parolanla giriş yaparsın, takılırsan bir çalışan yardım eder. Blokzincirde ise ne gişe var ne de çalışan. Ağ senin adını bile bilmez.',
+              'Yine de coin’lerini yalnızca sen harcayabilmelisin. Bu yüzden ağ, sahibini başka bir yoldan tanır: Doğru anahtarla imza atabilen kişi, o coin’lerin sahibidir.',
+              'Coin’lerini kaybedenlerin çoğu, neyi gizli tutması gerektiğini bilmediği için kaybeder. Bu yüzden bir şey göndermeden önce bu dersi görüyoruz.',
+            ],
+          },
+        ],
+        heading: 'Cüzdandan çok bir anahtarlık',
         body: [
-          'Adı yanıltıcı. Coinlerin zincirde durur, cüzdan uygulaması ise onları taşıyan anahtarı saklar.',
-          'Bir de adresini gösterir. Sana bir şey göndersinler diye onu insanlara verirsin, IBAN gibi.',
+          '“Cüzdan” adı biraz yanıltıcı, çünkü coin’lerin onun içinde değil, zincirde kayıtlı. Cüzdan uygulaması yalnızca o coin’leri göndermeni sağlayan anahtarı saklar.',
+          'Cüzdan sana bir de adres verir. Birinin sana coin göndermesini istediğinde ona bu adresi verirsin. Yani adres, IBAN’a benzer.',
         ],
         art: String.raw`
  CÜZDANIN
@@ -227,81 +270,97 @@ export const basics: Record<number, LessonText> = {
                 zincirde duruyor`,
       },
       {
-        prompt: 'Göster mi, sakla mı?',
-        labels: ['Gösterebilirsin', 'Sakla'],
+        prompt: 'Hangisini başkalarına gösterebilirsin, hangisini saklamalısın?',
+        labels: ['Gösterebilirsin', 'Saklamalısın'],
         items: ['Adresin', 'Gizli anahtarın', 'Kurtarma kelimelerin', 'Bir işlemin numarası'],
-        explain: 'Anahtarı ya da kelimeleri gören herkes her şeyi alabilir.',
+        explain:
+          'Gizli anahtarını ya da kurtarma kelimelerini gören biri, coin’lerinin hepsini alabilir.',
       },
       {
         learn: [
           {
-            heading: 'Bir şey imzala',
-            body: ['Tarayıcın bu alıştırma için az önce gerçek bir anahtar üretti. Kullan onu.'],
+            heading: 'Bir mesaj imzala',
+            body: [
+              'Tarayıcın bu alıştırma için az önce gerçek bir anahtar üretti. Onunla aşağıdaki mesajı imzala.',
+            ],
             tasks: [
               {
                 todo: 'Mesajı imzala.',
-                why: 'Herkes uyduğunu denetleyebilir, anahtarını ise kimse görmedi.',
+                why: 'İmzanın bu mesaja ait olduğunu herkes kontrol edebilir. Anahtarını ise kimse görmedi.',
               },
               {
-                todo: 'Şimdi hile yap: mesajdaki tutarı değiştir.',
-                why: 'İmza artık uymuyor. Yalnızca eski metne aitti.',
+                todo: 'Şimdi hile yapmayı dene: Mesajdaki tutarı değiştir.',
+                why: 'İmza artık uymuyor, çünkü yalnızca ilk metin için atılmıştı. Yani imzaladığın bir ödemeyi başkası sonradan değiştiremez.',
               },
             ],
           },
         ],
-        prompt: 'Cüzdanın bir ödemeyi imzaladı. İmza neyi kanıtlar?',
+        prompt: 'Cüzdanın bir ödemeyi imzaladı. Bu imza neyi kanıtlar?',
         options: [
-          'Anahtarın sahibinin tam olarak buna onay verdiğini',
+          'Anahtarın sahibinin tam olarak bu ödemeyi onayladığını',
           '18 yaşından büyük olduğunu',
-          'Adını ve adresini',
-          'Alıcının dürüst olduğunu',
+          'Adını ve ev adresini',
+          'Parayı alacak kişinin dürüst olduğunu',
         ],
         explain:
-          'Anahtarın kendisi hiç gönderilmez. İşin sırrı bu: göstermeden, sende olduğunu kanıtlarsın.',
+          'Anahtarın hiçbir zaman bir yere gönderilmez. İmza, anahtarın sende olduğunu onu göstermeden kanıtlar.',
       },
       {
-        prompt: 'Cüzdan uygulamasını sildin. Coinlerin nerede?',
+        prompt: 'Cüzdan uygulamasını telefonundan sildin. Coin’lerin nerede?',
         options: [
-          'Hâlâ zincirde. Kurtarma kelimelerinle yeniden ulaşırsın',
+          'Hâlâ zincirde. Kurtarma kelimelerinle onlara yeniden ulaşabilirsin',
           'Uygulamayla birlikte silindi',
-          'Sana verene geri döndü',
+          'Onları sana gönderen kişiye geri döndü',
           'Uygulamayı yapan şirkette',
         ],
-        explain: 'Uygulama yalnızca bir araç. Önemli olan kelimeler, sonraki ders de onlar.',
+        explain:
+          'Uygulama yalnızca bir araçtır, silip yeniden kurabilirsin. Asıl önemli olan kurtarma kelimeleri. Sonraki ders onlar hakkında.',
       },
       {
         prompt:
-          'Coinlerin bir borsada duruyor ve sana hiç anahtar verilmedi. Onları kim taşıyabilir?',
+          'Coin’lerin bir borsada duruyor ve sana hiç anahtar verilmedi. Bu coin’leri kim gönderebilir?',
         options: [
-          'Borsa. Ona banka gibi güvenmen gerekir',
+          'Borsa. Ona, bankana güvendiğin gibi güvenmen gerekir',
           'Yalnızca sen',
           'Hiç kimse',
           'Adresini bilen herkes',
         ],
-        explain: 'Bu da olabilir ama başka bir şeydir. Borsa kapanırsa sırada beklersin.',
+        explain:
+          'Bu da bir tercih olabilir ama coin’ler gerçekten senin elinde sayılmaz. Borsa kapanırsa paranı geri almak için beklemek zorunda kalırsın.',
       },
       {
-        prompt: 'Bir site cüzdanına bağlanmak istiyor. Evet dersen ne alır?',
+        prompt: 'Bir site cüzdanına bağlanmak istiyor. Kabul edersen ne elde eder?',
         options: [
-          'Adresini ve sana soru sorma iznini',
-          'Gizli anahtarını',
-          'Bütün coinlerini',
-          'Kurtarma kelimelerini',
+          'Adresini görür ve sana onay istekleri gönderebilir',
+          'Gizli anahtarını alır',
+          'Bütün coin’lerini alır',
+          'Kurtarma kelimelerini alır',
         ],
-        explain: 'Her ödeme için yine sormak zorunda. Onaylamadan önce cüzdanın gösterdiğini oku.',
+        explain:
+          'Site, her ödeme için ayrıca onayını almak zorundadır. Onaylamadan önce cüzdanın gösterdiği bilgileri mutlaka oku.',
       },
     ],
   },
   504: {
     title: 'Her şeyi açan kelimeler',
     summary:
-      'Kurtarma kelimelerin cüzdanın kendisidir. Onları çevrimdışı ve yalnızca kendinde sakla.',
+      'Kurtarma kelimeleri kimdeyse cüzdan onundur. Onları internete koyma, kimseyle paylaşma ve güvenli bir yerde sakla.',
     steps: [
       {
-        heading: 'Yazılabilen bir anahtar',
+        learn: [
+          {
+            heading: 'Telefonunu kaybedersen ne olur?',
+            body: [
+              'Banka parolanı unutursan yenisini alırsın. Kendi cüzdanında ise bunu senin için kimse yapamaz, çünkü anahtarın senden başka kimsede yok. Bu hem iyi bir koruma hem de bir risk.',
+              'Demek ki bir yedeğe ihtiyacın var: Hiçbir şirkete, hatta hiçbir cihaza bağlı olmadan kendi başına saklayabileceğin bir yedek. Kurtarma kelimeleri işte bu yedektir.',
+              'Dolandırıcıların en çok peşinde olduğu şey de aynı sebeple bu kelimelerdir. Bu derste onları nasıl kullanacağını ve nasıl koruyacağını öğreneceksin.',
+            ],
+          },
+        ],
+        heading: 'Kâğıda yazabileceğin bir anahtar',
         body: [
-          'Gizli anahtar çok uzun bir sayıdır. Kimse onu elle hatasız yazamaz, bu yüzden cüzdanın onu 12 ya da 24 basit kelimeye çevirir.',
-          'Bu kelimeler kimdeyse cüzdan onundur, hangi cihazda ve nerede olursa olsun.',
+          'Gizli anahtar çok uzun bir sayıdır, elle hatasız yazmak neredeyse imkânsızdır. Bu yüzden cüzdanın onu 12 ya da 24 basit kelimeye çevirir.',
+          'Bu kelimeleri bilen herkes, dünyanın neresinde ve hangi cihazda olursa olsun cüzdanını açabilir.',
         ],
         art: String.raw`
  river candle forest
@@ -316,87 +375,102 @@ export const basics: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Alıştırma olsun, telefonu kaybet',
+            heading: 'Telefonunu kaybetmişsin gibi dene',
             body: [
-              'Burada altı kelimelik bir alıştırma cüzdanı oluşur. İçinde hiçbir şey tutulamaz. Gerçek kelimelerini hiçbir siteye yazma, buraya da.',
+              'Burada altı kelimelik bir deneme cüzdanı oluşturacaksın. Bu cüzdana gerçek para konamaz. Gerçek kurtarma kelimelerini ise hiçbir siteye yazma, buraya da yazma.',
             ],
             tasks: [
-              { todo: 'Cüzdan oluştur.', why: 'Altı kelime ve onlardan çıkan bir adres.' },
               {
-                todo: 'Bir kelimeyi yanlış yaz.',
-                why: 'Başka bir adres, boş bir cüzdan. Bu yüzden kelimeleri dikkatle ve sırasıyla yaz.',
+                todo: 'Bir cüzdan oluştur.',
+                why: 'Altı kelimen ve bu kelimelerden hesaplanan bir adresin oldu.',
               },
               {
-                todo: 'Şimdi yeni telefonda doğru kelimeleri kullan.',
-                why: 'Eski adresin geri geldi. Kimsenin yardımı gerekmedi.',
+                todo: 'Kelimelerden birini bilerek yanlış yaz.',
+                why: 'Karşına başka bir adres, yani boş bir cüzdan çıktı. Bu yüzden kelimeleri doğru ve sırasıyla not etmen çok önemli.',
+              },
+              {
+                todo: 'Şimdi yeni telefona doğru kelimeleri gir.',
+                why: 'Eski adresin geri geldi. Bunun için kimseden yardım istemen gerekmedi.',
               },
             ],
           },
         ],
-        prompt: 'Telefonun denize düştü. Kelimelerin kâğıtta yazılı. Şimdi ne olur?',
+        prompt: 'Telefonun denize düştü ama kelimelerin kâğıtta yazılı. Ne yaparsın?',
         options: [
-          'Yeni telefona cüzdanı kurar, kelimeleri yazarsın',
-          'Coinler kaybolur',
-          'Ağdan yeni anahtar istersin',
-          'Birinin telefonu bulmasını beklersin',
+          'Yeni telefona cüzdanı kurup kelimeleri girerim',
+          'Yapacak bir şey yok, coin’ler kayboldu',
+          'Ağdan yeni bir anahtar isterim',
+          'Birinin telefonu bulmasını beklerim',
         ],
-        explain: 'Aynı kelimeler, aynı anahtarlar, aynı cüzdan.',
+        explain: 'Aynı kelimeler aynı anahtarı, aynı anahtar da aynı cüzdanı verir.',
       },
       {
-        prompt: 'Kelimeler için iyi bir yer mi?',
-        labels: ['İyi', 'Kötü'],
+        prompt: 'Kelimeleri burada saklamak iyi bir fikir mi?',
+        labels: ['İyi fikir', 'Kötü fikir'],
         items: [
-          'Kâğıtta, güvenli bir yerde',
-          'Ekran görüntüsü olarak',
+          'Güvenli bir yerdeki kâğıtta',
+          'Telefondaki bir ekran görüntüsünde',
           'Kendine attığın bir e-postada',
-          'Başka bir yerde ikinci kopya',
-          'Bir arkadaşla sohbette',
+          'Başka bir yerde duran ikinci bir kâğıtta',
+          'Bir arkadaşınla yazışmanda',
         ],
         explain:
-          'İnternette duran her şeyi başkaları bulabilir. Kâğıt hacklenmez ama yanabilir, o yüzden iki kopya yap.',
+          'İnternete giren her şey başkasının eline geçebilir. Kâğıt hacklenemez ama yanabilir ya da kaybolabilir, bu yüzden iki kopya hazırla.',
       },
       {
         prompt:
-          '“Destek ekibi” yazıyor: “Hesabını düzeltmek için 12 kelimen gerekiyor.” Ne yaparsın?',
+          '“Destek ekibi” sana yazdı: “Hesabını düzeltmek için 12 kelimen gerekiyor.” Ne yaparsın?',
         options: [
-          'Hiçbir şey göndermez, engellersin',
-          'Yalnızca ilk altı kelimeyi gönderirsin',
-          'Önce adını sorarsın',
-          'Gönderirsin, destek bilmek zorunda',
+          'Hiçbir şey göndermem, yazan kişiyi engellerim',
+          'Yalnızca ilk altı kelimeyi gönderirim',
+          'Önce adını sorarım',
+          'Gönderirim, destek ekibinin bilmesi gerekir',
         ],
-        explain: 'Gerçek destek onları asla istemez. Hiç kimsenin geçerli bir sebebi olamaz.',
+        explain:
+          'Gerçek destek ekipleri kurtarma kelimelerini asla istemez. Bu kelimeleri istemek için kimsenin geçerli bir sebebi olamaz.',
       },
       {
-        prompt: 'Kelimelerini sahte bir siteye yazdın. İlk ne yaparsın?',
+        prompt: 'Kelimelerini yanlışlıkla sahte bir siteye yazdın. İlk iş ne yaparsın?',
         options: [
-          'Hemen yeni bir cüzdan açar, her şeyi oraya taşırsın',
-          'Uygulamanın parolasını değiştirirsin',
-          'Tarayıcı geçmişini silersin',
-          'Bekleyip görürsün',
+          'Hemen yeni bir cüzdan açıp her şeyi oraya aktarırım',
+          'Uygulamanın parolasını değiştiririm',
+          'Tarayıcı geçmişini silerim',
+          'Bekler, ne olacağına bakarım',
         ],
-        explain: 'Kelimeler değiştirilemez. Yeni cüzdanın kelimeleri yenidir ve hız önemlidir.',
+        explain:
+          'Bir cüzdanın kelimeleri değiştirilemez, ama yeni cüzdanın kelimeleri de yeni olur. Hızlı davran, çünkü kelimelerini alan kişi de acele ediyordur.',
       },
       {
-        prompt: 'Uygulamanın parolasıyla kelimeler arasındaki fark ne?',
+        prompt: 'Uygulamanın parolasıyla kurtarma kelimeleri arasında ne fark var?',
         options: [
-          'Parola bu cihazdaki uygulamayı, kelimeler cüzdanı her yerde açar',
-          'Fark yok',
+          'Parola yalnızca bu cihazdaki uygulamayı açar, kelimeler ise cüzdanı her cihazda açar',
+          'Hiçbir fark yok',
           'Parola daha önemlidir',
-          'Kelimeler yalnızca ilk gün içindir',
+          'Kelimeler yalnızca ilk gün gerekir',
         ],
-        explain: 'Kelimelerle yeni parola belirleyebilirsin. Tersi olmaz.',
+        explain:
+          'Kelimelerin varsa yeni bir parola belirleyebilirsin. Ama yalnızca parolan varsa kelimeleri geri getiremezsin.',
       },
     ],
   },
   505: {
-    title: 'Bir şey gönder',
-    summary: 'İşlem, imzalı bir talimattır. Ücreti vardır ve geri alma düğmesi yoktur.',
+    title: 'Coin gönder',
+    summary: 'İşlem, imzaladığın bir talimattır. Küçük bir ücreti vardır ve geri alınamaz.',
     steps: [
       {
+        learn: [
+          {
+            heading: 'Neden önce oyun parasıyla deniyoruz?',
+            body: [
+              'Yanlış hesaba para gönderirsen bankayı arayabilirsin. Blokzincirde ise bir ödemeyi geri alabilecek kimse yok. Bu bilerek böyle yapıldı: Senin ödemeni geri alabilen biri olsaydı, herkesinkini geri alabilirdi.',
+              'Bu yüzden dikkatli olman gereken an, imzaladıktan sonrası değil öncesidir. Burada sık yapılan hataları oyun parasıyla yapacaksın ki gerçek parayla yapmayasın.',
+            ],
+          },
+        ],
         heading: 'İşlem nedir?',
         body: [
-          'İşlem, ağa neyi değiştireceğini söyler: benden Ben’e 30. Sen imzalarsın, ağ denetler ve yazar.',
-          'Ağdaki bilgisayarlar senin için çalışır, bu yüzden küçük bir ücret vardır. Ücret, ağın çöple doldurulmasını da önler.',
+          'İşlem, ağa verdiğin bir talimattır: “Benim hesabımdan Ben’e 30 gönder.” Sen imzalarsın, ağ da imzayı ve bakiyeni kontrol edip değişikliği listeye yazar.',
+          'Bu işi ağdaki bilgisayarlar yapar, bu yüzden küçük bir ücret ödersin. Ücretin bir faydası daha var: Kimse ağı bedavaya milyonlarca gereksiz işlemle dolduramaz.',
         ],
         art: String.raw`
  +------------------------+
@@ -414,95 +488,113 @@ export const basics: Record<number, LessonText> = {
         learn: [
           {
             heading: 'Birkaç coin gönder',
-            body: ['Yine oyun parası. 100 ile başlıyorsun, her işlem 1 tutuyor.'],
+            body: ['Yine oyun parası kullanıyoruz. Hesabında 100 var ve her işlemin ücreti 1.'],
             tasks: [
-              { todo: 'Ben’e 30 gönder.', why: 'Hesabından 31 çıktı: 30’u Ben’e, 1’i ağa.' },
+              {
+                todo: 'Ben’e 30 gönder.',
+                why: 'Hesabından 31 eksildi: 30’u Ben’e gitti, 1’i ağın ücretiydi.',
+              },
               {
                 todo: 'Elindekinden fazlasını göndermeyi dene.',
-                why: 'Ağ hesabı yapar ve reddeder. Kimse olmayan parayı harcayamaz.',
+                why: 'Ağ bakiyeni kontrol etti ve işlemi reddetti. Kimse sahip olmadığı parayı harcayamaz.',
               },
             ],
           },
         ],
-        prompt: '100’ün var ve 100 göndermek istiyorsun. Neden olmuyor?',
+        prompt: 'Hesabında 100 var ve 100’ün tamamını göndermek istiyorsun. Neden olmuyor?',
         options: [
-          'Ücret için bir şey kalmıyor',
-          'Yuvarlak sayılar yasak',
-          'En az 101 göndermen gerekir',
-          'Önce Ben’in onayı gerekir',
+          'Çünkü ücreti ödeyecek bir şey kalmıyor',
+          'Çünkü yuvarlak sayılar göndermek yasak',
+          'Çünkü en az 101 göndermen gerekiyor',
+          'Çünkü önce Ben’in onaylaması gerekiyor',
         ],
         explain:
-          'Ücret için hep biraz ayır. Midnight’ta ücret DUST ile ödenir, onun ayrı bir dersi var.',
+          'Hesabında her zaman ücretler için biraz pay bırak. Midnight’ta ücretler DUST ile ödenir, bunun için ayrı bir ders var.',
       },
       {
         learn: [
           {
-            heading: 'Var olmayan düğme',
-            body: ['Sohbette biri diyor ki: “Ben’in adresi değişti, bunu kullan.”'],
+            heading: 'Olmayan bir düğme: geri al',
+            body: ['Bir sohbette biri şöyle yazıyor: “Ben’in adresi değişti, artık bunu kullan.”'],
             tasks: [
               {
-                todo: 'Sohbetten gelen adrese bir şey gönder.',
-                why: 'Ağ, imzaladığın şeyi yaptı. Bunun Ben olmadığını bilemez.',
+                todo: 'Sohbette verilen adrese coin gönder.',
+                why: 'Ağ, imzaladığın talimatı aynen uyguladı. Adresin gerçekten Ben’e ait olup olmadığını bilemez.',
               },
               {
-                todo: 'Geri al.',
-                why: 'Mümkün değil. Bir adres değiştiyse önce o kişiye başka bir yoldan sor.',
+                todo: 'Gönderdiğini geri almayı dene.',
+                why: 'Bu mümkün değil. Biri adresinin değiştiğini söylerse, göndermeden önce o kişiyi arayıp ya da yüz yüze sorarak doğrula.',
               },
             ],
           },
         ],
-        prompt: 'Yanlış adrese coin gönderdin. Kim geri getirebilir?',
+        prompt: 'Yanlış bir adrese coin gönderdin. Onu sana kim geri verebilir?',
         options: [
           'Yalnızca o adresin sahibi, o da isterse',
           'Ağın destek ekibi',
           'Cüzdan uygulaman',
-          'Sen, 24 saat içinde',
+          'Ben, 24 saat içinde geri alabilirim',
         ],
-        explain: 'Arayabileceğin bir yer yok. Bu yüzden imzalamadan önce iki kez bak.',
+        explain:
+          'Arayıp iptal ettirebileceğin bir yer yok. Bu yüzden imzalamadan önce adresi iki kez kontrol et.',
       },
       {
-        prompt: 'Büyük bir tutar güvenle nasıl gönderilir?',
+        prompt: 'Büyük bir tutarı güvenle göndermek için hangi sırayı izlersin?',
         lines: [
-          'Adresi elle yazma, kopyala',
-          'İlk ve son karakterleri karşılaştır',
+          'Adresi elle yazmak yerine kopyala',
+          'Yapıştırdığın adresin ilk ve son karakterlerini karşılaştır',
           'Önce çok küçük bir tutar gönder',
-          'Ulaştı mı diye sor',
-          'Kalanını gönder',
+          'Karşı tarafa ulaşıp ulaşmadığını sor',
+          'Tutarın kalanını gönder',
         ],
-        explain: 'Deneme, fazladan bir ücrete mal olur. Bu ucuzdur.',
+        explain:
+          'Bu deneme sana yalnızca bir işlem ücretine mal olur. Hepsini yanlış adrese göndermekten çok daha ucuzdur.',
       },
       {
-        prompt: 'Cüzdanında “beklemede” yazıyor. Bu ne demek?',
+        prompt: 'Cüzdanında işlemin “beklemede” görünüyor. Bu ne anlama gelir?',
         options: [
-          'Gönderildi ama henüz bir bloğa girmedi',
-          'Reddedildi',
-          'Coinler kayboldu',
-          'Yeniden imzalaman gerek',
+          'İşlem gönderildi ama henüz bir bloğa yazılmadı',
+          'İşlem reddedildi',
+          'Coin’ler kayboldu',
+          'Yeniden imzalaman gerekiyor',
         ],
-        explain: 'Biraz bekle. Aceleyle yeniden gönderirsen iki kez ödeyebilirsin.',
+        explain:
+          'Biraz bekle. Acele edip aynı ödemeyi yeniden gönderirsen iki kez ödeme yapmış olabilirsin.',
       },
       {
-        prompt: 'Kim karar verir?',
+        prompt: 'Buna kim karar verir?',
         labels: ['Sen', 'Ağ'],
         items: [
-          'Coinlerin kime gideceğine',
-          'Yeterli coinin olup olmadığına',
-          'İmzalayıp imzalamamaya',
-          'İmzanın uyup uymadığına',
+          'Coin’lerin kime gideceğine',
+          'Bakiyenin yetip yetmediğine',
+          'İşlemin imzalanıp imzalanmayacağına',
+          'İmzanın geçerli olup olmadığına',
         ],
-        explain: 'Ağ kuralları denetler. İyi bir fikir olup olmadığı sana kalmış.',
+        explain:
+          'Ağ yalnızca kurallara uyulup uyulmadığına bakar. Bu ödemeyi yapmanın iyi bir fikir olup olmadığına sen karar verirsin.',
       },
     ],
   },
   506: {
     title: 'Coin, token ve NFT',
-    summary: 'Zincirin kendi coini vardır. Geri kalan her şeyi üstündeki programlar üretir.',
+    summary:
+      'Her zincirin kendine ait bir coin’i vardır. Token’ları ve NFT’leri ise zincirin üzerinde çalışan programlar üretir.',
     steps: [
       {
+        learn: [
+          {
+            heading: 'Bu adları bilmek neden önemli?',
+            body: [
+              'Haberlerde hepsine birden “coin” deniyor. Oysa bu kelimenin arkasında çok farklı şeyler var: bir ağın kendi parası, bir kafenin dağıttığı puanlar, tek bir koltuğun bileti…',
+              'İsteyen herkes birkaç dakikada yeni bir token üretip ona dilediği adı verebilir. Bunları birbirinden ayıramazsan, taklidini gerçeği sanıp satın alabilirsin.',
+              'Bu dersin sonunda, biri sana bir “coin” önerdiğinde hangi soruyu sorman gerektiğini bileceksin.',
+            ],
+          },
+        ],
         heading: 'Sürekli duyduğun üç kelime',
         body: [
-          'Coin, zincirin kendisine aittir. Token’ı ise zincirde çalışan bir program üretir ve bunu herkes yapabilir.',
-          'NFT, yalnızca bir tane olan bir token’dır. Cuma gününün 12 numaralı koltuğu gibi.',
+          'Coin, zincirin kendi parasıdır. Token ise zincirin üzerinde çalışan bir programın ürettiği birimdir ve isteyen herkes token üretebilir.',
+          'NFT, dünyada yalnızca bir tane bulunan token’dır. Tıpkı cuma gününün 12 numaralı koltuğu gibi: O koltuktan bir tane daha yoktur.',
         ],
         art: String.raw`
  «COIN»    zincirin kendi parası
@@ -516,87 +608,102 @@ export const basics: Record<number, LessonText> = {
          cuma, koltuk 12`,
       },
       {
-        prompt: 'Hangisi?',
+        prompt: 'Bunlar coin mi, token mı, NFT mi?',
         labels: ['Coin', 'Token', 'NFT'],
         items: [
-          'Bitcoin’deki BTC',
+          'Bitcoin ağındaki BTC',
           'Bir kafenin blokzincirde dağıttığı puanlar',
           '12 numaralı koltuğun tek bileti',
-          'Midnight’taki NIGHT',
+          'Midnight ağındaki NIGHT',
         ],
-        explain: 'Zincirin parçası mı, çoktan biri mi, tek mi? Sorman gereken bu kadar.',
+        explain:
+          'Kendine üç soru sor: Zincirin kendi parası mı? Aynısından çok sayıda mı var? Yoksa tek mi? İlki coin, ikincisi token, üçüncüsü NFT’dir.',
       },
       {
-        prompt: 'Biri bir token üretip adını NIGHT koyuyor. Bu mümkün mü?',
+        prompt: 'Biri bir token üretip adını NIGHT koydu. Bu mümkün mü?',
         options: [
-          'Evet. Ad bir şey kanıtlamaz, nereden geldiğine bak',
+          'Evet, ad hiçbir şeyi kanıtlamaz. Token’ın nereden geldiğine bakmak gerekir',
           'Hayır, adlar korunur',
-          'Yalnızca ağın izniyle',
-          'Evet, değeri de aynı olur',
+          'Yalnızca ağ izin verirse',
+          'Evet, üstelik gerçeğiyle aynı değerde olur',
         ],
         explain:
-          'Token’ın kimliğini projenin resmi sitesinden kontrol et. Sahteler adı ve logoyu ödünç alır.',
+          'Bir token’ın gerçek olup olmadığını, projenin resmi sitesinde yazan token kimliğiyle (ID) karşılaştırarak anlarsın. Sahteler adı ve logoyu kolayca taklit eder.',
       },
       {
-        prompt: 'Stablecoin ne yapmaya çalışır?',
+        prompt: 'Stablecoin’in amacı nedir?',
         options: [
-          'Başka bir şeyin, örneğin bir doların fiyatında kalmaya',
-          'Her yıl ikiye katlanmaya',
-          'Sahibini gizlemeye',
-          'Her zincirde ücret ödemeye',
+          'Değerini başka bir şeye, örneğin 1 dolara sabit tutmak',
+          'Her yıl değerini ikiye katlamak',
+          'Sahibinin kim olduğunu gizlemek',
+          'Her zincirde ücret ödeyebilmek',
         ],
         explain:
-          'Çalışır. Daha önce fiyatını tutamayanlar oldu, bu yüzden arkasında ne olduğunu sor.',
+          'Amacı budur ama her zaman başaramaz. Geçmişte değerini koruyamayanlar oldu, bu yüzden karşılığında ne tutulduğunu mutlaka sor.',
       },
       {
         learn: [
           {
-            heading: 'Güvenmeden takas',
-            body: ['Ana 10 MOON veriyor ve karşılığında 4 SUN istiyor. Sen Ben’sin.'],
+            heading: 'Karşındakine güvenmeden takas yap',
+            body: [
+              'Ana 10 MOON veriyor, karşılığında 4 SUN istiyor. Sen Ben’sin ve ona bir teklif yapacaksın.',
+            ],
             tasks: [
               {
-                todo: 'Teklifleri olduğu gibi birleştir.',
-                why: 'Hesap tutmuyor. Kimse bir şey kaybetmedi, takas yalnızca olmadı.',
+                todo: 'İki teklifi olduğu gibi birleştir.',
+                why: 'Teklifler birbirini tutmadığı için takas gerçekleşmedi. Ama kimse de bir şey kaybetmedi.',
               },
               {
-                todo: 'Ben’in teklifini denk gelene kadar değiştir.',
-                why: 'İki taraf tek adımda yer değiştirdi. Kimsenin ilk olması gerekmedi.',
+                todo: 'Ben’in teklifini, Ana’nınkiyle uyuşana kadar değiştir.',
+                why: 'İki taraf da verdiğini aynı anda verdi, aldığını aynı anda aldı. Kimsenin önce davranıp risk alması gerekmedi.',
               },
             ],
           },
         ],
         prompt:
-          'MOON’unu Ben’in SUN’ıyla değiştirmek istiyorsun. İkiniz de ilk olmak istemiyorsunuz. Ne işe yarar?',
+          'MOON’larını Ben’in SUN’larıyla takas etmek istiyorsun ama ikiniz de önce gönderen taraf olmak istemiyorsunuz. Çözüm nedir?',
         options: [
-          'İki tarafın birlikte taşındığı ya da hiç taşınmadığı tek bir işlem',
+          'İki tarafın da aynı anda verdiği, biri vermezse hiçbir şeyin olmadığı tek bir işlem',
           'Her seferinde yarısını göndermek',
-          'Takipçisi çok olana güvenmek',
+          'Takipçisi daha çok olana güvenmek',
           'Hafta sonunu beklemek',
         ],
-        explain: 'Buna atomik takas denir. 23:00’teki dersin konusu.',
+        explain:
+          'Buna atomik takas denir: Ya tamamı gerçekleşir ya da hiçbiri. 23:00’teki derste ayrıntısını göreceksin.',
       },
       {
-        prompt:
-          'Cüzdanında hiç duymadığın bir token belirdi, yanında bir bağlantı var. Ne yaparsın?',
+        prompt: 'Cüzdanında hiç duymadığın bir token ve yanında bir bağlantı belirdi. Ne yaparsın?',
         options: [
-          'Dokunmaz, bağlantıyı açmazsın',
-          'Ödülünü almak için bağlantıyı açarsın',
-          'Hemen geri gönderirsin',
-          'Açmak için kelimelerini yazarsın',
+          'Token’a dokunmam, bağlantıyı da açmam',
+          'Ödülümü almak için bağlantıyı açarım',
+          'Token’ı hemen geri gönderirim',
+          'Açılması için kurtarma kelimelerimi yazarım',
         ],
-        explain: 'Herkes sana her şeyi gönderebilir. Hediye yemdir, bağlantı ise olta.',
+        explain:
+          'Adresini bilen herkes sana token gönderebilir. Bu “hediye” bir yemdir, seni tuzağa çeken de yanındaki bağlantıdır.',
       },
     ],
   },
   507: {
     title: 'Akıllı sözleşme nedir?',
-    summary: 'Zincirde duran ve kim isterse istesin kurallarına uyan bir program.',
+    summary:
+      'Akıllı sözleşme, zincirde çalışan bir programdır. Kim isterse istesin, yalnızca kurallarında yazanı yapar.',
     steps: [
       {
-        heading: 'İçecek otomatı',
+        learn: [
+          {
+            heading: 'Kurallara uyulmasını kim sağlıyor?',
+            body: [
+              '100 koltuklu bir konser düşün. Organizatörün 120 bilet satmayacağına güvenmek zorundasın. Satarsa bunu ancak kapıda, koltuğunda başkası otururken fark edersin.',
+              'Blokzincir yalnızca kimin kaç coin’i olduğunu değil, “en fazla 100 koltuk satılabilir” gibi bir kuralı da saklayabilir ve kurala uymayan her isteği geri çevirebilir. Böylece organizatör istese bile kuralı çiğneyemez.',
+              'Zincire yazılan böyle bir kurala akıllı sözleşme denir. Kursun ilerideki dersleri bunun üzerine kurulu.',
+            ],
+          },
+        ],
+        heading: 'Bir içecek otomatı gibi',
         body: [
-          'Parayı at, düğmeye bas, içeceğini al. Satıcı yok, pazarlık yok: makine ne için yapıldıysa onu yapar.',
-          'Akıllı sözleşme, blokzincirdeki böyle bir makinedir. Kuralları koddur, herkes okuyabilir ve uyulmasını ağ sağlar.',
+          'İçecek otomatına parayı atar, düğmeye basar, içeceğini alırsın. Arada satıcı yoktur, pazarlık da olmaz. Makine nasıl programlandıysa öyle davranır.',
+          'Akıllı sözleşme, blokzincirde çalışan böyle bir makinedir. Kuralları kod olarak yazılıdır, herkes okuyabilir ve bu kurallara uyulmasını ağ sağlar.',
         ],
         art: String.raw`
  +----------------------+
@@ -613,100 +720,114 @@ export const basics: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Gerçeğini kullan',
+            heading: 'Gerçek bir sözleşme kullan',
             body: [
-              'Bu, tarayıcında çalışan gerçek bir Midnight sözleşmesi. İki koltuk satıyor. capacity sınır, sold ise sayaç.',
+              'Bu, tarayıcında çalışan gerçek bir Midnight sözleşmesi. Toplam iki koltuk satıyor. capacity toplam koltuk sayısını, sold ise satılan bilet sayısını gösteriyor.',
             ],
             tasks: [
               {
-                todo: 'Ana olarak bir bilet al, sonra Ben olarak.',
-                why: 'sold iki kez arttı. Bunu bir insan değil, sözleşme yaptı.',
+                todo: 'Önce Ana, sonra Ben olarak birer bilet al.',
+                why: 'sold iki kez arttı. Bileti satan ve sayan bir insan değil, sözleşmeydi.',
               },
               {
-                todo: 'Şimdi Cem olarak dene.',
-                why: '“Sold out”, yani tükendi. İstediğin kadar bas, kural değişmez.',
+                todo: 'Şimdi Cem olarak bilet almayı dene.',
+                why: '“Sold out” mesajı geldi, yani biletler tükendi. Düğmeye kaç kez basarsan bas, kural değişmez.',
               },
             ],
           },
         ],
         prompt:
-          'İki koltuk da satıldı. Cem, üçüncüsü için organizatöre para teklif ediyor. Sözleşme ne yapar?',
+          'İki koltuk da satıldı. Cem, üçüncü bir bilet için organizatöre para teklif ediyor. Sözleşme ne yapar?',
         options: [
-          'Reddeder. İstisna tanımaz',
+          'Reddeder, çünkü kuralında istisna yok',
           'Organizatöre sorar',
           'Bir koltuk ekler',
-          'Eski biletlerden birini yeniden satar',
+          'Satılmış biletlerden birini yeniden satar',
         ],
-        explain: 'Asıl mesele bu: kimse organizatöre güvenmek zorunda değil, koda bakması yeter.',
+        explain:
+          'Akıllı sözleşmenin faydası tam da bu: Organizatörün sözüne güvenmek zorunda değilsin, koda bakman yeterli.',
       },
       {
-        prompt: 'Akıllı sözleşme, avukatta imzaladığın bir şey mi?',
+        prompt: 'Akıllı sözleşme, avukatın yanında imzaladığın bir belge mi?',
         options: [
-          'Hayır. Bir program, adı yalnızca talihsiz',
-          'Evet, yalnızca daha kısası',
-          'Evet, ama İngilizcesi',
-          'Yalnızca basılırsa',
+          'Hayır, bir programdır. Yalnızca adı yanıltıcıdır',
+          'Evet, normal sözleşmenin kısa halidir',
+          'Evet, ama İngilizce yazılır',
+          'Yalnızca kâğıda basılırsa',
         ],
-        explain: 'Akıllı da değildir: hatalı bile olsa ne yazıyorsa onu yapar.',
+        explain:
+          'Aslında “akıllı” da değildir. Düşünmez, içinde ne yazıyorsa onu yapar. Yazılan şey hatalı olsa bile.',
       },
       {
-        prompt: 'Sözleşme bunu kendisi bilebilir mi?',
-        labels: ['Evet', 'Birinin söylemesi gerekir'],
+        prompt: 'Sözleşme bunu kendi başına bilebilir mi?',
+        labels: ['Evet, bilebilir', 'Hayır, birinin bildirmesi gerekir'],
         items: [
           'Kaç bilet satıldığı',
-          'Etkinlik yerinde yağmur yağıp yağmadığı',
+          'Etkinlik alanında yağmur yağıp yağmadığı',
           'Kilidi kimin açabileceği',
           'Kargonun ulaşıp ulaşmadığı',
         ],
-        explain: 'Yalnızca zincirde olanı görür. Başka her şey için birine inanması gerekir.',
+        explain:
+          'Sözleşme yalnızca zincirdeki bilgileri görür. Dış dünyada olan biteni ona birinin bildirmesi, sözleşmenin de o kişiye güvenmesi gerekir.',
       },
       {
         prompt: 'Bir sözleşmenin kodunda hata var. Ne olur?',
         options: [
-          'Hata ne diyorsa tam olarak onu yapar',
-          'Ağ onu düzeltir',
-          'Kendiliğinden durur',
-          'Hiçbir şey, hata imkânsızdır',
+          'Kodda ne yazıyorsa onu yapar, hatalı olsa bile',
+          'Ağ hatayı düzeltir',
+          'Sözleşme kendiliğinden durur',
+          'Hiçbir şey olmaz, sözleşmelerde hata olamaz',
         ],
         explain:
-          'Üstelik çoğu zaman sonradan değiştirilemez. Bu kadar test ve inceleme bu yüzden yapılır.',
+          'Üstelik çoğu zaman sözleşme sonradan değiştirilemez. Yayınlamadan önce bu kadar çok test ve inceleme yapılmasının sebebi budur.',
       },
       {
         learn: [
           {
-            heading: 'İçine bakalım',
+            heading: 'Sözleşmenin içine bakalım',
             body: [
-              'Bunu henüz yazabilmen gerekmiyor. Kafandaki kurala ne kadar yakın olduğuna bak yeter.',
+              'Bunu henüz yazabilmen beklenmiyor. Yalnızca “koltuk kaldıysa bilet sat” kuralının kodda ne kadar benzer göründüğüne bak.',
             ],
             notes: [
-              'Düğme.',
-              'Kural: ancak satılan, koltuk sayısından azsa devam et.',
-              'Değilse duyacağın mesaj.',
-              'Değişiklik.',
+              'Kullanıcının bastığı “satın al” düğmesi.',
+              'Kural: Satılan bilet sayısı koltuk sayısından azsa devam et.',
+              'Koltuk kalmadıysa kullanıcının göreceği mesaj.',
+              'Yapılan değişiklik: Satılan bilet sayısı bir artar.',
             ],
           },
         ],
-        prompt: 'Bu satır ne yapar?',
+        prompt: 'Bu satır ne yapıyor?',
         options: [
-          'Bilet sayısını bir artırır',
-          'Bir bileti siler',
-          'E-posta gönderir',
-          'Sözleşmeyi kapatır',
+          'Satılan bilet sayısını bir artırıyor',
+          'Bir bileti siliyor',
+          'E-posta gönderiyor',
+          'Sözleşmeyi kapatıyor',
         ],
-        explain: 'Az önce Midnight’ın sözleşme dili Compact’ten ilk satırını okudun.',
+        explain:
+          'Az önce Compact’ten ilk satırını okudun. Compact, Midnight’ta sözleşme yazmak için kullanılan dildir.',
       },
     ],
   },
   508: {
     title: 'Neden Midnight?',
     summary:
-      'Çoğu zincir her şeyi gösterir. Midnight’ta bir şeyi kanıtlar, gerisini kendine saklarsın.',
+      'Çoğu zincirde her şey herkese görünür. Midnight’ta ise bir şeyin doğru olduğunu, arkasındaki bilgiyi göstermeden kanıtlayabilirsin.',
     steps: [
       {
-        heading: 'Herkesin okuduğu liste',
+        learn: [
+          {
+            heading: 'Herkese açık olmanın öbür yüzü',
+            body: [
+              'Listeyi herkesin kontrol edebilmesi buraya kadar iyi bir şeydi. Peki komşularının maaşını, kiranı ve eczaneden ne aldığını görmesini ister miydin? Çoğu blokzincirde durum buna oldukça yakın.',
+              'Şirketlerin de aynı derdi var: Kime ne kadar ödediklerini rakipleri okuyabilir. Bu yüzden pek çok faydalı fikir blokzincirde hiç hayata geçmiyor.',
+              'Midnight tam olarak bu sorunu çözmeye çalışıyor: Bir şeyin doğru olduğunu herkes kontrol edebiliyor ama senin verini görmüyor. Bunun nasıl mümkün olduğunu kursun geri kalanında öğreneceksin.',
+            ],
+          },
+        ],
+        heading: 'Herkesin okuyabildiği bir defter',
         body: [
-          'Defterin kopyası herkeste, yani herkes okuyabilir. Adresini bilen, neyin olduğunu ve kime ödediğini görür.',
-          'Midnight, başkasını ilgilendirmeyen şeyler için bir blokzincir. Verini görmeden kurala uyulduğunu denetler.',
+          'Blokzincirde defterin kopyası herkestedir, bu yüzden içindekileri de herkes okuyabilir. Adresini bilen biri ne kadar paran olduğunu ve kime ödeme yaptığını görür.',
+          'Midnight, bu bilgilerin gizli kalabildiği bir blokzincirdir. Kurallara uyduğunu, verilerini görmeden kontrol edebilir.',
         ],
         art: String.raw`
  ÇOĞU ZİNCİR
@@ -721,79 +842,87 @@ export const basics: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Kapıda',
+            heading: 'Kapıdaki görevliye ne gösterirsin?',
             body: [
-              'Kapıdakinin ne göreceğine sen karar veriyorsun. Başta her şey açık, kimlik kartında olduğu gibi.',
+              'Bir mekâna gireceksin ve görevliye hangi bilgilerini göstereceğine sen karar veriyorsun. Kimlik kartında olduğu gibi, başta bütün bilgilerin görünüyor.',
             ],
             tasks: [
               {
-                todo: 'Kapıya böyle git.',
-                why: 'İçeridesin. Kapıdaki artık adını ve nerede oturduğunu da biliyor.',
+                todo: 'Hiçbir şeyi değiştirmeden kapıya git.',
+                why: 'İçeri girdin. Ama görevli artık adını ve nerede oturduğunu da biliyor.',
               },
               {
-                todo: 'İçeri gir ve olabildiğince az şey göster.',
-                why: 'Yalnızca bir kanıt. Midnight’ın arkasındaki fikir bu.',
+                todo: 'Bu kez olabildiğince az bilgi göstererek içeri gir.',
+                why: 'Yalnızca bir kanıt göstermen yetti. Midnight’ın temelindeki fikir de budur.',
               },
             ],
           },
         ],
         prompt:
-          'Kapıdakinin yalnızca 18’den büyük olduğunu bilmesi gerekiyor. En iyisi neyi göstermek?',
+          'Görevlinin bilmesi gereken tek şey 18 yaşından büyük olup olmadığın. En doğrusu ona ne göstermek?',
         options: [
-          'Yalnızca “evet” diyen bir kanıt',
-          'Kimliğinin önü ve arkası',
-          'Doğum tarihin',
+          'Yalnızca “evet, büyük” diyen bir kanıt',
+          'Kimliğimin önünü ve arkasını',
+          'Doğum tarihimi',
           'Bir selfie',
         ],
-        explain: 'Buna sıfır bilgi kanıtı denir: ikna eder, başka hiçbir şeyi ele vermez.',
+        explain:
+          'Buna sıfır bilgi kanıtı denir: Karşındakini ikna eder ama ona başka hiçbir bilgi vermez.',
       },
       {
         learn: [
           {
-            heading: 'Gerçek bir sözleşmeye sor',
+            heading: 'Aynısını gerçek bir sözleşmede dene',
             body: [
-              'Ana’nın bakiyesi Ana’nın cihazında kalır. Sen yalnızca n’den büyük mü diye sorabilirsin.',
+              'Ana’nın bakiyesi yalnızca kendi cihazında duruyor. Sen ona sadece şunu sorabilirsin: “Bakiyen n sayısından büyük mü?”',
             ],
             tasks: [
-              { todo: 'n = 20 ile sor.', why: '“evet” geldi, bakiye hâlâ ###### arkasında.' },
+              {
+                todo: 'n için 20 yazıp sor.',
+                why: 'Cevap “evet” geldi ama bakiye hâlâ görünmüyor. Yerinde ###### yazıyor.',
+              },
             ],
           },
         ],
-        prompt: 'Bir uygulama soruyor: “Ana’nın bakiyesi 20’den fazla mı?” Midnight’ta ne öğrenir?',
+        prompt:
+          'Bir uygulama “Ana’nın bakiyesi 20’den fazla mı?” diye soruyor. Midnight’ta bu soruyla ne öğrenir?',
         options: [
-          'Yalnızca evet ya da hayır',
-          'Tam bakiyeyi',
-          'Ana’nın bütün ödemelerini',
+          'Yalnızca cevabın evet mi hayır mı olduğunu',
+          'Bakiyenin tam olarak kaç olduğunu',
+          'Ana’nın yaptığı bütün ödemeleri',
           'Hiçbir şey',
         ],
         explain:
-          'Uygulamanın sözleşmesi öyle yazıldıysa. Neyin dışarı çıkacağına geliştirici karar verir.',
+          'Tabii sözleşme bu şekilde yazıldıysa. Hangi bilginin dışarı çıkacağına sözleşmeyi yazan geliştirici karar verir.',
       },
       {
-        prompt: 'Herkes neyi görmeli?',
-        labels: ['Herkes görebilir', 'Gizli kalsa iyi'],
+        prompt: 'Hangisini herkes görebilmeli, hangisi gizli kalmalı?',
+        labels: ['Herkes görebilir', 'Gizli kalmalı'],
         items: ['Bir sözleşmenin kuralları', 'Maaşın', 'Kaç oy verildiği', 'Kime oy verdiğin'],
-        explain: 'Midnight her şeyi gizlemez. Satır satır seçmene izin verir.',
+        explain:
+          'Midnight her şeyi gizlemez. Neyin gizli, neyin herkese açık olacağını tek tek seçebilirsin.',
       },
       {
-        prompt: 'Midnight’ta NIGHT ve DUST var. Fark ne?',
+        prompt: 'Midnight’ta NIGHT ve DUST diye iki şey var. Aralarındaki fark nedir?',
         options: [
-          'NIGHT’ı elinde tutarsın, o da ücretleri ödeyen DUST’ı üretir',
+          'NIGHT’ı elinde tutarsın, o da işlem ücretlerini ödediğin DUST’ı üretir',
           'DUST, eskimiş NIGHT’tır',
           'NIGHT yalnızca geceleri çalışır',
-          'Aynı şeyin iki adıdır',
+          'İkisi aynı şeyin farklı adlarıdır',
         ],
-        explain: 'Kendi kendine dolan bir pil gibi. Devamı 22:00’de.',
+        explain:
+          'NIGHT’ı, kendi kendine dolan bir pil gibi düşünebilirsin. Ayrıntısı 22:00’deki derste.',
       },
       {
-        prompt: 'Artık temelleri biliyorsun. En iyi sonraki adım ne?',
+        prompt: 'Artık temel kavramları biliyorsun. Şimdi en doğru adım ne olur?',
         options: [
-          'Öğrenmeye devam etmek ve test ağında bedava token’larla denemek',
+          'Öğrenmeye devam etmek ve test ağında ücretsiz token’larla denemeler yapmak',
           'Bütün birikimini yatırmak',
-          'Kelimelerini bir öğretmene göndermek',
+          'Kurtarma kelimelerini bir öğretmene göndermek',
           'Sana yazan herkese güvenmek',
         ],
-        explain: 'Test ağında hatalar bedavadır. Nasıl yapıldığı “Şafakta” bölümünde.',
+        explain:
+          'Test ağında hata yapmanın bir bedeli yok. Nasıl başlayacağını “Şafakta” bölümünde öğreneceksin.',
       },
     ],
   },
