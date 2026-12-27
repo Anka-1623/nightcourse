@@ -38,7 +38,8 @@ export const workshopEn = {
   honest:
     'The contracts are real and run on people’s phones, but nothing here goes to a network. Please say so, and don’t present it as an official Midnight event.',
 
-  team: (n: number) => `Team ${n}`,
+  /** Below zero are the vaults that the site brings along. */
+  team: (n: number) => (n < 0 ? `Vault ${'ABCD'[-n - 1]}` : `Team ${n}`),
   you: 'You are',
   points: (n: number) => `${n} points`,
   stageOf: (at: number, n: number) => `${at} of ${n}`,
@@ -112,8 +113,11 @@ export const workshopEn = {
     slide: 'Tap a number, or slide across them.',
     tried: (n: number, hash: string) => `${n} gives ${hash}…`,
     noneHere: 'It isn’t one of yours. Someone else at your table must have it.',
-    found: (code: number) => `The code is ${code}`,
+    found: (codes: string[]) =>
+      codes.length > 1 ? `The codes were ${codes.join(' and ')}.` : `The code is ${codes[0]}.`,
     foundBy: 'Your team found it.',
+    round: (n: number, all: number) => `Code ${n} of ${all}`,
+    race: (code: string) => `${code} was right. Here’s the next one, and now it’s a race.`,
 
     linesLeft: (done: number, n: number) => `${done} of ${n} lines are done`,
     yourLines: 'Your line is in. The team still needs the others.',
@@ -195,6 +199,7 @@ export const workshopEn = {
     lit: (n: number, all: number) => `${n} of ${all}`,
     moonFull: 'You lit the whole moon.',
     fell: (team: string) => `${team} is open`,
+    firstIn: (team: string) => `${team} got in first`,
     holds: 'closed',
     open: 'open',
     right: (share: number) => `${share}% of the answers so far were right`,
@@ -321,7 +326,7 @@ export const workshopTr: Words = {
   honest:
     'Sözleşmeler gerçek ve katılanların telefonunda çalışıyor, ama buradan hiçbir ağa bir şey gitmiyor. Bunu lütfen söyle, etkinliği de resmî bir Midnight etkinliği gibi sunma.',
 
-  team: (n) => `Takım ${n}`,
+  team: (n) => (n < 0 ? `Kasa ${'ABCD'[-n - 1]}` : `Takım ${n}`),
   you: 'Sen:',
   points: (n) => `${n} puan`,
   stageOf: (at, n) => `${at} / ${n}`,
@@ -394,8 +399,10 @@ export const workshopTr: Words = {
     slide: 'Bir sayıya dokun ya da parmağını üstlerinde kaydır.',
     tried: (n, hash) => `${n} için ${hash}…`,
     noneHere: 'Seninkilerden biri değil. Masandaki başka birinde olmalı.',
-    found: (code) => `Kod: ${code}`,
+    found: (codes) => (codes.length > 1 ? `Kodlar: ${codes.join(' ve ')}.` : `Kod: ${codes[0]}.`),
     foundBy: 'Takımın buldu.',
+    round: (n, all) => `Kod ${n} / ${all}`,
+    race: (code) => `${code} doğruydu. İşte yenisi, artık yarış başladı.`,
 
     linesLeft: (done, n) => `${n} satırdan ${done} tanesi tamam`,
     yourLines: 'Senin satırın yerinde. Takım diğerlerini bekliyor.',
@@ -429,7 +436,7 @@ export const workshopTr: Words = {
     tryAll: '256 kodun hepsini dene',
     trying: 'Deneniyor',
     opened: (team, code, ms) =>
-      `Açıldı. ${team} ${code} seçmiş. Telefonun 256 hash’in hepsini ${ms} içinde hesapladı.`,
+      `Açıldı, kod ${code}. Telefonun ${team} için 256 hash’in hepsini ${ms} içinde hesapladı.`,
     heldOut: (team) =>
       `256 deneme, hiçbiri tutmadı. ${team} gizli bir tuz kullanmış, onu da tahmin etmen gerekirdi.`,
     openedAlready: 'açıldı',
@@ -477,6 +484,7 @@ export const workshopTr: Words = {
     lit: (n, all) => `${n} / ${all}`,
     moonFull: 'Ayın tamamını yaktınız.',
     fell: (team) => `${team} açıldı`,
+    firstIn: (team) => `İlk açan ${team}`,
     holds: 'kapalı',
     open: 'açıldı',
     right: (share) => `Şu ana kadar cevapların %${share} kadarı doğru`,

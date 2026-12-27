@@ -11,10 +11,11 @@ export type Text = { en: string; tr: string };
  * - `try`       everyone does an exercise from a lesson
  * - `quiz`      everyone answers a few questions from the lessons
  * - `pieces`    every phone shows a different clue, and one phone takes the answer
- * - `crack`     the team divides 256 codes and finds the one behind a hash
+ * - `crack`     the team divides 256 codes and finds the one behind a hash. With two rounds it's a race.
  * - `write`     everyone writes a line of the same contract
  * - `seal`      the team hides a code of its own
- * - `raid`      teams try to open each other's seals. Comes after `seal`.
+ * - `raid`      teams try to open each other's seals, and up to four vaults that the site brings along.
+ *               One in four of those holds. Comes after `seal`.
  * - `together`  one question each. The whole room lights the moon.
  */
 type About<T> = {
@@ -42,9 +43,9 @@ type Line<T> = {
 type Extra<T, Q> = { extra?: { ask: Q } | { line: Line<T> } };
 type Task<T, P, Q> =
   | { kind: 'seats' | 'talk' }
-  | { kind: 'crack' }
+  | { kind: 'crack'; rounds?: 1 | 2 }
   | { kind: 'seal' }
-  | { kind: 'raid' }
+  | { kind: 'raid'; vaults?: 0 | 1 | 2 | 3 | 4 }
   | { kind: 'try'; page: P }
   | { kind: 'quiz'; ask: Q[] }
   | { kind: 'together'; ask: Q[] }

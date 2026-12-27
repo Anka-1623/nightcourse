@@ -96,7 +96,8 @@ export default defineTheme({
     },
     {
       kind: 'crack',
-      minutes: 10,
+      rounds: 2,
+      minutes: 6,
       title: { en: 'Find the code', tr: 'Kodu bul' },
       body: [
         {
@@ -107,6 +108,10 @@ export default defineTheme({
           en: 'Each phone has its own part of the numbers. Try them until one gives the same hash.',
           tr: 'Her telefonda sayıların bir bölümü var. Biri aynı hash’i verene kadar dene.',
         },
+        {
+          en: 'There are two codes. The first three teams to have both get extra points.',
+          tr: 'İki kod var. İkisini de bulan ilk üç takım fazladan puan alır.',
+        },
       ],
       say: [
         {
@@ -116,6 +121,10 @@ export default defineTheme({
         {
           en: 'Slide a finger across the numbers. You share the work, so it goes four times as fast.',
           tr: 'Parmağını sayıların üstünde kaydır. İşi paylaşıyorsunuz, o yüzden dört kat hızlı.',
+        },
+        {
+          en: 'The first code is for practice, the second one is a race. It starts as soon as a team has the first.',
+          tr: 'İlk kod alıştırma, ikincisi yarış. Bir takım ilkini bulduğu an ikincisi başlar.',
         },
       ],
       after: {
@@ -136,7 +145,7 @@ export default defineTheme({
     },
     {
       kind: 'quiz',
-      minutes: 5,
+      minutes: 4,
       title: { en: 'What just happened?', tr: 'Az önce ne oldu?' },
       body: [
         {
@@ -158,7 +167,7 @@ export default defineTheme({
     },
     {
       kind: 'pieces',
-      minutes: 8,
+      minutes: 6,
       title: { en: 'Nobody knows it all', tr: 'Kimse hepsini bilmiyor' },
       body: [
         {
@@ -249,7 +258,7 @@ export default defineTheme({
     },
     {
       kind: 'write',
-      minutes: 15,
+      minutes: 10,
       title: { en: 'Repair the contract', tr: 'Sözleşmeyi onar' },
       body: [
         {
@@ -352,7 +361,7 @@ export default defineTheme({
     },
     {
       kind: 'seal',
-      minutes: 6,
+      minutes: 5,
       title: { en: 'Hide your own code', tr: 'Kendi kodunu sakla' },
       body: [
         {
@@ -388,12 +397,17 @@ export default defineTheme({
     },
     {
       kind: 'raid',
-      minutes: 8,
+      vaults: 4,
+      minutes: 6,
       title: { en: 'Open the others', tr: 'Diğerlerini aç' },
       body: [
         {
           en: 'Everyone’s seal is public now. Pick a team and try all 256 codes on it.',
           tr: 'Artık herkesin mührü açıkta. Bir takım seç ve 256 kodun hepsini dene.',
+        },
+        {
+          en: 'Vaults A to D are ours. One of them never opens. Which one, and why?',
+          tr: 'A, B, C ve D kasaları bizden. Biri asla açılmaz. Hangisi, neden?',
         },
       ],
       say: [
@@ -435,7 +449,7 @@ export default defineTheme({
     },
     {
       kind: 'together',
-      minutes: 6,
+      minutes: 5,
       title: { en: 'Light the moon', tr: 'Ayı yakın' },
       body: [
         {

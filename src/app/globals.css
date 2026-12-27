@@ -1329,7 +1329,7 @@ button.row {
   border-top: 1px solid var(--ln);
 }
 .tables li > span {
-  flex: 1;
+  flex: 1 0 auto;
   color: var(--mut);
 }
 .tables li.at {
@@ -1669,11 +1669,24 @@ p.prompt.prompt {
 .top3 b {
   font-weight: 500;
 }
+.vaults {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.6em;
+  margin: 1em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vaults b {
+  font-weight: 500;
+}
 .teambars li.ok,
+.vaults .fallen,
 .teambars .fallen {
   background: #fff;
   color: var(--bl);
 }
+.vaults .fallen,
 .teambars .fallen {
   padding: 0 0.5em;
 }
@@ -1724,11 +1737,17 @@ p.prompt.prompt {
   background: #fff;
   color: var(--bl);
   text-align: center;
+  align-content: center;
   font-size: clamp(60px, 14vw, 320px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.04em;
   animation: pop 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.fell small {
+  margin-top: 0.4em;
+  font-size: 0.35em;
+  letter-spacing: -0.02em;
 }
 @media (max-width: 860px) {
   .lobby,

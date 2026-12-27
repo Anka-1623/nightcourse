@@ -125,12 +125,15 @@ function Lobby({ s }: { s: Screen }) {
   );
 }
 
-/** Seals that were opened since the last look, shown one after the other. */
+/** Seals and vaults that were opened since the last look, shown one after the other. */
 function useFallen(s: Screen): number | null {
   const known = useRef<Set<number> | null>(null);
   const [queue, setQueue] = useState<number[]>([]);
   useEffect(() => {
-    const open = s.teams.filter((x) => x.open).map((x) => x.team);
+    const open = [
+      ...s.teams.filter((x) => x.open),
+      ...(s.vaults ?? []).filter((x) => x.by !== null),
+    ].map((x) => x.team);
     const before = known.current;
     known.current = new Set(open);
     if (!before) return;
@@ -159,6 +162,7 @@ function Running({
   const t = words.screen;
   const left = useLeft({ data: s, at });
   const fallen = useFallen(s);
+  const first = s.vaults?.find((x) => x.team === fallen)?.by;
   const talk = stage.kind === 'talk' || stage.kind === 'seats';
   const raid = stage.kind === 'raid';
   const together = stage.kind === 'together';
@@ -209,6 +213,18 @@ function Running({
                 </li>
               ))}
             </ul>
+            {raid && !!s.vaults?.length && (
+              <ul className="vaults">
+                {s.vaults.map((x) => (
+                  <li key={x.team}>
+                    <b>{words.team(x.team)}</b>{' '}
+                    <span className={x.by === null ? '' : 'fallen'}>
+                      {x.by === null ? t.holds : words.team(x.by)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
             {!raid && <p>{t.teamsDone(finished, s.teams.length)}</p>}
             {stage.kind === 'quiz' && s.lit > 0 && s.right !== null && (
               <p>{t.right(Math.round((100 * s.right) / (s.lit * stage.ask.length)))}</p>
@@ -220,6 +236,7 @@ function Running({
       {raid && fallen !== null && (
         <p key={fallen} className="fell" role="status">
           {t.fell(words.team(fallen))}
+          {first && <small>{t.firstIn(words.team(first))}</small>}
         </p>
       )}
     </div>

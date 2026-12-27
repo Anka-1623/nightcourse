@@ -43,6 +43,7 @@ import {
   RoomMoon,
   Seal,
   SealShown,
+  roundsOf,
   Together,
   Try,
   WriteLines,
@@ -291,7 +292,8 @@ function StageView({ own, onSealed, ...props }: ViewProps) {
     ? done[me.number] !== undefined
     : stage.kind === 'write'
       ? stage.lines.every((_, i) => done[i] !== undefined)
-      : done[0] !== undefined;
+      : done[0] !== undefined &&
+        (stage.kind !== 'crack' || Object.keys(done).length >= roundsOf(me));
   /** After a reload there's nothing left to do. Otherwise the answer stays, with its explanation. */
   const [wasDone] = useState(finished);
   const show = <K extends Stage['kind']>(kind: K) =>
@@ -341,7 +343,7 @@ function StageView({ own, onSealed, ...props }: ViewProps) {
           <h3>{alone ? t.done : t.teamDone}</h3>
           {crack && (
             <p>
-              <b>{t.found(done[0])}</b> {t.foundBy}
+              <b>{t.found(Object.values(done).map(String))}</b> {t.foundBy}
             </p>
           )}
           {seal && own && <SealShown own={own} />}

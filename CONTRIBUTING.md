@@ -116,10 +116,11 @@ what the host can say. Everything else works by itself.
    | `try`      | Play with an exercise from a lesson, each on their own phone             |
    | `quiz`     | Answer questions from the lessons, each for the team                     |
    | `pieces`   | Solve a riddle. Every phone has another clue                             |
-   | `crack`    | Find the team's code by trying all 256                                   |
+   | `crack`    | Find the team's code by trying all 256. `rounds: 2` adds a second one    |
    | `write`    | Write the missing lines of a contract, everyone a different one          |
    | `seal`     | Seal a code of their own: only a hash, a public salt or a secret salt    |
-   | `raid`     | Try to open the seals of the other teams. Needs a `seal` stage before it |
+   | `raid`     | Try to open the other teams' seals. Needs `seal` first. `vaults: 4` adds |
+   |            | four of the site's own, and one of them holds                            |
    | `together` | Answer a question each until the whole room has lit the moon             |
 
 3. Give the hard stages up to three `hints`, from a nudge to nearly the answer. A team pays 10 points for each.

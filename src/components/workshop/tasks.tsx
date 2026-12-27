@@ -272,7 +272,15 @@ function useVault(): Vault | null {
   return vault;
 }
 
-export function Crack({ me, token, refresh }: TaskProps<'crack'>) {
+export const roundsOf = (me: Me) => me.rounds ?? 1;
+
+/** One code after the other. With a new one, everybody starts over. */
+export function Crack(props: TaskProps<'crack'>) {
+  const round = props.me.done?.[0] === undefined ? 0 : 1;
+  return <CrackOne key={round} round={round} {...props} />;
+}
+
+function CrackOne({ me, token, refresh, round }: TaskProps<'crack'> & { round: number }) {
   const t = useDict().workshop.play;
   const { lab } = useDict();
   const vault = useVault();
@@ -282,7 +290,8 @@ export function Crack({ me, token, refresh }: TaskProps<'crack'>) {
   /** The ref is for a finger that is faster than a render. */
   const sent = useRef(false);
   const [hit, setHit] = useState(false);
-  const mine = shareOf(rankOf(me), sizeOf(me));
+  /* other numbers than last time, so that someone else can be the one */
+  const mine = shareOf((rankOf(me) + round) % sizeOf(me), sizeOf(me));
 
   function attempt(code: number) {
     if (!vault || tried.has(code) || sent.current) return;
@@ -292,7 +301,7 @@ export function Crack({ me, token, refresh }: TaskProps<'crack'>) {
     if (hash !== me.hash) return;
     sent.current = true;
     setHit(true);
-    void send(() => mark(token, me.stage, 0, code)).then((ok) => {
+    void send(() => mark(token, me.stage, round, code)).then((ok) => {
       if (ok) return;
       /* it didn't get through, so the number can be tried again */
       sent.current = false;
@@ -309,6 +318,8 @@ export function Crack({ me, token, refresh }: TaskProps<'crack'>) {
   }
   return (
     <>
+      {roundsOf(me) > 1 && <h3>{t.round(round + 1, roundsOf(me))}</h3>}
+      {round > 0 && <p role="status">{t.race(String(me.done![0]))}</p>}
       <p className="seals">
         {t.hash}
         <code>{me.hash}</code>
@@ -351,7 +362,9 @@ export function WriteLines({ stage, me, token, refresh }: TaskProps<'write'>) {
     .filter((i) => (size > n ? i === rankOf(me) % n : i % size === rankOf(me)));
   /** Stays on the line just written, so there's time to read why it's right. */
   const [at, setAt] = useState<number | null>(null);
-  const part = at ?? mine.find((i) => !isDone(i));
+  /** The lines are shared out again when a phone comes or goes. Nobody loses what they've begun. */
+  const [begun, setBegun] = useState<number | null>(null);
+  const part = at ?? (begun !== null && !isDone(begun) ? begun : mine.find((i) => !isDone(i)));
   const line = part === undefined ? null : stage.lines[part];
   return (
     <>
@@ -359,14 +372,16 @@ export function WriteLines({ stage, me, token, refresh }: TaskProps<'write'>) {
       {line && part !== undefined ? (
         <>
           <h3>{line.prompt}</h3>
-          <TypeIt
-            key={part}
-            typing={line}
-            onDone={() => {
-              setAt(part);
-              void send(() => mark(token, me.stage, part));
-            }}
-          />
+          <div onInput={() => setBegun(part)} onClick={() => setBegun(part)}>
+            <TypeIt
+              key={part}
+              typing={line}
+              onDone={() => {
+                setAt(part);
+                void send(() => mark(token, me.stage, part));
+              }}
+            />
+          </div>
           {at !== null && (
             <PillButton onClick={() => setAt(null)} disabled={!isDone(part)}>
               {t.next}

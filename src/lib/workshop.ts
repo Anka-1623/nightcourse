@@ -24,6 +24,7 @@ type View = {
   /** By number. Made-up people have none. */
   names?: Record<string, string> | null;
 };
+/** `team` is below zero for the vaults that the site brings along. */
 export type Target = { team: number; way: Way; seal: string; open: boolean };
 export type Me = View & {
   number: number;
@@ -42,6 +43,8 @@ export type Me = View & {
   open?: boolean;
   ticket?: string | null;
   hash?: string;
+  /** How many codes the team has to find in this stage. */
+  rounds?: number;
   targets?: Target[];
   lit?: number;
 };
@@ -50,6 +53,8 @@ export type Screen = View & {
   arrived: number[] | null;
   /** People who sent a shooting star just now. */
   waves?: { number: number; at: number }[] | null;
+  /** The site's own, in a raid. `by` is the team that was first. */
+  vaults?: { team: number; by: number | null }[];
   lit: number;
   right: number | null;
 };

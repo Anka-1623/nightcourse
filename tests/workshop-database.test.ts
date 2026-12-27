@@ -302,6 +302,56 @@ it('rehearses the real plan with made-up people, and leaves nothing behind', asy
   expect((await screen(code)).top).toHaveLength(3);
 });
 
+it('races for a second code, and brings vaults for a room where every team sealed well', async () => {
+  const vault = await openVault();
+  const code = await open([stage('seats'), stage('crack', 2), stage('seal'), stage('raid', 5)]);
+  const [a, b] = [
+    await join(code, 2),
+    await join(code, 4),
+    await join(code, 5),
+    await join(code, 6),
+  ];
+  await act(code, 'next', -1);
+  await act(code, 'next', 0);
+  const mates = await Promise.all([a, b].map(look));
+  const find = async (p: string) => tryAll(vault, 'plain', (await look(p)).hash!).code!;
+  const first = await find(a);
+  expect(await look(a)).toMatchObject({ rounds: 2, done: {} });
+  await mark(a, 1, 0, first);
+  expect((await panel(code)).teams[mates[0].team! - 1].done).toBe(50);
+  const second = await find(a);
+  await expect(mark(a, 1, 1, (second + 1) % 256)).rejects.toThrow('wrong');
+  await mark(a, 1, 1, second);
+  expect(await look(a)).toMatchObject({ done: { 0: first, 1: second }, points: 130 });
+
+  await act(code, 'next', 1);
+  const before = (await look(a)).points!;
+  expect((await screen(code)).vaults).toEqual([]);
+  await act(code, 'next', 2);
+  const { targets } = await look(a);
+  expect(targets!.map((t) => t.team)).toEqual([-1, -2, -3, -4]);
+  expect(targets!.map((t) => t.way).sort()).toEqual(['fixed', 'plain', 'plain', 'secret']);
+  expect((await look(b)).targets).toEqual(targets); // the same for everyone, every time
+  const hit = (target: number, guess: number) =>
+    call(null, 'workshop_break', { player: a, at_stage: 3, target, guess });
+  for (const t of targets!) {
+    const { code: found } = tryAll(vault, t.way, t.seal);
+    if (t.way === 'secret') {
+      expect(found).toBeNull();
+      await expect(hit(t.team, 0)).rejects.toThrow('wrong');
+    } else {
+      await expect(hit(t.team, (found! + 1) % 256)).rejects.toThrow('wrong');
+      await hit(t.team, found!);
+    }
+  }
+  await expect(hit(-5, 0)).rejects.toThrow('wrong');
+  expect(await look(a)).toMatchObject({ points: before + 30 });
+  const { vaults } = await screen(code);
+  expect(vaults!.filter((v) => v.by === mates[0].team)).toHaveLength(3);
+  expect(vaults!.filter((v) => v.by === null)).toHaveLength(1);
+  await act(code, 'end');
+});
+
 it('counts only people whose phone was heard from lately', async () => {
   const code = await open([stage('seats'), stage('crack')]);
   const [a, b] = [await join(code), await join(code, 3)];
