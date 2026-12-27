@@ -291,16 +291,44 @@ it.each(themes)('rehearses $id with made-up people, and leaves nothing behind', 
   for (let s = 0; s < plan.length; s++) {
     for (let i = 0; i < 12; i++) await act(code, 'bots');
     const { teams } = await panel(code);
-    if (!['seats', 'talk', 'vote', 'show'].includes(plan[s].kind)) {
+    if (!['seats', 'talk', 'vote', 'show', 'together'].includes(plan[s].kind)) {
       expect(teams.some((t) => t.done > 0)).toBe(true);
       expect(teams.find((t) => t.team === me.team)!.done).toBe(0);
     }
     if (plan[s].kind === 'vote' || plan[s].kind === 'show')
-      expect((await panel(code)).lit).toBeGreaterThan(5);
+      expect((await panel(code)).lit).toBe(19);
+    /* the moon only needs the one real person now */
+    if (plan[s].kind === 'together') expect((await screen(code)).lit).toBe(19);
     await act(code, 'next', s);
   }
   expect(await look(player)).toMatchObject({ ended: true, ticket: null });
   expect((await call<Mine>(HOST, 'workshop_mine', {})).reports).toEqual([]);
+  expect((await screen(code)).top).toHaveLength(3);
+});
+
+it('shows a room that took part, however fast somebody clicks through a rehearsal', async () => {
+  const theme = themes.find((x) => x.id === 'meet-midnight')!;
+  const code = await open(planOf(theme), { rehearsal: true, team_size: 4 });
+  await act(code, 'next', -1);
+  const sum = (tally: Screen['tally']) => Object.values(tally!).reduce((a, b) => a + b, 0);
+  for (let s = 0; s < theme.stages.length; s++) {
+    if (theme.stages[s].kind === 'vote') {
+      await act(code, 'show', undefined, 0);
+      const { tally } = await screen(code);
+      expect(sum(tally)).toBe(19);
+      /* they don't all agree */
+      expect(Math.max(...Object.values(tally!))).toBeLessThan(19);
+    }
+    if (theme.stages[s].kind === 'show') {
+      const { designs } = await screen(code);
+      expect(designs).toHaveLength(5);
+      await act(code, 'slide', 5, 0);
+      await act(code, 'hold');
+      await act(code, 'show', undefined, 5);
+      expect(sum((await screen(code)).tally)).toBe(19);
+    }
+    await act(code, 'next', s);
+  }
   expect((await screen(code)).top).toHaveLength(3);
 });
 

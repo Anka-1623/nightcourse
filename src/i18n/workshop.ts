@@ -91,6 +91,8 @@ export const workshopEn = {
     extraIn: 'Your answer is in.',
     with: 'With you:',
     alone: 'Nobody else is here yet.',
+    aloneRehearsal:
+      'Your teammates are made up. They vote, but they leave the work of the team to you.',
     help: 'We need help',
     helpComing: 'Help is on its way. Cancel',
     done: 'Done',
@@ -461,6 +463,7 @@ export const workshopTr: Words = {
     extraIn: 'Cevabın ulaştı.',
     with: 'Yanında:',
     alone: 'Henüz başka kimse yok.',
+    aloneRehearsal: 'Takım arkadaşların hayali. Oy verirler, ama takım işini sana bırakırlar.',
     help: 'Yardım lazım',
     helpComing: 'Yardım geliyor. Vazgeç',
     done: 'Bitti',

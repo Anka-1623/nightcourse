@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Stage, WorkshopTheme } from '@/content/workshops/types';
 import { localize } from '@/i18n';
+import { useAccount } from '@/lib/account';
 import { bigTime } from '@/lib/ascii';
 import { ideasOf } from '@/lib/design';
 import { slidesOf } from '@/lib/lead';
@@ -21,6 +22,7 @@ import {
 } from '@/lib/workshop';
 import { AsciiArt } from '../ascii-art';
 import { useDict, useLang } from '../lang';
+import { useBots } from './bots';
 import { NightCity, type Wish } from './city';
 import { useDraw, WallDraw } from './draw';
 import { bar, Moon, Qr } from './parts';
@@ -38,6 +40,7 @@ export function WorkshopScreen({ themes }: { themes: WorkshopTheme[] }) {
 function Big({ themes }: { themes: WorkshopTheme[] }) {
   const t = useDict().workshop;
   const code = useRoomCode();
+  const { status } = useAccount();
   const live = useLive(
     useCallback(() => getScreen(code), [code]),
     EVERY_MS,
@@ -47,6 +50,7 @@ function Big({ themes }: { themes: WorkshopTheme[] }) {
   const stage = s ? stages[s.stage] : undefined;
   const drawn = useDraw(s, live.at);
   const drawing = s !== null && drawn !== null && stage?.kind === 'seats';
+  useBots(s && status === 'in' ? s : null);
   const sure = useClicker(s, stage, live.refresh);
   const [wide, setWide] = useState(false);
   const [loud, setLoud] = useState(false);

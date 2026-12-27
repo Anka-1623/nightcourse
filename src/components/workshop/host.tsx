@@ -25,11 +25,11 @@ import { CopyButton } from '../copy-button';
 import { Link, useDict, useLang } from '../lang';
 import { PillButton, PillLink } from '../motion';
 import { SignIn } from '../sign-in';
+import { useBots } from './bots';
 import { bar, SureButton } from './parts';
 import { Asked, Presenting, Script } from './script';
 
 const EVERY_MS = 2500;
-const BOTS_MS = 3000;
 const SIZES = [2, 3, 4, 5, 6];
 type Props = { themes: WorkshopTheme[] };
 
@@ -286,13 +286,7 @@ function Lead({ code, themes, onLeave }: Props & { code: string; onLeave: () => 
       ownRpc('workshop_control', { room_code: code, action, value, other }),
     [code],
   );
-  /* made-up people only move while somebody leads them */
-  const bots = !!s?.rehearsal && s.stage >= 0 && !s.held && !s.ended;
-  useEffect(() => {
-    if (!bots) return;
-    const timer = setInterval(() => void act('bots').catch(() => {}), BOTS_MS);
-    return () => clearInterval(timer);
-  }, [bots, act]);
+  useBots(s);
 
   async function run(action: string, value?: number, other?: number) {
     setBusy(true);

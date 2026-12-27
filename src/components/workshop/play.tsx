@@ -37,6 +37,7 @@ import { useDict, useLang } from '../lang';
 import { PillButton, PillLink } from '../motion';
 import { ShareCard } from '../share-card';
 import { NameForm, SignIn } from '../sign-in';
+import { useBots } from './bots';
 import { isCalled, OwnDraw, useDraw } from './draw';
 import { Extra, Hints } from './extras';
 import { DesignIt, OnStage, Order, PlayedCards, Slides, Sort, VoteOne } from './stages';
@@ -187,6 +188,7 @@ function Room({ seat, themes }: { seat: Seat; themes: WorkshopTheme[] }) {
   const left = useLeft(live);
   const me = live.data;
   const drawn = useDraw(me, live.at);
+  useBots(me);
   const stages = themes.find((x) => x.id === me?.theme)?.stages ?? [];
   const stage = me ? stages[me.stage] : undefined;
   const [board, setBoard] = useState<HTMLElement | null>(null);
@@ -369,6 +371,8 @@ function StageView({ stages, own, onSealed, ...props }: ViewProps) {
             <>
               {t.with} <b>{mates.map((n) => nameIn(me, n, lang)).join(', ')}</b>
             </>
+          ) : me.rehearsal ? (
+            t.aloneRehearsal
           ) : (
             t.alone
           )}
