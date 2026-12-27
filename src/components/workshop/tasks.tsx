@@ -50,6 +50,11 @@ export function useSend({ refresh }: { refresh: () => Promise<void> }) {
 /** This person's place in the team. */
 const rankOf = (me: Me) => Math.max(0, me.mates?.indexOf(me.number) ?? 0);
 const sizeOf = (me: Me) => Math.max(1, me.mates?.length ?? 1);
+/** Which of n things are on this person's screen. Everybody has one, and nothing is missing. */
+export const mineOf = (me: Me, n: number) =>
+  Array.from({ length: n }, (_, i) => i).filter((i) =>
+    sizeOf(me) > n ? i === rankOf(me) % n : i % sizeOf(me) === rankOf(me),
+  );
 /** Someone else has the keyboard in every stage. */
 const handsOf = (me: Me) => me.mates?.[me.stage % sizeOf(me)] ?? me.number;
 
@@ -79,7 +84,7 @@ export function Try({ stage, me, token, refresh, board }: TaskProps<'try'>) {
   );
 }
 
-const shuffled = (n: number) => {
+export const shuffled = (n: number) => {
   const order = Array.from({ length: n }, (_, i) => i);
   for (let i = n - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -205,12 +210,7 @@ export function Pieces({ stage, me, token, refresh }: TaskProps<'pieces'>) {
   const { send, note, busy } = useSend({ refresh });
   const [text, setText] = useState('');
   const [wrong, setWrong] = useState(false);
-  /* everybody has at least one, and every clue is on some phone */
-  const n = stage.clues.length;
-  const size = sizeOf(me);
-  const mine = stage.clues.filter((_, i) =>
-    size > n ? i === rankOf(me) % n : i % size === rankOf(me),
-  );
+  const mine = mineOf(me, stage.clues.length).map((i) => stage.clues[i]);
   const typing = handsOf(me) === me.number;
   return (
     <>
@@ -355,11 +355,8 @@ export function WriteLines({ stage, me, token, refresh }: TaskProps<'write'>) {
   const { send, note } = useSend({ refresh });
   const n = stage.lines.length;
   const isDone = (part: number) => me.done?.[part] !== undefined;
-  const size = sizeOf(me);
   /* if there are more people than lines, some of them share one */
-  const mine = stage.lines
-    .map((_, i) => i)
-    .filter((i) => (size > n ? i === rankOf(me) % n : i % size === rankOf(me)));
+  const mine = mineOf(me, n);
   /** Stays on the line just written, so there's time to read why it's right. */
   const [at, setAt] = useState<number | null>(null);
   /** The lines are shared out again when a phone comes or goes. Nobody loses what they've begun. */

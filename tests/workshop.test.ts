@@ -8,7 +8,11 @@ import { workshopEn, workshopTr } from '../src/i18n/workshop';
 import { plainArt } from '../src/lib/ascii';
 import { compareCode } from '../src/lib/compact';
 import { allSeals, CODES, newSalt, openVault, shareOf, tryAll } from '../src/lib/vault';
+import { review } from '../src/lib/design';
+import { calledAt, calledBy, drawEnds, signArt, signName, SPIN_MS } from '../src/lib/draw';
+import { moveOn, slidesOf } from '../src/lib/lead';
 import { cleanCode, clock, madeUpName } from '../src/lib/workshop';
+import type { Stage } from '../src/content/workshops/types';
 
 const contracts = readdirSync('contracts')
   .filter((f) => f.endsWith('.compact'))
@@ -27,8 +31,12 @@ describe.each(THEMES.map((t) => [t.id, t] as const))('theme %s', (_, theme) => {
       expect(kinds.indexOf('seal')).toBeLessThan(kinds.indexOf('raid'));
     }
     /* a team has one seal and one code */
-    for (const once of ['seal', 'crack', 'raid'])
+    for (const once of ['seal', 'crack', 'raid', 'design', 'show'])
       expect(kinds.filter((k) => k === once).length).toBeLessThanOrEqual(1);
+    if (kinds.includes('show')) {
+      expect(kinds).toContain('design');
+      expect(kinds.indexOf('design')).toBeLessThan(kinds.indexOf('show'));
+    }
   });
   it.each(LANGS)('is complete in %s', (lang) => {
     const { stages, name, about } = readTheme(theme, lang);
@@ -45,6 +53,34 @@ describe.each(THEMES.map((t) => [t.id, t] as const))('theme %s', (_, theme) => {
       if (s.kind === 'pieces') {
         expect(s.clues.length).toBeGreaterThan(1);
         expect(s.answers.length).toBeGreaterThan(0);
+      }
+      for (const { q, a } of s.asked ?? []) expect(q && a).toBeTruthy();
+      if (s.kind === 'talk')
+        for (const slide of s.slides ?? []) {
+          expect(slide.title && slide.body.length && slide.say.length).toBeTruthy();
+          for (const line of plainArt(slide.art ?? '').split('\n'))
+            expect(line.length, line).toBeLessThan(37);
+        }
+      if (s.kind === 'vote')
+        for (const v of s.votes) {
+          expect(v.options.length).toBeGreaterThan(1);
+          expect(v.options.length).toBeLessThan(5);
+          expect(v.options.every(Boolean) && v.why && v.say).toBeTruthy();
+          if (v.answer !== undefined) expect(v.options[v.answer]).toBeTruthy();
+        }
+      if (s.kind === 'sort') {
+        for (const c of s.cards) expect(c.text && c.why).toBeTruthy();
+        expect(new Set(s.cards.map((c) => c.pile)).size).toBe(2);
+      }
+      if (s.kind === 'order') for (const c of s.cards) expect(c.text && c.why).toBeTruthy();
+      if (s.kind === 'design') {
+        /* the server only knows one number of facts */
+        expect(new Set(s.ideas.map((i) => i.facts.length)).size).toBe(1);
+        for (const idea of s.ideas) {
+          expect(idea.name && idea.about).toBeTruthy();
+          expect(new Set(idea.facts.map((f) => f.best)).size).toBe(3);
+          for (const f of idea.facts) expect(f.name && f.why).toBeTruthy();
+        }
       }
       expect((s.hints ?? []).length).toBeLessThanOrEqual(3);
       for (const hint of s.hints ?? []) expect(hint).toBeTruthy();
@@ -73,6 +109,10 @@ describe.each(THEMES.map((t) => [t.id, t] as const))('theme %s', (_, theme) => {
         !!s.after,
         s.hints?.length,
         !!s.extra,
+        s.asked?.length,
+        s.kind === 'talk' && s.slides?.map((x) => [x.body.length, x.say.length, !!x.art]),
+        s.kind === 'vote' && s.votes.map((v) => [v.options.length, v.answer]),
+        s.kind === 'design' && s.ideas.map((x) => x.facts.map((f) => f.best)),
       ]);
     expect(shape('tr')).toEqual(shape('en'));
   });
@@ -155,4 +195,65 @@ it('has the same lists in both languages', () => {
   expect(workshopTr.needs).toHaveLength(workshopEn.needs.length);
   expect(workshopTr.host.kitSteps).toHaveLength(workshopEn.host.kitSteps.length);
   expect(getLesson('tr', 6)).toBeTruthy();
+});
+
+describe('the draw', () => {
+  it.each([1, 2, 5, 12, 30, 60])('calls %i teams one by one, and not for ages', (teams) => {
+    expect(calledBy(SPIN_MS - 1, teams)).toBe(0);
+    for (let team = 1; team <= teams; team++) {
+      expect(calledBy(calledAt(team, teams) + 1, teams)).toBe(team);
+      if (team > 1) expect(calledAt(team, teams)).toBeGreaterThan(calledAt(team - 1, teams));
+    }
+    expect(calledBy(1e9, teams)).toBe(teams);
+    expect(drawEnds(teams)).toBeLessThan(45_000);
+  });
+  it.each(LANGS)('has a sign for every team in %s', (lang) => {
+    const names = Array.from({ length: 60 }, (_, i) => signName(i + 1, lang));
+    expect(names.every((n) => n && !n.includes('undefined'))).toBe(true);
+    expect(new Set(names.slice(0, 12)).size).toBe(12);
+    for (let team = 1; team <= 12; team++) {
+      expect(signArt(team).trim()).not.toBe('');
+      expect(signArt(team, 0)).not.toBe(signArt(team));
+    }
+  });
+});
+
+it('leads from one step to the next, without skipping an answer', () => {
+  for (const theme of THEMES)
+    for (const lang of LANGS)
+      for (const s of readTheme(theme, lang).stages as Stage[]) {
+        const designs = Array.from({ length: 3 }, (_, i) => ({ team: i + 1, picks: [0] }));
+        const at = { slide: 0, shown: false, designs };
+        const steps: string[] = [];
+        for (let i = 0; i < 40; i++) {
+          const move = moveOn(s, at);
+          steps.push(move.does);
+          if (move.does === 'next') break;
+          if (move.does === 'show') at.shown = true;
+          else Object.assign(at, { slide: move.to, shown: false });
+        }
+        expect(steps.at(-1)).toBe('next');
+        expect(at.slide).toBe(slidesOf(s, designs.length) - 1);
+        expect(steps.filter((x) => x === 'show')).toHaveLength(
+          s.kind === 'vote' ? s.votes.length : s.kind === 'show' ? 1 : 0,
+        );
+      }
+  const show = { kind: 'show' } as Stage;
+  expect(moveOn(show, { slide: 0, shown: false, designs: [] })).toEqual({ does: 'next' });
+});
+
+it('notices what a design gives away', () => {
+  const s = readTheme(
+    THEMES.find((t) => t.id === 'meet-midnight')!,
+    'en',
+  ).stages;
+  const { ideas } = s.find((x) => x.kind === 'design')!;
+  ideas.forEach((idea, i) => {
+    const best = review(ideas, { picks: [i, ...idea.facts.map((f) => f.best)] });
+    expect(best.idea).toBe(idea);
+    expect(best.leaked).toEqual([]);
+    expect(best.unchecked).toEqual([]);
+    expect(review(ideas, { picks: [i, 2, 2, 2, 2] }).leaked.length).toBeGreaterThan(0);
+    expect(review(ideas, { picks: [i, 0, 0, 0, 0] }).unchecked.length).toBeGreaterThan(0);
+  });
 });

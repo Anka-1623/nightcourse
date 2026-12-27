@@ -15,18 +15,18 @@ export default defineTheme({
       title: { en: 'Find your table', tr: 'Masanı bul' },
       body: [
         {
-          en: 'Your phone shows a number. Sit down with everyone who has the same one.',
-          tr: 'Telefonunda bir numara var. Aynı numarayı görenlerle bir masaya otur.',
+          en: 'Your screen shows a number. Sit down with everyone who has the same one.',
+          tr: 'Ekranında bir numara var. Aynı numarayı görenlerle bir masaya otur.',
         },
       ],
       say: [
         {
-          en: 'Look at the number on your phone. That’s your team for tonight. Go and find the others.',
-          tr: 'Telefonundaki numaraya bak. Bu gece takımın o. Kalk ve diğerlerini bul.',
+          en: 'Look at the number on your screen. That’s your team for tonight. Go and find the others.',
+          tr: 'Ekranındaki numaraya bak. Bu gece takımın o. Kalk ve diğerlerini bul.',
         },
         {
-          en: 'You’ll have to talk to each other: every phone will show something that the others don’t.',
-          tr: 'Birbirinizle konuşmanız gerekecek: her telefonda, ötekilerde olmayan bir şey çıkacak.',
+          en: 'You’ll have to talk to each other: every screen will show something that the others don’t.',
+          tr: 'Birbirinizle konuşmanız gerekecek: her ekranda, ötekilerde olmayan bir şey çıkacak.',
         },
       ],
     },
@@ -77,8 +77,8 @@ export default defineTheme({
       title: { en: 'Make your own', tr: 'Kendin dene' },
       body: [
         {
-          en: 'Everyone on their own phone. Help the person next to you.',
-          tr: 'Herkes kendi telefonunda. Yanındakine yardım et.',
+          en: 'Everyone on their own screen. Help the person next to you.',
+          tr: 'Herkes kendi ekranında. Yanındakine yardım et.',
         },
       ],
       page: [6, 1, 0],
@@ -105,8 +105,8 @@ export default defineTheme({
           tr: 'Takımının kodu 0 ile 255 arasında bir yerde. Elinizde yalnızca hash’i var.',
         },
         {
-          en: 'Each phone has its own part of the numbers. Try them until one gives the same hash.',
-          tr: 'Her telefonda sayıların bir bölümü var. Biri aynı hash’i verene kadar dene.',
+          en: 'Each screen has its own part of the numbers. Try them until one gives the same hash.',
+          tr: 'Her ekranda sayıların bir bölümü var. Biri aynı hash’i verene kadar dene.',
         },
         {
           en: 'There are two codes. The first three teams to have both get extra points.',
@@ -137,8 +137,8 @@ export default defineTheme({
           tr: 'Karşılaştırmak için ilk karakterler yeter. Parmağını bütün bir satırın üstünde kaydır.',
         },
         {
-          en: 'Say out loud who has tried all of their numbers. The code is on the phone of somebody who hasn’t.',
-          tr: 'Bütün sayılarını deneyen sesli söylesin. Kod, henüz bitirmemiş birinin telefonunda.',
+          en: 'Say out loud who has tried all of their numbers. The code is on the screen of somebody who hasn’t.',
+          tr: 'Bütün sayılarını deneyen sesli söylesin. Kod, henüz bitirmemiş birinin ekranında.',
         },
       ],
       extra: { ask: '503:5' },
@@ -171,8 +171,8 @@ export default defineTheme({
       title: { en: 'Nobody knows it all', tr: 'Kimse hepsini bilmiyor' },
       body: [
         {
-          en: 'Every phone knows one thing about a number. Read it out, don’t show it around.',
-          tr: 'Her telefon bir sayı hakkında tek bir şey biliyor. Telefonunu gösterme, sesli söyle.',
+          en: 'Every screen knows one thing about a number. Read it out, don’t show it around.',
+          tr: 'Her ekran bir sayı hakkında tek bir şey biliyor. Ekranını gösterme, sesli söyle.',
         },
       ],
       clues: [
@@ -375,13 +375,13 @@ export default defineTheme({
           tr: 'Fısıldayın. Diğer masalar sayınızı öğrenmek ister.',
         },
         {
-          en: 'One phone does the sealing, but decide together. There’s only one try.',
-          tr: 'Mühürü tek telefon basar, ama birlikte karar verin. Tek hakkınız var.',
+          en: 'One person does the sealing, but decide together. There’s only one try.',
+          tr: 'Mührü tek bir kişi basar, ama birlikte karar verin. Tek hakkınız var.',
         },
       ],
       after: {
-        en: 'Only the seal left your phone. The number and the salt stayed on it.',
-        tr: 'Telefondan yalnızca mühür çıktı. Sayı ve tuz telefonda kaldı.',
+        en: 'Only the seal left your device. The number and the salt stayed on it.',
+        tr: 'Cihazdan yalnızca mühür çıktı. Sayı ve tuz cihazda kaldı.',
       },
       hints: [
         {

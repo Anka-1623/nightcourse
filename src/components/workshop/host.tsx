@@ -5,6 +5,8 @@ import { planOf } from '@/content/workshops/plan';
 import type { WorkshopTheme } from '@/content/workshops/types';
 import { localize } from '@/i18n';
 import { ownRpc, useAccount } from '@/lib/account';
+import { ideasOf } from '@/lib/design';
+import { isQuiet, moveOn, slidesOf } from '@/lib/lead';
 import { allSeals } from '@/lib/vault';
 import {
   clock,
@@ -24,6 +26,7 @@ import { Link, useDict, useLang } from '../lang';
 import { PillButton, PillLink } from '../motion';
 import { SignIn } from '../sign-in';
 import { bar, SureButton } from './parts';
+import { Asked, Presenting, Script } from './script';
 
 const EVERY_MS = 2500;
 const BOTS_MS = 3000;
@@ -156,6 +159,7 @@ function Rooms({ themes, onOpen }: Props & { onOpen: (code: string) => void }) {
           </div>
           {problem && <p role="alert">{problem}</p>}
           <p>{t.host.rehearseNote}</p>
+          <Script key={theme} theme={themes.find((x) => x.id === theme)!} />
         </div>
       </div>
       {rooms.length > 0 && (
@@ -328,7 +332,25 @@ function Lead({ code, themes, onLeave }: Props & { code: string; onLeave: () => 
   const stages = themes.find((x) => x.id === s.theme)?.stages ?? [];
   const stage = stages[s.stage];
   const next = stages[s.stage + 1];
-  const quiet = !stage || stage.kind === 'seats' || stage.kind === 'talk';
+  const quiet = isQuiet(stage);
+  const move = moveOn(stage, s);
+  const slides = stage ? slidesOf(stage, s.designs?.length) : 1;
+  const slide = stage?.kind === 'talk' ? stage.slides?.[s.slide] : undefined;
+  const vote = stage?.kind === 'vote' ? stage.votes[s.slide] : undefined;
+  const say = [
+    ...(s.slide === 0 && !(vote && s.shown) ? (stage?.say ?? []) : []),
+    ...(slide?.say ?? []),
+    ...(vote && s.shown ? [vote.say] : []),
+    ...(stage?.kind === 'show' && s.slide > 0 ? stage.say : []),
+  ];
+  const onStage = stage?.kind === 'show' ? s.designs?.[s.slide] : undefined;
+  const ideas = ideasOf(stages, s.stage);
+  const nextDesign = move.does === 'slide' ? s.designs?.[move.to] : undefined;
+  const goOn = () => {
+    if (move.does === 'slide') void run('slide', move.to, s.slide);
+    else if (move.does === 'show') void run('show', undefined, s.slide);
+    else void run('next', s.stage);
+  };
   const undone = quiet ? 0 : s.teams.filter((x) => x.done < 100).length;
   const screen = `/workshop/screen?room=${s.code}`;
   const lobby = s.stage < 0;
@@ -340,7 +362,16 @@ function Lead({ code, themes, onLeave }: Props & { code: string; onLeave: () => 
           {s.rehearsal && `, ${t.screen.rehearsal}`}
           {!lobby && `, ${t.stageOf(s.stage + 1, stages.length)}`}
         </p>
-        <h1>{lobby ? t.screen.here(s.here) : stage?.title}</h1>
+        <h1>
+          {lobby
+            ? t.screen.here(s.here)
+            : (slide?.title ?? vote?.ask ?? (onStage ? t.team(onStage.team) : stage?.title))}
+        </h1>
+        {slides > 1 && <p>{t.screen.slideOf(s.slide + 1, slides)}</p>}
+        {(vote || (stage?.kind === 'show' && slides > 1 && s.slide === slides - 1)) && (
+          <p>{t.host.answered(s.lit ?? 0, s.here)}</p>
+        )}
+        {stage?.kind === 'talk' && !!s.lit && <p role="status">{t.host.again(s.lit)}</p>}
         {left !== null && !lobby && (
           <p className="left">{s.held ? t.play.held : left ? clock(left) : t.timeUp}</p>
         )}
@@ -349,12 +380,36 @@ function Lead({ code, themes, onLeave }: Props & { code: string; onLeave: () => 
 
       <div className="steer">
         <SureButton
-          key={s.stage}
+          key={`${s.stage}.${s.slide}.${s.shown}`}
           disabled={busy || (lobby && s.here === 0)}
-          sure={!next ? t.host.sureFinish : undone > 0 && left !== 0 ? t.host.sure(undone) : null}
-          onSure={() => void run('next', s.stage)}
+          sure={
+            move.does !== 'next'
+              ? null
+              : !next
+                ? t.host.sureFinish
+                : undone > 0 && left !== 0
+                  ? t.host.sure(undone)
+                  : null
+          }
+          onSure={goOn}
         >
-          {lobby ? t.host.start : next ? t.host.nextStage(next.title) : t.host.finish}
+          {move.does === 'show'
+            ? vote?.answer === undefined
+              ? t.host.result
+              : t.host.reveal
+            : move.does === 'slide'
+              ? vote
+                ? t.host.nextVote
+                : stage?.kind === 'show'
+                  ? nextDesign
+                    ? t.host.nextTeam(t.team(nextDesign.team))
+                    : t.host.toVote
+                  : t.host.nextSlide
+              : lobby
+                ? t.host.start
+                : next
+                  ? t.host.nextStage(next.title)
+                  : t.host.finish}
         </SureButton>
         {!lobby && (
           <>
@@ -364,6 +419,44 @@ function Lead({ code, themes, onLeave }: Props & { code: string; onLeave: () => 
             <PillButton ghost disabled={busy} onClick={() => void run('more')}>
               {t.host.more}
             </PillButton>
+            {s.slide > 0 && (
+              <PillButton
+                ghost
+                disabled={busy}
+                onClick={() => void run('slide', s.slide - 1, s.slide)}
+              >
+                {t.host.backSlide}
+              </PillButton>
+            )}
+            {stage?.kind === 'show' && s.slide < slides - 1 && nextDesign && (
+              <PillButton
+                ghost
+                disabled={busy}
+                onClick={() => void run('slide', slides - 1, s.slide)}
+              >
+                {t.host.toVote}
+              </PillButton>
+            )}
+            {move.does !== 'next' && next && stage?.kind !== 'show' && (
+              <SureButton
+                ghost
+                disabled={busy}
+                sure={t.host.skipSure}
+                onSure={() => void run('next', s.stage)}
+              >
+                {t.host.skipStage(next.title)}
+              </SureButton>
+            )}
+            {stage?.kind === 'seats' && (
+              <SureButton
+                ghost
+                disabled={busy}
+                sure={t.host.redrawSure}
+                onSure={() => void run('redraw')}
+              >
+                {t.host.redraw}
+              </SureButton>
+            )}
           </>
         )}
       </div>
@@ -380,6 +473,7 @@ function Lead({ code, themes, onLeave }: Props & { code: string; onLeave: () => 
           <p>
             {t.host.screenHint} <b>{location.host + localize(lang, screen)}</b>
           </p>
+          <p>{t.host.clicker}</p>
           <h2>{t.host.kit}</h2>
           <ol className="tips">
             {t.host.kitSteps.map((x) => (
@@ -392,10 +486,20 @@ function Lead({ code, themes, onLeave }: Props & { code: string; onLeave: () => 
         <>
           <h2>{t.host.say}</h2>
           <ul className="tips">
-            {stage.say.map((x) => (
+            {say.map((x) => (
               <li key={x}>{x}</li>
             ))}
           </ul>
+          {slide && slide.body.map((x) => <p key={x}>{x}</p>)}
+          {vote && s.shown && <p>{vote.why}</p>}
+          {vote && !s.shown && vote.answer !== undefined && (
+            <details>
+              <summary>{t.host.answer}</summary>
+              <p>{vote.options[vote.answer]}</p>
+            </details>
+          )}
+          {onStage && <Presenting design={onStage} ideas={ideas} />}
+          <Asked asked={stage.asked} />
         </>
       )}
 
@@ -435,7 +539,7 @@ function Lead({ code, themes, onLeave }: Props & { code: string; onLeave: () => 
             return (
               <li key={p.number}>
                 <b>{name}</b>
-                <span>{p.here ? '' : t.host.away}</span>
+                <span>{!p.here ? t.host.away : p.desk ? t.host.desk : ''}</span>
                 {s.teams.length > 0 && (
                   <select
                     value={p.team ?? ''}

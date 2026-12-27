@@ -9,7 +9,7 @@ import type { Way } from './vault';
 
 /* ---------- what the server says ---------- */
 
-type View = {
+export type View = {
   code: string;
   theme: string;
   /** -1 while people arrive. */
@@ -19,6 +19,14 @@ type View = {
   ended: boolean;
   /** Seconds. Can be below zero. */
   left: number | null;
+  /** The slide, the question or the team on stage. */
+  slide: number;
+  /** The answer or the result can be seen. */
+  shown: boolean;
+  /** Milliseconds since the draw, while people look for their table. */
+  drawn: number | null;
+  /** How many teams there are. */
+  tables: number;
   here: number;
   top: { team: number; points: number }[];
   /** By number. Made-up people have none. */
@@ -26,11 +34,17 @@ type View = {
 };
 /** `team` is below zero for the vaults that the site brings along. */
 export type Target = { team: number; way: Way; seal: string; open: boolean };
+/** What a team decided: the idea, then a place for each of its facts. */
+export type Design = { team: number; picks: number[] };
+/** How often each option, or each team, was chosen. Empty until it's shown. */
+export type Tally = Record<string, number> | null;
 export type Me = View & {
   number: number;
   team: number | null;
   /** Everyone in the team, in order. It decides who gets which part. */
   mates?: number[];
+  /** Those of them who are on a computer. */
+  desks?: number[];
   points?: number;
   /** Finished parts and their value. When everyone works alone, a part is a person's number. */
   done?: Record<string, number>;
@@ -47,6 +61,8 @@ export type Me = View & {
   rounds?: number;
   targets?: Target[];
   lit?: number;
+  tally?: Tally;
+  designs?: Design[];
 };
 export type Screen = View & {
   teams: { team: number; done: number; sealed: boolean; open: boolean }[];
@@ -55,13 +71,20 @@ export type Screen = View & {
   waves?: { number: number; at: number }[] | null;
   /** The site's own, in a raid. `by` is the team that was first. */
   vaults?: { team: number; by: number | null }[];
+  /** Who was drawn into which team. */
+  seated?: { number: number; team: number }[] | null;
+  tally?: Tally;
+  designs?: Design[] | null;
   lit: number;
   right: number | null;
 };
 export type Panel = View & {
   report: string | null;
   teams: { team: number; points: number; done: number; help: boolean }[];
-  people: { number: number; team: number | null; bot: boolean; here: boolean }[];
+  people: { number: number; team: number | null; bot: boolean; here: boolean; desk?: boolean }[];
+  /** Answers to the question, or people who want to hear the slide again. */
+  lit?: number;
+  designs?: Design[] | null;
 };
 export type WorkshopReport = {
   id: string;
@@ -165,6 +188,11 @@ export const openHint = (token: string, stage: number, hint: number) =>
 export const sendExtra = (token: string, stage: number, good: boolean) =>
   rpc('workshop_extra', { player: token, at_stage: stage, good });
 export const sendStar = (token: string) => rpc('workshop_wave', { player: token });
+
+/** Counts what belongs to one slide or question of a stage. The server does the same. */
+export const slideKey = (me: Me) => me.slide * 1000 + me.number;
+/** On a computer it's easier to write code, so the draw spreads those out. */
+export const atDesk = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /** Keeps trying: in a full room the connection comes and goes. */
 export async function insist(call: () => Promise<unknown>, tries = 5): Promise<boolean> {

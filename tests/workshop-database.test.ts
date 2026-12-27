@@ -19,7 +19,7 @@ async function call<T = unknown>(who: number | null, name: string, args: Record<
   );
   return (await as<{ r: T }>(who, `select public.${name}(${list}) as r`, values))[0].r;
 }
-const [night] = readThemes('en');
+const themes = readThemes('en');
 const open = (plan: unknown, extra = {}, who: number | null = HOST) =>
   call<string>(who, 'workshop_open', {
     theme: 'open-night',
@@ -280,8 +280,8 @@ it('plays a whole evening', async () => {
   expect((await call<Mine>(HOST, 'workshop_mine', {})).reports).toEqual([]);
 });
 
-it('rehearses the real plan with made-up people, and leaves nothing behind', async () => {
-  const plan = planOf(night);
+it.each(themes)('rehearses $id with made-up people, and leaves nothing behind', async (theme) => {
+  const plan = planOf(theme);
   const code = await open(plan, { rehearsal: true, team_size: 4 });
   const player = await join(code);
   await act(code, 'next', -1);
@@ -291,10 +291,12 @@ it('rehearses the real plan with made-up people, and leaves nothing behind', asy
   for (let s = 0; s < plan.length; s++) {
     for (let i = 0; i < 12; i++) await act(code, 'bots');
     const { teams } = await panel(code);
-    if (!['seats', 'talk'].includes(plan[s].kind)) {
+    if (!['seats', 'talk', 'vote', 'show'].includes(plan[s].kind)) {
       expect(teams.some((t) => t.done > 0)).toBe(true);
       expect(teams.find((t) => t.team === me.team)!.done).toBe(0);
     }
+    if (plan[s].kind === 'vote' || plan[s].kind === 'show')
+      expect((await panel(code)).lit).toBeGreaterThan(5);
     await act(code, 'next', s);
   }
   expect(await look(player)).toMatchObject({ ended: true, ticket: null });
@@ -379,6 +381,9 @@ it('seats people with their account, once, and under their own name', async () =
   expect((await panel(code)).names).toEqual({ 0: 'user_2', 1: 'user_3' });
   await act(code, 'next', -1);
   expect((await look(b)).names).toEqual({ 0: 'user_2', 1: 'user_3' });
+  /* the draw calls them by name, after that nobody is on the big screen any more */
+  expect((await screen(code)).names).toEqual({ 0: 'user_2', 1: 'user_3' });
+  await act(code, 'next', 0);
   expect((await screen(code)).names).toBeNull();
   /* whoever deletes their account is gone from the room as well */
   await call(3, 'delete_account', {});
@@ -445,6 +450,161 @@ describe('hints, extra tasks and stars', () => {
     expect((await screen(code)).waves).toEqual([first]);
     await act(code, 'next', -1);
     expect((await screen(code)).waves).toBeNull();
+    await act(code, 'end');
+  });
+});
+
+describe('the draw', () => {
+  const seat = async (room_code: string, n: number, desk: boolean) =>
+    (await call<{ token: string }>(n, 'workshop_join', { room_code, desk })).token;
+  it('spreads the computers over the teams, and can be done again', async () => {
+    const code = await open([stage('seats'), stage('talk')]);
+    /* four people on computers come first and sit together */
+    const people: string[] = [];
+    for (const n of [1, 2, 4, 5, 6, 7, 8]) people.push(await seat(code, n, n <= 5));
+    expect((await look(people[0])).drawn).toBeNull();
+    await act(code, 'next', -1);
+    const check = async () => {
+      const { seated, tables, drawn } = await screen(code);
+      expect(tables).toBe(4);
+      expect(drawn).toBeGreaterThanOrEqual(0);
+      expect(seated).toHaveLength(7);
+      for (let team = 1; team <= 4; team++) {
+        const there = seated!.filter((p) => p.team === team).map((p) => p.number);
+        expect(there.filter((n) => n < 4)).toHaveLength(1);
+        expect(there.length).toBeGreaterThan(0);
+      }
+      return JSON.stringify(seated);
+    };
+    const seen = new Set([await check()]);
+    for (let i = 0; i < 6; i++) {
+      await act(code, 'redraw');
+      seen.add(await check());
+    }
+    expect(seen.size).toBeGreaterThan(1);
+    const me = await look(people[0]);
+    expect(me.desks).toEqual([0]);
+    expect((await panel(code)).people.filter((p) => p.desk)).toHaveLength(4);
+    /* once they sit, nobody is moved by accident */
+    await act(code, 'next', 0);
+    const teams = await Promise.all(people.map(async (p) => (await look(p)).team));
+    await act(code, 'redraw');
+    expect(await Promise.all(people.map(async (p) => (await look(p)).team))).toEqual(teams);
+    expect(await look(people[0])).toMatchObject({ drawn: null });
+    expect((await screen(code)).seated).toBeNull();
+    await act(code, 'end');
+  });
+});
+
+describe('with the host', () => {
+  const two = async (...stages: object[]) => {
+    const code = await open([stage('seats'), ...stages]);
+    const people = [
+      await join(code, 2),
+      await join(code, 4),
+      await join(code, 5),
+      await join(code, 6),
+    ];
+    await act(code, 'next', -1);
+    const seats = await Promise.all(people.map(look));
+    const of = (team: number) => people.filter((_, i) => seats[i].team === team);
+    await act(code, 'next', 0);
+    return { code, one: of(1), other: of(2) };
+  };
+  it('goes through slides, and counts who got lost', async () => {
+    const { code, one } = await two(stage('talk', 3), stage('talk'));
+    await mark(one[0], 1, 0, 1);
+    await mark(one[1], 1, 0, 1);
+    expect((await panel(code)).lit).toBe(2);
+    await mark(one[1], 1, 0, 0);
+    expect((await panel(code)).lit).toBe(1);
+    await act(code, 'slide', 1, 0);
+    await act(code, 'slide', 1, 0); // a second tap on the same button
+    expect(await screen(code)).toMatchObject({ slide: 1 });
+    expect((await panel(code)).lit).toBe(0);
+    await expect(mark(one[0], 1, 0, 1)).rejects.toThrow('too_late');
+    await act(code, 'slide', 7, 1);
+    expect((await screen(code)).slide).toBeLessThan(3);
+    await act(code, 'next', 1);
+    expect(await look(one[0])).toMatchObject({ slide: 0, shown: false, points: 0 });
+    await act(code, 'end');
+  });
+  it('keeps a vote secret until the answer is shown', async () => {
+    const vote = { ...stage('vote', 3), answers: [null, 2, 0] };
+    const { code, one, other } = await two(vote, stage('talk'));
+    for (const wrong of [{ ...vote, answers: [1] }, { ...vote, answers: [9, 0, 0] }, stage('vote')])
+      await expect(open([stage('seats'), wrong])).rejects.toThrow('bad_plan');
+    await mark(one[0], 1, 0, 1);
+    await act(code, 'show', undefined, 0);
+    expect((await screen(code)).tally).toEqual({ 1: 1 });
+    expect((await look(one[0])).points).toBe(0); // it was only an opinion
+    await act(code, 'slide', 1, 0);
+    expect(await screen(code)).toMatchObject({ shown: false, tally: null, lit: 0 });
+    await mark(one[0], 1, 1, 0);
+    await mark(one[0], 1, 1, 2); // changed their mind
+    await mark(one[1], 1, 1, 2);
+    await mark(other[0], 1, 1, 1);
+    await expect(mark(one[0], 1, 2, 1)).rejects.toThrow('too_late');
+    await expect(mark(one[0], 1, 1, 4)).rejects.toThrow('bad_part');
+    for (const p of [one[0], other[0]])
+      expect(await look(p)).toMatchObject({ tally: null, points: 0 });
+    expect((await screen(code)).lit).toBe(3);
+    /* not even their own team sees who chose what */
+    expect(Object.keys((await look(one[1])).done!)).toHaveLength(1);
+    expect(Object.values((await look(one[0])).done!).sort()).toEqual([1, 2]);
+    await act(code, 'show', undefined, 0); // meant for the question before
+    expect((await look(one[0])).shown).toBe(false);
+    await act(code, 'show', undefined, 1);
+    expect((await look(other[0])).tally).toEqual({ 1: 1, 2: 2 });
+    await expect(mark(other[0], 1, 1, 2)).rejects.toThrow('too_late');
+    const { teams } = await panel(code);
+    expect(teams[0].points).toBeGreaterThan(0);
+    expect(teams[1].points).toBe(0);
+    await act(code, 'end');
+  });
+  it('lets cards be sorted alone, and played in order together', async () => {
+    const { code, one } = await two(stage('sort', 4), stage('order', 3), stage('talk'));
+    await mark(one[0], 1, 0, 4);
+    await mark(one[1], 1, 0, 2);
+    const sorted = (await look(one[0])).points!;
+    expect(sorted).toBe(75);
+    await act(code, 'next', 1);
+    await expect(mark(one[0], 2, 1)).rejects.toThrow('wrong');
+    await mark(one[0], 2, 0);
+    await mark(one[1], 2, 1);
+    await mark(one[0], 2, 1); // played by both at once
+    expect((await panel(code)).teams[0].done).toBe(67);
+    await mark(one[0], 2, 2);
+    expect((await panel(code)).teams[0].done).toBe(100);
+    await act(code, 'end');
+  });
+  it('puts designs on stage, and lets nobody vote for their own team', async () => {
+    const { code, one, other } = await two(stage('design', 3), stage('show'), stage('talk'));
+    await expect(mark(one[0], 1, 1, 2)).rejects.toThrow('wrong'); // an idea comes first
+    await mark(one[0], 1, 0, 1);
+    await mark(one[0], 1, 1, 2);
+    await mark(one[1], 1, 0, 3); // another idea starts from nothing
+    expect((await look(one[0])).done).toEqual({ 0: 3 });
+    await mark(one[0], 1, 1, 0);
+    await mark(one[1], 1, 1, 1);
+    await expect(mark(one[1], 1, 2, 3)).rejects.toThrow('bad_part');
+    await mark(one[1], 1, 2, 2);
+    await mark(other[0], 1, 0, 0);
+    await mark(other[0], 1, 1, 0);
+    await act(code, 'next', 1);
+    /* the other team didn't finish, so it isn't called up */
+    expect((await screen(code)).designs).toEqual([{ team: 1, picks: [3, 1, 2] }]);
+    await expect(mark(one[0], 2, 0, 1)).rejects.toThrow('wrong');
+    await expect(mark(one[0], 2, 0, 2)).rejects.toThrow('wrong');
+    await mark(other[0], 2, 0, 1);
+    await mark(other[1], 2, 0, 1);
+    expect(await look(one[0])).toMatchObject({ tally: null });
+    const before = (await panel(code)).teams[0].points;
+    await act(code, 'slide', 1, 0);
+    await act(code, 'show', undefined, 1);
+    expect(await screen(code)).toMatchObject({ shown: true, tally: { 1: 2 } });
+    expect((await panel(code)).teams[0].points).toBe(before + 20);
+    await expect(mark(other[0], 2, 0, 1)).rejects.toThrow('too_late');
     await act(code, 'end');
   });
 });

@@ -102,31 +102,42 @@ hand. Contracts in `contracts/rejected` are meant to fail.
 
 ## Add a workshop theme
 
-A theme is one file with the whole evening in it: the stages, what the phones and the big screen say, and
+A theme is one file with the whole evening in it: the stages, what everyone's own screen and the big screen say, and
 what the host can say. Everything else works by itself.
 
 1. Copy [`src/content/workshops/open-night.ts`](src/content/workshops/open-night.ts), and give it an `id`, a
    name and a line about it.
-2. Change the stages. You can use each kind as often as you like, except `crack`, `seal` and `raid`:
+2. Change the stages. You can use each kind as often as you like, except `crack`, `seal`, `raid`, `design`
+   and `show`:
 
    | Kind       | What people do                                                           |
    | ---------- | ------------------------------------------------------------------------ |
-   | `seats`    | Find their table. Always the first stage                                 |
-   | `talk`     | Look up and listen                                                       |
-   | `try`      | Play with an exercise from a lesson, each on their own phone             |
+   | `seats`    | Get drawn into a team and find their table. Always the first stage       |
+   | `talk`     | Look up and listen. With `slides` the big screen shows one after another |
+   | `vote`     | Answer all at once, then look at the result. Without `answer` it's an    |
+   |            | opinion and gives no points                                              |
+   | `try`      | Play with an exercise from a lesson, each on their own screen            |
+   | `sort`     | Put cards on one of two piles, each for the team                         |
+   | `order`    | Play the steps of something in the right order. Everyone holds others    |
    | `quiz`     | Answer questions from the lessons, each for the team                     |
-   | `pieces`   | Solve a riddle. Every phone has another clue                             |
+   | `pieces`   | Solve a riddle. Every screen has another clue                            |
    | `crack`    | Find the team's code by trying all 256. `rounds: 2` adds a second one    |
    | `write`    | Write the missing lines of a contract, everyone a different one          |
    | `seal`     | Seal a code of their own: only a hash, a public salt or a secret salt    |
    | `raid`     | Try to open the other teams' seals. Needs `seal` first. `vaults: 4` adds |
    |            | four of the site's own, and one of them holds                            |
+   | `design`   | Pick an idea and decide what's private, proved or public                 |
+   | `show`     | Present the design while the big screen shows it, then vote for the best |
    | `together` | Answer a question each until the whole room has lit the moon             |
 
 3. Give the hard stages up to three `hints`, from a nudge to nearly the answer. A team pays 10 points for each.
    With `extra` you give people who are done early a question from a lesson or one more line to write.
-4. Add it to `THEMES` in [`src/content/workshops/index.ts`](src/content/workshops/index.ts).
-5. Run `npm test`. It tells you if a text, a language or a line of code is missing, or if a drawing is too wide.
+4. Write for somebody who hosts for the first time: `say` is what they can say out loud, on every slide and
+   after every vote, and `asked` holds the questions people will ask, with an answer. Check facts against
+   [docs.midnight.network](https://docs.midnight.network/). Say "screen", not "phone": some people bring a
+   computer.
+5. Add it to `THEMES` in [`src/content/workshops/index.ts`](src/content/workshops/index.ts).
+6. Run `npm test`. It tells you if a text, a language or a line of code is missing, or if a drawing is too wide.
 
 Then rehearse it at `/workshop/host`, all the way through. That's the only way to find out if it's any fun.
 

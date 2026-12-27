@@ -1,10 +1,11 @@
 import type { Lang } from '../../i18n';
 import { dailyPool, getLesson } from '../index';
+import meetMidnight from './meet-midnight';
 import openNight from './open-night';
 import type { Stage, StageText, Text, ThemeText, WorkshopTheme } from './types';
 
 /** Themes to choose from. The first one is suggested. Add a file, put it here, and it's in. */
-export const THEMES: ThemeText[] = [openNight];
+export const THEMES: ThemeText[] = [meetMidnight, openNight];
 
 const isText = (v: object): v is Text => 'en' in v && 'tr' in v;
 /** Picks one language, however deep the texts are. */

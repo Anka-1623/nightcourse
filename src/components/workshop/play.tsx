@@ -8,6 +8,7 @@ import { getAccount, ownRpc, useAccount } from '@/lib/account';
 import { openVault } from '@/lib/vault';
 import {
   askHelp,
+  atDesk,
   clock,
   getMe,
   getScreen,
@@ -27,13 +28,18 @@ import {
   type Seat,
   type Week,
 } from '@/lib/workshop';
+import { signArt, signName } from '@/lib/draw';
+import { ideasOf } from '@/lib/design';
+import { isQuiet } from '@/lib/lead';
 import { useMounted } from '@/lib/use-progress';
 import { AsciiArt } from '../ascii-art';
 import { useDict, useLang } from '../lang';
 import { PillButton, PillLink } from '../motion';
 import { ShareCard } from '../share-card';
 import { NameForm, SignIn } from '../sign-in';
+import { isCalled, OwnDraw, useDraw } from './draw';
 import { Extra, Hints } from './extras';
+import { DesignIt, OnStage, Order, PlayedCards, Slides, Sort, VoteOne } from './stages';
 import { SureButton } from './parts';
 import {
   Crack,
@@ -102,7 +108,10 @@ function Door({ code, onSeat }: { code: string; onSeat: (seat: Seat) => void }) 
     setBusy(true);
     setProblem(null);
     try {
-      const { token } = await ownRpc<{ token: string }>('workshop_join', { room_code: code });
+      const { token } = await ownRpc<{ token: string }>('workshop_join', {
+        room_code: code,
+        desk: atDesk(),
+      });
       const { name: mine } = getAccount();
       onSeat({ code, token, name: mine ?? '' });
     } catch (e) {
@@ -177,7 +186,9 @@ function Room({ seat, themes }: { seat: Seat; themes: WorkshopTheme[] }) {
   );
   const left = useLeft(live);
   const me = live.data;
-  const stage = me ? themes.find((x) => x.id === me.theme)?.stages[me.stage] : undefined;
+  const drawn = useDraw(me, live.at);
+  const stages = themes.find((x) => x.id === me?.theme)?.stages ?? [];
+  const stage = me ? stages[me.stage] : undefined;
   const [board, setBoard] = useState<HTMLElement | null>(null);
   const [own, setOwn] = useState<OwnSeal | null>(null);
   useAwake(!!me && !me.ended);
@@ -204,17 +215,28 @@ function Room({ seat, themes }: { seat: Seat; themes: WorkshopTheme[] }) {
   if (!me) return <div className="player" />;
 
   const name = nameIn(me, me.number, lang);
-  if (me.ended) return <Over me={me} name={name} onLeave={onLeave} />;
+  if (me.ended) return <Over themes={themes} me={me} name={name} onLeave={onLeave} />;
+  /* on a computer this side is half of the screen: without a drawing it shows the sign of the team */
+  const art =
+    (stage?.kind === 'talk' && stage.slides?.[me.slide]?.art) ||
+    stage?.art ||
+    (me.team === null ? '' : signArt(me.team));
   const live_ = stage?.kind === 'try' && !!(stage.page.run || stage.page.toy);
   const waiting = me.team === null;
+  /* until then, it's a secret */
+  const called = isCalled(me, drawn);
   return (
     <div className="player workshop">
-      <section className={`side ${live_ || waiting || stage?.kind === 'seats' ? '' : 'slim'}`}>
+      <section
+        className={`side ${live_ || waiting || stage?.kind === 'seats' ? '' : 'slim'} ${
+          stage?.kind === 'seats' && called && !waiting ? 'lit' : ''
+        }`}
+      >
         <div className="seat">
           <span>
             {t.you} <b>{name}</b>
           </span>
-          {me.team !== null && <span>{t.team(me.team)}</span>}
+          {me.team !== null && called && <span>{t.team(me.team)}</span>}
           {left !== null && me.stage >= 0 && (
             <span className="left">{left ? clock(left) : t.timeUp}</span>
           )}
@@ -227,11 +249,11 @@ function Room({ seat, themes }: { seat: Seat; themes: WorkshopTheme[] }) {
         {waiting ? (
           <WaitingCity me={me} name={name} />
         ) : stage?.kind === 'seats' ? (
-          <p className="teamnumber">{me.team}</p>
+          <OwnDraw me={me} ms={drawn} />
         ) : live_ ? (
           <div key={me.stage} ref={setBoard} />
         ) : (
-          stage?.art && <AsciiArt className="art" art={stage.art} />
+          art && <AsciiArt key={me.slide} className="art" art={art} />
         )}
       </section>
       <section className="work">
@@ -245,8 +267,14 @@ function Room({ seat, themes }: { seat: Seat; themes: WorkshopTheme[] }) {
         <div className="stage" key={me.stage} hidden={me.held}>
           {me.team === null || !stage ? (
             <Waiting me={me} token={seat.token} />
+          ) : !called ? (
+            <>
+              <h2>{t.play.drawing}</h2>
+              <p role="status">{t.play.drawText}</p>
+            </>
           ) : (
             <StageView
+              stages={stages}
               stage={stage}
               me={me}
               token={seat.token}
@@ -258,7 +286,7 @@ function Room({ seat, themes }: { seat: Seat; themes: WorkshopTheme[] }) {
           )}
         </div>
         <div className="act btns" hidden={me.held}>
-          {me.team !== null && stage && !['seats', 'talk'].includes(stage.kind) ? (
+          {me.team !== null && !isQuiet(stage) ? (
             <PillButton
               ghost
               onClick={() =>
@@ -278,11 +306,26 @@ function Room({ seat, themes }: { seat: Seat; themes: WorkshopTheme[] }) {
   );
 }
 
-type ViewProps = TaskProps & { own: OwnSeal | null; onSealed: (own: OwnSeal) => void };
+type ViewProps = TaskProps & {
+  stages: Stage[];
+  own: OwnSeal | null;
+  onSealed: (own: OwnSeal) => void;
+};
 
-const ALONE = ['try', 'quiz', 'raid', 'together'];
+const ALONE = ['try', 'quiz', 'sort', 'raid', 'together'];
+/** How many things a team has to get done before it's finished. */
+const partsOf = (stage: Stage, me: Me) =>
+  stage.kind === 'write'
+    ? stage.lines.length
+    : stage.kind === 'order'
+      ? stage.cards.length
+      : stage.kind === 'design'
+        ? 1 + stage.ideas[0].facts.length
+        : stage.kind === 'crack'
+          ? roundsOf(me)
+          : 1;
 
-function StageView({ own, onSealed, ...props }: ViewProps) {
+function StageView({ stages, own, onSealed, ...props }: ViewProps) {
   const t = useDict().workshop.play;
   const lang = useLang();
   const { stage, me } = props;
@@ -290,10 +333,7 @@ function StageView({ own, onSealed, ...props }: ViewProps) {
   const alone = ALONE.includes(stage.kind);
   const finished = alone
     ? done[me.number] !== undefined
-    : stage.kind === 'write'
-      ? stage.lines.every((_, i) => done[i] !== undefined)
-      : done[0] !== undefined &&
-        (stage.kind !== 'crack' || Object.keys(done).length >= roundsOf(me));
+    : Object.keys(done).length >= partsOf(stage, me);
   /** After a reload there's nothing left to do. Otherwise the answer stays, with its explanation. */
   const [wasDone] = useState(finished);
   const show = <K extends Stage['kind']>(kind: K) =>
@@ -307,13 +347,22 @@ function StageView({ own, onSealed, ...props }: ViewProps) {
   const seal = show('seal');
   const raid = show('raid');
   const together = show('together');
+  const talk = show('talk');
+  const vote = show('vote');
+  const sort = show('sort');
+  const order = show('order');
+  const design = show('design');
+  const onStage = show('show');
   const mates = (me.mates ?? []).filter((n) => n !== me.number);
-  const quiet = stage.kind === 'seats' || stage.kind === 'talk';
+  const quiet = isQuiet(stage);
+  const desks = (me.desks ?? []).map((n) => nameIn(me, n, lang));
 
   return (
     <>
       <h2>{stage.title}</h2>
-      {(!finished || !wasDone) && stage.body.map((p) => <p key={p}>{p}</p>)}
+      {(!finished || !wasDone) &&
+        !(me.slide > 0 && quiet) &&
+        stage.body.map((p) => <p key={p}>{p}</p>)}
       {stage.kind === 'seats' && (
         <p>
           {mates.length ? (
@@ -325,7 +374,15 @@ function StageView({ own, onSealed, ...props }: ViewProps) {
           )}
         </p>
       )}
-      {stage.kind === 'talk' && <p className="hands">{t.listen}</p>}
+      {stage.kind === 'seats' && desks.length > 0 && stages.some((s) => s.kind === 'write') && (
+        <p>{t.desk(desks.join(', '))}</p>
+      )}
+      {talk && <Slides {...talk} />}
+      {vote && <VoteOne key={me.slide} {...vote} />}
+      {sort && !wasDone && <Sort {...sort} />}
+      {order && !finished && <Order {...order} />}
+      {design && <DesignIt {...design} />}
+      {onStage && <OnStage {...onStage} ideas={ideasOf(stages, me.stage)} />}
       {trying && !wasDone && <Try {...trying} />}
       {quiz && !wasDone && <Quiz {...quiz} />}
       {pieces && !finished && <Pieces {...pieces} />}
@@ -346,6 +403,7 @@ function StageView({ own, onSealed, ...props }: ViewProps) {
               <b>{t.found(Object.values(done).map(String))}</b> {t.foundBy}
             </p>
           )}
+          {order && <PlayedCards {...order} />}
           {seal && own && <SealShown own={own} />}
           {stage.after && <p>{stage.after}</p>}
           {stage.extra && <Extra {...props} />}
@@ -356,8 +414,19 @@ function StageView({ own, onSealed, ...props }: ViewProps) {
   );
 }
 
-function Over({ me, name, onLeave }: { me: Me; name: string; onLeave: () => void }) {
+function Over({
+  me,
+  name,
+  themes,
+  onLeave,
+}: {
+  me: Me;
+  name: string;
+  themes: WorkshopTheme[];
+  onLeave: () => void;
+}) {
   const t = useDict().workshop;
+  const lang = useLang();
   const [week, setWeek] = useState<Week | null>(null);
   const { ticket } = me;
   useEffect(() => {
@@ -372,6 +441,8 @@ function Over({ me, name, onLeave }: { me: Me; name: string; onLeave: () => void
   }, [ticket]);
   const held = !!me.sealed && !me.open;
   const points = me.points ?? 0;
+  const kinds = themes.find((x) => x.id === me.theme)?.stages.map((s) => s.kind) ?? [];
+  const designed = kinds.includes('design') && !kinds.includes('crack');
   return (
     <section className="panel over">
       <h1>{t.play.over}</h1>
@@ -383,10 +454,10 @@ function Over({ me, name, onLeave }: { me: Me; name: string; onLeave: () => void
           card={{
             time: String(points),
             moonShare: held ? 1 : 0.7,
-            title: held ? t.play.cardHeld : t.play.cardDone,
-            line: t.play.cardLine(t.team(me.team), points),
+            title: designed ? t.play.cardDesign : held ? t.play.cardHeld : t.play.cardDone,
+            line: t.play.cardLine(signName(me.team, lang), points),
           }}
-          post={t.play.post(held)}
+          post={designed ? t.play.postDesign : t.play.post(held)}
           path="/workshop"
         />
       )}
