@@ -8,6 +8,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/compact-javascript-runtime',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why test if you can just try it?',
+          body: [
+            'You could deploy the contract and click around. But each click would take a proof, a fee and some patience, and after every change you’d have to start over.',
+            'And above all, a deployed contract can’t simply be corrected. A mistake you find there has already happened.',
+            'A test does the clicking for you, in milliseconds and as often as you like. You write down once what should happen, and from then on the computer keeps watch.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A theatre in memory',
       body: [
@@ -71,6 +81,13 @@ export default defineLesson({
             ['async', 'There is something to wait for inside.'],
             ['await', 'Wait until it’s finished, then go on.'],
             ["call('buy', ana)", 'Our helper: the circuit, and whose key.'],
+          ],
+        },
+        {
+          heading: 'Now say what you expect',
+          body: [
+            'The first line buys a ticket. But a test that only does something proves nothing. It needs a sentence that can be wrong.',
+            'That’s expect: what’s really there goes in the brackets, what should be there goes into toBe. If the two differ, the test fails and shows you both.',
           ],
         },
       ],

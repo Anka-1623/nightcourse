@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/compact-javascript-runtime',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why isn’t the contract enough?',
+          body: [
+            'Your contract has good rules, but nobody can press a rule. People see a page, and the page is written in a language that knows nothing about Compact.',
+            'So something has to translate between the two, and it has to be exact: if the page and the contract disagree about a single detail, nothing works.',
+            'You don’t write this translation by hand. The compiler makes it, and in this lesson you look at what comes out and who needs which part.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A contract is half an app',
       body: [

@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Same balance, two ways of holding it.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Where’s your money, really?',
+          body: [
+            'Your wallet shows one number. Behind it there may be one number, or a handful of pieces that the wallet adds up for you. From the outside you don’t notice the difference.',
+            'But it explains things that otherwise seem odd: why there’s “change”, why a payment is blocked although you have enough, or why some things happen in parallel and others don’t.',
+            'Midnight uses both ways. So it’s worth being able to tell them apart.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'One number or many pieces',
       body: [

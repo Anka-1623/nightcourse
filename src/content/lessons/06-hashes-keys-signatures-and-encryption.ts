@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Hashes detect change, signatures show approval, encryption controls who can read.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Three words that people mix up',
+          body: [
+            '“It’s encrypted, so it’s safe.” “It’s hashed, so it’s secret.” You read sentences like these every day, and many of them are wrong.',
+            'Hash, signature and encryption are three tools with three jobs. If you use the wrong one, everything looks protected and nothing is.',
+            'Later lessons use all three without explaining them again. So try them out here until you feel what each one can do and what it can’t.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Three tools, three jobs',
       body: ['They often work together, but each one answers a different question.'],

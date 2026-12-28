@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/nodes',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Who’s behind it?',
+          body: [
+            '“Decentralised” is quickly said. Ask what it means: who makes the blocks, who decides who may do that, and what could they do to you?',
+            'These questions aren’t rude. They’re the most useful ones you can ask about any network, and an honest answer may well be “it isn’t finished yet”.',
+            'Here’s how things stand with Midnight. It’s a snapshot, so check the official docs if you need the current state.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A small group takes turns',
       body: [

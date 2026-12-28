@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/dust-sponsorship',
   steps: [
     {
+      learn: [
+        {
+          heading: 'The first step is the hardest',
+          body: [
+            'Imagine you invite friends to your app. Before the first click they’d have to get a wallet, get NIGHT and wait for DUST. How many of them are still there at the end?',
+            'So it would be nice if you could pay for them. But then a question comes up at once: if you pay, can you also decide what they do?',
+            'On Midnight those two things are separate. Here you’ll see how, and what the one who pays has to watch out for.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'New users have no DUST',
       body: [

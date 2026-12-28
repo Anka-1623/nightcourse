@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'NIGHT generates DUST. DUST pays the fees.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why two tokens instead of one?',
+          body: [
+            'On most chains you pay fees with the same token that people trade. If its price goes up, every click gets more expensive. And each time you pay, you have a little less of it.',
+            'There’s also a privacy problem: whoever sees your fee payments sees a trail that leads to you.',
+            'Midnight separates the two. You keep one token, and it produces the other, which is only there for fees. What that’s like in practice, you’ll try out in a moment.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'A battery, not a wallet',
       body: [

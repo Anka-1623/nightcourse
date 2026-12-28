@@ -2,96 +2,126 @@ import type { LessonText } from '../translate';
 
 export const ecosystem: Record<number, LessonText> = {
   201: {
-    title: 'Tek cüzdan, üç adres',
-    summary: 'Tek bir seed üç kapı açar: açık cüzdan, gizli cüzdan ve DUST.',
+    title: 'Tek cüzdan, üç ayrı adres',
+    summary:
+      'Aynı kurtarma kelimelerinden üç bölüm açılır: herkese açık bölüm, gizli bölüm ve DUST bölümü.',
     steps: [
       {
-        heading: 'Bir cüzdanın içinde üç cüzdan',
+        learn: [
+          {
+            heading: 'Neden tek bir adres yetmiyor?',
+            body: [
+              'Bankada tek bir hesap numaran vardır ve hesabındakileri yalnızca sen ve banka görürsünüz. Herkese açık bir zincirde ise adres camdan bir eve benzer: Onu bilen herkes içeriye bakabilir.',
+              'Bu bazen sorun olmaz, bazen olur. Bu yüzden Midnight cüzdanında herkese açık şeyler ile gizli şeyler ayrı bölümlerde durur, ücretler için de bir bölüm daha vardır.',
+              'Hangisinin ne olduğunu bilirsen yanlış adresi yapıştırmaz, gizli kalmasını istediğin bir şeyi de yanlışlıkla göstermezsin.',
+            ],
+          },
+        ],
+        heading: 'Bir cüzdanın üç bölümü var',
         body: [
-          'Midnight cüzdanının üç bölümü var: NIGHT için açık (unshielded), saklamak istediğin token’lar için gizli (shielded), ücretler için DUST.',
-          'Her birinin adresi ayrı, hepsi aynı seed’den türüyor.',
+          'Midnight cüzdanı üç bölümden oluşur. NIGHT, herkese açık (unshielded) bölümde durur. Gizli kalmasını istediğin token’lar gizli (shielded) bölümde, ücretler için kullanılan DUST ise kendi bölümünde durur.',
+          'Her bölümün ayrı bir adresi vardır ama hepsi aynı gizli başlangıç değerinden (seed) türetilir.',
         ],
         art: String.raw`
            «tek seed»
                |
      +---------+---------+
      |         |         |
-   açık      gizli      DUST
+  herkese    gizli      DUST
+   açık
 
   mn_addr...
   mn_shield-addr...
   mn_dust...`,
       },
       {
-        prompt: 'Cüzdanın hangi bölümü?',
-        labels: ['Açık', 'Gizli', 'DUST'],
+        prompt: 'Bu, cüzdanın hangi bölümüyle ilgili?',
+        labels: ['Herkese açık', 'Gizli', 'DUST'],
         items: [
-          'NIGHT’ını tutar',
-          'Tutarı ve sahibini gizler',
-          'Ücretleri öder',
+          'NIGHT’ın burada durur',
+          'Token’ın tutarını ve sahibini gizler',
+          'İşlem ücretleri buradan ödenir',
           'Adresi mn_shield-addr ile başlar',
         ],
-        explain: 'Adresin başı, hangi bölüme ait olduğunu söyler.',
+        explain: 'Bir adresin başına bakarak hangi bölüme ait olduğunu anlayabilirsin.',
       },
       {
-        prompt: 'Açık adresini internette paylaştın. İnsanlar ne görür?',
+        prompt:
+          'Herkese açık (unshielded) adresini internette paylaştın. İnsanlar bununla neyi görebilir?',
         options: [
-          'İçindekileri ve bütün giriş çıkışları',
+          'Adreste ne olduğunu ve bütün giriş çıkışları',
           'Yalnızca bugünkü NIGHT bakiyeni',
-          'Seed’ini',
-          'İznin olmadan hiçbir şeyi',
+          'Kurtarma kelimelerini',
+          'Sen izin vermeden hiçbir şeyi',
         ],
         explain:
-          'Unshielded, herkese açık demek. Saklamak istediklerin için gizli adresini kullan.',
+          'unshielded, herkese açık demektir. Token’larının görünmesini istemiyorsan gizli (shielded) adresini kullan.',
       },
       {
-        prompt: 'Bir adres mn_addr_preprod1 ile başlıyor. Bu sana ne söyler?',
+        prompt: 'Bir adres mn_addr_preprod1 ile başlıyor. Bundan ne anlarsın?',
         options: [
-          'Mainnet’e değil, Preprod’a ait',
-          'Oluşturulan ilk adres',
-          'Gizli bir adres',
-          'İçinde gerçek para var',
+          'Adres Mainnet’e değil, Preprod ağına ait',
+          'Bu, oluşturulan ilk adres',
+          'Bu, gizli bir adres',
+          'Bu adreste gerçek para var',
         ],
-        explain: 'Test ağları adını adrese yazar. Mainnet yazmaz.',
+        explain:
+          'Test ağlarındaki adreslerde ağın adı yazar. Mainnet adreslerinde ise ağ adı bulunmaz.',
       },
       {
         learn: [
           {
-            heading: 'Cüzdanı geri getir',
-            body: ['Altı kelimelik bir alıştırma cüzdanı. Gerçek kelimeleri hiçbir siteye yazma.'],
+            heading: 'Cüzdanını yeni telefona taşı',
+            body: [
+              'Bu, altı kelimelik bir alıştırma cüzdanı. Gerçek kurtarma kelimelerini hiçbir siteye yazma.',
+            ],
             tasks: [
-              { todo: 'Cüzdan oluştur.', why: 'Adresi aklında tut.' },
               {
-                todo: 'Bir kelimeyi yanlış yaz.',
-                why: 'Bozuk değil, yalnızca başka bir cüzdan. Bu daha kötü, çünkü hata mesajı çıkmaz.',
+                todo: 'Yeni bir cüzdan oluştur.',
+                why: 'Çıkan adresi aklında tut, birazdan lazım olacak.',
               },
               {
-                todo: 'Yeni telefonda doğru kelimeleri kullan.',
-                why: 'Kelimelere ait olan her şey geri geldi.',
+                todo: 'Kelimelerden birini bilerek yanlış yaz.',
+                why: 'Hata mesajı çıkmadı, karşına bambaşka bir cüzdan geldi. Tehlikeli olan da bu, çünkü yanlış yazdığını fark etmeyebilirsin.',
+              },
+              {
+                todo: 'Yeni telefonda bu kez doğru kelimeleri yaz.',
+                why: 'Aynı adres geri geldi, onunla birlikte cüzdandaki her şey de.',
               },
             ],
           },
         ],
-        prompt: 'Bilgisayarın bozuldu, ama kurtarma kelimelerin duruyor. Neyi geri alırsın?',
+        prompt: 'Bilgisayarın bozuldu ama kurtarma kelimelerin elinde. Neleri geri alabilirsin?',
         options: [
           'Üç bölümün de anahtarlarını',
-          'Yalnızca açık bölümü',
+          'Yalnızca herkese açık bölümü',
           'Yalnızca DUST’ı',
-          'Hiçbirini, anahtarlar bilgisayardaydı',
+          'Hiçbir şeyi, çünkü anahtarlar bilgisayardaydı',
         ],
-        explain: 'Aynı seed her zaman aynı anahtarları verir. Bu yüzden gizli kalmalı.',
+        explain:
+          'Aynı kelimeler her zaman aynı anahtarları üretir. Bu yüzden onları kimse görmemeli.',
       },
     ],
   },
   202: {
     title: 'Test cüzdanını doldur',
-    summary: 'Faucet tNIGHT verir. Kaydedersen tDUST üretmeye başlar.',
+    summary: 'Faucet sana ücretsiz tNIGHT verir. Onu bir kez kaydettiğinde tDUST üretmeye başlar.',
     steps: [
       {
-        heading: 'Alıştırma parası',
+        learn: [
+          {
+            heading: 'Önce kaybedecek bir şey yokken dene',
+            body: [
+              'Kimse araba kullanmayı otoyolda öğrenmez. Cüzdan için de aynı şey geçerli: İlk denemende yanlış bir düğmeye basabilirsin, o sırada ortada gerçek para olmasa iyi olur.',
+              'Test ağları bunun için var. Her şey gerçek ağdaki gibi çalışır, yalnızca token’ların parasal değeri yoktur.',
+              'Yine de bir işlem yapabilmek için bu token’lardan biraz gerekir. Bu derste onları nereden alacağını ve aldığı halde neden birçok kişinin takılıp kaldığını göreceksin.',
+            ],
+          },
+        ],
+        heading: 'Denemeler için ücretsiz token',
         body: [
-          'Test ağlarının bir faucet’i var: sana bedava tNIGHT gönderen bir sayfa. Baştaki t, test demek.',
-          'Elinde tutmak yetmez. Bir kez kaydedersin, ondan sonra ücretler için tDUST üretir.',
+          'Test ağlarında faucet (musluk) denen sayfalar vardır. Bu sayfalar sana ücretsiz tNIGHT gönderir. Baştaki t, “test” anlamına gelir.',
+          'tNIGHT’ın cüzdanında durması tek başına yetmez. Onu bir kez kaydetmen gerekir, ondan sonra işlem ücretleri için tDUST üretir.',
         ],
         art: String.raw`
  faucet
@@ -105,32 +135,33 @@ export const ecosystem: Record<number, LessonText> = {
  [ ####........ ]  tDUST`,
       },
       {
-        prompt: 'Boş cüzdandan hazır cüzdana',
+        prompt: 'Boş bir cüzdanı kullanıma hazırlamak için adımları sırala',
         lines: [
-          'Açık (unshielded) adresini kopyala',
-          'Faucet’e yapıştır',
-          'tNIGHT’ın gelmesini bekle',
-          'Lace’te Generate tDUST’ı seç',
-          'tDUST deposunun dolmasını izle',
+          'Herkese açık (unshielded) adresini kopyala',
+          'Adresi faucet sayfasına yapıştır',
+          'tNIGHT’ın cüzdana gelmesini bekle',
+          'Lace’te Generate tDUST düğmesine bas',
+          'tDUST deposunun dolmaya başladığını izle',
         ],
-        explain: 'Birkaç dakika sürer, sonra uygulamaları deneyebilirsin.',
+        explain: 'Bu birkaç dakika sürer. Sonra uygulamaları denemeye başlayabilirsin.',
       },
       {
-        prompt: 'Faucet adresini kabul etmiyor. Büyük ihtimalle neden?',
+        prompt: 'Faucet, yapıştırdığın adresi kabul etmiyor. En olası sebep nedir?',
         options: [
-          'Gizli adresi ya da DUST adresini yapıştırdın',
-          'DUST’ın çok az',
-          'Cüzdanın çok yeni',
+          'Gizli adresini ya da DUST adresini yapıştırmışsındır',
+          'Yeterince DUST’ın yoktur',
+          'Cüzdanın çok yenidir',
           'Faucet’ler yalnızca gece çalışır',
         ],
-        explain: 'tNIGHT açık bir token. mn_addr_ ile başlayan adresi ister.',
+        explain:
+          'tNIGHT herkese açık bölümde durur. Bu yüzden faucet, mn_addr_ ile başlayan adresi ister.',
       },
       {
         learn: [
           {
-            heading: 'Kayıt neden gerekli?',
+            heading: 'Neden ayrıca kaydetmen gerekiyor?',
             body: [
-              'NIGHT, DUST’ının nereye gideceğini bilmez. Kaydederken ona söylersin: bu adrese.',
+              'NIGHT, ürettiği DUST’ı hangi adrese göndereceğini kendiliğinden bilmez. Kayıt yaptığında ona bu adresi söylemiş olursun.',
             ],
             art: String.raw`
  tNIGHT geldi
@@ -145,36 +176,49 @@ export const ecosystem: Record<number, LessonText> = {
  tDUST  [########....]`,
           },
         ],
-        prompt: 'tNIGHT bir saat önce geldi, hâlâ tDUST yok. Eksik olan ne?',
+        prompt: 'tNIGHT cüzdanına bir saat önce geldi ama hâlâ hiç tDUST yok. Neyi unuttun?',
         options: [
-          'Henüz kaydetmedin',
-          'Önce biraz satın almalısın',
-          'tDUST ayda bir gelir',
-          'İkinci bir cüzdan gerekiyor',
+          'tNIGHT’ı kaydetmeyi',
+          'Önce biraz tDUST satın almayı',
+          'Ay sonunu beklemeyi, çünkü tDUST ayda bir gelir',
+          'İkinci bir cüzdan açmayı',
         ],
-        explain: 'Kaydetmek ayrı bir işlem. Lace’teki düğmenin adı Generate tDUST.',
+        explain:
+          'Kayıt, ayrı bir işlemdir ve kendiliğinden yapılmaz. Lace’te bunun için Generate tDUST düğmesine basarsın.',
       },
       {
-        prompt: '5.000 tNIGHT’ın değeri ne?',
+        prompt: '5.000 tNIGHT’ın parasal değeri nedir?',
         options: [
-          'Sıfır. Yalnızca test için',
-          '5.000 NIGHT ile aynı',
-          'NIGHT’ın yarısı',
-          'Güne göre değişir',
+          'Hiç yoktur, yalnızca test içindir',
+          '5.000 NIGHT ile aynıdır',
+          'NIGHT’ın yarısı kadardır',
+          'Günün fiyatına göre değişir',
         ],
-        explain: 'Biri sana test token’ı satmaya kalkarsa uzak dur. Faucet bedava.',
+        explain:
+          'Biri sana test token’ı satmaya kalkarsa uzak dur. Faucet onları zaten ücretsiz veriyor.',
       },
     ],
   },
   203: {
-    title: 'DUST’ını canlı tut',
-    summary: 'DUST, arkasındaki NIGHT’ı izler. NIGHT gidince o da söner.',
+    title: 'DUST nasıl dolar, nasıl azalır?',
+    summary:
+      'DUST, onu üreten NIGHT’a bağlıdır. NIGHT’ı başkasına gönderirsen DUST da yavaş yavaş tükenir.',
     steps: [
       {
-        heading: 'Büyür, sonra söner',
+        learn: [
+          {
+            heading: '“Ama dün DUST’ım vardı!”',
+            body: [
+              'Bütün işlem ücretlerini DUST ile ödersin. DUST’ın yoksa ne kadar NIGHT’ın olursa olsun hiçbir işlem yapamazsın. Üstelik DUST bildiğin paraya benzemez: Satın alamazsın, sınırsızca biriktiremezsin.',
+              'Yeni başlayanlar en çok bu yüzden şaşırır. Biri bütün NIGHT’ını başka yere gönderir, bir hafta sonra neden ücret ödeyemediğini anlayamaz.',
+              'DUST’ın nasıl biriktiğini ve nasıl azaldığını bilirsen bunu önceden hesaba katabilirsin.',
+            ],
+          },
+        ],
+        heading: 'Zamanla dolar, NIGHT gidince azalır',
         body: [
-          'DUST kutuda duran bozuk para gibi değil. Ağ onu NIGHT’ından ve geçen süreden hesaplar.',
-          'NIGHT’ı harcarsan ürettiği DUST azalmaya başlar. Sıfıra inene kadar onunla ödeme yapabilirsin.',
+          'DUST, kumbarada biriken bozuk para gibi değildir. Ağ onu her seferinde, elindeki NIGHT’a ve geçen süreye bakarak hesaplar.',
+          'NIGHT’ını harcarsan onun ürettiği DUST azalmaya başlar. Yine de tamamen bitene kadar bu DUST ile ücret ödeyebilirsin.',
         ],
         art: String.raw`
  DUST
@@ -190,212 +234,267 @@ export const ecosystem: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Bir dakikada bir ay',
-            body: ['Beklediğinde ve NIGHT’ın gittiğinde DUST’a ne olduğunu dene.'],
+            heading: 'Günleri hızlı geçir',
+            body: [
+              'Beklediğinde DUST’a ne olduğunu, NIGHT’ı gönderdiğinde ne olduğunu burada dene.',
+            ],
             tasks: [
               {
-                todo: 'Doldur. İstersen sonra bir kez daha “Bir gün sonra”ya bas.',
-                why: 'Dolu, doludur. Fazlasını beklemenin anlamı yok.',
+                todo: 'Depo dolana kadar bekle. İstersen dolduktan sonra “Bir gün sonra” düğmesine bir kez daha bas.',
+                why: 'Depo dolduktan sonra daha fazla birikmez. Bu yüzden doluyken beklemenin bir faydası yok.',
               },
               {
                 todo: 'Bütün NIGHT’ını gönder ve DUST bitene kadar bekle.',
-                why: 'Yine yaklaşık bir hafta. DUST’ı kullanacaksan öncesinde kullan.',
+                why: 'Boşalması da yaklaşık bir hafta sürdü. DUST’ını kullanmak istiyorsan bitmeden önce kullan.',
               },
             ],
           },
         ],
-        prompt: 'NIGHT’ının yarısını arkadaşına gönderdin. Ürettiği DUST’a ne olur?',
+        prompt: 'NIGHT’ının yarısını arkadaşına gönderdin. Bu NIGHT’ın ürettiği DUST’a ne olur?',
         options: [
-          'Yavaş yavaş azalır, bitene kadar ücret öder',
-          'Arkadaşına geçer',
-          'O anda yok olur',
-          'Büyümeye devam eder',
+          'Yavaş yavaş azalır, bitene kadar onunla ücret ödeyebilirsin',
+          'NIGHT ile birlikte arkadaşına geçer',
+          'Gönderdiğin anda yok olur',
+          'Eskisi gibi birikmeye devam eder',
         ],
-        explain: 'Sende kalan yarı, para üstü olarak döner ve sıfırdan dolmaya başlar.',
+        explain:
+          'Sende kalan yarı, para üstü gibi yeni bir parça olarak geri döner. Onun DUST deposu da sıfırdan dolmaya başlar.',
       },
       {
-        prompt: 'NIGHT’ına bir ay dokunmadın. Ne kadar DUST’ın var?',
+        prompt: 'NIGHT’ına bir ay boyunca hiç dokunmadın. Ne kadar DUST’ın olur?',
         options: [
-          'Sınırın izin verdiği kadar',
-          'Sınırın dört katı',
-          'Hiç, süresi doldu',
-          'NIGHT’ın kadar',
+          'Üst sınır ne kadarsa o kadar',
+          'Üst sınırın dört katı',
+          'Hiç olmaz, çünkü süresi dolar',
+          'NIGHT miktarınla aynı sayıda',
         ],
-        explain: 'Yaklaşık bir haftada dolar, sonra sınırda bekler.',
+        explain: 'DUST yaklaşık bir haftada üst sınıra ulaşır ve orada kalır.',
       },
       {
-        prompt: 'Arkadaşının hiç DUST’ı yok. Ona gönderebilir misin?',
+        prompt: 'Arkadaşının hiç DUST’ı yok. Ona DUST gönderebilir misin?',
         options: [
-          'Hayır, ama NIGHT’ın onun adresinde DUST üretebilir',
-          'Evet, her token gibi',
-          'Evet, ama yalnızca hafta sonu',
-          'Hayır, yardım etmenin yolu da yok',
+          'Hayır, ama kendi NIGHT’ının DUST’ı onun adresinde üretmesini sağlayabilirsin',
+          'Evet, diğer token’lar gibi gönderebilirsin',
+          'Evet, ama yalnızca hafta sonları',
+          'Hayır, ona yardım etmenin hiçbir yolu yok',
         ],
-        explain: 'DUST devredilemez. NIGHT’ının hangi adresi dolduracağını ise sen seçersin.',
+        explain:
+          'DUST birinden diğerine gönderilemez. Ama NIGHT’ının DUST’ı hangi adreste üreteceğini sen seçersin.',
       },
       {
-        prompt: 'Bir uygulama ücreti senin yerine ödüyor. Sponsor işlemine ne yapabilir?',
+        prompt:
+          'Bir uygulama, işlem ücretini senin yerine ödüyor. Bu sponsor işlemine ne yapabilir?',
         options: [
-          'Ücretini öder, o kadar',
-          'Tutarı değiştirir',
+          'Ücretini öder, başka hiçbir şey yapamaz',
+          'Gönderdiğin tutarı değiştirir',
           'Gizli anahtarını okur',
-          'Sonrakini senin yerine imzalar',
+          'Sonraki işlemini senin yerine imzalar',
         ],
-        explain: 'İşlemi önce sen tamamlayıp kilitlersin. Bir şey değişirse geçersiz olur.',
+        explain:
+          'Sen işlemi tamamlayıp mühürledikten sonra sponsor ona yalnızca ücret ekler. İçinde bir şey değiştirilirse işlem geçersiz olur.',
       },
     ],
   },
   204: {
-    title: 'Bu hangi ağ?',
-    summary: 'Üç ağ alıştırma için. Mainnet’teki token’lar gerçek.',
+    title: 'Hangi ağdasın?',
+    summary: 'Dört ağdan üçü alıştırma içindir. Mainnet’teki token’lar ise gerçektir.',
     steps: [
       {
-        heading: 'Üçü alıştırma, biri gerçek',
+        learn: [
+          {
+            heading: 'Aynı cüzdan, bambaşka bir ağ',
+            body: [
+              'Cüzdanın her ağda aynı görünür. Düğmeler aynıdır, sayılar da birbirine benzer. Ama bir ağda yaptığın hata gerçek paraya mal olurken diğerlerinde hiçbir şey kaybetmezsin.',
+              'Bunun tersi de can sıkar: Bazen insanlar, başka bir ağda gönderilmiş token’ları boşuna bekler.',
+              'Bu yüzden her tıklamadan önce kısa bir kontrol yapmaya alış. Nereye bakacağını bu derste göreceksin.',
+            ],
+          },
+        ],
+        heading: 'Üçü deneme için, biri gerçek',
         body: [
-          'Geliştiriciler kendi bilgisayarlarındaki yerel ağda başlar. Preview ve Preprod herkese açık test ağlarıdır.',
-          'Mainnet gerçek olandır. Bir şeyi onaylamadan önce cüzdanının hangi ağda olduğuna bak.',
+          'Geliştiriciler önce kendi bilgisayarlarında çalışan yerel bir ağ kullanır. Preview ve Preprod ise herkesin kullanabildiği test ağlarıdır.',
+          'Mainnet gerçek ağdır. Bir işlemi onaylamadan önce cüzdanının hangi ağa bağlı olduğunu mutlaka kontrol et.',
         ],
         art: String.raw`
  yerel      kendi bilgisayarın
- preview    açık, ilk denemeler
- preprod    açık, son denemeler
+ preview    test ağı, ilk deneme
+ preprod    test ağı, son deneme
  -------------------------------
  «mainnet»    «gerçek değer»`,
       },
       {
-        prompt: 'Nereye ait?',
+        prompt: 'Bu, hangi ağ için doğru?',
         labels: ['Yerel', 'Test ağı', 'Mainnet'],
         items: [
           'Kendi bilgisayarında çalışır',
-          'Preview ve Preprod',
-          'Gerçek değeri olan NIGHT',
-          'Herkese açık faucet token verir',
+          'Adları Preview ve Preprod’dur',
+          'NIGHT’ın burada gerçek değeri vardır',
+          'Bir faucet’ten ücretsiz token alabilirsin',
         ],
-        explain: 'Hatanın bedava olduğu yerde alıştırma yap.',
+        explain: 'Alıştırmalarını, hata yapmanın sana bir şey kaybettirmeyeceği ağlarda yap.',
       },
       {
-        prompt: 'Bir site, bedava NIGHT veren Mainnet faucet’i sunuyor. Ne yaparsın?',
+        prompt:
+          'Bir site, Mainnet’te ücretsiz NIGHT dağıtan bir faucet olduğunu söylüyor. Ne yaparsın?',
         options: [
-          'Kapatırım. Mainnet’in faucet’i yok',
-          'Cüzdanımı bağlar, bakarım',
-          'Açılması için biraz NIGHT gönderirim',
-          'Arkadaşlarımla paylaşırım',
+          'Sayfayı kapatırım, çünkü Mainnet’te faucet olmaz',
+          'Cüzdanımı bağlayıp ne olacağına bakarım',
+          'Faucet’in açılması için istenen NIGHT’ı gönderirim',
+          'Arkadaşlarımla da paylaşırım',
         ],
-        explain: 'Faucet yalnızca test ağlarında olur, çünkü oradaki token’lar değersizdir.',
+        explain:
+          'Faucet yalnızca test ağlarında olur, çünkü oradaki token’ların parasal değeri yoktur. Gerçek parayı kimse böyle dağıtmaz.',
       },
       {
-        prompt: 'Eski bir rehber testnet-02’yi kullan diyor. Şimdi ne yaparsın?',
+        prompt: 'Eski bir rehberde “testnet-02 ağını kullan” yazıyor. Ne yapmalısın?',
         options: [
-          'Preview ya da Preprod’u kullanırım, testnet-02 kapandı',
-          'Geri gelmesini beklerim',
-          'Onun yerine Mainnet’i kullanırım',
-          'Daha eski bir cüzdan kurarım',
+          'Preview ya da Preprod kullanmalıyım, çünkü testnet-02 artık yok',
+          'testnet-02’nin yeniden açılmasını beklemeliyim',
+          'Onun yerine Mainnet’i kullanmalıyım',
+          'Daha eski bir cüzdan sürümü kurmalıyım',
         ],
-        explain: 'Midnight onu kapattı. Rehberde bu ad geçiyorsa kalanına da şüpheyle bak.',
+        explain:
+          'Midnight bu ağı kapattı. Bir rehberde hâlâ bu ad geçiyorsa içindeki diğer bilgiler de eskimiş olabilir.',
       },
       {
         learn: [
           {
-            heading: 'Adres sana söyler',
-            body: ['Bir adresi kopyalamadan önce başına bak. Ağın adı orada yazar, Mainnet hariç.'],
+            heading: 'Ağın adı adresin içinde yazar',
+            body: [
+              'Bir adresi kopyalamadan önce başına bak. Mainnet dışındaki bütün ağların adı adresin başında yazar.',
+            ],
             notes: [
-              'Mainnet. Arada ağ adı yok.',
-              'Preprod.',
-              'Preview.',
-              'Kendi bilgisayarındaki bir ağ.',
+              'Mainnet adresi. Arada ağ adı yoktur.',
+              'Preprod adresi.',
+              'Preview adresi.',
+              'Kendi bilgisayarındaki yerel ağın adresi.',
             ],
           },
         ],
-        prompt: 'Preprod adresine Mainnet NIGHT’ı alabilir misin?',
+        prompt: 'Mainnet’teki NIGHT, Preprod adresine gönderilebilir mi?',
         options: [
-          'Hayır, adres yalnızca kendi ağında çalışır',
-          'Evet, adresler her yerde çalışır',
-          'Evet, ama bir hafta sürer',
-          'Yalnızca gizliysa',
+          'Hayır, bir adres yalnızca kendi ağında geçerlidir',
+          'Evet, adresler bütün ağlarda geçerlidir',
+          'Evet, ama ulaşması bir hafta sürer',
+          'Yalnızca adres gizliyse gönderilebilir',
         ],
-        explain: 'Ağın adı adresin içinde. Cüzdanlar bu karışıklığı fark edebilir.',
+        explain:
+          'Ağın adı adresin bir parçasıdır. Bu sayede cüzdanlar yanlış ağa ait bir adresi fark edebilir.',
       },
     ],
   },
   205: {
-    title: 'Seni kim görebilir?',
-    summary: 'Cüzdanının yardımcıları var. Her birinin ne gördüğünü bil.',
+    title: 'Bilgilerini kim görebilir?',
+    summary:
+      'Cüzdanın arka planda birkaç yardımcı kullanır. Her birinin senin hakkında ne gördüğünü bilmelisin.',
     steps: [
       {
-        heading: 'Üç yardımcı, üç bakış',
+        learn: [
+          {
+            heading: 'Gizli, ama kimden gizli?',
+            body: [
+              '“Midnight bilgilerini korur” cümlesi doğrudur ama eksiktir. Eksik olan kısım şu: Kimden korur?',
+              'Cüzdan her işi tek başına yapmaz. Kanıtları bir program hazırlar, coin’lerini başka bir program arar. Bu yardımcılar işlerini yapabilmek için, zincirde gizli kalacak bazı bilgilerini görmek zorundadır.',
+              'Bu yüzden yalnızca zincirde ne göründüğüne bakmak yetmez. Bu yardımcıları kimin çalıştırdığını da bilmelisin.',
+            ],
+          },
+        ],
+        heading: 'Üç yardımcı, üç farklı görüş',
         body: [
-          'Proof server kanıtlarını üretir, bu yüzden gizli verini görür. Yeri kendi bilgisayarın.',
-          'İndeksleyici (indexer) zincirde gizli paralarını arar. Bunun için görüntüleme anahtarını (viewing key) ister. Düğüm ise yalnızca herkese açık olanı görür.',
+          'Proof server, kanıtlarını hazırlar. Bunu yapabilmek için gizli bilgilerini görmesi gerekir. Bu yüzden kendi bilgisayarında çalışmalıdır.',
+          'Indexer, sana ait gizli coin’leri zincirde arar ve bunun için görüntüleme anahtarını (viewing key) ister. Düğüm (node) ise yalnızca zaten herkese açık olan bilgileri görür.',
         ],
         art: String.raw`
  yardımcı        ne görür
 
- proof server    «sırlarını»
- indeksleyici    anahtarla
-                 geçmişini
- düğüm           açık veriyi`,
+ proof server    «gizli bilgini»
+ indexer         gizli geçmişini
+ düğüm           yalnızca herkese
+                 açık olanı`,
       },
       {
         learn: [
           {
-            heading: 'Proof server ne alır?',
+            heading: 'Proof server hangi bilgileri alır?',
             body: [
-              'Bir teklif mühürle, sonra sağdaki kutuya bak. Oradakilerin hepsi kanıta girer, yani kanıtı kim üretirse onları görür.',
+              'Önce bir teklif mühürle, sonra sağdaki kutuya bak. O kutudaki her şey kanıtı hazırlamak için kullanılır. Yani kanıtı kim hazırlıyorsa hepsini görür.',
             ],
             tasks: [
               {
-                todo: 'Ana olarak 40’ı mühürle.',
-                why: 'Zincir bir hash görür. Proof server ise teklifi ve tuzu görür.',
+                todo: 'Ana olarak 40’lık bir teklif mühürle.',
+                why: 'Zincirde yalnızca bir hash görünüyor. Proof server ise teklifi de salt’ı (tuzu) da görüyor.',
               },
             ],
           },
         ],
-        prompt: 'Tanımadığın biri hızlı, bedava bir proof server sunuyor. Ne görür?',
+        prompt:
+          'Tanımadığın biri sana hızlı ve ücretsiz bir proof server öneriyor. Onu kullanırsan neyi görür?',
         options: [
-          'Kanıtlarının arkasındaki gizli veriyi',
-          'Yalnızca bitmiş kanıtları',
-          'Yalnızca açık adresini',
-          'Hiçbir şeyi, kanıt her şeyi gizler',
+          'Kanıtlarını hazırlamak için kullanılan gizli bilgilerini',
+          'Yalnızca hazırlanmış kanıtları',
+          'Yalnızca herkese açık adresini',
+          'Hiçbir şeyi, çünkü kanıt her şeyi gizler',
         ],
-        explain: 'Kanıt verini zincirden gizler, kanıtı üreten bilgisayardan gizlemez.',
+        explain:
+          'Kanıt, bilgilerini zincirdekilerden gizler. Ama kanıtı hazırlayan bilgisayar o bilgileri görmek zorundadır.',
       },
       {
-        prompt: 'Görüntüleme anahtarın muhasebecinde. Neler mümkün?',
-        labels: ['Mümkün', 'Değil'],
+        prompt:
+          'Muhasebecine görüntüleme anahtarını (viewing key) verdin. Bununla neleri yapabilir?',
+        labels: ['Yapabilir', 'Yapamaz'],
         items: [
-          'Aldığın gizli paraları görmek',
-          'Paralarını harcamak',
+          'Sana gelen gizli coin’leri görmek',
+          'Coin’lerini harcamak',
           'Senin yerine imza atmak',
-          'Eski ödemeleri de okumak',
+          'Eski ödemelerini de görmek',
         ],
-        explain: 'Bu anahtar defteri açar, kasayı açmaz.',
+        explain: 'Görüntüleme anahtarıyla hesap defterini okuyabilir ama kasayı açamaz.',
       },
       {
-        prompt: 'Muhasebecini değiştirdin. Eski görüntüleme anahtarını iptal edebilir misin?',
+        prompt:
+          'Muhasebecini değiştirdin. Eskisine verdiğin görüntüleme anahtarını iptal edebilir misin?',
         options: [
-          'Hayır, seed’ine bağlı ve çalışmaya devam eder',
-          'Evet, cüzdan ayarlarından',
-          'Bir yıl sonra süresi dolar',
-          'Evet, ücretini ödeyerek',
+          'Hayır, anahtar cüzdanına bağlıdır ve çalışmaya devam eder',
+          'Evet, cüzdanın ayarlarından',
+          'Gerek yok, bir yıl sonra süresi dolar',
+          'Evet, bir ücret ödeyerek',
         ],
-        explain: 'Yalnızca ilk günden beri her şeyi görmesinde sakınca olmayan biriyle paylaş.',
+        explain:
+          'Bu yüzden onu yalnızca, ilk günden bugüne kadar her şeyi görmesinde sakınca olmayan biriyle paylaş.',
       },
       {
-        prompt: 'Başkasının çalıştırdığı bir indeksleyiciye bağlandın. Ona neyi emanet ediyorsun?',
-        options: ['Gizli geçmişini', 'Seed’ini', 'NIGHT’ını', 'Ağın kurallarını'],
-        explain: 'Geçmişini okuyabilir, ama paranı harcayamaz.',
+        prompt:
+          'Başka birinin çalıştırdığı bir indexer’a bağlandın. Ona hangi konuda güvenmiş oluyorsun?',
+        options: [
+          'Gizli işlem geçmişini görmesi konusunda',
+          'Kurtarma kelimelerini saklaması konusunda',
+          'NIGHT’ını saklaması konusunda',
+          'Ağın kurallarını belirlemesi konusunda',
+        ],
+        explain: 'Indexer’ı çalıştıran kişi gizli geçmişini okuyabilir ama paranı harcayamaz.',
       },
     ],
   },
   206: {
-    title: 'Gezgini oku',
-    summary: 'Blok gezgini herkesin gördüğünü gösterir. Neyin eksik olduğuna dikkat et.',
+    title: 'Blok gezginini okumayı öğren',
+    summary:
+      'Blok gezgini, herkesin görebildiği bilgileri gösterir. Asıl önemli olan, orada neyin yazmadığını fark etmektir.',
     steps: [
       {
-        heading: 'Gizli bir çağrının açık yüzü',
+        learn: [
+          {
+            heading: 'Söylenene inanma, kendin bak',
+            body: [
+              'Uygulama “tamamlandı” diyor. Arkadaşın “gönderdim” diyor. Gerçekten öyle mi? Herkese açık bir zincirde kimsenin sözüne güvenmek zorunda değilsin, çünkü kendin bakabilirsin.',
+              'Baktığın sayfaya blok gezgini denir. Bu sayfa aynı zamanda bir ayna gibidir: Sen orada başkaları hakkında ne görüyorsan başkaları da senin hakkında onu görür.',
+              'Bu yüzden gizliliği anlamanın en iyi yeri burasıdır. Orada yazmayanlar da en az yazanlar kadar ilginçtir.',
+            ],
+          },
+        ],
+        heading: 'Gizli bir çağrının herkese görünen yüzü',
         body: [
-          'Blok gezgini (explorer) bütün işlemleri gösteren bir sitedir. Bakmak için hesap gerekmez.',
-          'Bir sözleşme çağrısında hangi sözleşme, hangi devre ve ne zaman olduğu görünür. Sözleşme açmadıkça içine ne girdiği gizli kalır.',
+          'Blok gezgini (explorer), ağdaki bütün işlemleri gösteren bir sitedir. Bakmak için hesap açman gerekmez.',
+          'Biri bir sözleşmeyi çağırdığında hangi sözleşmenin, hangi devresinin, ne zaman çağrıldığı görünür. Çağrıda kullanılan gizli bilgiler ise sözleşme onları özellikle açıklamadıkça görünmez.',
         ],
         art: String.raw`
  işlem          7c1e...
@@ -408,67 +507,85 @@ export const ecosystem: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Gezgin gibi bak',
-            body: ['Gezgin soldaki kutuyu gösterir, sağdakini asla. Burada Ana ile Ben üye.'],
+            heading: 'Olaya gezginin gözüyle bak',
+            body: [
+              'Blok gezgini yalnızca soldaki kutuyu gösterir, sağdakini hiçbir zaman göstermez. Bu örnekte Ana ve Ben üye.',
+            ],
             tasks: [
               {
-                todo: 'Ben olarak gir, sonra sağdaki kutuyu elinle kapat.',
-                why: 'enter’ın çağrıldığını ve yeni bir koçan olduğunu görüyorsun. Kim olduğunu görmüyorsun.',
+                todo: 'Ben olarak içeri gir, sonra sağdaki kutuyu elinle kapat.',
+                why: 'enter devresinin çağrıldığını ve yeni bir koçan eklendiğini görüyorsun. Ama giren kişinin kim olduğunu göremiyorsun.',
               },
             ],
           },
         ],
-        prompt: 'Ziyaretçi bunu görebilir mi?',
-        labels: ['Görünür', 'Gizli'],
+        prompt: 'Blok gezginine bakan biri bunu görebilir mi?',
+        labels: ['Görebilir', 'Göremez'],
         items: [
           'Hangi sözleşmenin çağrıldığı',
           'Hangi devrenin çağrıldığı',
-          'Yalnızca denetlenen bir sır',
+          'Yalnızca kontrol edilen, açıklanmayan gizli bir bilgi',
           'Bloğun ne zaman üretildiği',
         ],
-        explain: 'Çağrı herkese açık. Gizli girdiler değil.',
+        explain:
+          'Çağrının yapıldığı herkese açıktır. Çağrıda kullanılan gizli bilgiler ise görünmez.',
       },
       {
-        prompt: 'Biri açık (unshielded) NIGHT gönderiyor. Gezgin ne gösterir?',
+        prompt:
+          'Biri, herkese açık (unshielded) bir NIGHT transferi yapıyor. Blok gezgininde ne görünür?',
         options: [
-          'Adresleri ve tutarı',
-          'Yalnızca tutarı',
-          'Yalnızca bir şey olduğunu',
-          'İki kişinin de adını',
+          'İki tarafın adresi ve gönderilen tutar',
+          'Yalnızca gönderilen tutar',
+          'Yalnızca bir işlem yapıldığı',
+          'İki kişinin de gerçek adı',
         ],
-        explain: 'Açık transferler, çoğu zincirdeki kadar görünürdür.',
+        explain: 'Bu tür transferler, diğer blokzincirlerin çoğunda olduğu gibi herkese açıktır.',
       },
       {
-        prompt: 'Biri sana gizli bir token gönderiyor. Zincirde ne kalır?',
+        prompt: 'Biri sana gizli (shielded) bir token gönderiyor. Zincirde hangi bilgi kalır?',
         options: [
-          'Bir taahhüt ve şifreli ayrıntılar',
-          'Adresin ve tutar',
-          'Tutar kalır, adresin kalmaz',
-          'Hiçbir şey',
+          'Bir taahhüt (commitment) ve şifrelenmiş ayrıntılar',
+          'Adresin ve gönderilen tutar',
+          'Gönderilen tutar, ama adresin değil',
+          'Hiçbir bilgi kalmaz',
         ],
-        explain: 'Ayrıntıları cüzdanın açabilir. Diğerleri yalnızca bir para olduğunu görür.',
+        explain:
+          'Şifrelenmiş ayrıntıları yalnızca senin cüzdanın açabilir. Diğer herkes yalnızca yeni bir coin oluştuğunu görür.',
       },
       {
-        prompt: 'Bir sözleşmede voteYes ve voteNo diye iki devre var, girdileri gizli. Ne sızar?',
+        prompt:
+          'Bir sözleşmede voteYes ve voteNo adında iki devre var ve girdileri gizli. Yine de hangi bilgi ortaya çıkar?',
         options: [
-          'Oyun kendisi, çünkü devrenin adı herkese açık',
-          'Hiçbir şey, girdiler gizli',
-          'Oy verenin seed’i',
-          'Diğer herkesin oyu',
+          'Verilen oy, çünkü çağrılan devrenin adı herkese açıktır',
+          'Hiçbir bilgi, çünkü girdiler gizlidir',
+          'Oy verenin kurtarma kelimeleri',
+          'Diğer herkesin verdiği oylar',
         ],
-        explain: 'Gizlilik, girdileri saklamakla bitmez. Neyi çağırdığın her şeyi anlatabilir.',
+        explain:
+          'Gizlilik için girdileri saklamak yetmez. Bazen yalnızca hangi devreyi çağırdığın bile her şeyi ele verir.',
       },
     ],
   },
   207: {
-    title: 'Midnight’ı kim çalıştırıyor?',
-    summary: 'Blokları seçilmiş işletmeciler üretir. Herkes denetleyebilir.',
+    title: 'Midnight ağını kim çalıştırıyor?',
+    summary:
+      'Blokları şimdilik seçilmiş işletmeciler üretiyor. Üretilen blokları ise isteyen herkes kontrol edebiliyor.',
     steps: [
       {
-        heading: 'Küçük bir grup sırayla üretir',
+        learn: [
+          {
+            heading: 'Bu ağın arkasında kim var?',
+            body: [
+              '“Merkeziyetsiz” demek kolaydır. Ama bunun ne anlama geldiğini sormalısın: Blokları kim üretiyor? Kimin üretebileceğine kim karar veriyor? Bu kişiler sana ne yapabilir?',
+              'Bu soruları sormak ayıp değildir. Tam tersine, bir ağ hakkında sorabileceğin en faydalı sorulardır. Dürüst cevap bazen “bu kısım henüz tamamlanmadı” olabilir.',
+              'Burada Midnight’ın şu anki durumunu göreceksin. Durum zamanla değişir, güncel bilgi için resmi dokümanlara bak.',
+            ],
+          },
+        ],
+        heading: 'Küçük bir grup sırayla blok üretiyor',
         body: [
-          'Mainnet’te blokları Federated Node Operators denen seçilmiş bir grup üretiyor. Aralık 2026’da durum bu.',
-          'Plan, Midnight’ın bağlı olduğu Cardano’dan stake havuzu işletmecilerini de eklemek. Bu henüz açılmadı.',
+          'Mainnet’te blokları, Federated Node Operators denen seçilmiş bir işletmeci grubu üretiyor. Aralık 2026 itibarıyla durum böyle.',
+          'Plan, ileride Cardano’daki stake havuzu işletmecilerinin de blok üretmesi. Midnight, Cardano’nun ortak zinciridir (partner chain). Bu katılım henüz başlamadı.',
         ],
         art: String.raw`
  «bugün»
@@ -479,59 +596,73 @@ export const ecosystem: Record<number, LessonText> = {
  + Cardano stake havuzları
 
  «isteyen herkes»
- tam düğüm, hepsini denetler`,
+ tam düğüm, hepsini kontrol eder`,
       },
       {
-        prompt: 'Kimseye sormadan bir Midnight düğümü çalıştırabilir misin?',
+        prompt: 'Kimseden izin almadan bir Midnight düğümü çalıştırabilir misin?',
         options: [
-          'Evet, zinciri izleyen bir tam düğüm',
-          'Evet, hemen blok da üretir',
-          'Hayır, her düğüm için onay gerekir',
-          'Yalnızca bir milyon NIGHT ile',
+          'Evet, zinciri takip eden bir tam düğüm çalıştırabilirim',
+          'Evet, üstelik hemen blok üretmeye başlar',
+          'Hayır, her düğüm için onay almak gerekir',
+          'Yalnızca bir milyon NIGHT’ım varsa',
         ],
-        explain: 'İzlemek ve denetlemek herkese açık. Blok üretmek şimdilik değil.',
+        explain:
+          'Zinciri takip etmek ve kontrol etmek herkese açıktır. Blok üretmek ise şimdilik herkese açık değildir.',
       },
       {
-        prompt: 'İki sistem işi bölüşüyor',
+        prompt: 'Bu işi hangi sistem yapar, AURA mı GRANDPA mı?',
         items: [
-          'Sıranın kimde olduğunu söyler',
-          'Bir bloğu kesinleştirir',
-          'Sırayı döndürür',
-          'Zincire verilen oyları sayar',
+          'Blok üretme sırasının kimde olduğunu belirler',
+          'Bir bloğu kesinleştirir, artık geri alınamaz',
+          'Blok üretenleri sırayla dolaşır',
+          'Hangi zincirin geçerli sayılacağı için verilen oyları sayar',
         ],
-        explain: 'AURA blokları üretir, GRANDPA kalıcı olmalarını sağlar.',
+        explain:
+          'AURA blokların sırayla üretilmesini sağlar. GRANDPA ise üretilen blokların kesinleşmesini sağlar.',
       },
       {
-        prompt: 'Bir işletmeci gizli işlemini bloğa koyuyor. Ne öğrenir?',
+        prompt:
+          'Bir işletmeci, gizli işlemini bir bloğa ekliyor. Bu sırada senin hakkında ne öğrenir?',
         options: [
-          'Kanıtın geçerli olduğunu, gizli verini değil',
-          'Bakiyeni',
-          'Gizli verini, ama yalnızca bir anlığına',
+          'Yalnızca kanıtının geçerli olduğunu, gizli bilgilerini öğrenemez',
+          'Cüzdanındaki bakiyeyi',
+          'Gizli bilgilerini, ama yalnızca kısa bir süreliğine',
           'Görüntüleme anahtarını',
         ],
-        explain: 'O da kanıtı herkes gibi denetler.',
+        explain: 'İşletmeci de herkes gibi yalnızca kanıtı kontrol eder.',
       },
       {
-        prompt: 'Cardano’da NIGHT’ın var. Midnight’ta ne işe yarar?',
+        prompt: 'NIGHT’ın Cardano’da duruyor. Midnight’ta ne işine yarar?',
         options: [
-          'Kaydedersen DUST üretir',
+          'Kaydettiğinde Midnight’ta DUST üretir',
           'Hiçbir işe yaramaz',
-          'Her Midnight sözleşmesine ödeme yapar',
-          'Satabileceğin DUST’a dönüşür',
+          'Onunla her Midnight sözleşmesine ödeme yapabilirim',
+          'Satabileceğim DUST’a dönüşür',
         ],
-        explain: 'Kayıt Cardano’da yapılır, DUST Midnight’ta birikir.',
+        explain: 'Kaydı Cardano’da yaparsın, DUST ise Midnight’ta birikir.',
       },
     ],
   },
   208: {
-    title: 'Güvende kal, iyi sor',
-    summary: 'Kurtarma kelimelerin kimseye gerekmez. İyi soru iyi cevap getirir.',
+    title: 'Güvende kal, doğru soru sor',
+    summary:
+      'Kurtarma kelimelerine senden başka kimsenin ihtiyacı yoktur. İyi hazırlanmış bir soru da iyi cevap getirir.',
     steps: [
       {
-        heading: 'Kelimelerin cüzdanının ta kendisi',
+        learn: [
+          {
+            heading: 'Kilit sağlam, peki ya sen?',
+            body: [
+              'Bir cüzdanın şifrelemesini kırmak neredeyse imkânsızdır. Sahibini kandırmak ise çok daha kolaydır: samimi bir mesaj, biraz acele, gerçeğe çok benzeyen bir sayfa…',
+              'En savunmasız olduğun an, bir şeyin çalışmadığı ve yardım aradığın andır. Tanımadığın kişiler de sana tam o sırada yazar.',
+              'Bu yüzden son derste iki şey var: Kimseye vermemen gereken bilgiler ve doğru kişilerin sana yardım edebilmesi için nasıl soru sorman gerektiği.',
+            ],
+          },
+        ],
+        heading: 'Kurtarma kelimelerin, cüzdanının kendisidir',
         body: [
-          'Kurtarma kelimeleri kimdeyse cüzdandaki her şey onundur. Hiçbir destek ekibinin, adminin ya da sitenin onlara ihtiyacı yok.',
-          'Takılırsan Midnight Discord’undaki #support kanalında sor. Orada yazılanı başkaları da görür.',
+          'Kurtarma kelimelerini ele geçiren kişi cüzdandaki her şeyi alabilir. Hiçbir destek ekibinin, yöneticinin ya da sitenin bu kelimelere ihtiyacı yoktur.',
+          'Bir yerde takılırsan Midnight Discord’undaki #support kanalında sor. Orada yazılanları herkes gördüğü için yanlış bir öneri hemen fark edilir.',
         ],
         art: String.raw`
  +------------------------------+
@@ -541,78 +672,82 @@ export const ecosystem: Record<number, LessonText> = {
  | «24 kelimeni bana gönder.»     |
  +------------------------------+
 
- destek değil`,
+ bunu yazan destek ekibi değil`,
       },
       {
-        prompt: 'Paylaşılır mı, sende mi kalır?',
-        labels: ['Paylaşılır', 'Sende kalır'],
+        prompt: 'Başkalarıyla paylaşabilir misin, yoksa yalnızca sende mi kalmalı?',
+        labels: ['Paylaşabilirim', 'Bende kalmalı'],
         items: [
-          'Gizli adresin',
+          'Gizli (shielded) adresin',
           'Kurtarma kelimelerin',
           'Aldığın hata mesajı',
           'Görüntüleme anahtarın',
         ],
         explain:
-          'Adres, sana bir şey gönderilmesi için. Diğer ikisi cüzdanını ya da geçmişini açar.',
+          'Adresini, sana token gönderilebilsin diye paylaşırsın. Kurtarma kelimeleri cüzdanını, görüntüleme anahtarı ise geçmişini açar.',
       },
       {
-        prompt: 'Soru sordun, bir “admin” özelden 24 kelimeni istedi. Ne yaparsın?',
+        prompt:
+          'Kanalda bir soru sordun. Kendini “admin” olarak tanıtan biri özelden yazıp 24 kelimeni istedi. Ne yaparsın?',
         options: [
-          'Cevap vermem, hesabı bildiririm',
-          'Yarısını gönderirim',
-          'Kanıt ister, sonra gönderirim',
-          'Gönderir, sonra değiştiririm',
+          'Cevap vermem ve hesabı şikâyet ederim',
+          'Kelimelerin yalnızca yarısını gönderirim',
+          'Admin olduğunu kanıtlarsa gönderirim',
+          'Gönderirim, sonra kelimeleri değiştiririm',
         ],
-        explain: 'Bunu istemenin iyi bir nedeni olamaz. İsteyen, yardım etmiyordur.',
+        explain:
+          'Bu kelimeleri istemenin hiçbir geçerli sebebi yoktur. İsteyen kişi sana yardım etmeye çalışmıyordur.',
       },
       {
         learn: [
           {
-            heading: 'Yeni adres',
+            heading: '“Yeni adresime gönder”',
             body: [
-              'Bir arkadaşın sohbette yazıyor: “Cüzdanım yeni, buraya gönder.” Bunu bir kez oyun parasıyla yaşa.',
+              'Bir arkadaşın sohbette “Cüzdanımı değiştirdim, bu adrese gönder” yazıyor. Böyle bir durumu deneme parasıyla bir kez yaşa.',
             ],
             tasks: [
               {
-                todo: 'Sohbetten gelen adrese bir şey gönder.',
-                why: 'Arkadaşının hesabı çalınmıştı. Coinler artık bir yabancıda.',
+                todo: 'Sohbette yazan adrese bir miktar gönder.',
+                why: 'Meğer arkadaşının hesabı çalınmış. Coin’ler artık tanımadığın birinde.',
               },
               {
-                todo: 'Geri almayı dene.',
-                why: 'Kimse yapamaz. Yeni bir adrese ödemeden önce arkadaşını ara.',
+                todo: 'Gönderdiğini geri almayı dene.',
+                why: 'Bunu kimse geri alamaz. Yeni bir adrese göndermeden önce arkadaşını ara ve adresi ona sor.',
               },
             ],
           },
         ],
         prompt: 'Hangi soru en iyi cevabı alır?',
         options: [
-          'Ne yaptığın, ne beklediğin, hata mesajı ve sürümlerin',
-          '“Çalışmıyor, yardım edin”',
-          'Açıklamasız bir ekran fotoğrafı',
-          'Beş kanala aynı cümle',
-        ],
-        explain: 'Sürümler önemli: Midnight’ta birçok hata, uyuşmayan sürümlerden çıkar.',
-      },
-      {
-        prompt: 'Midnight’ın yazılımında güvenlik açığı buldun. Nereye bildirirsin?',
-        options: [
-          'Herkese açık yazmadan, Midnight desteğine e-postayla',
-          'Destek kanalına',
-          'Herkes bilsin diye X’e',
-          'Hiçbir yere, biri fark eder',
+          'Ne yaptığını, ne beklediğini, hata mesajını ve kullandığın sürümleri anlatan soru',
+          '“Çalışmıyor, yardım edin” diyen soru',
+          'Hiç açıklama yazmadan gönderilen bir ekran fotoğrafı',
+          'Beş ayrı kanala yapıştırılan aynı cümle',
         ],
         explain:
-          'Midnight dokümanları e-posta istiyor. Böylece kötüye kullanılmadan kapatılabilir.',
+          'Sürümleri yazman önemli. Midnight’ta birçok hatanın sebebi, birbiriyle uyumsuz sürümlerdir.',
       },
       {
-        prompt: 'Biri Nightcourse XP’n karşılığında NIGHT teklif ediyor. Doğrusu ne?',
+        prompt: 'Midnight’ın yazılımında bir güvenlik açığı buldun. Bunu nereye bildirmelisin?',
         options: [
-          'XP yalnızca bu sitedeki puandır',
-          'Önce 1.000 XP gerekir',
-          'Her pazartesi ödenir',
-          'Cüzdanını bağlaman gerekir',
+          'Herkese açık yazmadan, e-postayla Midnight destek ekibine',
+          'Discord’daki destek kanalına',
+          'Herkes haberdar olsun diye X’e',
+          'Hiçbir yere, nasıl olsa biri fark eder',
         ],
-        explain: 'XP hiçbir şeyle değiştirilemez. Bu site senden asla cüzdan istemez.',
+        explain:
+          'Midnight dokümanları bunun e-postayla bildirilmesini istiyor. Böylece açık, kötüye kullanılmadan önce kapatılabilir.',
+      },
+      {
+        prompt:
+          'Biri, Nightcourse’ta topladığın XP karşılığında sana NIGHT vereceğini söylüyor. Hangisi doğru?',
+        options: [
+          'XP yalnızca bu sitedeki bir puandır, karşılığı yoktur',
+          'Bunun için önce 1.000 XP toplamak gerekir',
+          'Ödemeler her pazartesi yapılır',
+          'Almak için cüzdan bağlamak gerekir',
+        ],
+        explain: 'XP hiçbir şeyle değiştirilemez ve bu site senden asla cüzdan bağlamanı istemez.',
       },
     ],
   },

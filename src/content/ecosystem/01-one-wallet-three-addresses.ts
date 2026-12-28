@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/concepts/keys-and-addresses',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why isn’t one address enough?',
+          body: [
+            'A bank gives you one account number, and only you and the bank see what happens there. On a public chain, an address is more like a glass house: whoever knows it can look inside.',
+            'Sometimes that’s fine, sometimes it isn’t. That’s why a Midnight wallet has separate parts for public and private things, and one more for fees.',
+            'If you know which is which, you won’t paste the wrong address, and you won’t show something you wanted to keep to yourself.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Three wallets in one',
       body: [

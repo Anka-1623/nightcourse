@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Shielding protects specific data. It isn’t an invisibility cloak.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'How do you cross off something you can’t see?',
+          body: [
+            'If payments are public, it’s easy to see whether a coin has been spent. If they’re hidden, there’s a problem: how does the network notice that somebody spends the same hidden coin twice?',
+            'The solution consists of two marks. One says “there’s something here”, the other says “something has been used”, and nobody can tell which two belong together.',
+            'You’ll use exactly this trick in your own contracts, for votes, coupons and tickets.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Commit, then nullify',
       body: [

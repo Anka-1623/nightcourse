@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/concepts/how-midnight-works/keeping-data-private',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Now you’re the one who decides',
+          body: [
+            'Up to now you’ve learned the parts one by one: proof, nullifier, public and private. In real life nobody tells you which one you need. Somebody just says: “We want to vote.”',
+            'A show of hands is honest but not secret. A paper ballot is secret, but you have to trust those who count. This vote should be both, secret and checkable.',
+            'This project needs no code. It’s about the questions you ask before the first line.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'The club needs a vote',
       body: [

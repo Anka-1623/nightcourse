@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/acquire-tokens',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Practise before it counts',
+          body: [
+            'Nobody learns to drive on a motorway. With a wallet it’s the same: the first time, you’ll press a wrong button, and it’s better if nothing depends on it.',
+            'That’s what test networks are for. Everything works as it does on the real one, only the tokens are worth nothing.',
+            'You still need some of them to be able to do anything. This lesson shows you where they come from, and why many people are stuck although they’ve already received them.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Practice money',
       body: [

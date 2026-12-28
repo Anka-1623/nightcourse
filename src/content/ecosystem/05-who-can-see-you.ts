@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/security-best-practices',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Private from whom?',
+          body: [
+            '“Midnight protects your data” is true, but it’s only half the sentence. The other half is: from whom?',
+            'A wallet doesn’t do everything alone. One program makes the proofs, another one searches for your coins. To do their work, they have to see something of yours, before anything is hidden on the chain.',
+            'So the question isn’t only what’s on the chain, but also who runs these helpers.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Three helpers, three views',
       body: [

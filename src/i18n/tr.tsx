@@ -22,40 +22,46 @@ export const tr: Dict = {
     seeCourse: 'Derslere bak',
     finalExam: 'Final sınavına gir',
   },
-  notFound: 'Bu saatte ders yok.',
+  notFound: 'Aradığın sayfa bulunamadı. Bu saatte bir ders yok.',
   home: {
     card: 'Midnight ekosistemini öğren. Gece yarısına 23 ders.',
     title: 'Midnight ekosistemini öğren.',
     intro:
-      'Midnight’ta bir uygulama, arkasındaki veriyi göstermeden bir şeyin doğru olduğunu kanıtlayabilir. Nasıl çalıştığını kısa derslerle, adım adım öğren.',
+      'Midnight’ta bir uygulama, bir şeyin doğru olduğunu gizli bilgileri göstermeden kanıtlayabilir. Bunun nasıl çalıştığını kısa derslerle, adım adım öğren.',
     start: 'Öğrenmeye başla',
     continueAt: (hour) => `Devam et: ${hour}`,
     topics: [
       {
-        title: 'Blokzincir nasıl çalışır',
-        text: 'Bloklar, uzlaşı, cüzdanlar ve akıllı sözleşmeler, sıfırdan.',
+        title: 'Blokzincir nasıl çalışır?',
+        text: 'Blokları, uzlaşıyı, cüzdanları ve akıllı sözleşmeleri sıfırdan öğren.',
       },
-      { title: 'Sıfır bilgi kanıtları', text: 'Doğruyu kanıtla, nedeni sende kalsın.' },
-      { title: 'NIGHT ve DUST', text: 'Elinde tuttuğun ve ücretleri ödeyen.' },
+      {
+        title: 'Sıfır bilgi kanıtları',
+        text: 'Bir şeyin doğru olduğunu, sırrını göstermeden kanıtla.',
+      },
+      {
+        title: 'NIGHT ve DUST',
+        text: 'NIGHT sende kalır, ürettiği DUST ile işlem ücretlerini ödersin.',
+      },
     ],
     closeTitle: (n) => `Gece yarısına ${n} ders.`,
-    closeText: 'Her ders saati bir ileri alır. Final sınavı 00:00’da.',
+    closeText: 'Bitirdiğin her ders saati bir saat ileri alır. Final sınavı 00:00’da.',
   },
   start: {
     title: 'Senin yolun',
-    description: 'İki soru, sonra hangi dersten başlayacağın belli.',
+    description: 'İki soruyu cevapla, hangi dersten başlayacağını söyleyelim.',
     clock: 'Başlangıç saatin',
     step: (at, n) => `Soru ${at} / ${n}`,
     back: 'Geri',
-    goalQuestion: 'Buraya ne için geldin?',
+    goalQuestion: 'Burada ne öğrenmek istiyorsun?',
     goals: {
       midnight: {
         name: 'Midnight’ı anlamak',
-        text: 'Blokzincir, kanıtlar, NIGHT ve DUST, adım adım.',
+        text: 'Blokzinciri, kanıtları, NIGHT ve DUST’ı adım adım öğren.',
       },
       ecosystem: {
         name: 'Midnight’ı kullanmak',
-        text: 'Cüzdan, test ağları, ücretler ve güvende kalmak.',
+        text: 'Cüzdanı, test ağlarını, ücretleri ve güvende kalmayı öğren.',
       },
       compact: {
         name: 'Sözleşme yazmak',
@@ -63,17 +69,20 @@ export const tr: Dict = {
       },
       app: {
         name: 'Uygulama yapmak',
-        text: 'Önce Compact, sonra çevresindeki TypeScript: test, cüzdan ve ağ.',
+        text: 'Önce Compact’i, sonra sözleşmeyi uygulamaya bağlayan TypeScript kodunu öğren.',
       },
       all: { name: 'Hepsi', text: 'Bütün dersler, sırayla.' },
     },
-    levelQuestion: 'Blokzincir nasıl çalışır, biliyor musun?',
+    levelQuestion: 'Blokzincirin nasıl çalıştığını biliyor musun?',
     levels: {
       new: {
         name: 'Pek değil',
-        text: 'O zaman sıfırdan başlıyoruz: kripto, cüzdan ve sözleşme nedir.',
+        text: 'O zaman kripto, cüzdan ve sözleşmenin ne olduğundan, yani sıfırdan başlıyoruz.',
       },
-      known: { name: 'Evet', text: 'O zaman temeli atlıyorsun. Gerekirse hepsi açık.' },
+      known: {
+        name: 'Evet',
+        text: 'O zaman temel dersleri atlıyoruz. İstediğinde yine açabilirsin.',
+      },
     },
     ready: (n, done) => (done ? `${n} ders, ${done} tanesi zaten bitti.` : `${n} ders.`),
     first: (title) => `İlk ders: ${title}.`,
@@ -85,7 +94,7 @@ export const tr: Dict = {
     chooseNext: 'Yeni bir yol seç',
   },
   tryOne: {
-    question: 'Sam’in adı gizliydi. Onu ne ele verdi?',
+    question: 'Sam’in adı zincirde gizliydi. Peki kim olduğunu ne ele verdi?',
     art: `
  zincirde
    üye     ########
@@ -97,9 +106,13 @@ export const tr: Dict = {
     artLabel:
       'Zincirde 14:02:11’de doğrulanmış, üye adı gizli bir kanıt. Yanında 14:02’de atılmış herkese açık bir gönderi: teşekkürler @sam!',
     options: ['Kanıt', 'Zincirdeki gizli isim', 'Aynı dakikada atılan teşekkür gönderisi'],
-    wrong: ['Kanıt sağlamdı. Yalnızca “bir üye” diyor.', 'Zincirde yalnızca ######## görünüyor.'],
-    how: 'Bütün dersler böyle işliyor: çizime bak, sonra cevapla.',
-    solved: 'Kanıt kusursuzdu, etrafındaki ipucu değildi. Bunu fark etmeyi de burada öğreneceksin.',
+    wrong: [
+      'Kanıtta bir sorun yok. Yalnızca “bu kişi bir üye” diyor.',
+      'Zincirde yalnızca ######## görünüyor.',
+    ],
+    how: 'Bütün dersler buna benziyor: Önce kısa bir anlatım ve çizim, sonra bir soru.',
+    solved:
+      'Kanıt kusursuzdu ama aynı dakikada atılan gönderi Sam’i ele verdi. Burada bu tür ipuçlarını fark etmeyi de öğreneceksin.',
     link: 'O derse git',
   },
   modules: [
@@ -124,7 +137,7 @@ export const tr: Dict = {
     progress: (done, n) => `${n} dersin ${done} tanesi bitti.`,
     startAt: (hour) => `Başla: ${hour}`,
     today: 'Bugün',
-    dailyRow: 'Her gün beş soru',
+    dailyRow: 'Her gün beş yeni soru',
     dailyDone: (right) => `Bugün 5’te ${right}`,
     keepStreak: (n) => `${n} günlük serini koru`,
     questionRow: 'Günün sorusu',
@@ -134,7 +147,7 @@ export const tr: Dict = {
     ready: 'Hazır',
     leagueRow: 'Bu haftanın tablosu',
     workshopRow: 'Aynı salonda, birlikte öğren',
-    labsText: 'Derslerdeki gerçek sözleşmeler tarayıcında çalışıyor. Bozmayı dene.',
+    labsText: 'Derslerdeki gerçek sözleşmeleri tarayıcında çalıştır ve bozmayı dene.',
     labDone: (done, n) => (done === n ? 'Bitti' : done ? `${done} / ${n}` : ''),
     best: (score) => `En iyi %${score}`,
     questions: (n) => `${n} soru`,
@@ -146,7 +159,7 @@ export const tr: Dict = {
       basics: {
         title: 'Akşamdan: sıfırdan başla',
         text: (n) =>
-          `Hiç bilmeyenler için ${n} ders: kripto, cüzdan, gönderme, token ve sözleşme. Önceden bir şey bilmen gerekmez.`,
+          `Konuya tamamen yabancı olanlar için ${n} ders: kripto, cüzdan, para gönderme, token ve sözleşme. Önceden hiçbir şey bilmen gerekmez.`,
       },
       compact: {
         title: 'Gece yarısından sonra: Compact',
@@ -156,7 +169,7 @@ export const tr: Dict = {
       app: {
         title: 'Gecenin içinde: uygulama yapmak',
         text: (n) =>
-          `Düğme ile sözleşmen arasındaki TypeScript üzerine ${n} ders: witness, test, cüzdan, ağa koyma ve ücretler.`,
+          `Sayfandaki düğmeyi sözleşmene bağlayan TypeScript kodu üzerine ${n} ders: witness, test, cüzdan, ağa yükleme ve ücretler.`,
       },
       ecosystem: {
         title: 'Şafakta: Midnight’ı kullanmak',
@@ -181,7 +194,7 @@ export const tr: Dict = {
     back: 'Geri',
     skip: 'Geç',
     fresh: 'Baştan başla',
-    again: 'Bir daha anlat',
+    again: 'Yeniden anlat',
     answer: 'Cevapla',
     show: 'Cevabı göster',
     yourCode: 'Kodun',
@@ -190,17 +203,20 @@ export const tr: Dict = {
     order: 'Sırayla dokun.',
     feedback: {
       right: ['Doğru.', ''],
-      badSort: ['Az kaldı.', 'Üstü çizili olanların yerini değiştir.'],
-      badOrder: ['Tam değil.', 'Doğru sıraladıkların yerinde duruyor.'],
-      wrong: ['O değil.', 'Başka birini dene.'],
-      hintSort: ['', 'Birini senin yerine yerleştirdik.'],
-      hintOrder: ['', 'Sıradaki yerine kondu.'],
-      hintPick: ['', 'Yanlışlardan biri elendi.'],
-      badStart: ['Henüz değil.', 'Daha en başta bir yanlış var.'],
+      badSort: ['Az kaldı.', 'Üstü çizili olanlar yanlış yerde. Onları değiştir.'],
+      badOrder: [
+        'Tam olmadı.',
+        'Baştan doğru sıraladıkların yerinde kaldı, gerisini yeniden dene.',
+      ],
+      wrong: ['Bu değil.', 'Başka bir cevap dene.'],
+      hintSort: ['', 'Birini senin için doğru yere koyduk.'],
+      hintOrder: ['', 'Sıradaki adımı senin için yerleştirdik.'],
+      hintPick: ['', 'Yanlış cevaplardan birini eledik.'],
+      badStart: ['Henüz değil.', 'Satırın daha başında bir hata var.'],
       badCode: ['Henüz değil.', 'Buraya kadar doğru:'],
-      unfinished: ['Buraya kadar doğru.', 'Sonunda hâlâ bir şey eksik.'],
+      unfinished: ['Buraya kadar doğru.', 'Ama satırın sonunda hâlâ eksik bir şey var.'],
       hintCode: ['', 'Sıradaki parçayı senin yerine yazdık.'],
-      shown: ['Böyle yazılabilir.', ''],
+      shown: ['Doğru cevap böyle yazılabilir.', ''],
     },
   },
   report: {
@@ -215,13 +231,13 @@ export const tr: Dict = {
     hold: 'Elindeki NIGHT',
     perDay: 'Günlük DUST',
     cap: 'DUST sınırı',
-    full: 'Dolma (gün)',
+    full: 'Dolma süresi (gün)',
   },
   lesson: {
     onTo: (time) => `Sıradaki: ${time}`,
     practiceExam: 'Deneme sınavına gir',
     done: 'Bitti',
-    practice: 'Bu dersin XP’sini zaten almıştın. Bu tur tekrar oldu.',
+    practice: 'Bu dersin XP’sini daha önce almıştın. Bu kez tekrar yapmış oldun.',
     docs: 'Devamı Midnight dokümanlarında (İngilizce)',
     full: 'Dersin tamamı midnightlife.net’te (İngilizce)',
     contract: 'Sözleşmen',
@@ -229,8 +245,9 @@ export const tr: Dict = {
     app: 'Uygulaman',
     appNote: (example) => (
       <>
-        Dosyanın tamamı bu. Uygulamanın kalanı <a href={example}>GitHub’da</a>. Midnight.js 6.0.0
-        ile tip denetiminden geçti ama açık bir ağda hiç çalıştırılmadı, önce Preprod’da dene.
+        Dosyanın tamamı bu. Uygulamanın geri kalanı <a href={example}>GitHub’da</a>. Midnight.js
+        6.0.0 ile tip kontrolünden geçti ama herkese açık bir ağda henüz çalıştırılmadı. Önce
+        Preprod’da dene.
       </>
     ),
     copyCode: 'Kodu kopyala',
@@ -241,8 +258,8 @@ export const tr: Dict = {
   projects: [
     {
       card: 'Gizli bir oylama planladım',
-      line: 'Sayım herkese açık, seçimler gizli',
-      post: 'Nightcourse’taki yolumu Midnight’ta bir oylama planlayarak bitirdim: sayımı herkes denetleyebiliyor, kimin kimi seçtiğini kimse öğrenmiyor.',
+      line: 'Oy sayısı herkese açık, kimin kime oy verdiği gizli',
+      post: 'Nightcourse’taki yolumu Midnight’ta bir oylama planlayarak bitirdim: Sayımı herkes kontrol edebiliyor ama kimin kime oy verdiğini kimse öğrenemiyor.',
     },
     {
       card: 'Midnight’ta yolumu biliyorum',
@@ -256,7 +273,7 @@ export const tr: Dict = {
     },
     {
       card: 'Bir sözleşmeyi uygulamaya bağladım',
-      line: 'Düğmeden Midnight’a ve geri',
+      line: 'Sayfadaki düğmeden Midnight’a',
       post: 'Nightcourse’ta bir Compact sözleşmesinden çevresindeki uygulamaya geçtim: sırlar, testler, cüzdan, ağa koyma ve ücretler, hepsi TypeScript ile.',
     },
   ],
@@ -311,11 +328,11 @@ export const tr: Dict = {
   },
   practice: {
     title: 'Tekrar köşesi',
-    description: 'Kaçırdığın soruları tekrar et, Compact’i ezberden yaz.',
+    description: 'Bilemediğin soruları tekrar et, Compact satırlarını yeniden yaz.',
     intro: 'Burada XP yok, yalnızca bir şans daha var. Tekrar yaptığın gün serine sayılır.',
     modes: {
-      missed: { name: 'Kaçırdıkların', text: 'Doğru cevaplayınca listeden çıkar.' },
-      code: { name: 'Kod yaz', text: 'Bitirdiğin Compact derslerinden satırlar.' },
+      missed: { name: 'Bilemediklerin', text: 'Doğru cevapladığın soru listeden çıkar.' },
+      code: { name: 'Kod yaz', text: 'Bitirdiğin Compact derslerindeki satırları yeniden yaz.' },
       mixed: { name: 'Karışık', text: 'Bitirdiğin derslerden on soru.' },
     },
     have: (n) => `${n} soru`,
@@ -326,7 +343,7 @@ export const tr: Dict = {
     },
     score: (right, n) => `${n} üzerinden ${right}`,
     clean: 'Hepsini ilk denemede bildin.',
-    again: 'Olmayanlar listende kaldı.',
+    again: 'Bilemediklerin listende kaldı.',
     back: 'Tekrar köşesine dön',
   },
   lab: {
@@ -336,21 +353,21 @@ export const tr: Dict = {
     link: 'Bu sözleşmeyi laboratuvarda dene',
     loading: 'Sözleşme başlatılıyor.',
     failed: 'Sözleşme başlatılamadı. Sayfayı yenileyip tekrar dene.',
-    ledger: 'Zincir, herkese açık',
+    ledger: 'Ledger, herkese açık',
     empty: 'boş',
-    answers: 'Şu ana kadar öğrendiklerin',
+    answers: 'Şimdiye kadar öğrendiklerin',
     tasks: 'Bunları dene',
     allDone: 'Buradaki her şeyi denedin. Sözleşmeyle oynamaya devam edebilirsin.',
-    who: 'Sen kimsin',
+    who: 'Kim olarak deniyorsun?',
     device: 'Cihaz',
     honest: 'Dürüst',
-    lying: 'Yalancı',
+    lying: 'Yalan söylüyor',
     yes: 'evet',
     no: 'hayır',
     call: (circuit) => `Çağır: ${circuit}`,
     accepted: (who, circuit) => `${who}, ${circuit} devresini çağırdı ve kabul edildi.`,
-    refused: (who) => `Kendi cihazında reddedildi (${who}). Hiçbir şey gönderilmedi.`,
-    late: (who) => `Ağ reddetti (${who}). Okuduğu sayı artık doğru değil.`,
+    refused: (who) => `Çağrı, cihazda reddedildi (${who}). Ağa hiçbir şey gönderilmedi.`,
+    late: (who) => `Ağ çağrıyı reddetti (${who}). Okuduğu sayı o arada değişti.`,
     gave: 'Uygulamaya dönen cevap:',
     together: (a, b, circuit) => `${a} ve ${b} aynı anda: ${circuit}`,
     sees: 'Herkes görür',
@@ -359,9 +376,9 @@ export const tr: Dict = {
     nothing: 'hiçbir şey',
     reset: 'Baştan başla',
     source: 'Sözleşmeyi oku',
-    note: 'Çalışan şey, sözleşmenin 0.37.0 derleyicisinden çıkan hali. Onu Midnight’ın kendi runtime’ı çalıştırıyor. Burada ağ, kanıt ve ücret yok.',
+    note: 'Burada, sözleşmenin 0.37.0 derleyicisiyle derlenmiş hali çalışıyor. Onu Midnight’ın kendi runtime’ı çalıştırıyor. Burada gerçek bir ağ, kanıt ya da ücret yok.',
     toLesson: 'Derse git',
-    number: '0 ile 1.000.000 arasında bir tam sayı yazmalısın.',
+    number: '0 ile 1.000.000 arasında bir tam sayı yaz.',
   },
   numbers: {
     title: 'Sayılar',
@@ -393,7 +410,7 @@ export const tr: Dict = {
   },
   stats: {
     streak: (n) => `${n} gün`,
-    dust: 'Bir ipucu 1 DUST. Her dakika bir tane geri gelir.',
+    dust: 'Her ipucu 1 DUST harcar. Her dakika 1 DUST geri gelir.',
     dustOf: (n, max) => `${max} üzerinden ${n}`,
   },
   share: {

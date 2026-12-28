@@ -8,6 +8,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/acquire-tokens',
   steps: [
     {
+      learn: [
+        {
+          heading: 'You only know it when you can explain it',
+          body: [
+            'You’ve set up a wallet, got tNIGHT and used an app. To you that seems simple by now. To someone doing it for the first time, every step is a riddle, and some are traps.',
+            'That’s why this project puts you on the other side. A friend asks, you answer, and a wrong answer could cost them money.',
+            'If you like, do it for real afterwards. It’s the best way to find out what you haven’t quite understood yet.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Deniz needs your help',
       body: [

@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Write down what must always be true, then test the edges.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'The program did exactly what it said',
+          body: [
+            'Many large thefts from contracts weren’t break-ins. The attackers only pressed buttons that were there, in an order nobody had thought of.',
+            'And a contract can’t simply be taken offline and repaired like a website. So you have to think of these things beforehand.',
+            'There’s a method for that: first write down what must never happen, and then try to make it happen yourself.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Start with invariants',
       body: [

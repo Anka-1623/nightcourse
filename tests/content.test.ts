@@ -75,6 +75,10 @@ describe('course structure', () => {
     ])
       expect(getTrackLesson('en', track, n)).toBeUndefined();
   });
+  it('starts every lesson with a page that says why', () => {
+    for (const { id, steps } of ALL) expect(steps[0].learn?.length, `lesson ${id}`).toBeTruthy();
+  });
+
   it('has at most six questions in a lesson, so its XP fits the league', () => {
     for (const l of ALL)
       expect(l.steps.filter((s) => s.kind !== 'read').length, `${l.id}`).toBeLessThanOrEqual(6);

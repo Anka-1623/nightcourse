@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'A contract checks conditions, then changes state or refuses.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'An agreement that carries itself out',
+          body: [
+            'A normal agreement is a piece of paper. If somebody doesn’t keep to it, you need a lawyer. A smart contract is a program that everyone can read, and it does what it says.',
+            'That sounds like magic, but it’s quite simple: look at the rules, then change something, or don’t.',
+            'This is the most important lesson before you write contracts yourself. Everything you’ll write in Compact follows this pattern.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Request, check, change',
       body: [

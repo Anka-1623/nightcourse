@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Real projects use proofs for privacy, identity, scale and history.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Is anyone really using this?',
+          body: [
+            'After four lessons of theory that’s a fair question. The answer is yes, and for quite different things: hidden payments, identity, more transactions in less space.',
+            'It’s worth looking at others before you build. You see what works, and you notice that “uses zero-knowledge proofs” doesn’t yet say what’s private.',
+            'Afterwards you’ll also find it easier to say what’s special about Midnight.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Same tool, different jobs',
       body: ['These systems all use proofs. What each one proves is different.'],

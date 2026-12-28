@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/troubleshoot/getting-help',
   steps: [
     {
+      learn: [
+        {
+          heading: 'The lock holds. What about you?',
+          body: [
+            'Hardly anyone breaks the cryptography of a wallet. It’s much easier to ask its owner nicely: a friendly message, a bit of hurry, a page that looks genuine.',
+            'You’re most at risk when something doesn’t work and you’re looking for help. That’s when strangers write to you.',
+            'So this last lesson has two parts: what you never give away, and how to ask so that the right people can help you.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Your phrase is your wallet',
       body: [

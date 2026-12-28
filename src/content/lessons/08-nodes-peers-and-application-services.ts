@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'What an app shows you depends on where it gets its data.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why does the app show something else?',
+          body: [
+            'You’ve paid, but the app says no. You refresh, and suddenly it’s there. What happened in between?',
+            'Your app doesn’t look at the blockchain itself. It asks a service, which asks another one. If one of them is slow or down, you see something old, although everything is fine on the chain.',
+            'If you know the stations on the way, you don’t panic, and you know where to look for the mistake.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'From the chain to your screen',
       body: [

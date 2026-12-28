@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Ask what is scarce, who pays, who earns, and who can change the rules.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why does anyone keep a network running?',
+          body: [
+            'Computers cost electricity, and people cost time. A network without a boss can’t employ anyone. So why do strangers keep it alive?',
+            'Because the rules make it worth their while. That’s what a token is for: it pays those who help, and it puts a price on limited space.',
+            'We don’t talk about which token to buy. It’s about reading the rules behind it, so that you can tell a well-made system from an empty promise.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Four questions for any token',
       body: [

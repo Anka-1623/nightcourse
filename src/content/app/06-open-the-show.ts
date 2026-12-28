@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/browser-dapp',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Everyone has to meet in the same place',
+          body: [
+            'If every visitor deployed their own contract, each would have their own theatre with empty seats. Nobody could check anyone else’s ticket.',
+            'So there must be one contract that all share, and everyone has to find it. That’s what the address is for.',
+            'Two roles come from this: one who opens the show, and many who join it. You write code for both, and the difference between them is where most beginners’ mistakes happen.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Once for the theatre, once for each guest',
       body: [
@@ -32,6 +42,13 @@ export default defineLesson({
             ['compiledContract', 'What the compiler made, with your witnesses attached.'],
             ['privateStateId', 'The name of the drawer where the secret is kept.'],
             ['initialPrivateState', 'What’s in the drawer at first: a new key.'],
+          ],
+        },
+        {
+          heading: 'What’s still missing',
+          body: [
+            'Remember the constructor: it runs once, when the contract is deployed, and it needs the number of seats. In Compact you wrote what happens with that number. Here you decide what the number is.',
+            'It goes into args as a list, even if there’s only one value, because other constructors take several.',
           ],
         },
       ],

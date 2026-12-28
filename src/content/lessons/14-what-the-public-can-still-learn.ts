@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'A proof hides the witness. The clues around it are your job.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'The proof is perfect, and still everyone knows',
+          body: [
+            'Imagine you go to a masked ball in a perfect costume, but you arrive in your own car. Nobody has seen your face, and everyone knows who you are.',
+            'It’s the same with private apps. The proof hides what’s inside it. The time, the amount or a counter that moves can still give you away.',
+            'No tool closes these gaps for you. You have to look for them yourself, and this lesson trains your eye for it.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Hidden here, leaked there',
       body: [

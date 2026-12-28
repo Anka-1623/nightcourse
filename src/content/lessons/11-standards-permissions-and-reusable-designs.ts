@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Standards let apps talk. Patterns solve problems you will meet again.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Not everyone has to invent the wheel',
+          body: [
+            'Imagine every shop had its own kind of plug. You’d need a new cable for each device. Tokens would be the same if everyone built them differently: no wallet would understand yours.',
+            'So people have agreed on a few forms. The same goes for problems that always come back, such as who may do what, or how to pay many people.',
+            'You don’t have to learn the names by heart. It’s enough if you recognise a known problem and remember that there’s a known solution.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Three token shapes',
       body: ['A standard fixes how apps ask for things, so any wallet can understand your token.'],

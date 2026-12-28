@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Both sides settle together, or nothing does.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Who goes first?',
+          body: [
+            'Two strangers want to swap something. Whoever hands over their part first has to hope that the other one keeps their word. That’s why there are so often middlemen who hold both parts and charge for it.',
+            'It would be nicer if both things changed hands in the very same moment, or not at all. Then nobody would have to go first.',
+            'On Midnight, Zswap takes care of this, and it can keep the details private as well. This is the last of the main lessons, and a lot from the earlier ones comes together here.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'No half trades',
       body: [

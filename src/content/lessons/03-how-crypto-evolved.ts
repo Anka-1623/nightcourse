@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Payments, then programs, then scale, then verifying with less public data.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why are there so many blockchains?',
+          body: [
+            'Bitcoin solved payments. Why didn’t that settle the matter? Because people then wanted more: programs, more room, less energy, more privacy.',
+            'Each new idea answers a question that the ones before it left open. If you know the question, you don’t have to memorise the names.',
+            'At the end of this line there’s a question you know from daily life: why does a shop need my whole ID if it only wants to know whether I’m old enough?',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Four ideas, one grocery shop',
       body: [

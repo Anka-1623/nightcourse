@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/security-best-practices',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Don’t believe it, look it up',
+          body: [
+            'An app says “done”. A friend says “I’ve sent it”. Is that so? On a public chain you don’t have to take anyone’s word for it, because you can look.',
+            'The page where you look is called an explorer. It’s also a mirror: what you see there about others, others see about you.',
+            'That makes it the best place to understand privacy. What isn’t shown is just as interesting as what is.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'The public side of a private call',
       body: [

@@ -26,7 +26,7 @@ export const compact: Record<number, LessonText> = {
             herkes görür
 
  circuit    «değişikliği kanıtlar»
-            girdilerinle çalışır
+            verdiklerinle çalışır
 
  witness    «senin cihazında»
             gizli veriyi getirir`,
@@ -452,9 +452,9 @@ export const compact: Record<number, LessonText> = {
         art: String.raw`
  teklif ######  --+
                   +--> «9f3c...»
- tuz    ######  --+     mühürlü
+ salt   ######  --+     mühürlü
 
- aynı teklif, yeni tuz
+ aynı teklif, yeni salt
                   +--> «02ab...»`,
       },
       {
@@ -617,7 +617,7 @@ export const compact: Record<number, LessonText> = {
 
  devreden çıkan
    bakiye       ##########
-   n'den büyük? «evet»`,
+   n’den büyük? «evet»`,
       },
       {
         learn: [
@@ -793,8 +793,8 @@ export const compact: Record<number, LessonText> = {
  round        0     --+--> «7c41...»
  etiket       lock  --+
 
- aynı girdi,  aynı parmak izi
- anahtara geri dönüş yok`,
+ aynı girdi, aynı parmak izi
+ parmak izinden anahtar bulunmaz`,
           },
           {
             heading: 'Kilitleme devresi: set',
@@ -843,8 +843,8 @@ export const compact: Record<number, LessonText> = {
             art: String.raw`
  saklanan           «7c41...»
 
- sahibi   ####  -->  7c41...  tamam
- yabancı  ####  -->  e09a...  dur`,
+ sahibi   ####  -->  7c41...  açar
+ yabancı  ####  -->  e09a...  açamaz`,
           },
           {
             heading: 'Başkasının kilidini açmayı dene',
@@ -1110,13 +1110,13 @@ export const compact: Record<number, LessonText> = {
           'Sen köke giden bir yol bildiğini kanıtlıyorsun. Zincir yalnızca kökü görüyor, hangi yapraktan başladığını görmüyor.',
         ],
         art: String.raw`
-             «kök»        açık
+             «kök»     herkes görür
            /    \
          ##      ##
         /  \    /  \
       ##   ##  ##   ##
             |
-           sen          gizli`,
+           sen     yalnız sen bil`,
       },
       {
         learn: [
@@ -1212,8 +1212,8 @@ export const compact: Record<number, LessonText> = {
  10:01  kök  b2e8...   Cem katıldı
  10:02  sen «7c41...» ile geldin
 
- MerkleTree           ret
- HistoricMerkleTree   «kabul»`,
+ MerkleTree           reddeder
+ HistoricMerkleTree   «kabul eder»`,
           },
         ],
         prompt: 'Sen kanıtını hazırlarken listeye yeni biri eklendi. Kanıtın neden hâlâ geçerli?',
@@ -1291,7 +1291,7 @@ export const compact: Record<number, LessonText> = {
  [ «51d0...» ]   var, reddedildi
  [ e771... ]
 
- kimin?  bilinmiyor`,
+ kimin?  kimse bilemez`,
       },
       {
         learn: [
@@ -1437,11 +1437,11 @@ export const compact: Record<number, LessonText> = {
       |
    derle
       |
-      +--> üretme anahtarı  sende
-      +--> denetleme anah. --+
-      +--> ilk durum       --+
-                             v
-                         «adres»`,
+      +--> prover anahtarı  sende
+      +--> verifier anahtarı -+
+      +--> ilk durum         -+
+                              v
+                          «adres»`,
       },
       {
         learn: [
@@ -1468,7 +1468,7 @@ export const compact: Record<number, LessonText> = {
                «set.verifier»
                clear.prover
                «clear.verifier»
-   zkir/       kanıtlayıcı için`,
+   zkir/       kanıt üretmek için`,
           },
           {
             heading: 'DUST yoksa işlem de yok',
@@ -1523,14 +1523,14 @@ export const compact: Record<number, LessonText> = {
               'Ağ bu bilgileri hiçbir zaman görmez, ama proof server hepsini görür.',
             ],
             art: String.raw`
- anahtar, teklif, tuz
+ anahtar, teklif, salt
        |
        v
  «proof server»   hepsini görür
        |
      kanıt
        v
- ağ             bunu görür`,
+ ağ      yalnızca kanıtı görür`,
           },
         ],
         prompt: 'Proof server nerede çalışmalı?',
@@ -2072,9 +2072,9 @@ export const compact: Record<number, LessonText> = {
 
  [ 3 ] [ 5 ] [ 2 ] [ 4 ]
    |     |     |     |
- bak   bak   bak   bak
+ > 0?  > 0?  > 0?  > 0?
 
- hep «4», asla fazlası değil`,
+ her zaman tam «4» tur`,
       },
       {
         learn: [
@@ -2096,7 +2096,7 @@ export const compact: Record<number, LessonText> = {
               'Bunu yapabilmek için kaç tur olacağını bilmesi gerekir.',
             ],
             art: String.raw`
- «4 tur» 4 satıra dönüşür
+ «4 tur», 4 satır demek
 
  assert(fiyat 1 > 0)
  assert(fiyat 2 > 0)
@@ -2488,7 +2488,7 @@ export const compact: Record<number, LessonText> = {
             art: String.raw`
  90’ın %10’u
 
- 90 / 10.000      =  «0»   gitti
+ 90 / 10.000      =  «0»   yanlış
  90 * 1.000       =  90.000
       / 10.000    =  «9»   doğru`,
           },
@@ -2551,8 +2551,8 @@ export const compact: Record<number, LessonText> = {
         art: String.raw`
  18:00 ------- «20:00» ------- 22:00
                  |
-   buy   olur    |   buy   olmaz
-   enter olmaz   |   enter olur`,
+   buy   açık    |   buy   kapalı
+   enter kapalı  |   enter açık`,
       },
       {
         learn: [
@@ -2692,7 +2692,7 @@ export const compact: Record<number, LessonText> = {
     |
     |  next
     v
- DONE         artık bir şey olmaz`,
+ DONE         artırma bitti`,
       },
       {
         learn: [
@@ -2845,8 +2845,8 @@ export const compact: Record<number, LessonText> = {
     v
  [ KAVANOZ  «30» ]
     |
-    |  payOut   yalnız Ana’nın
-    v           anahtarıyla
+    |  payOut   yalnızca Ana
+    v           çağırabilir
  Ana’nın cüzdanı`,
       },
       {
@@ -2994,7 +2994,7 @@ export const compact: Record<number, LessonText> = {
         +-----------+
          |    |    |
          v    v    v
-       ilan  mağaza  kavanoz`,
+       ilan dükkân kavanoz`,
       },
       {
         learn: [
@@ -3126,10 +3126,10 @@ export const compact: Record<number, LessonText> = {
  derleniyor          [x]
  istediğimi yapıyor  «[?]»
 
-   kim?       herkes mi?
-   kaç kez?   sonsuz mu?
-   hangi değer?  0? 9999?
-   ne sızıyor?   tahmin mi?`,
+   kim çağırabilir?  herkes mi?
+   kaç kez?          sınırsız mı?
+   hangi değerle?    0? 9999?
+   ne görünüyor?     tahmin mi?`,
       },
       {
         learn: [
@@ -3235,12 +3235,12 @@ export const compact: Record<number, LessonText> = {
               'Dışarıdan gelen her değer uydurulmuş olabilir: devreye verilen değerler, witness cevapları ve ownPublicKey(). Bir assert kontrol edene kadar hepsi yalnızca birer iddiadır.',
             ],
             art: String.raw`
- dışarıdan gelen      değeri
- code, amount         iddia
- secretKey()          iddia
- ownPublicKey()       iddia
+ dışarıdan gelen   güvenilir mi?
+ code, amount      hayır
+ secretKey()       hayır
+ ownPublicKey()    hayır
 
- «assert» sonrası       gerçek`,
+ «assert» geçerse    evet`,
           },
         ],
         prompt:

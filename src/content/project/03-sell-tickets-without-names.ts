@@ -40,6 +40,16 @@ export circuit enter(): [] {
 }`,
   steps: [
     {
+      learn: [
+        {
+          heading: 'From exercises to a real contract',
+          body: [
+            'So far you’ve filled in single lines, and each lesson had one topic. A real contract needs them together: a fixed number of seats, a counter, a list, a check at the door.',
+            'You know each part. What’s new is thinking about the whole: what does the next line rely on, and what happens if one check is missing?',
+            'A tip for every step: before you write, ask yourself what somebody could do if this line weren’t there.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'You’re writing this one',
       body: [
@@ -73,6 +83,15 @@ export circuit enter(): [] {
       explain: 'This is the only place that can write to a sealed field.',
     },
     {
+      learn: [
+        {
+          heading: 'What if this line were missing?',
+          body: [
+            'The number of seats is stored, but nothing looks at it yet. Without a check, buy() would sell ticket 101 in a theatre with 100 seats.',
+            'sold is a Counter, so it can compare itself: lessThan asks whether it’s still below a number.',
+          ],
+        },
+      ],
       kind: 'write',
       prompt: 'Now buy(). Stop the sale when sold has reached capacity',
       code: 'export circuit buy(): [] {\n  ____\n  const id = disclose(ticketId(secretKey()));',
@@ -96,6 +115,15 @@ export circuit enter(): [] {
       explain: 'id was disclosed the moment it was made, so you don’t need to do it again.',
     },
     {
+      learn: [
+        {
+          heading: 'Three questions at the door',
+          body: [
+            'Does this person have a ticket? Has it been used already? And if everything’s fine: remember that it’s used now.',
+            'Leave out the first, and anyone gets in. Leave out the second or the third, and one ticket is enough for a whole group of friends.',
+          ],
+        },
+      ],
       kind: 'write',
       prompt:
         'At the door, in three lines: id must be in tickets, must not be in used, and then goes into used',

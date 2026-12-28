@@ -4,13 +4,23 @@ export const lessons1to11: Record<number, LessonText> = {
   1: {
     title: 'Kâğıt Paradan Bitcoin’e',
     summary:
-      'Bitcoin tek bir kayıt tutucunun yerine, herkesin denetleyebildiği ortak bir geçmiş koyar.',
+      'Bitcoin’de kayıtları tek bir kurum tutmaz. Bunun yerine herkesin kontrol edebildiği ortak bir geçmiş vardır.',
     steps: [
       {
-        heading: 'Nakit anında el değiştirir',
+        learn: [
+          {
+            heading: 'Bitcoin hangi sorunu çözmek istedi?',
+            body: [
+              'Kartla ödeme yaptığında para bir yerden bir yere uçmaz. Banka, defterindeki iki sayıyı değiştirir. Bir banka hesabın varsa ve banka dürüst davranıyorsa bu düzen iyi çalışır.',
+              'Ortada böyle bir kurum olmadan dijital paranın nasıl çalışacağını ise uzun süre kimse bulamadı. Bir dosya kopyalanabilir. O halde aynı parayı iki kez harcamanı ne engelleyecek?',
+              'Midnight dahil sonraki her şey bu sorunun cevabı üzerine kuruldu. Bu yüzden buradan başlıyoruz.',
+            ],
+          },
+        ],
+        heading: 'Nakit ödeme o anda biter',
         body: [
-          '20 dolarlık bir banknot uzattığında elinden çıkar. Hiçbir bankanın onaylaması gerekmez.',
-          'Uzaktaki birine ödeme yapmak içinse kayıt gerekir. Bankalar kimin ne kadar borcu olduğunu bir defterde tutar.',
+          'Markette 20 dolarlık bir banknot uzattığında para senden çıkar, ödeme biter. Bunu hiçbir bankanın onaylaması gerekmez.',
+          'Uzaktaki birine ödeme yaparken ise banknotu elden veremezsin. Bu durumda kayıt gerekir: Bankalar kimin ne kadar parası olduğunu bir defterde tutar.',
         ],
         art: String.raw`
  SEN                    MARKET
@@ -20,75 +30,78 @@ export const lessons1to11: Record<number, LessonText> = {
    gitti               ödendi`,
       },
       {
-        prompt: 'Bitcoin’den önce uzaktan ödeme için ne gerekiyordu?',
+        prompt: 'Bitcoin’den önce, uzaktaki birine para göndermek için ne gerekiyordu?',
         options: [
-          'Gönderenin parası olması ve kayıtları bir kurumun tutması',
-          'Hiçbir şey. Dijital para üretmek bedavaydı',
-          'Banknotların elden taşınması',
-          'Bir madenci',
+          'Gönderenin yeterli parası olması ve kayıtları tutan bir kurum',
+          'Hiçbir şey, çünkü dijital para ücretsiz üretilebiliyordu',
+          'Banknotların bir yerden bir yere taşınması',
+          'Bir madencinin yardımı',
         ],
-        explain: 'Değeri bankalar taşıyordu, ama tutarı yine birinin karşılaması gerekiyordu.',
+        explain:
+          'Bankalar parayı bir hesaptan diğerine kayıt üzerinde aktarıyordu. Gönderenin hesabında yeterli para olması ise yine şarttı.',
       },
       {
-        heading: 'Çifte harcama sorunu',
+        heading: 'Aynı parayı iki kez harcama sorunu',
         body: [
-          'Dijital bir talimat kopyalanabilir. Aynı parayı kullanan iki ödeme imzalayabilirsin.',
-          'Geçerli bir imza, ödemeyi onayladığını kanıtlar. Paranın daha önce harcanıp harcanmadığını söylemez.',
+          'Dijital bilgi kolayca kopyalanır. Bu yüzden biri, aynı parayı kullanan iki ayrı ödeme hazırlayıp ikisini de imzalayabilir.',
+          'Geçerli bir imza, ödemeyi senin onayladığını kanıtlar. Ama o paranın daha önce harcanıp harcanmadığını göstermez.',
         ],
         art: String.raw`
                +--> market
                |    imzalı, geçerli
- TEK ÇIKTI ----+
+ AYNI PARA ----+
                |
                +--> kira
                     imzalı, geçerli
 
-      «yalnızca biri sayılır»`,
+      «yalnızca biri geçerli»`,
       },
       {
-        prompt: 'Aynı parayla iki ödeme imzaladın. Ne olur?',
+        prompt: 'Aynı parayı kullanan iki ödeme imzaladın. Ne olur?',
         options: [
-          'Düğümler, izledikleri geçmişte yalnızca birini kabul eder',
-          'İkisi de geçer',
-          'Bankan birini iptal eder',
-          'İkisi de her zaman reddedilir',
+          'Düğümler, takip ettikleri geçmişte yalnızca birini kabul eder',
+          'İki ödeme de gerçekleşir',
+          'Bankan ödemelerden birini iptal eder',
+          'İki ödeme de her zaman reddedilir',
         ],
         explain:
-          'İki imza da geçerli olabilir, ama kabul edilen geçmişte bir çıktı bir kez harcanır.',
+          'İki imza da geçerli olabilir. Ama kabul edilen geçmişte aynı para yalnızca bir kez harcanabilir.',
       },
       {
-        prompt: 'Bitcoin, tek bir bankanın kayıtları yerine ne kullanır?',
+        prompt: 'Bitcoin, tek bir bankanın tuttuğu kayıtların yerine ne koyar?',
         options: [
-          'Katılımcıların bağımsız olarak denetlediği ortak bir geçmiş',
-          'Madencilerin tuttuğu gizli bir liste',
-          'Gönderenin cüzdan bakiyesi',
-          'Bir devlet veritabanı',
+          'Katılanların her birinin kendi başına kontrol ettiği ortak bir geçmişi',
+          'Madencilerin tuttuğu gizli bir listeyi',
+          'Gönderenin cüzdanında yazan bakiyeyi',
+          'Bir devlet veritabanını',
         ],
-        explain: 'Tam düğümler blokları ve işlemleri kendileri doğrular.',
+        explain:
+          'Tam düğümler (full node) blokları ve işlemleri başkasına güvenmeden kendileri kontrol eder.',
       },
       {
         learn: [
           {
-            heading: 'Bütün parçalarla öde',
+            heading: 'Elindeki parçalarla ödeme yap',
             body: [
-              'Bitcoin senin için tek bir bakiye tutmaz. Farklı büyüklükte parçaların vardır ve bir parça hep bütün olarak harcanır.',
+              'Bitcoin senin için tek bir bakiye tutmaz. Elinde farklı büyüklükte parçalar vardır ve bir parçayı, tıpkı bir banknot gibi, ancak bütün olarak harcayabilirsin.',
             ],
             tasks: [
               {
-                todo: '50 ve 10’luk parçalarla 60 ödemeyi dene.',
-                why: 'Dükkâna 60 var, ama ücrete bir şey kalmadı.',
+                todo: '50’lik ve 10’luk parçayla 60 ödemeyi dene.',
+                why: '60, dükkâna tam yetiyor ama işlem ücreti için bir şey kalmıyor.',
               },
               {
-                todo: 'Yetecek parçaları seç.',
-                why: 'Artanı sana yeni bir parça olarak döner. Para üstün bu.',
+                todo: 'Hem ödemeye hem ücrete yetecek parçaları seç.',
+                why: 'Artan miktar sana yeni bir parça olarak geri döndü. Bu senin para üstün.',
               },
             ],
           },
         ],
         prompt:
-          '100.000 sat’lık bir çıktı harcıyorsun: 60.000 markete, 1.000 ücrete. Para üstün ne kadar?',
+          '100.000 sat’lık bir parça harcıyorsun. 60.000 sat markete, 1.000 sat ücrete gidiyor. Para üstün ne kadar?',
         options: ['39.000 sat', '40.000 sat', '41.000 sat', '100.000 sat'],
-        explain: 'Çıktının tamamı kullanılır. Yeni çıktılardan artan ne varsa ücrettir.',
+        explain:
+          'Parçanın tamamı harcanır. Markete ve sana giden miktarlar çıkarıldığında kalan kısım ücret olur.',
         art: String.raw`
  GİREN            ÇIKAN
               +-> market    60.000
@@ -96,27 +109,38 @@ export const lessons1to11: Record<number, LessonText> = {
               +-> ücret      1.000`,
       },
       {
-        prompt: 'Ödemeyi deftere kadar izle',
+        prompt: 'Bir ödemenin adımlarını sıraya koy',
         lines: [
           'Ödemeyi hazırla',
-          'İmzala ve ağa yayınla',
-          'Düğümler denetler ve iletir',
-          'Bir madenci onu bloğa ekler',
-          'Onayları say',
+          'İmzala ve ağa gönder',
+          'Düğümler ödemeyi kontrol edip birbirine iletir',
+          'Bir madenci ödemeyi bir bloğa ekler',
+          'Üstüne yeni bloklar eklendikçe onay sayısı artar',
         ],
-        explain: 'Üstüne eklenen her blok, geri alınma ihtimalini azaltır.',
+        explain: 'Üstüne eklenen her blokla ödemenin geri alınma ihtimali biraz daha azalır.',
       },
     ],
   },
   2: {
-    title: 'Bir Blokzincir Nasıl Anlaşır',
-    summary: 'Doğrulama kurallara bakar. Zincir seçimi, geçerli geçmişler arasından birini seçer.',
+    title: 'Bir Blokzincirde Nasıl Anlaşılır?',
+    summary:
+      'Önce kurallara uyulup uyulmadığı kontrol edilir. Birden fazla geçerli geçmiş varsa aralarından biri seçilir.',
     steps: [
       {
-        heading: 'Patronsuz anlaşmak',
+        learn: [
+          {
+            heading: 'Yöneten kimse yoksa kim haklı?',
+            body: [
+              'Önceki derste bankayı ortadan kaldırdık, yerine binlerce bilgisayar koyduk. Bu da yeni bir soru doğuruyor: Ya bu bilgisayarlar birbiriyle anlaşamazsa?',
+              'Mesajlar gecikir, aynı anda iki blok ortaya çıkar, bazı katılımcılar hile yapar. Ortada sorabileceğin bir yönetici de yoktur.',
+              'Bu yüzden ağın, herkesi kendiliğinden aynı sonuca götüren kurallara ihtiyacı vardır. İki tür kural göreceksin: Neye izin verildiğini söyleyen kurallar ve izin verilen birkaç seçenek arasından birini seçen kurallar.',
+            ],
+          },
+        ],
+        heading: 'Yöneten biri olmadan anlaşmak',
         body: [
-          'Bağımsız bilgisayarlar farklı mesajları farklı zamanlarda duyar, bazıları da yalan söyleyebilir. Buna Bizans Generalleri Problemi denir.',
-          'Uzlaşı (consensus), buna rağmen tek bir kayıtta anlaşma yoludur.',
+          'Birbirinden bağımsız bilgisayarlar farklı mesajları farklı zamanlarda alır, bazıları yalan da söyleyebilir. Bu duruma Bizans Generalleri Problemi denir.',
+          'Buna rağmen herkesin aynı kayıtta anlaşmasını sağlayan yönteme uzlaşı (consensus) denir.',
         ],
         art: String.raw`
         (A) -- saldır --> (B)
@@ -128,35 +152,39 @@ export const lessons1to11: Record<number, LessonText> = {
         (C) <- saldır --- (D)`,
       },
       {
-        prompt: 'Bizans Generalleri Problemi neyle ilgilidir?',
+        prompt: 'Bizans Generalleri Problemi neyi anlatır?',
         options: [
-          'Bazı katılımcılar aksasa veya yanıltsa bile anlaşabilmekle',
-          'Ordular arasındaki mesajları şifrelemekle',
-          'En zengin katılımcıyı seçmekle',
-          'Blokları büyütmekle',
+          'Bazı katılımcılar bozulsa ya da yalan söylese bile nasıl anlaşılacağını',
+          'Orduların mesajlarını nasıl şifreleyeceğini',
+          'En zengin katılımcının nasıl seçileceğini',
+          'Blokların nasıl büyütüleceğini',
         ],
-        explain: 'Dürüst katılımcılar, çelişen bilgilere rağmen ortak hareket edebilmeli.',
+        explain:
+          'Dürüst katılımcılar, birbiriyle çelişen mesajlar alsalar bile aynı karara varabilmelidir.',
       },
       {
-        prompt: 'Bu hangi iş?',
-        labels: ['Doğrulama', 'Zincir seçimi'],
+        prompt: 'Bu soru hangi aşamada sorulur?',
+        labels: ['Kurallara uyuyor mu?', 'Hangi zincir?'],
         items: [
-          'Bu girdi hâlâ harcanmamış mı?',
-          'İki geçerli blok çıktı. Hangisini izliyoruz?',
+          'Bu para daha önce harcandı mı?',
+          'İki geçerli blok geldi, hangisini takip edeceğiz?',
           'İmza doğru mu?',
-          'Hangi geçmişte daha çok iş var?',
+          'Hangi geçmiş için daha çok iş yapılmış?',
         ],
-        explain: 'Önce kurallara bak, sonra geçenler arasından birini seç.',
+        explain:
+          'Önce kurallara uymayanlar elenir. Sonra kalan geçerli geçmişler arasından biri seçilir.',
       },
       {
-        heading: 'Bloğu kim önerebilir?',
-        body: ['Her tasarımın cevabı farklı. Ama hepsinde düğümler bloğu yine denetler.'],
+        heading: 'Yeni bloğu kim önerebilir?',
+        body: [
+          'Bu sorunun cevabı ağdan ağa değişir. Ama hepsinde ortak olan bir şey var: Düğümler, önerilen bloğu yine de kendileri kontrol eder.',
+        ],
         art: String.raw`
  PROOF OF WORK      «işlem gücü»
  madenciler düşük hash arar
 
  PROOF OF STAKE     «stake»
- uygunluğu stake miktarı belirler
+ çok stake, daha çok şans
 
  PROOF OF AUTHORITY «onay»
  belirli bir işletmeci grubu`,
@@ -164,60 +192,64 @@ export const lessons1to11: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Aynı anda iki blok',
+            heading: 'Aynı anda iki blok bulunursa',
             body: [
-              'A bir blok buldu, herkes onu izliyor. Şimdi dünyanın öbür ucunda biri daha blok buluyor.',
+              'A bir blok buldu ve herkes onu takip ediyor. Tam o sırada dünyanın öbür ucunda B de bir blok buluyor.',
             ],
             tasks: [
               {
-                todo: 'B bir blok bulsun.',
-                why: 'İkisi de geçerli. Ağ bir an ikiye bölündü, bu normaldir.',
+                todo: 'B’nin de bir blok bulmasını sağla.',
+                why: 'İki blok da geçerli. Ağ kısa bir süreliğine ikiye bölündü. Bu olağan bir durumdur.',
               },
               {
-                todo: 'Sonrakini de B bulsun.',
-                why: 'Daha çok iş var, herkes geçiyor. A’nın bloğu yanlış değil, yalnızca artık sayılmıyor.',
+                todo: 'Sıradaki bloğu da B bulsun.',
+                why: 'B’nin tarafında artık daha çok iş birikti, bu yüzden herkes o tarafa geçti. A’nın bloğu hatalı değildi, yalnızca artık sayılmıyor.',
               },
             ],
           },
         ],
-        prompt: 'Bitcoin, geçerli geçmişler arasında nasıl seçim yapar?',
+        prompt: 'Bitcoin, birden fazla geçerli geçmiş olduğunda hangisini seçer?',
         options: [
-          'Birikmiş iş ispatı en fazla olanı seçer',
-          'En çok işlem içereni seçer',
-          'Kullanıcıların çoğunun beğendiğini seçer',
-          'En eskisini seçer',
+          'Toplamda en çok iş (proof of work) yapılmış olanı',
+          'İçinde en çok işlem olanı',
+          'Kullanıcıların çoğunun tercih ettiğini',
+          'En eski olanı',
         ],
-        explain: 'Düğümler kuralları uygular, sonra birikmiş işi karşılaştırır.',
+        explain:
+          'Düğümler önce kuralları kontrol eder, sonra her geçmişte birikmiş toplam işi karşılaştırır.',
       },
       {
-        prompt: 'Cardano blok üretecek kişiyi nasıl belirler?',
+        prompt: 'Cardano’da blok üretecek kişi nasıl seçilir?',
         options: [
-          'Stake ağırlıklı seçimle',
-          'En hızlı bilgisayara bakarak',
-          'Bir şirket atar',
-          'İlk gelen alır',
+          'Stake miktarına göre. Stake’i çok olanın seçilme ihtimali artar',
+          'Bilgisayarının hızına göre',
+          'Bir şirket tarafından atanarak',
+          'Kim önce gelirse o seçilir',
         ],
-        explain: 'Stake, uygunluğu etkiler. Blok yine doğrulamadan geçmek zorunda.',
+        explain:
+          'Stake, seçilme ihtimalini etkiler. Ama üretilen bloğun yine de kurallara uyması gerekir.',
       },
       {
-        prompt: 'Proof of authority’de blokları kim üretir?',
+        prompt: 'Proof of authority kullanan bir ağda blokları kim üretir?',
         options: [
-          'Ağın onayladığı işletmeciler',
+          'Ağın onayladığı belirli işletmeciler',
           'Ekran kartı olan herkes',
-          'En çok token’ı olan',
-          'Rastgele kullanıcılar',
+          'En çok token’a sahip olan kişi',
+          'Rastgele seçilen kullanıcılar',
         ],
-        explain: 'O yüzden bu işletmecileri kimin atayıp çıkarabildiğine bak.',
+        explain:
+          'Böyle bir ağda sorman gereken soru şudur: Bu işletmecileri kim seçiyor, kim çıkarabiliyor?',
       },
       {
-        prompt: 'Neden daha fazla onay beklenir?',
+        prompt: 'Neden birden fazla onay beklemek daha güvenlidir?',
         options: [
-          'Üstüne blok bindikçe geri alınma riski düşer',
-          'Ücret iade edilir',
-          'İmza geçerli hale gelir',
-          'Ödeme büyür',
+          'Üstüne blok eklendikçe ödemenin geri alınması zorlaşır',
+          'Ödenen ücret iade edilir',
+          'İmza ancak o zaman geçerli olur',
+          'Gönderilen tutar artar',
         ],
-        explain: 'Eski geçmişi yeniden yazmak, ondan sonraki bütün işi baştan yapmak demektir.',
+        explain:
+          'Eski bir bloğu değiştirmek isteyen, ondan sonraki bütün blokların işini de baştan yapmak zorundadır.',
         art: String.raw`
  [ blok ]   3 onay
      |
@@ -230,113 +262,140 @@ export const lessons1to11: Record<number, LessonText> = {
     ],
   },
   3: {
-    title: 'Kripto Nasıl Gelişti',
-    summary: 'Önce ödeme, sonra program, sonra ölçek, sonra daha az açık veriyle doğrulama.',
+    title: 'Kripto Nasıl Gelişti?',
+    summary:
+      'Önce ödemeler geldi, sonra programlar, sonra daha verimli ağlar. Şimdi sıra, bilgileri herkese açmadan doğrulamakta.',
     steps: [
       {
+        learn: [
+          {
+            heading: 'Neden bu kadar çok blokzincir var?',
+            body: [
+              'Bitcoin ödeme sorununu çözdü. Peki iş neden orada bitmedi? Çünkü insanlar daha fazlasını istedi: programlar, daha çok kapasite, daha az enerji, daha çok gizlilik.',
+              'Her yeni fikir, öncekilerin cevapsız bıraktığı bir soruya cevap verir. O soruyu bilirsen isimleri ezberlemen gerekmez.',
+              'Bu yolun sonunda günlük hayattan bildiğin bir soru var: Bir dükkân yalnızca yaşımın yetip yetmediğini bilmek istiyorsa neden kimliğimin tamamını görüyor?',
+            ],
+          },
+        ],
         heading: 'Dört fikir, bir bakkal',
         body: [
-          'Nesilleri, fikirleri sıralamanın bir yolu olarak düşün. Projeler iç içe geçer.',
-          'İhtiyaçları büyüdükçe aynı bakkal hepsiyle tanışır.',
+          'Kripto projeleri bazen “nesillere” ayrılır. Bunu kesin bir sınıflandırma gibi değil, fikirleri sıralamanın bir yolu gibi düşün. Projeler birbiriyle iç içe geçer.',
+          'Bir bakkal düşünelim. İhtiyaçları arttıkça bu dört fikirle sırayla tanışıyor.',
         ],
         art: String.raw`
  1  BITCOIN     ödeme al
  |
- 2  ETHEREUM    program çalıştır
+ 2  ETHEREUM    program da çalıştır
  |
- 3  CARDANO     uzlaşıyı yenile
+ 3  CARDANO     daha az enerji harca
  |
- 4  «MIDNIGHT»    yayınlama, kanıtla`,
+ 4  «MIDNIGHT»    göstermeden kanıtla`,
       },
       {
-        prompt: 'Bitcoin’in temel sorusu neydi?',
+        prompt: 'Bitcoin hangi soruya cevap arıyordu?',
         options: [
-          'İki kişi, kaydı tek bir şirket tutmadan birbirine ödeme yapabilir mi?',
-          'Fotoğrafları sonsuza dek saklayabilir miyiz?',
-          'Sözleşmeler borç verebilir mi?',
-          'Her ödemeyi gizleyebilir miyiz?',
+          'Kayıtları tek bir şirket tutmadan iki kişi birbirine ödeme yapabilir mi?',
+          'Fotoğraflar sonsuza kadar saklanabilir mi?',
+          'Sözleşmeler borç para verebilir mi?',
+          'Bütün ödemeler gizlenebilir mi?',
         ],
-        explain: 'Katılımcılar ortak kaydı kendileri denetleyebilir.',
+        explain: 'Bitcoin’de ortak kaydı, katılan herkes kendisi kontrol edebilir.',
       },
       {
-        prompt: 'Bir sözleşme dağıtım aracı için para topluyor. Tek başına neyi doğrulayamaz?',
+        prompt:
+          'Bir sözleşme, bakkalın dağıtım aracı alması için para topluyor. Sözleşme neyi tek başına bilemez?',
         options: [
-          'Bakkalın aracı gerçekten aldığını',
-          'Ne kadar katkı yapıldığını',
+          'Bakkalın aracı gerçekten satın alıp almadığını',
+          'Ne kadar para toplandığını',
           'Sürenin dolup dolmadığını',
           'Hedefe ulaşılıp ulaşılmadığını',
         ],
-        explain: 'Gerçek dünyadaki olaylar için dışarıdan kanıt gerekir.',
+        explain:
+          'Sözleşme yalnızca zincirde olanları görür. Gerçek dünyada olan bir şey için dışarıdan bilgi gerekir.',
       },
       {
         prompt: 'Proof of stake neyi değiştirir?',
         options: [
-          'Blok üreticilerinin nasıl seçildiğini',
-          'Düğümlerin blokları denetleyip denetlemediğini',
-          'Ücret olup olmadığını',
-          'Bakkalın sahibini',
+          'Blokları kimin üreteceğinin nasıl belirlendiğini',
+          'Düğümlerin blokları kontrol edip etmediğini',
+          'İşlem ücreti olup olmadığını',
+          'Bakkalın kime ait olduğunu',
         ],
-        explain: 'Düğümler önerilen her bloğu yine doğrular.',
+        explain: 'Üretici farklı bir yolla seçilir ama düğümler gelen her bloğu yine kontrol eder.',
       },
       {
-        heading: 'Kuralı kanıtla, ayrıntıyı sakla',
+        heading: 'Şartı kanıtla, ayrıntıyı kendine sakla',
         body: [
-          'Bakkal yaşa göre indirim yapıyor. Sıfır bilgi kanıtı, güvenilir bir belgenin kuralı sağladığını gösterebilir.',
-          'Doğum tarihinin tamamı hiçbir zaman herkese açık olmaz.',
+          'Bakkal, 18 yaşından büyüklere indirim yapıyor. Sıfır bilgi kanıtıyla (zero-knowledge proof), güvenilir bir belgeye dayanarak bu şartı sağladığını gösterebilirsin.',
+          'Bunun için doğum tarihini kimseye göstermen gerekmez.',
         ],
         art: String.raw`
  doğum tarihi ##########
  ad           ##########
  adres        ##########
  ----------------------------
- 18 üstü mü?  «EVET»`,
+ 18’den büyük mü?  «EVET»`,
       },
       {
         learn: [
           {
-            heading: 'İndirimle al',
-            body: ['Dükkân 18 yaşından büyüklere indirim yapıyor. Neyi göreceğini sen seçiyorsun.'],
+            heading: 'İndirimden yararlan',
+            body: [
+              'Dükkân 18 yaşından büyüklere indirim yapıyor. Dükkânın hangi bilgileri göreceğine sen karar veriyorsun.',
+            ],
             tasks: [
               {
-                todo: 'Her şey açıkken gir.',
-                why: 'Oluyor, ama adının ve adresinin indirimle hiçbir ilgisi yok.',
+                todo: 'Bütün bilgilerini göstererek gir.',
+                why: 'İndirimi aldın. Ama bunun için adını ve adresini göstermen hiç gerekmiyordu.',
               },
               {
-                todo: 'Şimdi olabildiğince az şey göstererek al.',
-                why: 'Kanıt yetti. Gerisi sende kaldı.',
+                todo: 'Şimdi indirimi olabildiğince az bilgi göstererek al.',
+                why: 'Kanıt tek başına yetti. Diğer bütün bilgiler sende kaldı.',
               },
             ],
           },
         ],
-        prompt: 'Bakkalın indirim için neyi öğrenmesi yeter?',
+        prompt: 'Bakkalın indirim yapmak için neyi öğrenmesi yeterli?',
         options: [
-          'Müşterinin şartı sağladığını',
-          'Tam doğum tarihini',
-          'Kimliğin fotokopisini',
+          'Müşterinin yaş şartını sağladığını',
+          'Müşterinin tam doğum tarihini',
+          'Müşterinin kimlik fotokopisini',
           'Müşterinin adresini',
         ],
-        explain: 'Karar vermek için uygunluk sonucu yeterli.',
+        explain: 'İndirim kararı için “şartı sağlıyor” ya da “sağlamıyor” bilgisi yeter.',
       },
       {
-        prompt: 'Bir ağı hızlı ve ucuz yapmaya proof of stake tek başına yeter mi?',
+        prompt: 'Bir ağın hızlı ve ucuz olması için proof of stake kullanması yeter mi?',
         options: [
-          'Hayır. Kapasite, talep ve diğer kurallar da önemli',
-          'Evet, her zaman',
+          'Hayır, ağın kapasitesi, talep ve diğer kurallar da belirleyicidir',
+          'Evet, her zaman yeter',
           'Yalnızca hafta sonları',
-          'Evet, tek doğrulayıcı varsa',
+          'Yalnızca tek bir doğrulayıcı varsa',
         ],
-        explain: 'Üreticiyi seçmek, tasarımın yalnızca bir parçası.',
+        explain:
+          'Blok üreticisinin nasıl seçildiği, bir ağın tasarımındaki parçalardan yalnızca biridir.',
       },
     ],
   },
   4: {
     title: 'Güven, Doğrulama ve Blokzincir Geçmişi',
-    summary: '“Trustless”, kendin denetleyebilirsin demek. Hiçbir şey bozulmaz demek değil.',
+    summary:
+      '“Trustless”, kimseye güvenmek zorunda kalmadan kendin kontrol edebilirsin demektir. Hiçbir şey bozulmaz demek değildir.',
     steps: [
       {
-        heading: 'On sunucu tek bir kişinin olabilir',
+        learn: [
+          {
+            heading: '“Trustless” sözüne biraz dikkat',
+            body: [
+              'Blokzincirler için sık sık “kimseye güvenmen gerekmez” denir. Bunu kelimesi kelimesine alırsan yanlış yerde dikkatsiz davranırsın.',
+              'Kayıtları kendin kontrol edebildiğin doğrudur. Ama yine de cüzdanına, cüzdanının bilgi aldığı sunucuya ve yazılımı yazan insanlara güvenirsin.',
+              'Bu dersten sonra bu iddialı kelimeyi parçalarına ayırabileceksin: Burada neyi gerçekten kendim kontrol edebilirim, kime hâlâ güvenmem gerekir?',
+            ],
+          },
+        ],
+        heading: 'On sunucunun sahibi tek kişi olabilir',
         body: [
-          'Blokları, doğrulamayı ve uygulamaları farklı kişiler yürütebilir. Makineleri saymak, onları kimin yönettiğini söylemez.',
+          'Bir ağda blok üretmeyi, doğrulamayı ve uygulamaları farklı kişiler yürütebilir. Ama kaç sunucu olduğunu saymak, o sunucuların kimin elinde olduğunu göstermez.',
         ],
         art: String.raw`
  [s][s][s][s][s]
@@ -346,9 +405,9 @@ export const lessons1to11: Record<number, LessonText> = {
   «tek işletmeci»`,
       },
       {
-        heading: 'Geçmiş hash’lerle bağlıdır',
+        heading: 'Bloklar birbirine hash ile bağlıdır',
         body: [
-          'Her blok bir öncekine işaret eder. Eski bir kaydı değiştirirsen sonraki bütün bağlantılar tutmaz olur.',
+          'Her blokta bir önceki bloğun hash’i, yani parmak izi yazar. Eski bir kaydı değiştirirsen parmak izi değişir ve sonraki bloktaki bilgiyle uyuşmaz.',
         ],
         art: String.raw`
  [ #1 ]<---[ #2 ]<---[ #3 ]
@@ -357,75 +416,93 @@ export const lessons1to11: Record<number, LessonText> = {
  #1 değişti
 
  [«#1*»]  X  [ #2 ]<---[ #3 ]
-   e41       a7f bekliyor`,
+   e41       a7f arıyor`,
       },
       {
         learn: [
           {
-            heading: 'Geçmişi yeniden yaz',
-            body: ['Bu, üç bloklu bir zincirin sendeki kopyası. Geçmişi değiştirmeyi dene.'],
+            heading: 'Geçmişi değiştirmeyi dene',
+            body: [
+              'Burada, üç bloklu bir zincirin sana ait bir kopyası var. Geçmişteki bir kaydı değiştirmeyi dene.',
+            ],
             tasks: [
               {
-                todo: '1. bloğu değiştir.',
-                why: 'Sonraki blok hâlâ eski hash’i söylüyor. Kopukluk hemen görünüyor.',
+                todo: '1. bloğun içeriğini değiştir.',
+                why: 'Sonraki blokta hâlâ eski hash yazıyor. Zincirin koptuğu yer hemen görülüyor.',
               },
               {
-                todo: 'Ondan sonraki her bağı onar.',
-                why: 'Kopyan yine sağlam, ama son hash herkesinkinden farklı. Gerçek zincirde her onarım bir de iş gücüne ya da stake’e mal olurdu.',
+                todo: 'Sonraki blokların bağlantılarını tek tek onar.',
+                why: 'Kopyan kendi içinde yeniden tutarlı ama son hash artık herkesinkinden farklı. Gerçek bir zincirde bu onarımların her biri için ayrıca çok fazla işlem gücü ya da stake gerekirdi.',
               },
             ],
           },
         ],
-        prompt: 'Bir blok protokol kuralını çiğniyor. Onu ne durdurur?',
+        prompt: 'Bir blok, ağın kurallarından birine uymuyor. Kabul edilmesini ne engeller?',
         options: [
-          'Doğrulama onu reddeder',
-          'Uzlaşı onu oylayıp kabul eder',
-          'Cüzdan onu gizler',
-          'Sonraki bir blok onu düzeltir',
+          'Düğümler kuralları kontrol ederken onu reddeder',
+          'Uzlaşı sırasında oylanır ve kabul edilir',
+          'Cüzdanlar onu kullanıcıdan gizler',
+          'Sonraki bloklardan biri hatayı düzeltir',
         ],
-        explain: 'Kural ihlali, geçmiş seçme aşamasına hiç gelemez.',
+        explain:
+          'Kurallara uymayan bir blok daha en başta elenir. “Hangi geçmişi seçelim?” sorusuna hiç sıra gelmez.',
       },
       {
-        prompt: 'İki geçerli geçmiş yarışıyor. Neye göre karar verilir?',
+        prompt: 'Kurallara uyan iki geçmiş var. Hangisinin geçerli sayılacağını ne belirler?',
         options: [
-          'Uzlaşı ve zincir seçimine göre',
-          'İlk açılan cüzdana göre',
-          'Şifrelemeye göre',
-          'İndeksleyiciye göre',
+          'Uzlaşı ve zincir seçme kuralı',
+          'İlk açılan cüzdan',
+          'Kullanılan şifreleme',
+          'Indexer',
         ],
-        explain: 'İkisi de kurallara uyuyor, bu yüzden birini seçmenin bir yolu gerek.',
+        explain:
+          'İkisi de kurallara uyduğu için kontrol etmek tek başına yetmez. Herkesin aynı geçmişi seçmesini sağlayan bir yöntem gerekir.',
       },
       {
-        prompt: 'Cüzdanının tek sağlayıcısı çöktü ama zincir çalışıyor. Paranı neden göremiyorsun?',
+        prompt:
+          'Cüzdanının bilgi aldığı tek sunucu çöktü ama blokzincir çalışıyor. Paranı neden göremiyorsun?',
         options: [
-          'Sağlayıcı ayrı bir bağımlılık',
-          'Zincir parayı sildi',
-          'Anahtarının süresi doldu',
-          'Uzlaşı bozuldu',
+          'Çünkü cüzdan, zincire o sunucu üzerinden ulaşıyordu',
+          'Çünkü zincir paranı sildi',
+          'Çünkü anahtarının süresi doldu',
+          'Çünkü ağdaki uzlaşı bozuldu',
         ],
-        explain: 'Blok üretmek ile cüzdana hizmet vermek farklı işler.',
+        explain:
+          'Blok üretmek ile cüzdanlara bilgi sağlamak ayrı işlerdir. Paran hâlâ zincirde duruyor.',
       },
       {
-        prompt: '“Trustless” neyi vaat eder?',
+        prompt: '“Trustless” denince hangisi vaat edilmiş olur?',
         labels: ['Vaat eder', 'Vaat etmez'],
         items: [
-          'Kaydı kendin denetleyebilirsin',
+          'Kaydı kendin kontrol edebilirsin',
           'Uygulamalar hiç çökmez',
           'Yazılımda hata olmaz',
-          'Tek bir işletmecinin sözüne güvenmen gerekmez',
+          'Tek bir işletmecinin sözüne güvenmek zorunda kalmazsın',
         ],
-        explain: 'Doğrulama yine de sağlam yazılıma ve doğru varsayımlara dayanır.',
+        explain:
+          'Kendin kontrol edebilsen bile yazılımın doğru yazılmış olması ve baştaki varsayımların tutması gerekir.',
       },
     ],
   },
   5: {
-    title: 'Tokenomik ve teşvikler',
-    summary: 'Kıt olan ne, kim öder, kim kazanır, kuralları kim değiştirir? Bunları sor.',
+    title: 'Tokenomik ve Teşvikler',
+    summary:
+      'Bir token’ı anlamak için dört soru sor: Kıt olan ne? Kim ödüyor? Kim kazanıyor? Kuralları kim değiştirebiliyor?',
     steps: [
       {
-        heading: 'Her token için dört soru',
+        learn: [
+          {
+            heading: 'Bir ağı kim, neden ayakta tutar?',
+            body: [
+              'Bilgisayarlar elektrik harcar, insanlar zaman harcar. Yöneticisi olmayan bir ağ kimseyi işe alıp maaş da veremez. O halde birbirini tanımayan insanlar onu neden ayakta tutuyor?',
+              'Çünkü kurallar bunu yapmaya değer hale getiriyor. Token bu işe yarar: Yardım edenlere ödeme yapılmasını ve sınırlı yerin bir bedeli olmasını sağlar.',
+              'Burada hangi token’ın alınacağını konuşmuyoruz. Amaç, arkasındaki kuralları okuyabilmen. Böylece iyi kurulmuş bir sistemi boş bir vaatten ayırt edebilirsin.',
+            ],
+          },
+        ],
+        heading: 'Her token için sorulacak dört soru',
         body: [
-          'Ücretler sınırlı alanı paylaştırır. Ödüller ağı çalıştıranlara gider. Yönetişim, ikisini kimin değiştirebileceğine karar verir.',
+          'Bloklarda yer sınırlıdır, ücretler bu yerin kime verileceğini belirler. Ödüller, ağı çalıştıranlara gider. Yönetişim (governance) ise bu kuralları kimin değiştirebileceğini söyler.',
         ],
         art: String.raw`
  kıt olan ne?         blok alanı
@@ -436,88 +513,103 @@ export const lessons1to11: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Yenisi girer, eskisi çıkar',
+            heading: 'Üretilen birimler, yok edilen birimler',
             body: [
-              'Toplam yalnızca iki yolla değişir. Ya yeni birim çıkarılır ya da var olan yok edilir. Başka hiçbir şey sayılmaz.',
+              'Toplam miktar yalnızca iki şekilde değişir: Ya yeni birim üretilir ya da var olan birimler yok edilir. Bunların dışındaki hiçbir şey toplamı değiştirmez.',
             ],
             notes: [
-              'Yeni birim üretmek, örneğin ödül olarak. Toplam artar.',
-              'Birim yok etmek, örneğin ücretin bir kısmını. Toplam azalır.',
-              'Birimleri bir süre kenara koymak. Hâlâ vardırlar.',
+              'Yeni birim üretmek, örneğin ödül vermek için. Toplam artar.',
+              'Birimleri kalıcı olarak yok etmek (yakmak), örneğin ücretin bir kısmını. Toplam azalır.',
+              'Birimleri bir süreliğine kullanıma kapatmak (kilitlemek). Yok olmazlar, toplam değişmez.',
             ],
             art: String.raw`
    1.000   başlangıç
- +   200   çıkarılan
+ +   200   üretilen
  -    50   yakılan
  ---------
    «1.150»   toplam`,
           },
         ],
-        prompt: 'Bir ağda 10.000 birim var, 100 basılıyor, 30 yakılıyor. Toplam arz?',
+        prompt:
+          'Bir ağda 10.000 birim var. 100 yeni birim üretiliyor, 30 birim yakılıyor. Toplam arz kaç olur?',
         options: ['10.070', '10.130', '9.970', '10.100'],
-        explain: 'Basmak ekler, yakmak çıkarır.',
+        explain: 'Üretilen birimler toplama eklenir, yakılanlar toplamdan çıkar.',
         art: String.raw`
    10.000   başlangıç
- +    100   basılan ödül
+ +    100   üretilen ödül
  -     30   yakılan ücret
  ---------
    «??????»`,
       },
       {
-        prompt: 'Biri 200 birimi bir ay kilitliyor. Toplam arz ne olur?',
-        options: ['Aynı kalır', '200 azalır', '200 artar', 'Sıfırlanır'],
-        explain: 'Kilitli birimler hâlâ var, ileride yeniden kullanılabilir.',
+        prompt: 'Biri 200 birimi bir aylığına kilitliyor. Toplam arz nasıl değişir?',
+        options: ['Değişmez', '200 azalır', '200 artar', 'Sıfırlanır'],
+        explain: 'Kilitli birimler yok olmaz. Kilit açılınca yeniden kullanılabilirler.',
       },
       {
-        prompt: 'Oylama kabul edildi. Değişiklik hemen olur mu?',
+        prompt: 'Bir öneri oylamada kabul edildi. Değişiklik hemen yürürlüğe girer mi?',
         options: [
-          'Kuralların oyları kendiliğinden uygulayıp uygulamadığına bağlı',
-          'Her zaman',
-          'Asla',
+          'Oylama sonucunun kendiliğinden uygulanıp uygulanmadığına bağlı',
+          'Evet, her zaman',
+          'Hayır, hiçbir zaman',
           'Yalnızca fiyat yükselirse',
         ],
-        explain: 'Bazı sistemlerde ayrı bir onay veya işlem gerekir.',
+        explain: 'Bazı ağlarda sonucun uygulanması için ayrıca bir onay ya da işlem gerekir.',
       },
       {
         learn: [
           {
-            heading: 'Fiyat başka bir konu',
+            heading: 'Fiyat ile arz aynı şey değildir',
             body: [
-              'Uydurma bir coin almak için 100’ün var. Değere baktığın kadar coin sayısına da bak.',
+              'Hayali bir coin almak için 100 liran var. Denerken yalnızca paranın değerine değil, elindeki coin sayısına da bak.',
             ],
             tasks: [
               {
-                todo: 'Al, sonra 100’ün altına düşene kadar birkaç gün bekle.',
-                why: 'Değer oynayıp durdu, coin sayısı hiç değişmedi. Fiyat ile arz ayrı şeylerdir.',
+                todo: 'Coin al, sonra değeri 100’ün altına düşene kadar birkaç gün bekle.',
+                why: 'Coin’lerinin değeri sürekli değişti ama sayısı hiç değişmedi. Fiyatın değişmesi, miktarın değiştiği anlamına gelmez.',
               },
             ],
           },
         ],
-        prompt: 'Toplam arzı değiştirir mi?',
-        labels: ['Evet', 'Hayır'],
+        prompt: 'Bu, toplam arzı değiştirir mi?',
+        labels: ['Değiştirir', 'Değiştirmez'],
         items: [
-          'Ücretleri yakmak',
-          'Token kilitlemek',
-          'Ödül basmak',
-          'Hazineden mevcut birimlerle hibe vermek',
+          'Ücretlerin yakılması',
+          'Token’ların kilitlenmesi',
+          'Ödül için yeni birim üretilmesi',
+          'Hazinedeki mevcut birimlerin hibe olarak verilmesi',
         ],
-        explain: 'Taşımak veya kilitlemek dolaşımı değiştirir, toplamı değil.',
+        explain:
+          'Birimleri taşımak ya da kilitlemek, dolaşımdaki miktarı değiştirir ama toplam miktarı değiştirmez.',
       },
     ],
   },
   6: {
-    title: 'Hash, anahtar, imza ve şifreleme',
-    summary: 'Hash değişikliği yakalar, imza onayı gösterir, şifreleme kimin okuyacağını belirler.',
+    title: 'Hash, Anahtar, İmza ve Şifreleme',
+    summary:
+      'Hash bir şeyin değiştiğini, imza kimin onayladığını gösterir. Şifreleme ise kimin okuyabileceğini belirler.',
     steps: [
       {
-        heading: 'Üç araç, üç iş',
-        body: ['Çoğu zaman birlikte çalışırlar, ama her biri başka bir soruyu cevaplar.'],
+        learn: [
+          {
+            heading: 'Hep karıştırılan üç kelime',
+            body: [
+              '“Şifreli, demek ki güvenli.” “Hash’lenmiş, demek ki gizli.” Böyle cümleleri her yerde görürsün ve birçoğu yanlıştır.',
+              'Hash, imza ve şifreleme üç ayrı iş için kullanılan üç ayrı araçtır. Yanlış aracı seçersen her şey korunuyormuş gibi görünür ama aslında korunmaz.',
+              'Sonraki dersler bu üçünü yeniden anlatmadan kullanacak. Bu yüzden burada, her birinin neyi yapabildiğini ve neyi yapamadığını iyice anlayana kadar dene.',
+            ],
+          },
+        ],
+        heading: 'Üç araç, üç ayrı iş',
+        body: [
+          'Bu araçlar çoğu zaman birlikte kullanılır ama her biri başka bir soruya cevap verir.',
+        ],
         art: String.raw`
  HASH        değişti mi?
  "hello"  -> 2cf24d...
 
  İMZA        kim onayladı?
- gizli imzalar, açık denetler
+ gizli anahtar imzalar
 
  ŞİFRELEME   kim okuyabilir?
  "hello"  -> «#########»`,
@@ -525,68 +617,83 @@ export const lessons1to11: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Her şeyin parmak izi',
-            body: ['Bu SHA-256, Bitcoin’in kullandığı hash. Yaz ve izle.'],
+            heading: 'Her metnin bir parmak izi var',
+            body: [
+              'Burada gördüğün, Bitcoin’in de kullandığı SHA-256 adlı hash. Kutuya bir şey yaz ve sonucun nasıl değiştiğini izle.',
+            ],
             tasks: [
-              { todo: 'Bir harfi değiştir.', why: 'Bambaşka bir parmak izi.' },
+              {
+                todo: 'Metindeki tek bir harfi değiştir.',
+                why: 'Tek harf değişti ama parmak izinin tamamı farklı çıktı.',
+              },
               {
                 todo: 'Yeniden Hello yaz.',
-                why: 'Baştakiyle aynı. Anahtar yok, sır yok: herkes bu sonucu alır.',
+                why: 'Sonuç baştakiyle aynı. Hash hesaplamak için anahtar gerekmez, aynı metni yazan herkes aynı sonucu bulur.',
               },
               {
-                todo: '30 harf ya da daha uzun bir cümle yaz.',
-                why: 'Hâlâ 64 karakter. Uzunluğu anlaşılmaz, metne geri dönüş de yoktur.',
+                todo: 'En az 30 harflik bir cümle yaz.',
+                why: 'Sonuç yine 64 karakter. Hash’e bakarak metnin ne kadar uzun olduğunu anlayamazsın, metnin kendisini de geri elde edemezsin.',
               },
             ],
           },
         ],
-        prompt: 'Hangi araç uyar?',
+        prompt: 'Bu iş için hangi araç kullanılır?',
         labels: ['Hash', 'İmza', 'Şifreleme'],
         items: [
-          'Dosyanın değiştirilmediğini kontrol et',
-          'Bir sözleşmeyi onayladığını göster',
-          'Gizli bir kopya gönder',
-          'İki indirmeyi karşılaştır',
+          'Bir dosyanın değiştirilip değiştirilmediğini anlamak',
+          'Bir sözleşmeyi senin onayladığını göstermek',
+          'Yalnızca alıcının okuyabileceği bir kopya göndermek',
+          'İndirilen iki dosyanın aynı olup olmadığına bakmak',
         ],
-        explain: 'Değişiklik, onay, okunabilirlik.',
+        explain:
+          'Kısaca: Hash “değişti mi?”, imza “kim onayladı?”, şifreleme “kim okuyabilir?” sorusunu cevaplar.',
       },
       {
         learn: [
           {
-            heading: 'İmzala, sonra kurcala',
+            heading: 'Önce imzala, sonra değiştirmeyi dene',
             body: [
-              'Tarayıcın sana bir anahtar çifti üretti. Gizli olan imzalar, açık olan denetler.',
+              'Tarayıcın senin için iki anahtar üretti. Gizli anahtarla imzalarsın, herkese açık anahtarla da imza kontrol edilir.',
             ],
             tasks: [
-              { todo: 'Mesajı imzala.', why: 'Açık anahtarın kimdeyse denetleyebilir.' },
-              { todo: 'Mesajın bir karakterini değiştir.', why: 'Denetim başarısız.' },
               {
-                todo: 'Yeni metni imzala.',
-                why: 'Yine uyuyor. İmza tek bir metne ve tek bir anahtara aittir.',
+                todo: 'Mesajı imzala.',
+                why: 'Herkese açık anahtarını bilen herkes bu imzayı kontrol edebilir.',
+              },
+              {
+                todo: 'Mesajda bir karakteri değiştir.',
+                why: 'İmza artık bu mesaja uymuyor, kontrol başarısız oldu.',
+              },
+              {
+                todo: 'Değişen metni yeniden imzala.',
+                why: 'Şimdi yeniden uyuyor. Bir imza yalnızca tek bir metin ve tek bir anahtar için geçerlidir.',
               },
             ],
           },
         ],
-        prompt: 'İmzalı bir dosyada tek bir karakter değişti. İmzaya ne olur?',
-        options: ['Doğrulanmaz', 'Yine doğrulanır', 'Kendini yeniden imzalar', 'Dosyayı şifreler'],
-        explain: 'İmza, tam olarak imzalanan baytları kapsar.',
+        prompt: 'İmzalanmış bir dosyada tek bir karakter değişti. Dosyanın imzasına ne olur?',
+        options: [
+          'Artık geçerli olmaz',
+          'Geçerli kalır',
+          'İmza kendini yeniler',
+          'Dosya şifrelenir',
+        ],
+        explain:
+          'İmza, dosyanın imzalandığı andaki haline aittir. Tek bir karakter bile değişse artık uymaz.',
       },
       {
-        prompt: 'Bir ortağına gizli kopya göndereceksin. Ne kullanırsın?',
-        options: [
-          'O alıcıya özel şifreleme',
-          'Herkese açık bir hash',
-          'Tek başına imza',
-          'Bir nonce',
-        ],
-        explain: 'İmzalı içeriği yine de herkes okuyabilir.',
+        prompt:
+          'İş ortağına, başka kimsenin okuyamayacağı bir belge göndereceksin. Ne kullanırsın?',
+        options: ['O kişiye özel şifreleme', 'Herkese açık bir hash', 'Yalnızca imza', 'Bir nonce'],
+        explain:
+          'İmza, belgeyi kimin onayladığını gösterir ama içeriği gizlemez. İmzalı bir belgeyi herkes okuyabilir.',
       },
       {
         learn: [
           {
-            heading: 'Hesaplamak yerine tahmin etmek',
+            heading: 'Tek tek deneyerek bulmak',
             body: [
-              'Hash’ten geri dönüş yoktur. Ama olası metin azsa hepsini tek tek deneyebilirsin.',
+              'Bir hash’ten metni geri hesaplayamazsın. Ama metin yalnızca birkaç olasılıktan biriyse hepsini tek tek deneyip doğru olanı bulabilirsin.',
             ],
             art: String.raw`
  PIN’inin hash’i      «c1f3...»
@@ -600,14 +707,15 @@ export const lessons1to11: Record<number, LessonText> = {
  10.000 deneme: bir saniyeden az`,
           },
         ],
-        prompt: 'Dört haneli bir PIN’in hash’ini yayınladın. Güvenli mi?',
+        prompt: 'Dört haneli PIN’inin hash’ini herkese açık yayınladın. PIN’in güvende mi?',
         options: [
-          'Hayır. Herkes bütün tahminleri hash’leyebilir',
-          'Evet, hash geri çevrilemez',
-          'Evet, blokzincirdeyse',
-          'Evet, çünkü PIN’ler gizlidir',
+          'Hayır, herkes bütün PIN’lerin hash’ini hesaplayıp karşılaştırabilir',
+          'Evet, çünkü bir hash’ten geri dönülemez',
+          'Evet, blokzincirde yayınladıysam',
+          'Evet, çünkü PIN’imi benden başkası bilmiyor',
         ],
-        explain: 'Tahmini kolay girdiler, hepsi denenerek bulunabilir.',
+        explain:
+          'Olasılık sayısı azsa hash onu korumaz. Dört haneli PIN’lerin hepsini denemek bir bilgisayar için çok kısa sürer.',
         art: String.raw`
  0000 -> 9af1...   hayır
  0001 -> 888b...   hayır
@@ -618,14 +726,25 @@ export const lessons1to11: Record<number, LessonText> = {
     ],
   },
   7: {
-    title: 'Blokzincir veriyi nasıl düzenler',
-    summary: 'Merkle kanıtı bir kaydın kökün altında olduğunu gösterir, fazlasını değil.',
+    title: 'Blokzincirde Veri Nasıl Düzenlenir?',
+    summary:
+      'Merkle kanıtı, bir kaydın bir listenin içinde olduğunu gösterir. Bundan fazlasını göstermez.',
     steps: [
       {
-        heading: 'Çok kayıt, tek kök',
+        learn: [
+          {
+            heading: 'Bir telefon koca bir listeyi nasıl kontrol eder?',
+            body: [
+              'Blokzincir sürekli büyür. Tek bir ödemeye bakmak için kimse bütün zinciri indirmek istemez. Ama yalnızca birine sorarsan yine onun sözüne güvenmek zorunda kalırsın.',
+              'Gereken şey küçük bir kanıttır: Bir kaydın o büyük listede gerçekten bulunduğunu gösteren birkaç satır. Merkle ağacı bunu sağlar.',
+              'Bu çizimi aklında tut. Midnight’ta, kim olduğunu söylemeden bir listede olduğunu kanıtlarken yeniden karşına çıkacak.',
+            ],
+          },
+        ],
+        heading: 'Birçok kayıt, tek bir hash',
         body: [
-          'Her kaydı hash’le, sonra çiftleri birlikte hash’le. Tek değer kalana kadar sürdür.',
-          'B’nin içeride olduğunu göstermek için yalnızca A’nın hash’i, C–D’nin hash’i ve güvendiğin bir kök gerekir.',
+          'Önce her kaydın hash’i alınır. Sonra hash’ler ikişer ikişer birleştirilip yeniden hash’lenir. En sonda tek bir değer kalır, buna kök denir.',
+          'B’nin listede olduğunu göstermek için bütün listeye gerek yoktur. A’nın hash’i, C ve D’nin ortak hash’i ve güvendiğin bir kök yeter.',
         ],
         art: String.raw`
              KÖK
@@ -639,35 +758,36 @@ export const lessons1to11: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Ağacı salla',
+            heading: 'Bir kaydı değiştir, köke bak',
             body: [
-              'Altta dört kayıt, üstte tek hash. Aşağıda bir şeyi değiştir ve nereye kadar çıktığına bak.',
+              'Altta dört kayıt, en üstte tek bir hash var. Aşağıdaki bir kaydı değiştir ve bunun nereye kadar etki ettiğini izle.',
             ],
             tasks: [
               {
                 todo: 'Ana’nın kaydını değiştir.',
-                why: 'Üç hash değişti: yaprak, üstündeki ve kök. Sağ yarı olduğu gibi kaldı.',
+                why: 'Üç hash değişti: Ana’nın kaydının hash’i, onun üstündeki ve en üstteki kök. Ağacın sağ yarısı aynı kaldı.',
               },
               {
-                todo: 'Şimdi Cem’inkini ya da Eda’nınkini değiştir.',
-                why: 'Bu kez öteki yarı, bir de yine kök. Yani hepsini gözetmeye tek hash yetiyor.',
+                todo: 'Şimdi Cem’in ya da Eda’nın kaydını değiştir.',
+                why: 'Bu kez sağ yarı ve yine kök değişti. Yani yalnızca köke bakarak herhangi bir kaydın değiştiğini anlayabilirsin.',
               },
             ],
           },
         ],
-        prompt: 'Geçerli bir Merkle kanıtı neyi gösterir?',
+        prompt: 'Geçerli bir Merkle kanıtı sana neyi gösterir?',
         options: [
-          'Kaydın o kökün altında bulunduğunu',
-          'Bloktaki her kaydın geçerli olduğunu',
+          'Bir kaydın, o kökü olan listede bulunduğunu',
+          'Bloktaki bütün kayıtların geçerli olduğunu',
           'Bloğun kesinleştiğini',
-          'Kaydı kimin yazdığını',
+          'Kaydı kimin eklediğini',
         ],
-        explain: 'O bloğun kabul edilen geçmişte olup olmadığı ayrı bir kontroldür.',
+        explain:
+          'Kökün gerçekten kabul edilmiş bir bloğa ait olup olmadığını ise ayrıca kontrol etmen gerekir.',
       },
       {
-        heading: '10 birimi izlemenin iki yolu',
+        heading: 'Aynı ödemeyi kaydetmenin iki yolu',
         body: [
-          '1 birim ücretle 6 birim gönder. UTXO bir çıktının tamamını harcar ve yenilerini üretir. Hesap modeli bakiyeyi değiştirir.',
+          '10 birimin var, 6’sını gönderiyor ve 1 ücret ödüyorsun. UTXO modelinde 10’luk parça bütünüyle harcanır ve yerine yeni parçalar oluşur. Hesap modelinde ise yalnızca bakiyeler değişir.',
         ],
         art: String.raw`
  UTXO
@@ -680,115 +800,146 @@ export const lessons1to11: Record<number, LessonText> = {
  alıcı      +6`,
       },
       {
-        prompt: '12 birimlik bir çıktın var, 7 gönderip 1 ücret ödüyorsun. Para üstün?',
+        prompt:
+          'UTXO modelinde 12 birimlik bir parçan var. 7 birim gönderip 1 birim ücret ödüyorsun. Para üstün ne kadar olur?',
         options: ['4 birim', '5 birim', '6 birim', '12 birim'],
         explain: '12 − 7 − 1 = 4.',
       },
       {
-        prompt: 'İki düğüm farklı bekleyen işlemler gösteriyor. Neden?',
+        prompt: 'İki düğümde, henüz bloğa girmemiş farklı işlemler görünüyor. Bunun sebebi nedir?',
         options: [
-          'Her düğüm kendi mempool’unu tutar',
-          'Biri hack’lendi',
-          'Zincir kalıcı olarak bölündü',
-          'Bekleyen, kesinleşmiş demektir',
+          'Her düğüm, bekleyen işlemleri kendi listesinde (mempool) tutar',
+          'Düğümlerden biri hack’lenmiştir',
+          'Zincir kalıcı olarak ikiye bölünmüştür',
+          'Bekleyen işlemler zaten kesinleşmiştir',
         ],
-        explain: 'İşlemler farklı zamanlarda ulaşır, iletim kuralları da değişebilir.',
+        explain:
+          'İşlemler düğümlere farklı zamanlarda ulaşır. Ayrıca her düğümün hangi işlemleri kabul edeceğine dair kuralları farklı olabilir.',
       },
       {
-        prompt: 'Geçmiş mi, durum mu?',
-        labels: ['Geçmiş', 'Durum'],
+        prompt: 'Bu cümle geçmişi mi anlatıyor, şu anki durumu mu?',
+        labels: ['Geçmiş', 'Şu anki durum'],
         items: [
           'Ayşe eşyayı cuma günü Mert’e gönderdi',
           'Eşya şu an Mert’te',
-          'Üç koltuk kaldı',
-          'Öğlen bir koltuk ayrıldı',
+          'Üç boş koltuk var',
+          'Öğlen bir koltuk satıldı',
         ],
-        explain: 'Geçmiş, nasıl değiştiğidir. Durum, şu an doğru olandır.',
+        explain:
+          'Geçmiş, bugüne nasıl gelindiğini anlatır. Durum ise şu anda neyin geçerli olduğunu söyler.',
       },
     ],
   },
   8: {
-    title: 'Düğümler, eşler ve uygulama servisleri',
-    summary: 'Uygulamanın gösterdiği şey, veriyi nereden aldığına bağlı.',
+    title: 'Düğümler, Eşler ve Uygulama Servisleri',
+    summary: 'Bir uygulamanın sana ne gösterdiği, bilgiyi nereden aldığına bağlıdır.',
     steps: [
       {
-        heading: 'Zincirden ekranına',
+        learn: [
+          {
+            heading: 'Uygulama neden farklı bir şey gösteriyor?',
+            body: [
+              'Ödemeyi yaptın ama uygulama “ödeme yok” diyor. Sayfayı yeniliyorsun, birden ortaya çıkıyor. Arada ne oldu?',
+              'Uygulaman blokzincire kendisi bakmaz. Bir servise sorar, o da başka bir servise sorar. Bunlardan biri yavaşlarsa ya da çökerse zincirde her şey yolunda olduğu halde sen eski bilgiyi görürsün.',
+              'Bilginin hangi duraklardan geçtiğini bilirsen paniğe kapılmaz, sorunu nerede arayacağını da bilirsin.',
+            ],
+          },
+        ],
+        heading: 'Bilgi zincirden ekranına nasıl gelir?',
         body: [
-          'Düğümler blokları denetler ve iletir. İndeksleyici (indexer) bu veriyi uygulamalar hızlı arama yapabilsin diye yeniden düzenler. Geride kalabilir.',
+          'Düğümler blokları kontrol eder ve birbirine iletir. Indexer ise bu bilgileri, uygulamaların hızlıca arama yapabileceği şekilde yeniden düzenler. Bazen zincirin biraz gerisinde kalabilir.',
         ],
         art: String.raw`
  eşler <--> DÜĞÜM <--> eşler
               |
               v
-         İNDEKSLEYİCİ  «gecikebilir»
+           INDEXER   «gecikebilir»
               |
               v
           UYGULAMA`,
       },
       {
-        prompt: 'Rolü eşleştir',
+        prompt: 'Bunu hangisi yapar?',
         labels: ['Tam düğüm', 'Hafif istemci', 'Arşiv düğümü'],
         items: [
-          'Her kuralı kendisi denetler',
-          'Yalnızca seçili kanıtları denetler',
-          'Fazladan geçmiş durumları saklar',
+          'Bütün kuralları kendisi kontrol eder',
+          'Yalnızca kendisine gereken kanıtları kontrol eder',
+          'Eski durumların kayıtlarını da saklar',
         ],
-        explain: 'Farklı miktarda veri saklar ve doğrularlar.',
+        explain:
+          'Aralarındaki fark, ne kadar veri sakladıkları ve ne kadarını kendilerinin kontrol ettiğidir.',
       },
       {
         learn: [
           {
-            heading: 'Ne kadarını saklar?',
-            body: ['Hepsi ağa katılır, ama yükleri farklıdır.'],
+            heading: 'Hangisi ne kadar veri saklar?',
+            body: [
+              'Bunların hepsi ağın bir parçasıdır ama sakladıkları veri miktarı çok farklıdır.',
+            ],
             notes: [
-              'Her şeyi indirir, her kuralı denetler.',
-              'O da her şeyi denetler, sonra eski ham veriyi atar.',
-              'Hiçbir şeyi atmaz, eski durumları bile.',
-              'Başkalarına sorar, yalnızca kanıtı denetler. Telefona sığar.',
+              'Bütün blokları indirir ve her kuralı kontrol eder.',
+              'O da her şeyi kontrol eder ama sonra yer açmak için eski ham verileri siler.',
+              'Hiçbir şeyi silmez, eski durumları bile saklar.',
+              'Veriyi başkalarından ister ve yalnızca kanıtını kontrol eder. Telefonda bile çalışabilir.',
             ],
           },
         ],
-        prompt: 'Hangi düğüm bütün geçmişi denetler ama eski ham veriyi atar?',
+        prompt: 'Hangi düğüm bütün geçmişi kontrol eder ama sonra eski ham verileri siler?',
         options: ['Budanmış (pruned) tam düğüm', 'Hafif istemci', 'Arşiv düğümü', 'Cüzdan'],
-        explain: 'Budama, doğrulamadan sonra yer açar. Düğüm yine de doğrular.',
+        explain:
+          'Budanmış düğüm, eski verileri ancak kontrol ettikten sonra siler. Yani doğrulamadan ödün vermez.',
       },
       {
-        prompt: 'Kaydın blokta var, ama site göstermiyor. En olası neden?',
+        prompt: 'Kaydın bir blokta yer alıyor ama web sitesinde görünmüyor. En olası sebep nedir?',
         options: [
-          'İndeksleyici geride kaldı',
-          'Blok sahte',
-          'İmzanın süresi doldu',
-          'Kayıt hiç gönderilmedi',
+          'Indexer zincirin gerisinde kalmıştır',
+          'O blok sahtedir',
+          'İmzanın süresi dolmuştur',
+          'Kayıt aslında hiç gönderilmemiştir',
         ],
-        explain: 'Önce indeksleme gecikmesine veya kopmuş bir bağlantıya bak.',
+        explain:
+          'Böyle bir durumda önce indexer’ın gecikip gecikmediğine ya da bağlantının kopup kopmadığına bak.',
       },
       {
-        prompt: 'Hafif istemci bir kaydın içeride olduğuna güvenmek için neye ihtiyaç duyar?',
+        prompt:
+          'Hafif istemci, bir kaydın gerçekten zincirde olduğundan emin olmak için neye ihtiyaç duyar?',
         options: [
-          'Dahil olma kanıtına ve kabul etmek için nedeni olan bir blok taahhüdüne',
-          'Uygulamadan bir ekran görüntüsüne',
-          'Arşivin tamamına',
-          'Üreticinin gizli anahtarına',
+          'Kaydın blokta olduğunu gösteren bir kanıta ve güvenebileceği bir blok bilgisine',
+          'Uygulamanın ekran görüntüsüne',
+          'Bütün arşivin bir kopyasına',
+          'Bloğu üretenin gizli anahtarına',
         ],
-        explain: 'Hem kanıt, hem de izlemek için gerekçesi olan bir geçmiş gerekir.',
+        explain:
+          'Kanıt tek başına yetmez. O kanıtın dayandığı bloğun, kabul edilen geçmişin bir parçası olduğundan da emin olması gerekir.',
       },
     ],
   },
   9: {
-    title: 'Durumu değiştirme kuralı olarak akıllı sözleşmeler',
-    summary: 'Sözleşme koşullara bakar, sonra ya durumu değiştirir ya da reddeder.',
+    title: 'Akıllı Sözleşme: Durumu Değiştirmenin Kuralları',
+    summary:
+      'Akıllı sözleşme önce koşulları kontrol eder. Koşullar sağlanıyorsa durumu değiştirir, sağlanmıyorsa isteği reddeder.',
     steps: [
       {
-        heading: 'İste, denetle, değiştir',
+        learn: [
+          {
+            heading: 'Kendi kendini uygulayan bir anlaşma',
+            body: [
+              'Sıradan bir anlaşma bir kâğıt parçasıdır. Biri ona uymazsa avukata gitmen gerekir. Akıllı sözleşme ise herkesin okuyabildiği bir programdır ve içinde ne yazıyorsa onu yapar.',
+              'Kulağa sihir gibi gelebilir ama aslında çok basittir: Kurallara bakar, sonra ya bir şeyi değiştirir ya da değiştirmez.',
+              'Kendi sözleşmelerini yazmadan önceki en önemli ders bu. Compact’te yazacağın her şey bu düzene uyar.',
+            ],
+          },
+        ],
+        heading: 'İstek gelir, kontrol edilir, sonra uygulanır',
         body: [
-          'Bir atölye sözleşmesi kapasiteyi ve dolan yerleri tutar. Her istek o anki duruma göre denetlenir.',
+          'Bir atölyenin sözleşmesi, toplam yer sayısını ve kaç yerin dolduğunu tutar. Gelen her isteği o andaki duruma göre kontrol eder.',
         ],
         art: String.raw`
  yer iste
       |
       v
  +-----------------+
- | açık mı? uygun? |
+ | kayıt açık mı?  |
  | yer > 0?        |
  +-----------------+
    |            |
@@ -799,139 +950,163 @@ export const lessons1to11: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Ziyaretçi ol',
+            heading: 'Kendin bilet almayı dene',
             body: [
-              'İki koltuklu gerçek bir sözleşme. Her basış bir istektir ve sözleşme bir şeyi değiştirmeden önce denetler.',
+              'Bu, iki koltuklu gerçek bir sözleşme. Bastığın her düğme bir istek gönderir ve sözleşme bir şeyi değiştirmeden önce kurallarına bakar.',
             ],
-            tasks: [
-              { todo: 'Ana ve Ben olarak satın al.', why: 'İstek, denetim, değişiklik. İki kez.' },
-              { todo: 'Cem olarak satın al.', why: 'İstek, denetim ve dur. Hiçbir şey değişmedi.' },
-            ],
-          },
-        ],
-        prompt: 'Bir rezervasyonu izle',
-        lines: [
-          'Biri yer ister',
-          'Sözleşme kurallarına bakar',
-          'Durum değişir',
-          'Uygulama rezervasyonu gösterir',
-        ],
-        explain: 'Ekran en sonda gelir. Yalnızca durumu yansıtır.',
-      },
-      {
-        learn: [
-          {
-            heading: 'Son koltuk',
-            body: ['İki koltuktan birini Cem aldı. Ana da Ben de “1 kaldı” görüyor.'],
             tasks: [
               {
-                todo: 'İkisi aynı anda satın alsın.',
-                why: 'Sayfa doğruyu gösteriyordu, ama bir an önceki doğruyu.',
+                todo: 'Önce Ana, sonra Ben olarak bilet al.',
+                why: 'İki kez aynı şey oldu: İstek geldi, kontrol edildi, durum değişti.',
+              },
+              {
+                todo: 'Şimdi Cem olarak bilet almayı dene.',
+                why: 'İstek geldi, kontrol edildi ve reddedildi. Hiçbir şey değişmedi.',
               },
             ],
           },
         ],
-        prompt: 'Tek yer kaldı ve sayfan hâlâ onu gösteriyor. İçeride misin?',
-        options: [
-          'İşlemin o anki duruma göre kabul edilene kadar hayır',
-          'Evet, sayfa öyle diyor',
-          'Evet, ilk sen tıkladıysan',
-          'Evet, sayfayı yenilersen',
+        prompt: 'Bir yer ayırtma isteğinin adımlarını sırala',
+        lines: [
+          'Biri yer ayırtmak ister',
+          'Sözleşme kurallarını kontrol eder',
+          'Sözleşmedeki durum değişir',
+          'Uygulama rezervasyonu gösterir',
         ],
-        explain: 'Başka biri durumu çoktan değiştirmiş olabilir.',
+        explain: 'Ekran en son değişir, çünkü yalnızca sözleşmedeki durumu gösterir.',
       },
       {
-        prompt: 'Kapasite sınırı nerede uygulanmalı?',
+        learn: [
+          {
+            heading: 'Son koltuğu iki kişi istiyor',
+            body: [
+              'İki koltuktan birini Cem aldı. Ana da Ben de sayfada “1 koltuk kaldı” yazısını görüyor.',
+            ],
+            tasks: [
+              {
+                todo: 'İkisi de aynı anda bilet almaya çalışsın.',
+                why: 'Sayfadaki bilgi yanlış değildi ama bir an öncesine aitti. O arada koltuk satıldı.',
+              },
+            ],
+          },
+        ],
+        prompt: 'Sayfada son bir yer görünüyor ve sen düğmeye bastın. Yerin kesinleşti mi?',
         options: [
-          'Rezervasyonu kabul eden kurallarda',
+          'Hayır, işlemin sözleşmenin o anki durumuna göre kabul edilmesi gerekir',
+          'Evet, sayfada yer olduğu yazıyor',
+          'Evet, ilk tıklayan bensem',
+          'Evet, sayfayı yenilersem',
+        ],
+        explain: 'Sen düğmeye basarken başka biri son yeri almış olabilir.',
+      },
+      {
+        prompt: 'Yer sayısının aşılmaması için sınır nerede kontrol edilmeli?',
+        options: [
+          'Rezervasyonu kabul eden sözleşmenin kurallarında',
           'Yalnızca web sitesinde',
           'Onay e-postasında',
-          'Cüzdanda',
+          'Kullanıcının cüzdanında',
         ],
-        explain: 'Web sitesinin etrafından dolaşılabilir. Sözleşmenin dolaşılamaz.',
+        explain:
+          'Biri web sitesini hiç kullanmadan sözleşmeyi doğrudan çağırabilir. Sözleşmedeki kuraldan ise kaçamaz.',
       },
       {
-        prompt: 'Sözleşmenin yağmur yağıp yağmadığını bilmesi gerek. Bu bilgi nereden gelir?',
+        prompt:
+          'Bir sözleşmenin, yağmur yağıp yağmadığını bilmesi gerekiyor. Bu bilgiyi nereden alabilir?',
         options: [
-          'Uygulamanın değerlendirebileceği veya güvenebileceği dış bir kaynaktan',
-          'Sözleşme zaten bilir',
-          'Blok hash’inden',
-          'Gas ücretinden',
+          'Uygulamanın güvenmeyi seçtiği dış bir kaynaktan',
+          'Hiçbir yerden, sözleşme zaten bilir',
+          'Son bloğun hash’inden',
+          'Ödenen işlem ücretinden',
         ],
-        explain: 'Sözleşmeler yalnızca kendilerine verilen veriyi görür.',
+        explain: 'Sözleşme dış dünyayı göremez, yalnızca kendisine verilen bilgiyi kullanır.',
       },
       {
-        prompt: 'Midnight’ta gözlemciler bir uygunluk kanıtından ne öğrenebilir?',
+        prompt:
+          'Midnight’ta biri, şartları sağladığını kanıtladı. Dışarıdan bakanlar bundan ne öğrenebilir?',
         options: [
-          'Uygulamanın ne yayınladığına bağlı olarak kontrolün sonucunu',
-          'Belgedeki her alanı',
-          'Başvuranın gizli anahtarını',
-          'Uygulama ne yayınlarsa yayınlasın hiçbir şey',
+          'Uygulama neyi herkese açıyorsa onu, örneğin kontrolün sonucunu',
+          'Belgedeki bütün bilgileri',
+          'Kişinin gizli anahtarını',
+          'Uygulama ne yayınlarsa yayınlasın hiçbir şeyi',
         ],
-        explain: 'Kanıt alanları gizler. Neyin herkese açılacağına yine uygulama karar verir.',
+        explain:
+          'Kanıt, belgedeki bilgileri gizler. Ama neyin herkese açık olacağına uygulamayı yazan karar verir.',
       },
     ],
   },
   10: {
-    title: 'Güvenli sözleşme tasarlamak ve incelemek',
-    summary: 'Her zaman doğru kalması gerekeni yaz, sonra uçları dene.',
+    title: 'Güvenli Sözleşme Tasarlamak ve İncelemek',
+    summary: 'Önce hiçbir zaman bozulmaması gereken kuralları yaz. Sonra onları bozmaya çalış.',
     steps: [
       {
-        heading: 'Değişmezlerle başla',
+        learn: [
+          {
+            heading: 'Program tam olarak yazıldığı gibi çalıştı',
+            body: [
+              'Sözleşmelerden yapılan büyük hırsızlıkların birçoğunda hiçbir şey kırılmadı. Saldırganlar zaten var olan düğmelere bastı, yalnızca kimsenin düşünmediği bir sırayla.',
+              'Üstelik bir sözleşmeyi web sitesi gibi kapatıp düzeltemezsin. Bu yüzden bunları önceden düşünmen gerekir.',
+              'Bunun bir yöntemi var: Önce hiçbir zaman olmaması gerekenleri yaz, sonra onları kendin gerçekleştirmeye çalış.',
+            ],
+          },
+        ],
+        heading: 'Hiç bozulmaması gereken kurallardan başla',
         body: [
-          'Değişmez (invariant), ne olursa olsun geçerli kalması gereken kuraldır.',
-          'Bir program koduna harfiyen uyup yine de bir değişmezi çiğneyebilir.',
+          'Ne olursa olsun hep doğru kalması gereken kurala değişmez (invariant) denir.',
+          'Bir program tam olarak yazıldığı gibi çalışıp yine de böyle bir kuralı bozabilir. Çünkü o kuralı koda yazmayı unutmuş olabilirsin.',
         ],
         art: String.raw`
  HER ZAMAN DOĞRU
 
- [x] onaylı <= kapasite
- [x] uygunluk denetlendi
+ [x] kayıt sayısı <= yer sayısı
+ [x] herkes şartları sağlıyor
  [x] yalnızca yönetici açar
  [ ] «neyi unuttuk?»`,
       },
       {
         learn: [
           {
-            heading: 'Bilerek zorla',
+            heading: 'Kuralları bilerek zorla',
             body: [
-              'İnceleme kötü niyetle başlar. Bu sözleşme kişi başı bir bilet satıyor. Yapmaman gerekeni yap.',
+              'Bir sözleşmeyi incelerken kötü niyetli biri gibi düşünmelisin. Bu sözleşme kişi başına bir bilet satıyor. İzin verilmeyen şeyleri dene.',
             ],
             tasks: [
               {
-                todo: 'Ana olarak iki bilet al.',
-                why: 'İkincisi reddedildi: kişi başı bir bilet.',
+                todo: 'Ana olarak iki bilet almayı dene.',
+                why: 'İkinci bilet reddedildi, çünkü her kişi yalnızca bir bilet alabilir.',
               },
               {
-                todo: 'Ben olarak biletsiz gir.',
-                why: 'Reddedildi. Kim neye basarsa bassın hep doğru kalması gerekene değişmez (invariant) denir.',
+                todo: 'Ben olarak bilet almadan girmeyi dene.',
+                why: 'Bu da reddedildi. Kim hangi düğmeye basarsa bassın doğru kalan bu kurallara değişmez (invariant) denir.',
               },
             ],
           },
         ],
-        prompt: 'Atölye için hangisi bir değişmezdir?',
+        prompt: 'Bir atölyenin sözleşmesinde hangisi değişmez (invariant) bir kuraldır?',
         options: [
-          'Onaylı rezervasyonlar kapasiteyi asla aşmaz',
-          'Web sitesi mavidir',
-          'Çoğu kişi zamanında gelir',
-          'Bugün ücret düşük',
+          'Onaylanan rezervasyon sayısı, yer sayısını hiçbir zaman aşmaz',
+          'Web sitesinin rengi mavidir',
+          'Katılımcıların çoğu zamanında gelir',
+          'Bugün işlem ücreti düşüktür',
         ],
-        explain: 'Olası her işlemden sonra geçerli kalmalı.',
+        explain: 'Böyle bir kural, yapılabilecek her işlemden sonra hâlâ doğru olmalıdır.',
       },
       {
-        prompt: 'Dış çağrılarda savunmacı sıra',
-        lines: ['Koşulları denetle', 'Kendi durumunu güncelle', 'Dış sözleşmeyi çağır'],
-        explain: 'Denetim, etki, etkileşim (checks, effects, interactions).',
+        prompt: 'Başka bir sözleşmeyi çağırırken güvenli sıra hangisidir?',
+        lines: ['Koşulları kontrol et', 'Kendi durumunu güncelle', 'Diğer sözleşmeyi çağır'],
+        explain:
+          'Bu sıra İngilizcede “checks, effects, interactions” diye bilinir: önce kontroller, sonra kendi değişikliklerin, en son dış çağrılar.',
       },
       {
-        prompt: 'Başka bir sözleşmeyi çağırmadan önce neden durumu güncellersin?',
+        prompt: 'Başka bir sözleşmeyi çağırmadan önce neden kendi durumunu güncellemelisin?',
         options: [
-          'Durumun eskiyken seni geri çağırabilir',
-          'Okuması daha ucuz olur',
-          'İşlemi gizler',
-          'Önemi yok',
+          'Çünkü o sözleşme, durumun daha güncellenmeden seni yeniden çağırabilir',
+          'Çünkü okuması daha ucuz olur',
+          'Çünkü işlem böylece gizlenir',
+          'Aslında sıranın bir önemi yoktur',
         ],
-        explain: 'Buna reentrancy denir: iş bitmeden kontrol geri döner.',
+        explain:
+          'Bu saldırıya yeniden giriş (reentrancy) denir. Sen işini bitirmeden karşı taraf sözleşmeni bir daha çağırır.',
         art: String.raw`
   SEN              DİĞERİ
    |---- öde ------->|
@@ -939,100 +1114,123 @@ export const lessons1to11: Record<number, LessonText> = {
    |<--- bana öde ---|
    |    «bir daha!»    |
    |                 |
-  bakiye henüz güncellenmedi`,
+  bakiyeyi daha güncellemedin`,
       },
       {
         learn: [
           {
-            heading: 'Yabancıyı da dene',
+            heading: 'Yetkisi olmayan birini de dene',
             body: [
-              'Bunu Ana kilitledi. İyi bir test iki şeye bakar: doğru kişi girer, başka kimse giremez.',
+              'Bu kasayı Ana kilitledi. İyi bir test iki şeyi kontrol eder: Doğru kişi açabiliyor mu ve başka herkes reddediliyor mu?',
             ],
             tasks: [
-              { todo: 'Ben olarak açmayı dene.', why: 'Bu olsaydı test bir açık bulmuş olurdu.' },
               {
-                todo: 'Ana olarak aç.',
-                why: 'Bu yarısı da önemli. Hiç açılmayan kapı da bozuktur.',
+                todo: 'Ben olarak kasayı açmayı dene.',
+                why: 'Reddedildi. Açılsaydı test, sözleşmede bir güvenlik açığı bulmuş olurdu.',
+              },
+              {
+                todo: 'Şimdi Ana olarak aç.',
+                why: 'Bunu denemek de önemli. Sahibine bile açılmayan bir kilit de bozuktur.',
               },
             ],
           },
         ],
-        prompt: 'Kaydı yalnızca yöneticilerin yeniden açabildiğini nasıl sınarsın?',
+        prompt: 'Kayıtları yalnızca yöneticilerin yeniden açabildiğini nasıl test edersin?',
         options: [
-          'Sıradan bir kullanıcının isteğini gönderir, reddedildiğini ve hiçbir şeyin değişmediğini görürsün',
-          'Bir yöneticiden denemesini istersin',
-          'Web sitesini okursun',
-          'Kaydı açıp beklersin',
+          'Sıradan bir kullanıcı olarak denerim. Reddedildiğini ve hiçbir şeyin değişmediğini kontrol ederim',
+          'Bir yöneticiden denemesini isterim',
+          'Web sitesinde yazanları okurum',
+          'Kayıtları açar ve beklerim',
         ],
-        explain: 'Hem reddi hem de değişmeyen durumu sına.',
+        explain:
+          'Yalnızca reddedildiğini görmek yetmez. Durumun da değişmediğinden emin olmalısın.',
       },
     ],
   },
   11: {
-    title: 'Standartlar, izinler ve hazır kalıplar',
-    summary: 'Standartlar uygulamaları konuşturur. Kalıplar yine karşına çıkacak sorunları çözer.',
+    title: 'Standartlar, İzinler ve Hazır Çözümler',
+    summary:
+      'Standartlar, uygulamaların birbirini anlamasını sağlar. Hazır çözümler de sık karşılaşılan sorunları baştan çözmeni önler.',
     steps: [
       {
-        heading: 'Üç token biçimi',
+        learn: [
+          {
+            heading: 'Tekerleği yeniden icat etme',
+            body: [
+              'Her markanın prizi farklı olsaydı her cihaz için yeni bir kablo gerekirdi. Herkes token’ını kafasına göre yazsaydı durum yine böyle olurdu: Hiçbir cüzdan senin token’ını tanımazdı.',
+              'Bu yüzden insanlar birkaç ortak biçimde anlaştı. Sürekli karşılaşılan sorunlar için de aynısı yapıldı. Örneğin kimin neye yetkisi olacağı ya da çok sayıda kişiye nasıl ödeme yapılacağı gibi.',
+              'İsimleri ezberlemene gerek yok. Tanıdık bir sorunu gördüğünde, onun hazır bir çözümü olduğunu hatırlaman yeter.',
+            ],
+          },
+        ],
+        heading: 'Üç token türü',
         body: [
-          'Standart, uygulamaların bir şeyi nasıl isteyeceğini belirler. Böylece her cüzdan token’ını anlar.',
+          'Bir standart, uygulamaların bir token’la nasıl konuşacağını belirler. Böylece standarda uyan her cüzdan senin token’ını da tanır.',
         ],
         art: String.raw`
  ERC-20    (o)(o)(o)(o)
            hepsi aynı
 
  ERC-721   [#1] [#2] [#3]
-           her biri tek
+           her biri farklı
 
  ERC-1155  (o)(o) + [#1]
            «ikisi, tek sözleşmede»`,
       },
       {
-        prompt: 'Standardı seç',
+        prompt: 'Bunun için hangi standart uygundur?',
         labels: ['ERC-20', 'ERC-721', 'ERC-1155'],
         items: [
-          'Ödül puanları',
-          'Numaralı atölye biletleri',
-          'Genel giriş ve numaralı biletler bir arada',
+          'Birbirinin aynısı olan ödül puanları',
+          'Her birinin numarası olan atölye biletleri',
+          'Numarasız ve numaralı biletler aynı sözleşmede',
         ],
-        explain: 'Birbirinin yerine geçen, benzersiz ya da karışık.',
+        explain:
+          'ERC-20 birbirinin aynısı olan, ERC-721 her biri tek olan token’lar içindir. ERC-1155 ikisini bir arada yönetir.',
       },
       {
-        prompt: 'Genel biletler ve numaralı biletler tek sözleşmede olsun. Hangisi?',
-        options: ['ERC-1155', 'ERC-20', 'ERC-721', 'Hiçbiri yapamaz'],
-        explain: 'Birden çok token türünü tek yerde yönetir.',
+        prompt:
+          'Tek bir sözleşmede hem numarasız hem numaralı bilet satmak istiyorsun. Hangi standardı seçersin?',
+        options: ['ERC-1155', 'ERC-20', 'ERC-721', 'Hiçbiri bunu yapamaz'],
+        explain: 'ERC-1155, birden fazla token türünü aynı sözleşmede yönetebilir.',
       },
       {
         learn: [
           {
-            heading: 'Mühür kimde?',
-            body: ['Bu sözleşmede yeni token’ı yalnızca sahibi üretebilir. Sahibi Ana.'],
+            heading: 'Token üretme yetkisi kimde?',
+            body: [
+              'Bu sözleşmede yeni token’ları yalnızca sözleşmenin sahibi üretebilir. Sahibi de Ana.',
+            ],
             tasks: [
               {
-                todo: 'Ben olarak token üret.',
-                why: 'Reddedildi. Güzel, ama ilerisini düşün: Ana’nın tek anahtarı çalınırsa her şey açılır.',
+                todo: 'Ben olarak token üretmeyi dene.',
+                why: 'Reddedildi, olması gereken de bu. Ama şunu düşün: Ana’nın tek anahtarı çalınırsa hırsız her şeyi yapabilir.',
               },
               {
-                todo: 'Ana olarak üret.',
-                why: 'Her şey için tek anahtar basit ama risklidir. Büyük projelerde bu yüzden birkaç rol vardır.',
+                todo: 'Şimdi Ana olarak üret.',
+                why: 'Her iş için tek anahtar kullanmak kolay ama risklidir. Bu yüzden büyük projelerde yetkiler birkaç role bölünür.',
               },
             ],
           },
         ],
-        prompt: 'Neden tek yönetici anahtarı yerine ekibe ayrı roller verilir?',
+        prompt:
+          'Ekipteki herkese aynı yönetici anahtarını vermek yerine neden ayrı roller tanımlanır?',
         options: [
-          'İlgisiz yetkiler almadan bir sorunu düzeltebilirler',
-          'Daha profesyonel görünür',
-          'Token’ları benzersiz yapar',
-          'Test ihtiyacını kaldırır',
+          'Herkes kendi işini yapabilir ama işiyle ilgisi olmayan yetkileri almaz',
+          'Dışarıdan daha profesyonel görünür',
+          'Token’ların her biri benzersiz olur',
+          'Test yazmaya gerek kalmaz',
         ],
-        explain: 'Sınırlı roller, bir hatanın zararını da sınırlar.',
+        explain:
+          'Bir anahtar çalınsa ya da biri hata yapsa bile zarar, o rolün yetkisiyle sınırlı kalır.',
       },
       {
         learn: [
           {
-            heading: 'Hepsine gönder mi, gelsinler mi?',
-            body: ['Yüz kişiye tek seferde ödeme, en zayıf alıcısı kadar sağlamdır.'],
+            heading: 'Herkese gönder ya da kendileri alsın',
+            body: [
+              'Yüz kişiye tek işlemde ödeme yaptığını düşün. Bir kişinin ödemesi bile başarısız olursa hepsi durur.',
+            ],
             art: String.raw`
  HEPSİNE GÖNDER
    1 tamam  2 tamam  3 «hata»
@@ -1044,20 +1242,21 @@ export const lessons1to11: Record<number, LessonText> = {
    yalnızca 3 yeniden dener`,
           },
         ],
-        prompt: 'Ödemelerde herkese göndermek yerine neden herkes kendi payını çeker?',
+        prompt: 'Ödemeyi herkese göndermek yerine neden herkesin kendi payını çekmesi istenir?',
         options: [
-          'Başarısız bir ödeme diğerlerini durdurmaz',
-          'Tutarları gizler',
-          'Bütün ücretleri kaldırır',
-          'Sözleşme gerektirmez',
+          'Birinin ödemesi başarısız olursa diğerleri bundan etkilenmez',
+          'Ödenen tutarlar gizlenir',
+          'Hiç işlem ücreti ödenmez',
+          'Sözleşme yazmaya gerek kalmaz',
         ],
-        explain: 'Çekme (pull) kalıbı hataları birbirinden ayırır.',
+        explain:
+          'Buna çekme yöntemi (pull pattern) denir. Herkes kendi payını ayrı bir işlemle alır, bu yüzden bir hata yalnızca o kişiyi etkiler.',
         art: String.raw`
- GÖNDER A tamam B HATA C ...takıldı
+ GÖNDER  A tamam B HATA C bekliyor
 
- ÇEK    A çeker   tamam
-        B çeker   HATA
-        C çeker   «tamam»`,
+ ÇEK     A çeker   tamam
+         B çeker   HATA
+         C çeker   «tamam»`,
       },
     ],
   },

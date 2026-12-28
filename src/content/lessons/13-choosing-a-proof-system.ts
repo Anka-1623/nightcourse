@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Compare size, proving time, checking time and setup on real devices.',
   steps: [
     {
+      learn: [
+        {
+          heading: '“Which one is the best?”',
+          body: [
+            'Sooner or later you’ll read names like Groth16, PLONK or STARK, usually together with the claim that one of them beats all the others.',
+            'Ask back: the best for what? One makes tiny proofs but needs a special ceremony. Another needs no ceremony, but its proofs are large. And what’s fast on a laptop can fail on a phone.',
+            'You won’t have to do any maths here. You’ll learn which questions to ask when somebody praises a proof system.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'No single winner',
       body: ['Every family trades something. What matters is your circuit on your users’ devices.'],

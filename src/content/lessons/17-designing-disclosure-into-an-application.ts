@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Decide fact by fact what is public. One unique detail can undo a proof.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Hide everything? Show everything?',
+          body: [
+            'If everything is hidden, nobody can check whether the rules are kept. If everything is open, nobody wants to use your app for anything personal. The useful apps lie in between.',
+            'Midnight lets you choose for each piece of information. That’s a freedom, and it’s work too, because nobody makes the decision for you.',
+            'In this lesson you practise it with an example. You also see how Compact makes sure that you don’t publish anything by accident.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Choose what everyone sees',
       body: [

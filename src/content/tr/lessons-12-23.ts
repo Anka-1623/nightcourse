@@ -2,14 +2,25 @@ import type { LessonText } from '../translate';
 
 export const lessons12to23: Record<number, LessonText> = {
   12: {
-    title: 'Bir kanıt neyi gösterir',
-    summary: 'Doğrulayan, iddianın doğru olduğunu öğrenir. Nedenini değil.',
+    title: 'Bir Kanıt Neyi Gösterir?',
+    summary:
+      'Doğrulayan kişi, söylenenin doğru olduğunu öğrenir ama neden doğru olduğunu öğrenmez.',
     steps: [
       {
-        heading: 'İddia ve tanık',
+        learn: [
+          {
+            heading: 'Bana göstermeden beni ikna et',
+            body: [
+              'Bir şeyi genellikle göstererek kanıtlarsın: kimliğini, hesap dökümünü, şifreni. Karşındaki de böylece bilmesi gerekenden fazlasını öğrenir.',
+              'Sıfır bilgi kanıtı bu ikisini ayırır. Karşındaki, söylediğinin doğru olduğundan emin olur ama arkasındaki sırrı yine de bilmez.',
+              'Bu imkânsız gibi gelir, o yüzden hemen inanma. Bu derste kendin deneyebileceğin bir mağara var. Midnight’ın tamamı bu fikre dayanır.',
+            ],
+          },
+        ],
+        heading: 'Herkese açık iddia, gizli tanık',
         body: [
-          'İddia (statement) herkese açıktır. Tanık (witness), onu doğru yapan gizli girdidir.',
-          'Doğrulayan kanıtı denetler, tanığı hiç görmez.',
+          'İddia (statement), doğru olduğunu göstermek istediğin cümledir ve herkese açıktır. Tanık (witness) ise bu cümleyi doğru yapan gizli bilgidir.',
+          'Doğrulayan yalnızca kanıtı kontrol eder, tanığı hiçbir zaman görmez.',
         ],
         art: String.raw`
  GİZLİ              HERKESE AÇIK
@@ -23,29 +34,33 @@ export const lessons12to23: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Bir iddia, bir sır',
+            heading: 'Bir iddia, arkasında bir sır',
             body: [
-              'İddia: “Ana’nın bakiyesi n’den büyük.” Arkasındaki sır Ana’nın cihazında kalır.',
+              'İddia şu: “Ana’nın bakiyesi n’den büyük.” Bunu kanıtlayan bakiye ise Ana’nın cihazında gizli kalıyor.',
             ],
             tasks: [
-              { todo: 'n = 20 ile sor.', why: 'İddiadan eminsin ve bakiyeyi hâlâ bilmiyorsun.' },
+              {
+                todo: 'n yerine 20 yazıp sor.',
+                why: 'Bakiyenin 20’den büyük olduğundan eminsin ama tam olarak kaç olduğunu hâlâ bilmiyorsun.',
+              },
             ],
           },
         ],
-        prompt: 'Atölye örneğinde tanık hangisi?',
+        prompt:
+          'Üyelere özel bir atölyeye kaydoluyorsun ve üyeliğini kanıtlıyorsun. Buradaki tanık (witness) hangisidir?',
         options: [
-          'Gizli belge ve içindeki alanlar',
-          'Etkinliğin adı',
-          'Onaylı kurumların listesi',
-          'Doğrulayanın cevabı',
+          'Gizli üyelik belgen ve içindeki bilgiler',
+          'Atölyenin adı',
+          'Belge verebilen kurumların listesi',
+          'Doğrulayanın verdiği cevap',
         ],
-        explain: 'Kuralın kullandığı gizli girdiler.',
+        explain: 'Tanık, kuralın sağlandığını göstermek için kullanılan gizli bilgidir.',
       },
       {
-        heading: 'İki kapılı oda',
+        heading: 'İki yolu olan mağara',
         body: [
-          'Kilitli bir kapı iki yolu birleştiriyor. Anahtarı olan, hangi çıkışı söylersen oradan çıkabilir.',
-          'Anahtarı olmayan tahmin etmek zorunda. Üst üste on doğru tahmin: 1.024’te 1.',
+          'Bir mağarada iki yol, kilitli bir kapıyla birbirine bağlanıyor. Anahtarı olan kişi, hangi çıkışı söylersen söyle oradan çıkabilir.',
+          'Anahtarı olmayan ise şansına güvenmek zorundadır. Üst üste on kez doğru çıkıştan çıkma ihtimali 1.024’te 1’dir.',
         ],
         art: String.raw`
         +-----[«kilit»]----+
@@ -59,118 +74,145 @@ export const lessons12to23: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Mağarada dur',
+            heading: 'Mağarada kendin dene',
             body: [
-              'İçeride iki yolu birbirine bağlayan şifreli bir kapı var. Sen bir taraftan girersin, hangi taraftan çıkacağını ben söylerim.',
+              'İçerideki iki yolu, şifreli bir kapı birbirine bağlıyor. Sen bir yoldan giriyorsun, sonra sana hangi taraftan çıkman gerektiği söyleniyor.',
             ],
             tasks: [
               {
-                todo: 'Şifreyi biliyorsun. Beş tur geç.',
-                why: 'Bir blöfçü buraya 32 denemede 1 gelirdi. Üstelik şifreyi hiç söylemedin.',
+                todo: 'Bu kez şifreyi biliyorsun. Beş turu da geç.',
+                why: 'Şifreyi bilmeyen biri bunu 32 denemede yalnızca bir kez başarabilirdi. Üstelik sen şifreyi kimseye söylemedin.',
               },
               {
-                todo: 'Şimdi yakalanana kadar blöf yap.',
-                why: 'Şans bir iki tur yardım eder. Her turda iş zorlaşır.',
+                todo: 'Şimdi şifreyi bilmeden oyna, yakalanana kadar devam et.',
+                why: 'Şans bir iki tur yardım edebilir. Ama tur sayısı arttıkça yakalanmamak neredeyse imkânsızlaşır.',
               },
             ],
           },
         ],
-        prompt: 'Hangi özellik?',
+        prompt: 'Bu cümle hangi özelliği anlatıyor?',
         labels: ['Tamlık', 'Sağlamlık', 'Sıfır bilgi'],
         items: [
-          'Dürüst bir kanıtlayıcı seni ikna edebilir',
-          'Yanlış bir iddia neredeyse hiç geçmez',
-          'Tanık hakkında fazladan bir şey öğrenmezsin',
+          'İddia doğruysa, dürüst biri bunu sana kanıtlayabilir',
+          'İddia yanlışsa, kanıtın kabul edilmesi neredeyse imkânsızdır',
+          'Gizli bilgi hakkında fazladan hiçbir şey öğrenmezsin',
         ],
-        explain: 'İngilizceleri: completeness, soundness, zero knowledge.',
+        explain:
+          'Bu üç özelliğin İngilizce adları sırasıyla completeness, soundness ve zero knowledge’dır.',
       },
       {
-        prompt: 'Uygun olmayan biri geçerli bir kanıtla girdi. Neye bakarsın?',
+        prompt:
+          'Şartları sağlamayan biri, geçerli bir kanıtla içeri girmeyi başardı. Neyi kontrol edersin?',
         options: [
-          'Sağlamlığa ve kuralda eksik koşul olup olmadığına',
-          'Yalnızca kanıtın dosya boyutuna',
-          'Yaka kartının rengine',
-          'Tanığın yayınlanıp yayınlanmadığına',
+          'Sistemin sağlamlığını ve kuralda bir koşulun unutulup unutulmadığını',
+          'Yalnızca kanıt dosyasının boyutunu',
+          'Yaka kartının rengini',
+          'Tanığın yayınlanıp yayınlanmadığını',
         ],
-        explain: 'Sağlam bir sistem, kötü yazılmış bir kuralı da sadakatle kanıtlar.',
+        explain:
+          'Kanıt, yalnızca yazdığın kurala uyulduğunu gösterir. Kuralda bir eksik varsa sağlam bir sistem o eksik kuralı da sorunsuz kanıtlar.',
       },
     ],
   },
   13: {
-    title: 'Kanıt sistemi seçmek',
-    summary: 'Boyutu, üretme ve denetleme süresini, kurulumu gerçek cihazlarda karşılaştır.',
+    title: 'Kanıt Sistemi Seçmek',
+    summary:
+      'Kanıtın boyutunu, hazırlama ve kontrol süresini, gereken kurulumu karşılaştır. Bunu gerçek cihazlarda yap.',
     steps: [
       {
-        heading: 'Tek bir kazanan yok',
+        learn: [
+          {
+            heading: '“Peki en iyisi hangisi?”',
+            body: [
+              'Er ya da geç Groth16, PLONK ya da STARK gibi isimlerle karşılaşacaksın. Yanında da çoğu zaman birinin diğerlerinden üstün olduğu iddiası olacak.',
+              'O zaman şunu sor: Ne için en iyisi? Biri çok küçük kanıtlar üretir ama özel bir tören gerektirir. Diğeri tören gerektirmez ama kanıtları büyüktür. Bilgisayarda hızlı çalışan bir sistem telefonda hiç çalışmayabilir.',
+              'Burada matematik yapmayacaksın. Biri sana bir kanıt sistemini övdüğünde hangi soruları sorman gerektiğini öğreneceksin.',
+            ],
+          },
+        ],
+        heading: 'Her durumda en iyisi olan bir sistem yok',
         body: [
-          'Her aile bir şeyden ödün verir. Önemli olan, senin devrenin kullanıcılarının cihazında nasıl çalıştığı.',
+          'Her kanıt sistemi bir konuda iyidir, başka bir konuda geride kalır. Önemli olan, senin devrenin kullanıcılarının cihazlarında nasıl çalıştığıdır.',
         ],
         art: String.raw`
               kurulum       kanıt
  Groth16      devre başına  kısa
- PLONK        yeniden kull. kısa
- Bulletproofs yok           derli
- STARK        yok           büyük`,
+ PLONK        bir kez       kısa
+ Bulletproofs gerekmez      orta
+ STARK        gerekmez      büyük`,
       },
       {
         learn: [
           {
-            heading: 'Setup nedir?',
+            heading: 'Kurulum (setup) ne demek?',
             body: [
-              'Bazı kanıt sistemleri ilk kanıttan önce ortak sayılar ister. Bunlar bir törende üretilir ve arkasındaki sırrı bilen biri sahte kanıt yapabilirdi.',
+              'Bazı kanıt sistemleri, ilk kanıttan önce herkesin kullanacağı ortak sayılar ister. Bu sayılar bir törende (ceremony) üretilir. Üretirken kullanılan sırrı bilen biri sahte kanıtlar hazırlayabilir.',
             ],
             notes: [
-              'Böyle bir tören ister. Groth16’ya her devre için ayrı gerekir, PLONK birini birçok devrede kullanabilir.',
-              'Gizli tören olmadan çalışır. STARK ve Bulletproofs böyledir.',
+              'Böyle bir tören gerektirir. Groth16 her devre için ayrı bir tören ister. PLONK’ta ise tek bir tören birçok devre için kullanılabilir.',
+              'Gizli bir tören gerektirmez. STARK ve Bulletproofs böyledir.',
             ],
           },
         ],
-        prompt: 'Ne tür kurulum?',
+        prompt: 'Bu sistemin kurulumu hangi türdendir?',
         labels: ['Şeffaf', 'Yapılandırılmış'],
         items: ['Groth16', 'STARK ailesi', 'İlk PLONK', 'Bulletproofs'],
         explain:
-          'Groth16 her devre için ayrı kurulum ister. İlk PLONK kurulumunu yeniden kullanabilir.',
+          'Groth16 her devre için yeniden kurulum gerektirir. İlk PLONK sürümünde ise aynı kurulum başka devreler için de kullanılabilir.',
       },
       {
         prompt:
-          'Kanıt üretmek dizüstünde iki saniye sürüyor, ama telefonun belleği yetmiyor. Neye bakarsın?',
+          'Kanıt, dizüstü bilgisayarda iki saniyede hazırlanıyor ama telefonda bellek yetmiyor. Neyi ölçmelisin?',
         options: [
-          'Kanıtlayıcının en yüksek bellek kullanımına ve üretme süresine',
-          'Doğrulayanın hızına',
-          'Logoya',
-          'Blok gezginine',
+          'Kanıt hazırlanırken kullanılan en yüksek belleği ve geçen süreyi',
+          'Kanıtın ne kadar hızlı kontrol edildiğini',
+          'Uygulamanın logosunu',
+          'Blok gezginindeki işlem sayısını',
         ],
-        explain: 'Kullanıcı kanıtı üretemiyorsa hızlı doğrulama işe yaramaz.',
+        explain:
+          'Kullanıcılar kanıtı hazırlayamıyorsa onun çok hızlı kontrol edilebilmesinin bir faydası olmaz.',
       },
       {
-        prompt: 'Bir kurulum yeniden kullanılabiliyor. Bu, güven gerektirmediği anlamına mı gelir?',
+        prompt:
+          'Bir kurulum birçok devre için yeniden kullanılabiliyor. Bu, ona güvenmek gerekmediği anlamına gelir mi?',
         options: [
-          'Hayır. Hâlâ kurulum törenine bağlı olabilir',
-          'Evet, yeniden kullanım güveni kaldırır',
+          'Hayır, yine de kurulum töreninin doğru yapıldığına güvenmek gerekebilir',
+          'Evet, yeniden kullanılabiliyorsa güvenmek gerekmez',
           'Evet, kanıtlar kısaysa',
-          'Yalnızca STARK’larda',
+          'Yalnızca STARK’larda bu anlama gelir',
         ],
-        explain: 'En az bir katılımcının kendi sırrını yok etmiş olması gerekir.',
+        explain:
+          'Törene katılanlardan en az birinin kendi sırrını gerçekten yok etmiş olması gerekir. Tek bir dürüst katılımcı bile yeterlidir.',
         art: String.raw`
  tören
 
- (1) sır   saklandı
- (2) sır   saklandı
- (3) sır   «yok edildi»
- (4) sır   saklandı
+ (1) sırrını sakladı
+ (2) sırrını sakladı
+ (3) sırrını «yok etti»
+ (4) sırrını sakladı
 
- bir dürüst kişi yeter`,
+ tek bir dürüst kişi yeter`,
       },
     ],
   },
   14: {
-    title: 'Herkes yine de ne öğrenebilir',
-    summary: 'Kanıt tanığı gizler. Etrafındaki ipuçları senin işin.',
+    title: 'Herkes Yine de Neyi Öğrenebilir?',
+    summary: 'Kanıt gizli bilgiyi saklar. Ama etrafta kalan ipuçlarını düşünmek senin işin.',
     steps: [
       {
-        heading: 'Burada gizli, orada açık',
+        learn: [
+          {
+            heading: 'Kanıt kusursuz ama yine de herkes biliyor',
+            body: [
+              'Maskeli bir baloya kusursuz bir kostümle gittiğini düşün. Ama kapıya kendi arabanla geliyorsun. Kimse yüzünü görmedi, yine de herkes kim olduğunu biliyor.',
+              'Gizli uygulamalarda da durum aynıdır. Kanıt, içindeki bilgiyi gizler. Ama işlemin saati, tutarı ya da o anda artan bir sayaç seni yine de ele verebilir.',
+              'Bu açıkları senin yerine kapatan bir araç yok. Onları kendin bulman gerekir. Bu ders, onları fark etmeni sağlayacak.',
+            ],
+          },
+        ],
+        heading: 'Bir yerde gizli, başka yerde açık',
         body: [
-          'Kanıt belgeni gizleyebilir. Ama saat, adres, ücret ya da bir teşekkür gönderisi seni gösterebilir.',
+          'Kanıt, belgendeki bilgileri gizleyebilir. Ama işlemin saati, adresin, ödediğin ücret ya da sosyal medyadaki bir teşekkür mesajı yine de kim olduğunu ele verebilir.',
         ],
         art: String.raw`
  zincirde     üye: ########
@@ -178,46 +220,55 @@ export const lessons12to23: Record<number, LessonText> = {
  web sitesi   "«teşekkürler @sam!»"
               14:02’de atıldı
  ----------------------------
- kanıt kusursuzdu`,
+ oysa kanıt kusursuzdu`,
       },
       {
         learn: [
           {
-            heading: 'Gizli ama okunabilir',
-            body: ['Bu oylama kimin ne seçtiğini hiç yazmaz. Oy verirken ledger’a bak.'],
+            heading: 'Gizli sanılan bir oylama',
+            body: [
+              'Bu oylamada kimin neye oy verdiği hiçbir yere yazılmıyor. Oy verirken ledger’ı dikkatle izle.',
+            ],
             tasks: [
               {
-                todo: 'Ana olarak evet oyu ver.',
-                why: 'Tam bu anda bir sayaç oynadı. İzleyen herkes Ana’nın oyunu biliyor.',
+                todo: 'Ana olarak “evet” oyu ver.',
+                why: 'Ana oy verdiği anda “evet” sayacı arttı. O anda izleyen herkes Ana’nın ne oy verdiğini öğrendi.',
               },
               {
-                todo: 'Ben olarak hayır oyu ver.',
-                why: 'Aynı sızıntı. Kanıt sağlamdı, tasarım değildi.',
+                todo: 'Ben olarak “hayır” oyu ver.',
+                why: 'Aynı bilgi yine ortaya çıktı. Kanıtta bir sorun yoktu, sorun oylamanın tasarımındaydı.',
               },
             ],
           },
         ],
-        prompt: 'Gizli bir tasarım için üç sütun',
-        labels: ['Doğrulayana gerekli', 'Herkes görür', 'Kullanıcıda kalır'],
-        items: ['Üyelik kanıtı', 'İşlemin zaman damgası', 'Belgenin kendisi', 'Atölye kapasitesi'],
-        explain: 'Verinin nerede duracağını seçmeden önce bunu yap.',
+        prompt: 'Gizlilik tasarlarken her bilgiyi doğru yere yerleştir',
+        labels: ['Doğrulayan görmeli', 'Herkes görebilir', 'Kullanıcıda kalmalı'],
+        items: [
+          'Kişinin üye olduğunu gösteren kanıt',
+          'İşlemin yapıldığı saat',
+          'Üyelik belgesinin kendisi',
+          'Atölyenin kaç kişilik olduğu',
+        ],
+        explain: 'Bilgileri nerede saklayacağına karar vermeden önce böyle bir tablo hazırla.',
       },
       {
-        prompt: 'Kayıt gizli, ama bir analiz aracı kullanıcı kimliklerini tutuyor. Ne yaparsın?',
+        prompt:
+          'Kayıt işlemi gizli ama sitedeki bir analiz aracı kullanıcı kimliklerini kaydediyor. Ne yapmalısın?',
         options: [
-          'Aracın ne topladığını ve nereye gönderdiğini gözden geçirirsin',
-          'Hiçbir şey, kanıt bunu kapsıyor',
-          'Kanıtı büyütürsün',
-          'Blokzinciri kapatırsın',
+          'Aracın hangi bilgileri toplayıp nereye gönderdiğini incelemeliyim',
+          'Hiçbir şey, kanıt bunu da gizler',
+          'Kanıtı büyütmeliyim',
+          'Blokzinciri kapatmalıyım',
         ],
-        explain: 'Kanıt, diğer veri akışları hakkında bir şey söylemez.',
+        explain:
+          'Kanıt yalnızca kendi içindeki bilgileri gizler. Sitenin başka araçlara gönderdiği bilgileri gizleyemez.',
       },
       {
         learn: [
           {
-            heading: 'Yan yana iki liste',
+            heading: 'Birlikte okunan iki liste',
             body: [
-              'Zararsız bir liste ile başka bir zararsız liste, birlikte bir sırrı söyleyebilir.',
+              'Tek başına zararsız görünen iki liste yan yana gelince bir sırrı ortaya çıkarabilir.',
             ],
             art: String.raw`
  zincir              kapı kamerası
@@ -226,25 +277,36 @@ export const lessons12to23: Record<number, LessonText> = {
  18:31  ########     18:31  «Joe»`,
           },
         ],
-        prompt: 'Zaman damgası gizliliğe neden zarar verebilir?',
+        prompt: 'Bir işlemin saati, gizliliğe nasıl zarar verebilir?',
         options: [
-          'İnsanların başka yerde gördükleriyle eşleştirilebilir',
-          'Gizli anahtarı açığa çıkarır',
-          'Kanıtı bozar',
-          'Veremez',
+          'Başka bir yerde görülen bir şeyle eşleştirilebilir',
+          'Gizli anahtarı ortaya çıkarır',
+          'Kanıtı geçersiz hale getirir',
+          'Hiçbir şekilde zarar veremez',
         ],
-        explain: 'Zararsız iki bilgi birleşip bir isme dönüşebilir.',
+        explain:
+          'Tek başına bir şey anlatmayan iki bilgi, bir araya gelince bir kişiyi gösterebilir.',
       },
     ],
   },
   15: {
-    title: 'Kanıtı uygulamaya uydur',
-    summary: 'Yanlış veriyle yapılan doğru hesap yine yanlıştır.',
+    title: 'Kanıtı Uygulamana Göre Seç',
+    summary: 'Yanlış bilgiyle yapılan doğru bir hesap, yine yanlış bir sonuç verir.',
     steps: [
       {
-        heading: 'Eksik girdi, sağlam kanıt',
+        learn: [
+          {
+            heading: 'Kanıtlandı, peki doğru mu?',
+            body: [
+              '“Matematiksel olarak kanıtlandı” sözü tartışmayı bitirmiş gibi gelir. Oysa kanıt yalnızca bir hesabın belirli sayılarla doğru yapıldığını söyler. O sayıların nereden geldiği ayrı bir konudur.',
+              'Biri yaşını yanlış yazarsa elinde yanlış bir yaş hakkında kusursuz bir kanıt olur.',
+              'Bu yüzden kanıt kullanan bir uygulama yapmadan önce iki şeyi sor: Tam olarak neyi bilmem gerekiyor? Bunu bir kanıt gösterebilir mi?',
+            ],
+          },
+        ],
+        heading: 'Eksik bilgi, geçerli kanıt',
         body: [
-          'Kanıt, bir denetim toplamının doğru hesaplandığını gösterebilir. Önceden dışarıda bırakılan bir kaydı fark edemez.',
+          'Kanıt, verilen kayıtların toplamının doğru hesaplandığını gösterebilir. Ama baştan listeye alınmamış bir kaydı fark edemez.',
         ],
         art: String.raw`
  verilen            gerçek
@@ -257,9 +319,9 @@ export const lessons12to23: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Kanıtın göremediği',
+            heading: 'Kanıtın bilemeyeceği şey',
             body: [
-              'Kanıt, hesabın doğru yapıldığını gösterir. İçine giren sayının gerçek olup olmadığını bilmez.',
+              'Kanıt, hesabın doğru yapıldığını gösterir. Hesapta kullanılan sayının gerçek olup olmadığını ise bilemez.',
             ],
             art: String.raw`
  gerçek yaş   15
@@ -274,126 +336,160 @@ export const lessons12to23: Record<number, LessonText> = {
  peki 25’i kim onayladı?`,
           },
         ],
-        prompt: 'Kanıt bunu kapsar mı?',
-        labels: ['Kanıt gösterebilir', 'Başka delil gerek'],
+        prompt: 'Bunu kanıt gösterebilir mi, yoksa başka bir delil mi gerekir?',
+        labels: ['Kanıt gösterebilir', 'Başka delil gerekir'],
         items: [
-          'Toplam doğru hesaplandı',
-          'Hiçbir kayıt dışarıda kalmadı',
-          'Oy, oy hakkı olan birinden geldi',
-          'Kimse oy vermeye zorlanmadı',
+          'Toplamın doğru hesaplandığı',
+          'Hiçbir kaydın listeden çıkarılmadığı',
+          'Oyun, oy hakkı olan birinden geldiği',
+          'Kimsenin oy vermeye zorlanmadığı',
         ],
-        explain: 'Kanıta neyin verildiğini hep sor.',
+        explain:
+          'Her zaman şunu sor: Bu kanıt hazırlanırken hangi bilgiler kullanıldı ve onlar nereden geldi?',
       },
       {
         learn: [
           {
-            heading: 'Hakkı var, ama kaç kez?',
+            heading: 'Girme hakkı var ama kaç kez?',
             body: [
-              'Ben listede ve bunu kanıtlayabilir. Tek başına bu, Ben’in yeniden gelmesini engellemez.',
+              'Ben üye listesinde ve bunu kanıtlayabiliyor. Ama yalnızca üyeliği kanıtlatmak, Ben’in ikinci kez girmesini engellemez.',
             ],
             tasks: [
-              { todo: 'Ben olarak gir.', why: 'Kanıtlandı, isim görünmedi.' },
               {
-                todo: 'Ben olarak bir daha gir.',
-                why: 'Bunu ikinci bir kural yaptı: her üye bir kez. Üyelik kanıtı bunu kapsamıyordu.',
+                todo: 'Ben olarak içeri gir.',
+                why: 'Üye olduğunu kanıtladı, kim olduğu ise görünmedi.',
+              },
+              {
+                todo: 'Ben olarak bir kez daha girmeyi dene.',
+                why: 'Onu ikinci bir kural durdurdu: Her üye yalnızca bir kez girebilir. Üyelik kanıtı tek başına bunu sağlamazdı.',
               },
             ],
           },
         ],
-        prompt: 'Seçmenler oy hakkını kanıtlayabiliyor. Oylama için başka ne gerekir?',
+        prompt:
+          'Bir oylamada seçmenler oy hakları olduğunu kanıtlayabiliyor. Başka neye ihtiyaç var?',
         options: [
-          'Birinin iki kez oy vermesini önleyecek bir yol',
-          'Herkese açık isimler',
-          'Daha büyük bir kanıt',
-          'Bir token fiyatı',
+          'Kimsenin iki kez oy verememesini sağlayan bir kurala',
+          'Oy verenlerin adlarının yayınlanmasına',
+          'Daha büyük bir kanıta',
+          'Fiyatı olan bir token’a',
         ],
-        explain: 'Oy hakkı ile kişi başına tek oy farklı kurallardır.',
+        explain:
+          '“Oy hakkı var mı?” ile “Daha önce oy verdi mi?” iki ayrı sorudur ve ikisi için de ayrı bir kural gerekir.',
       },
       {
-        prompt: 'Bir işlem grubunun doğruluğu kanıtlandı. Verisi de gizli mi?',
+        prompt:
+          'Bir grup işlemin doğru yapıldığı kanıtlandı. Bu, işlemlerdeki bilgilerin gizli olduğu anlamına da gelir mi?',
         options: [
-          'Şart değil. Bunlar ayrı özellikler',
+          'Gelmeyebilir, çünkü bunlar iki ayrı özelliktir',
           'Evet, her zaman',
-          'Evet, hızlıysa',
-          'Yalnızca cumaları',
+          'Evet, kanıt hızlı hazırlanıyorsa',
+          'Yalnızca cuma günleri',
         ],
-        explain: 'Doğru çalışma ve gizlilik farklı tasarım kararlarından gelir.',
+        explain:
+          'Bir sistem hesabın doğruluğunu kanıtlayıp bilgileri yine de herkese açık bırakabilir. Gizlilik ayrıca tasarlanmalıdır.',
       },
     ],
   },
   16: {
-    title: 'Çalışan sistemler ne öğretiyor',
-    summary: 'Gerçek projeler kanıtları gizlilik, kimlik, ölçek ve geçmiş için kullanıyor.',
+    title: 'Gerçek Projeler Bize Ne Öğretiyor?',
+    summary:
+      'Bugün çalışan projeler kanıtları gizlilik, kimlik, ölçekleme ve geçmişi küçültmek için kullanıyor.',
     steps: [
       {
-        heading: 'Aynı araç, farklı işler',
-        body: ['Bu sistemlerin hepsi kanıt kullanıyor. Neyi kanıtladıkları farklı.'],
+        learn: [
+          {
+            heading: 'Bunları gerçekten kullanan var mı?',
+            body: [
+              'Dört ders boyunca teori gördün, bu soruyu sormak hakkın. Cevap evet, üstelik çok farklı işler için: gizli ödemeler, kimlik doğrulama, daha az yere daha çok işlem sığdırma.',
+              'Kendin bir şey yapmadan önce başkalarına bakmak faydalıdır. Neyin işe yaradığını görürsün. “Sıfır bilgi kanıtı kullanıyor” cümlesinin, neyin gizli olduğunu henüz söylemediğini de fark edersin.',
+              'Bundan sonra Midnight’ı diğerlerinden ayıran şeyi anlatmak da senin için kolaylaşacak.',
+            ],
+          },
+        ],
+        heading: 'Aynı araç, farklı amaçlar',
+        body: [
+          'Bu projelerin hepsi sıfır bilgi kanıtlarından yararlanıyor ama her biri farklı bir şeyi kanıtlıyor.',
+        ],
         art: String.raw`
  Zcash        gizli ödemeler
  Privado ID   kimlik belgeleri
  ZKsync       ölçekleme
  Starknet     ölçekleme
- Mina         özyinelemeli kanıt`,
+ Mina         iç içe kanıtlar`,
       },
       {
         learn: [
           {
-            heading: 'Her biri tek satırda beş proje',
+            heading: 'Beş projeyi kısaca tanı',
             body: [
-              'Ayrıntılarını bilmen gerekmez. Her birinin kanıtı ne için kullandığını aklında tut.',
+              'Ayrıntıları ezberlemen gerekmez. Her projenin kanıtları ne için kullandığını bilmen yeterli.',
             ],
             notes: [
-              'Göndereni, alanı ve tutarı gizli kalabilen ödemeler.',
-              'Belgeyi göstermeden, hakkındaki bir şeyin doğru olduğunu göstermek.',
-              'Yer kazanmak için birçok işlemi tek kanıta sığdırmak.',
-              'Bir önceki kanıtı da içeren kanıt, o da öncekini. Zincir küçük kalır.',
+              'Gönderenin, alıcının ve tutarın gizli kalabildiği ödemeler.',
+              'Belgeni göstermeden, kendinle ilgili bir bilginin doğru olduğunu kanıtlarsın.',
+              'Çok sayıda işlemi tek bir kanıtta toplar, böylece zincirde daha az yer kaplar.',
+              'Her yeni kanıt bir önceki kanıtı da kapsar, o da ondan öncekini. Böylece zincir küçük kalır.',
             ],
           },
         ],
-        prompt: 'Burada neyle anılıyor?',
-        labels: ['Ödeme', 'Kimlik', 'Ölçek', 'Özyineleme'],
+        prompt: 'Bu proje, kanıtları en çok ne için kullanıyor?',
+        labels: ['Ödeme', 'Kimlik', 'Ölçekleme', 'İç içe kanıt'],
         items: ['Zcash', 'Privado ID', 'Starknet', 'Mina'],
-        explain: 'Örneği moda kelimeyle değil, yaptığı işle eşleştir.',
+        explain: 'Bir projeyi, kullandığı havalı kelimelerle değil, çözdüğü sorunla hatırla.',
       },
       {
-        prompt: 'Büyük bir işlem grubunu ucuza doğrulamak istiyorsun. En yakın örnek?',
-        options: ['ZKsync veya Starknet', 'Privado ID', 'Tornado Cash', 'Kâğıt fiş'],
-        explain: 'Geçerlilik kanıtları, bir grubun tamamını tek seferde denetletir.',
+        prompt:
+          'Büyük bir işlem grubunun doğruluğunu ucuza kontrol etmek istiyorsun. Hangi örneğe bakarsın?',
+        options: ['ZKsync ya da Starknet', 'Privado ID', 'Tornado Cash', 'Kâğıt bir fiş'],
+        explain:
+          'Bu projelerde tek bir kanıtı kontrol etmek, bütün işlem grubunun doğru olduğunu görmek için yeterlidir.',
       },
       {
-        prompt: 'Küçük bir kanıt bütün geçmişi kapsıyor. Verinin tamamı elinde mi?',
+        prompt:
+          'Küçük bir kanıt, zincirin bütün geçmişinin doğru olduğunu gösteriyor. Bu durumda bütün verilere sahip misin?',
         options: [
-          'Hayır. Neye bağlandığını ve verinin nereden alınacağını sor',
-          'Evet, kanıtın içinde',
-          'Evet, kanıtlar her şeyi saklar',
-          'Yalnızca özyinelemeliyse',
+          'Hayır, verilerin nerede saklandığını ayrıca öğrenmem gerekir',
+          'Evet, hepsi kanıtın içindedir',
+          'Evet, kanıtlar bütün verileri saklar',
+          'Yalnızca kanıtlar iç içeyse',
         ],
-        explain: 'Geçmişi kanıtlamak ile saklamak farklı şeyler.',
+        explain: 'Geçmişin doğru olduğunu kanıtlamak başka, o geçmişi saklamak başkadır.',
         art: String.raw`
  [tx][tx][tx][tx][tx][tx]
             |
             v
         «[kanıt]»
 
- denetlenecek kadar küçük,
- verinin kopyası değil`,
+ hızlıca kontrol edilir
+ ama verinin kopyası değildir`,
       },
     ],
   },
   17: {
-    title: 'Neyin açıklanacağını tasarlamak',
+    title: 'Neyin Açıklanacağına Karar Vermek',
     summary:
-      'Neyin açık olacağına tek tek karar ver. Benzersiz bir ayrıntı kanıtı boşa çıkarabilir.',
+      'Her bilgi için ayrı ayrı karar ver: Herkese açık mı, gizli mi? Tek bir benzersiz ayrıntı bile kimliği ele verebilir.',
     steps: [
       {
-        heading: 'Herkesin ne göreceğini sen seç',
+        learn: [
+          {
+            heading: 'Her şeyi gizle mi, her şeyi göster mi?',
+            body: [
+              'Her şey gizli olursa kurallara uyulup uyulmadığını kimse kontrol edemez. Her şey açık olursa da kimse uygulamanı kişisel bir iş için kullanmak istemez. İşe yarayan uygulamalar bu ikisinin arasındadır.',
+              'Midnight’ta her bilgi için ayrı ayrı karar verebilirsin. Bu bir özgürlüktür ama aynı zamanda bir sorumluluktur, çünkü bu kararı senin yerine kimse vermez.',
+              'Bu derste bunu bir örnek üzerinde deneyeceksin. Compact’in, bir bilgiyi yanlışlıkla yayınlamanı nasıl engellediğini de göreceksin.',
+            ],
+          },
+        ],
+        heading: 'Herkesin neyi göreceğini sen seçersin',
         body: [
-          'Midnight uygulamaları açıkta doğrulayıp ayrıntıları koruyabilir. Hangi bilginin nereye gideceğine sen karar verirsin.',
+          'Midnight uygulamalarında bir kuralın sağlandığını herkes kontrol edebilir, ayrıntılar ise gizli kalabilir. Hangi bilginin nerede duracağına sen karar verirsin.',
         ],
         art: String.raw`
  HERKES GÖRÜR
  atölye      Cmt 14:00
- kalan yer   20'de 6
+ kalan yer   20 yerden 6’sı
  üye mi?     «kanıtlandı»
 
  GİZLİ KALIR
@@ -403,79 +499,91 @@ export const lessons12to23: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Mühürlü mü, açık mı?',
+            heading: 'Herkese ne gider, sende ne kalır?',
             body: [
-              'Burada biri şuna karar vermiş: teklif sende kalsın, zincire yalnızca mühürlü zarf gitsin. Çağrıdan sonra iki kutuyu karşılaştır.',
+              'Bu sözleşmeyi tasarlayan kişi şuna karar vermiş: Teklif sende kalacak, zincire yalnızca mühürlü zarf gidecek. Çağrıdan sonra iki kutuyu karşılaştır.',
             ],
             tasks: [
               {
-                todo: 'Ana olarak 40’ı mühürle.',
-                why: 'Solda herkesin gördüğü, sağda sende kalan. Bu çizgiyi çekmek tasarımcı olarak senin işin.',
+                todo: 'Ana olarak 40’lık bir teklif mühürle.',
+                why: 'Soldaki kutuyu herkes görüyor, sağdaki ise yalnızca sende. Tasarımcı olarak bu sınırı nereye çizeceğine sen karar verirsin.',
               },
             ],
           },
         ],
-        prompt: 'Atölye kaydı',
-        labels: ['Açık', 'Gizli'],
+        prompt: 'Bir atölye kaydında hangi bilgi herkese açık, hangisi gizli olmalı?',
+        labels: ['Herkese açık', 'Gizli'],
         items: [
-          'Başlama saati',
+          'Atölyenin başlama saati',
           'Kalan yer sayısı',
-          'Başvuranın adı',
-          'Belgenin seri numarası',
-          'Kaç yerin sponsorlu olduğu',
+          'Katılımcının adı',
+          'Üyelik belgesinin seri numarası',
+          'Kaç kişinin ücretinin sponsorlarca ödendiği',
         ],
-        explain: 'Tek bir kişiyi gösteren her şey gizli kalır.',
+        explain: 'Belirli bir kişiyi gösterebilecek her bilgi gizli kalmalı.',
       },
       {
-        prompt: 'Hangi tasarım mantıklı?',
+        prompt: 'Bu tasarımlardan hangisi mantıklı?',
         options: [
-          'Kapasiteyi yayınla, belgenin seri numarasını gizli tut',
-          'Herkes denetlesin diye seri numaralarını yayınla',
-          'Başvuranların listesini yayınla',
-          'Atölyenin başlama saatini gizle',
+          'Yer sayısını yayınlamak, belgelerin seri numarasını gizli tutmak',
+          'Herkes kontrol edebilsin diye seri numaralarını yayınlamak',
+          'Başvuranların listesini yayınlamak',
+          'Atölyenin başlama saatini gizlemek',
         ],
-        explain: 'Seri numarası benzersizdir, sahibini ele verebilir.',
+        explain:
+          'Her belgenin seri numarası farklıdır. Bu yüzden numara, belgenin kime ait olduğunu ele verebilir.',
       },
       {
-        prompt: 'Kanıtın hangi kuralı uygulayacağına kim karar verir?',
+        prompt: 'Kanıtın hangi kuralı kontrol edeceğine kim karar verir?',
         options: [
-          'Uygulamanın politikası ve kodu',
-          'Ağ, kendiliğinden',
+          'Uygulamanın kurallarını belirleyen ve kodlayan kişiler',
+          'Ağ, kendiliğinden karar verir',
           'Kullanıcının cüzdanı',
-          'Zinciri okuyan herkes',
+          'Zinciri okuyan herhangi biri',
         ],
-        explain: 'Ağ kanıtı denetler. Senin politikanı yazmaz.',
+        explain:
+          'Ağ yalnızca kanıtın geçerli olup olmadığını kontrol eder. Kuralın kendisini sen yazarsın.',
       },
       {
         learn: [
           {
-            heading: 'Tersi',
+            heading: 'Bu kez bilerek yayınla',
             body: [
-              'Bu sözleşme yayınlamak için yapıldı. Kodundaki disclose kelimesi buna izin veriyor.',
+              'Bu sözleşmenin amacı bir mesajı herkese göstermek. Koddaki disclose kelimesi, “bunu bilerek açıklıyorum” demektir.',
             ],
             tasks: [
               {
-                todo: 'Bir mesaj kaydet.',
-                why: 'Ledger’da kelimesi kelimesine duruyor. disclose olmasaydı sözleşme derlenmezdi bile.',
+                todo: 'Bir mesaj yazıp kaydet.',
+                why: 'Mesajın ledger’da kelimesi kelimesine görünüyor. disclose yazılmasaydı bu sözleşme derlenmezdi bile.',
               },
             ],
           },
         ],
-        prompt: 'Compact’te yayınlamak açıkça belirtilir',
+        prompt: 'Mesajı bilerek herkese açık yapan kelimeyi tamamla',
         explain:
-          'disclose(), gizli bir değerin bilerek açıldığını belirtir. O olmadan derleyici reddeder.',
+          'disclose(), gizli olabilecek bir değeri bilerek açıkladığını gösterir. Yazmazsan derleyici hata verir, böylece bir bilgiyi yanlışlıkla yayınlamazsın.',
       },
     ],
   },
   18: {
-    title: 'Hesaplar ve harcanmamış çıktılar',
-    summary: 'Aynı bakiye, iki farklı tutma biçimi.',
+    title: 'Hesaplar ve Harcanmamış Çıktılar',
+    summary: 'Aynı bakiyeyi kaydetmenin iki farklı yolu var.',
     steps: [
       {
-        heading: 'Tek sayı veya çok parça',
+        learn: [
+          {
+            heading: 'Paran aslında nasıl tutuluyor?',
+            body: [
+              'Cüzdanın sana tek bir sayı gösterir. Arkasında gerçekten tek bir sayı olabilir ya da cüzdanın senin için topladığı birkaç parça olabilir. Dışarıdan bakınca bu fark anlaşılmaz.',
+              'Ama ilk başta tuhaf gelen şeyleri açıklar: Neden “para üstü” var? Yeterli paran olduğu halde bir ödeme neden bekliyor? Neden bazı işlemler aynı anda yapılabiliyor, bazıları yapılamıyor?',
+              'Midnight bu iki yöntemi de kullanır. Bu yüzden aralarındaki farkı bilmek işine yarayacak.',
+            ],
+          },
+        ],
+        heading: 'Tek bir sayı ya da birçok parça',
         body: [
-          'Bir kulübün 10 kredisi var, 4’ünü gönderiyor. Hesap modelinde yalnızca sayı değişir.',
-          'Çıktılarla, 7’lik parçayı bütünüyle harcar ve 3 geri alır.',
+          'Bir kulübün 10 kredisi var ve 4’ünü gönderiyor. Hesap modelinde yalnızca bir sayı değişir: 10 yerine 6 yazılır.',
+          'Çıktı (UTXO) modelinde kulübün elinde 7’lik ve 3’lük iki parça vardır. 7’lik parçayı bütünüyle harcar ve para üstü olarak 3’lük yeni bir parça alır.',
         ],
         art: String.raw`
  HESAP      10  --->  6
@@ -485,62 +593,84 @@ export const lessons12to23: Record<number, LessonText> = {
            [3]  --->  [3] duruyor`,
       },
       {
-        prompt: '4 gönderdikten sonra kulübün toplamı ne kadar?',
-        options: ['6, iki tane 3’lük çıktıda', '3, tek çıktıda', '7, tek çıktıda', '10'],
-        explain: 'Para üstü olarak 3, bir de hiç dokunmadığı 3.',
+        prompt: 'Çıktı modelinde kulüp 4 kredi gönderdi. Şimdi elinde ne var?',
+        options: [
+          'Toplam 6 kredi, iki tane 3’lük parça halinde',
+          'Toplam 3 kredi, tek parça halinde',
+          'Toplam 7 kredi, tek parça halinde',
+          'Hâlâ 10 kredi',
+        ],
+        explain:
+          'Parçalardan biri para üstü olarak geri geldi. Diğeri zaten elindeydi ve hiç harcanmadı.',
       },
       {
         learn: [
           {
-            heading: 'Bir çıktıyı harca',
-            body: ['Bu modelde bakiyen değil, parçaların var. Onları tüketir, yenilerini alırsın.'],
+            heading: 'Parça harca, yeni parça al',
+            body: [
+              'Bu modelde tek bir bakiyen yoktur, elinde parçalar vardır. Ödeme yaparken eski parçalar tükenir, yerlerine yenileri oluşur.',
+            ],
             tasks: [
               {
-                todo: '60’ı eksik parçayla ödemeyi dene.',
-                why: 'Reddedildi: ücret de hesaba girer.',
+                todo: '60’lık ödemeyi yetmeyen parçalarla dene.',
+                why: 'Reddedildi. Seçtiğin parçalar ödemenin yanında işlem ücretini de karşılamalı.',
               },
               {
-                todo: 'Şimdi doğru öde.',
-                why: 'Eski parçalar gitti, para üstü ise sana ait yeni bir parça.',
+                todo: 'Şimdi yeterli parçalarla öde.',
+                why: 'Harcadığın parçalar yok oldu. Para üstün ise sana ait yeni bir parça olarak geldi.',
               },
             ],
           },
         ],
-        prompt: 'Kulüp, 6 göndermek için 9 kredilik bir çıktı harcıyor. Ücret yok. Para üstü?',
+        prompt:
+          'Kulüp 6 kredi göndermek için 9’luk bir parça harcıyor. Ücret olmadığına göre para üstü ne kadar?',
         options: ['3 kredi', '6 kredi', '9 kredi', '0'],
-        explain: 'Çıktı bütünüyle harcanır. 9 − 6 geri gelir.',
+        explain: 'Parça bütünüyle harcanır, 9 − 6 = 3 kredi para üstü olarak geri gelir.',
       },
       {
-        prompt: 'İki işlemin ikisi birden başarılı olamıyor. Neden olabilir?',
+        prompt: 'İki işlemden yalnızca biri başarılı olabiliyor. Bunun sebebi ne olabilir?',
         options: [
-          'Aynı çıktıyı kullanıyor ya da ortak durumda çakışıyorlar',
-          'Aynı gün gönderildiler',
-          'Ücretleri farklı',
-          'Farklı cüzdanlardan geliyorlar',
+          'İkisi de aynı parçayı harcamak ya da aynı ortak bilgiyi değiştirmek istiyordur',
+          'İkisi de aynı gün gönderilmiştir',
+          'Ücretleri birbirinden farklıdır',
+          'Farklı cüzdanlardan gönderilmişlerdir',
         ],
-        explain: 'Bağımsız çıktılar bazı çakışmaları önler, hepsini değil.',
+        explain:
+          'Herkesin kendi parçasını harcaması çakışmaları azaltır ama tamamen ortadan kaldırmaz.',
       },
       {
-        prompt: 'İki ayrı soru',
-        labels: ['Durum nasıl tutulur', 'Ne açıklanır'],
+        prompt: 'Bu soru neyle ilgili?',
+        labels: ['Bilgi nasıl saklanıyor?', 'Kim neyi görüyor?'],
         items: [
-          'Hesap mı, UTXO mu?',
-          'Tutar görünüyor mu?',
-          'Gözlemciler harcama bağlantılarını izleyebilir mi?',
-          'Tek bir ortak sayaç mı var?',
+          'Hesap modeli mi, UTXO modeli mi?',
+          'Gönderilen tutar görünüyor mu?',
+          'Bir parçanın nereden nereye gittiği izlenebiliyor mu?',
+          'Herkes aynı sayacı mı kullanıyor?',
         ],
-        explain: 'Bir UTXO tamamen açık da olabilir, gizli (shielded) de.',
+        explain:
+          'UTXO modeli kullanmak tek başına gizlilik sağlamaz. Bir UTXO herkese açık da olabilir, gizli (shielded) de.',
       },
     ],
   },
   19: {
-    title: 'Kachina: ortak ve gizli durum',
-    summary: 'Ortak durum izin veriyorsa, gizli girdiler açık bir değişikliği gerekçelendirebilir.',
+    title: 'Kachina: Ortak Durum ve Gizli Durum',
+    summary:
+      'Gizli bilgini göstermeden herkese açık bir değişiklik yapabilirsin. Yeter ki değişiklik, ortak durumun kurallarına uysun.',
     steps: [
       {
-        heading: 'İki durum, tek sözleşme',
+        learn: [
+          {
+            heading: 'Göremedikleri bir şeyi nasıl kontrol ediyorlar?',
+            body: [
+              'Genelde ağdaki herkes sözleşmeyi aynı verilerle çalıştırır ve sonuçları karşılaştırır. Gizli verilerde bu mümkün değildir, çünkü o veriler başka kimsede yoktur.',
+              'Bu yüzden iş ikiye bölünür. Gizli kısım senin cihazında çalışır. Ağa ise yalnızca yapmak istediğin değişiklik ve bunun kurallara uyduğunu gösteren bir kanıt gider.',
+              'Midnight’ın özü bu iş bölümüdür. İleride sözleşme yazarken her değer için kendine soracaksın: Bu hangi tarafta duruyor?',
+            ],
+          },
+        ],
+        heading: 'Bir sözleşmenin iki tarafı',
         body: [
-          'Kachina modelinde sözleşme, gizli verini kullanarak herkesin denetleyebileceği bir değişiklik önerir.',
+          'Kachina, Midnight sözleşmelerinin dayandığı modeldir. Sözleşme senin cihazında gizli bilgini kullanır ve ortak durumda yapılacak bir değişiklik önerir. Bu değişikliğin kurala uygun olduğunu herkes kontrol edebilir.',
         ],
         art: String.raw`
  SENİN CİHAZIN    ORTAK DEFTER
@@ -554,79 +684,96 @@ export const lessons12to23: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'İki kanıt, tek durum',
+            heading: 'İki kanıt aynı sayıyı değiştirmek istiyor',
             body: [
-              'Bu sözleşme ziyaretçiyi, sayıyı okuyup bir fazlasını yazarak sayar. Ana ile Ben birer doğru kanıt üretir.',
+              'Bu sözleşme ziyaretçileri sayıyor: Mevcut sayıyı okuyor, bir fazlasını yazıyor. Ana ve Ben kendi kanıtlarını doğru şekilde hazırladı.',
             ],
             tasks: [
               {
-                todo: 'İkisini aynı anda gönder.',
-                why: 'Ben’in kanıtı vardığında ortak durum değişmişti. Kanıt doğruydu, ama artık değil.',
+                todo: 'İki işlemi de aynı anda gönder.',
+                why: 'Ben’in kanıtı ulaştığında ortaktaki sayı çoktan değişmişti. Kanıt hazırlandığında doğruydu ama artık eskimişti.',
               },
             ],
           },
         ],
-        prompt: 'İki kişinin de kanıtı geçerli, ama tek yer kaldı. Ne olur?',
+        prompt: 'İki kişinin de kanıtı geçerli ama tek bir yer kaldı. Ne olur?',
         options: [
-          'İlk başaran yeri alır, ikincisi yer kontrolüne takılır',
-          'İkisi de girer',
-          'İkisi de giremez',
-          'Yer bölünür',
+          'İşlemi önce kabul edilen yeri alır, diğeri “yer yok” diye reddedilir',
+          'İkisi de yer alır',
+          'İkisi de yer alamaz',
+          'Yer ikisi arasında paylaştırılır',
         ],
-        explain: 'Her işlem, karşılaştığı duruma göre denetlenir.',
+        explain: 'Her işlem, ağa ulaştığı andaki duruma göre kontrol edilir.',
       },
       {
-        prompt: 'Yer bulamayan kişi hâlâ üye sayılır mı?',
+        prompt: 'Yer kalmadığı için kaydolamayan kişi hâlâ üye midir?',
         options: [
-          'Evet. Uygunluk ile boş yer ayrı konular',
-          'Hayır, kanıt yok olur',
-          'Hayır, üyeliğini kaybeder',
-          'Yalnızca yeniden öderse',
+          'Evet, üye olmak ile boş yer bulmak ayrı şeylerdir',
+          'Hayır, kanıtı yok edilmiştir',
+          'Hayır, üyeliği de sona ermiştir',
+          'Yalnızca yeniden ödeme yaparsa',
         ],
-        explain: 'Belgesinde sorun yok. Salon dolu.',
+        explain: 'Belgesinde hiçbir sorun yok, yalnızca salon dolu.',
       },
       {
-        prompt: 'Önerilen bir değişiklik kuralları ne zaman sağlamalı?',
+        prompt: 'Önerilen bir değişiklik, kurallara hangi anda uygun olmalıdır?',
         options: [
-          'Kabul edildiği anda, ilgili ortak duruma göre',
-          'Yalnızca yazıldığı anda',
+          'Ağ onu kabul ederken, ortak durumun o anki haline göre',
+          'Yalnızca hazırlandığı anda',
           'Yalnızca kullanıcı giriş yaptığında',
-          'Kanıt varsa hiçbir zaman',
+          'Kanıtı varsa hiçbir zaman uygun olması gerekmez',
         ],
-        explain: 'Sen hazırladıktan sonra durum değişmiş olabilir.',
+        explain:
+          'Sen işlemi hazırladıktan sonra ortak durum değişmiş olabilir. Bu yüzden son kontrol, kabul edilirken yapılır.',
       },
       {
         learn: [
           {
-            heading: 'İki kutuya da bak',
-            body: ['Her çağrının açık ve gizli bir yanı vardır.'],
+            heading: 'Bir çağrının iki tarafına da bak',
+            body: ['Her çağrının herkese açık bir tarafı, bir de gizli tarafı vardır.'],
             tasks: [
               {
-                todo: 'Ana olarak bir sayı kilitle.',
-                why: 'Sayı ve parmak izi ortak tarafta. Gizli anahtar yalnızca Ana’nın tarafında.',
+                todo: 'Ana olarak bir sayıyı kilitle.',
+                why: 'Sayı ve anahtarın parmak izi ortak tarafta duruyor. Gizli anahtar ise yalnızca Ana’nın cihazında.',
               },
             ],
           },
         ],
-        prompt: 'Nerede durur?',
-        labels: ['Ortak durum', 'Gizli durum'],
-        items: ['Yer sayacı', 'Üyelik belgesi', 'Kaydın açık veya kapalı olması', 'Doğum tarihin'],
-        explain: 'Sayaç herkese gerekli. Doğum tarihin kimseye gerekli değil.',
+        prompt: 'Bu bilgi nerede durmalı?',
+        labels: ['Ortak durumda', 'Gizli durumda'],
+        items: [
+          'Dolan yerlerin sayısı',
+          'Üyelik belgen',
+          'Kayıtların açık olup olmadığı',
+          'Doğum tarihin',
+        ],
+        explain:
+          'Yer sayısını herkesin bilmesi gerekir. Doğum tarihini ise kimsenin bilmesine gerek yok.',
       },
     ],
   },
   20: {
-    title: 'Gizli ve açık işlemler',
-    summary: 'Shielding belirli verileri korur. Görünmezlik pelerini değildir.',
+    title: 'Gizli ve Herkese Açık İşlemler',
+    summary: 'Gizli (shielded) işlemler belirli bilgileri korur. Seni tamamen görünmez yapmaz.',
     steps: [
       {
-        heading: 'Önce taahhüt, sonra nullifier',
+        learn: [
+          {
+            heading: 'Göremediğin bir şeyin üstünü nasıl çizersin?',
+            body: [
+              'Ödemeler herkese açıksa bir coin’in harcanıp harcanmadığını görmek kolaydır. Gizliyse bir sorun çıkar: Birinin aynı gizli coin’i iki kez harcadığını ağ nasıl fark edecek?',
+              'Çözüm iki ayrı işarettir. Biri “burada bir şey var” der, diğeri “bir şey kullanıldı” der. Hangi iki işaretin birbirine ait olduğunu ise kimse anlayamaz.',
+              'Aynı yöntemi oylama, kupon ve bilet gibi işler için kendi sözleşmelerinde de kullanacaksın.',
+            ],
+          },
+        ],
+        heading: 'Önce taahhüt, harcanınca nullifier',
         body: [
-          'Taahhüt (commitment), gizli bir değerin yerini tutar. Nullifier onun kullanıldığını işaretler, hangisi olduğunu göstermez.',
+          'Taahhüt (commitment), gizli bir değerin yerine zincire yazılan mühürlü bir zarf gibidir. O değer kullanıldığında zincire bir nullifier yazılır. Nullifier “biri kullanıldı” der ama hangisinin kullanıldığını göstermez.',
         ],
         art: String.raw`
- AÇIK (UNSHIELDED)
- çıktı #12 --> harcandı  Mert'e 40
+ HERKESE AÇIK (UNSHIELDED)
+ çıktı #12 --> harcandı  Mert’e 40
 
  GİZLİ (SHIELDED)
  taahhüt      9f3c...
@@ -637,62 +784,75 @@ export const lessons12to23: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'İsimsiz koçan',
+            heading: 'Üzerinde isim yazmayan bir koçan',
             body: [
-              'Ana da Ben de üye listesinde. used, girenlerin koçanlarını toplar, böylece kimse iki kez giremez.',
+              'Ana ve Ben üye listesinde. İçeri giren her üyenin koçanı used listesine ekleniyor, böylece kimse ikinci kez giremiyor.',
             ],
             tasks: [
               {
-                todo: 'Ben olarak gir.',
-                why: 'used içinde bir koçan belirdi. Nullifier bu. Ondan Ana mı Ben mi anlayabilir misin? Kimse anlayamaz.',
+                todo: 'Ben olarak içeri gir.',
+                why: 'used listesine bir koçan eklendi. İşte nullifier budur. Ona bakarak girenin Ana mı Ben mi olduğunu kimse anlayamaz.',
               },
               {
-                todo: 'Ben olarak yeniden dene.',
-                why: 'Aynı sır aynı koçanı verir, bu yüzden reddedildi.',
+                todo: 'Ben olarak bir kez daha dene.',
+                why: 'Aynı gizli anahtardan hep aynı koçan çıkar. Koçan listede olduğu için reddedildi.',
               },
             ],
           },
         ],
-        prompt: 'Hangisi?',
+        prompt: 'Bu cümle hangisini anlatıyor?',
         labels: ['Taahhüt', 'Nullifier'],
         items: [
-          'Gizli bir değerin yerini tutar',
-          'Bir kaynağın kullanıldığını gösterir',
-          'Aynı notun iki kez harcanmasını önler',
+          'Gizli bir değerin yerine zincirde durur',
+          'Bir şeyin kullanıldığını gösterir',
+          'Aynı token’ın iki kez harcanmasını engeller',
         ],
-        explain: 'Biri değeri gizler, diğeri yeniden kullanımı engeller.',
+        explain: 'Taahhüt değeri gizler, nullifier ise onun ikinci kez kullanılmasını engeller.',
       },
       {
-        prompt: 'Bir hazine, ödemelerini topluluğun denetlemesini istiyor. Hangisi uyar?',
+        prompt:
+          'Bir topluluk, hazinesinden yapılan ödemeleri herkesin inceleyebilmesini istiyor. Hangisi uygundur?',
         options: [
-          'Açık (unshielded) işlemler',
-          'Yalnızca gizli işlemler',
+          'Herkese açık (unshielded) işlemler',
+          'Yalnızca gizli (shielded) işlemler',
           'Hiç kayıt tutmamak',
-          'Gizli bir tablo',
+          'Kimseyle paylaşılmayan bir tablo',
         ],
-        explain: 'Burada amaç zaten görünür olmak.',
+        explain:
+          'Burada istenen şey zaten ödemelerin görünmesi. Gizlilik her durumda doğru seçim değildir.',
       },
       {
-        prompt: 'Bir ödeme shielded. Yine de bir şey sızabilir mi?',
+        prompt: 'Gizli (shielded) bir ödeme yaptın. Yine de hakkında bir şey öğrenilebilir mi?',
         options: [
-          'Evet. Açık alanlar ve zincir dışı kayıtlar ipucu verebilir',
-          'Hayır, her şey gizli',
-          'Yalnızca gizli anahtar',
-          'Yalnızca test ağlarında',
+          'Evet, herkese açık alanlar ve zincir dışındaki kayıtlar ipucu verebilir',
+          'Hayır, her şey gizlidir',
+          'Yalnızca gizli anahtarım öğrenilebilir',
+          'Yalnızca test ağlarında öğrenilebilir',
         ],
-        explain: 'Shielding, kapsadığı verileri korur.',
+        explain:
+          'Shielded bir işlem tutarı ve sahibini gizler. İşlemin ne zaman yapıldığı gibi bilgiler ise görünmeye devam eder.',
       },
     ],
   },
   21: {
-    title: 'Bir istekten kabul edilmiş işleme',
-    summary: 'Gönderildi, bloğa girdi ve başarılı oldu: üçü farklı şeyler.',
+    title: 'Düğmeye Bastıktan Sonra: Bir İşlemin Yolu',
+    summary: 'Bir işlemin gönderilmesi, bloğa girmesi ve başarılı olması üç ayrı şeydir.',
     steps: [
       {
-        heading: 'Bir işlemin yolu',
+        learn: [
+          {
+            heading: '“Gönderildi” demek “tamamlandı” demek değil',
+            body: [
+              'Bir düğmeye basıyorsun, ekranda bir tekerlek dönmeye başlıyor. O sırada neler oluyor? İşlemin gerçekten başarılı olduğundan ne zaman emin olabilirsin?',
+              'Uygulamalardaki birçok hata erken sevinmekten kaynaklanır: İşlem yalnızca gönderilmiştir ama sayfada “başarılı” yazar.',
+              'Aradaki aşamaları bilirsen bu tür mesajları doğru yorumlarsın. İleride kendi kullanıcılarına da daha doğru mesajlar yazarsın.',
+            ],
+          },
+        ],
+        heading: 'Bir işlem hangi aşamalardan geçer?',
         body: [
-          'İşlemin bir bloğa girip yine de istediğini yapmamış olabilir.',
-          'Midnight, ücret gibi garantili etkileri başarısız olabilecek kısımdan ayırır.',
+          'Bir işlem bloğa girmiş olabilir ama istediğin şeyi yine de yapamamış olabilir.',
+          'Midnight bir işlemi iki kısma ayırır. Ücret gibi kesin gerçekleşecek etkiler bir kısımda, başarısız olabilecek asıl işlem diğer kısımdadır.',
         ],
         art: String.raw`
  hazırla --> kanıtla --> gönder
@@ -700,79 +860,92 @@ export const lessons12to23: Record<number, LessonText> = {
                          v
                      bloğa girdi
                        /    \
-             garantili     olabilir
-               ücret       «yer?»`,
+                kesin     belirsiz
+                ücret     «boş yer?»`,
       },
       {
         learn: [
           {
-            heading: 'Bir satın almayı izle',
+            heading: 'Bir bilet alımını baştan sona izle',
             body: [
-              'Bir bilet dükkânının ziyaretçisisin, cüzdandaki düğmelere de sen basıyorsun. Bu, gerçek bir uygulamanın yaptıklarının modeli.',
+              'Bir bilet sitesinin ziyaretçisisin, cüzdandaki düğmelere de sen basıyorsun. Bu, gerçek bir uygulamada olanların küçük bir modeli.',
             ],
             tasks: [
               {
                 todo: 'Cüzdanı bağla.',
-                why: 'Sayfa artık sorabilir. Kendisi hiçbir şey imzalayamaz.',
+                why: 'Sayfa artık cüzdana istek gönderebilir. Ama senin yerine hiçbir şeyi imzalayamaz.',
               },
               {
-                todo: 'Bilet al ve kesinleşene kadar ilerle.',
-                why: 'Beş durak. Sonuncuya kadar “satın alındı” demek yalnızca bir söz olurdu.',
+                todo: 'Bilet al ve işlem kesinleşene kadar ilerle.',
+                why: 'Beş aşamadan geçtin. Sonuncusu tamamlanmadan “bilet alındı” demek yanlış olurdu.',
               },
             ],
           },
         ],
-        prompt: 'Aşamaları sırala',
+        prompt: 'Bir işlemin aşamalarını sıraya koy',
         lines: [
           'İşlemi hazırla',
-          'Kanıtı üret',
-          'Bir düğüme gönder',
-          'Bir bloğa gir',
-          'İşlemin sonucuna bak',
+          'Kanıtı hazırla',
+          'İşlemi bir düğüme gönder',
+          'İşlem bir bloğa eklenir',
+          'İşlemin başarılı olup olmadığını kontrol et',
         ],
-        explain: 'Sonuç en son bakacağın şeydir, asıl önemli olan da odur.',
+        explain: 'En son sonuca bakarsın ama asıl önemli olan da odur.',
       },
       {
-        prompt: 'İşlemin blokta, ama cüzdan hâlâ “bekliyor” diyor. Neden?',
+        prompt:
+          'İşlemin bir bloğa girdi ama cüzdanın hâlâ “bekliyor” diyor. Bunun sebebi ne olabilir?',
         options: [
-          'İndeksleyicisi geride kalmış ya da daha çok onay bekliyor olabilir',
-          'İşlem sahte',
-          'Ücret iade edildi',
-          'Kanıtların süresi dolar',
+          'Indexer geride kalmıştır ya da cüzdan daha fazla onay bekliyordur',
+          'İşlem sahtedir',
+          'Ücret iade edilmiştir',
+          'Kanıtın süresi dolmuştur',
         ],
-        explain: 'Cüzdanın gördüğü, zincirin gerisinde kalabilir.',
+        explain: 'Cüzdanın gösterdiği bilgi, zincirin biraz gerisinde kalabilir.',
       },
       {
-        prompt: 'Ücret alındı. Uygulama “Yer ayrıldı” diyebilir mi?',
+        prompt: 'İşlem ücreti alındı. Uygulama hemen “Yerin ayrıldı” yazabilir mi?',
         options: [
-          'Henüz değil. İşlemin sonucuna ayrıca bakmalı',
-          'Evet, ödendiyse tamamdır',
-          'Evet, sayfa yenilenince',
-          'Yalnızca DUST kaldıysa',
+          'Hayır, önce asıl işlemin başarılı olup olmadığına bakmalı',
+          'Evet, ücret alındıysa işlem tamamdır',
+          'Evet, sayfa yenilendikten sonra',
+          'Yalnızca cüzdanda DUST kaldıysa',
         ],
-        explain: 'Ücret ve sonuç ayrı ele alınır.',
+        explain:
+          'Ücretin alınması, işlemin başarılı olduğu anlamına gelmez. İkisine ayrı ayrı bakılır.',
       },
       {
-        prompt: 'Kanıtını uzaktaki bir servis üretiyor. Bu neyi değiştirir?',
+        prompt: 'Kanıtını, başka birinin çalıştırdığı bir servis hazırlıyor. Bu neyi değiştirir?',
         options: [
-          'Gizli girdilerini görebilir, yani gizlilik tasarımının parçası olur',
-          'Hiçbir şeyi',
-          'Kanıt herkese açılır',
-          'Ücret kalkar',
+          'O servis gizli bilgilerimi görebilir, bu yüzden ona güvenmem gerekir',
+          'Hiçbir şeyi değiştirmez',
+          'Kanıt herkese açık hale gelir',
+          'İşlem ücreti ortadan kalkar',
         ],
-        explain: 'Yerelde ve uzakta kanıt üretmek farklı güven kararlarıdır.',
+        explain:
+          'Kanıtı kendi cihazında hazırlarsan bilgilerin sende kalır. Uzaktaki bir servise hazırlatırsan ona güvenmiş olursun.',
       },
     ],
   },
   22: {
     title: 'NIGHT ve DUST',
-    summary: 'NIGHT, DUST üretir. DUST ücretleri öder.',
+    summary: 'NIGHT zamanla DUST üretir, işlem ücretleri de DUST ile ödenir.',
     steps: [
       {
-        heading: 'Cüzdan değil, pil',
+        learn: [
+          {
+            heading: 'Neden tek token yerine iki tane var?',
+            body: [
+              'Çoğu zincirde işlem ücretini, alınıp satılan token’ın kendisiyle ödersin. Fiyatı yükselirse her tıklaman pahalanır. Üstelik her ödemede elindeki token biraz daha azalır.',
+              'Gizlilik açısından da bir sorun vardır: Ücret ödemelerini gören biri, sana kadar uzanan bir iz görür.',
+              'Midnight bu ikisini ayırır. Bir token sende kalır ve yalnızca ücret ödemeye yarayan diğerini üretir. Bunun nasıl çalıştığını birazdan kendin deneyeceksin.',
+            ],
+          },
+        ],
+        heading: 'Kendi kendine dolan bir pil',
         body: [
-          'NIGHT herkese açık token’dır. Onu tutmak, bir sınıra kadar DUST üretir.',
-          'DUST gizlidir (shielded), başkasına aktarılamaz ve ücretlerle tükenir.',
+          'NIGHT, Midnight’ın herkese açık token’ıdır. Onu elinde tuttukça DUST üretir. Üretilen DUST’ın bir üst sınırı vardır.',
+          'DUST gizlidir (shielded) ve başkasına gönderilemez. Yalnızca işlem ücretlerini ödemeye yarar ve ödedikçe azalır.',
         ],
         art: String.raw`
   NIGHT              DUST
@@ -784,66 +957,84 @@ export const lessons12to23: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Pili doldur',
+            heading: 'Pili doldurup boşalt',
             body: [
-              'Ne kadar NIGHT’ın olduğunu seç, sonra zamanı ilerlet. 1 DUST’lık ücret yalnızca örnek, gerçek ücretler değişir.',
+              'Önce ne kadar NIGHT’ın olacağını seç, sonra günleri ilerlet. Buradaki 1 DUST’lık ücret yalnızca bir örnek, gerçek ücretler değişebilir.',
             ],
             tasks: [
               {
-                todo: 'Dolana kadar bekle.',
-                why: 'Her NIGHT için 5 DUST, yaklaşık yedi günde. Sonra durur.',
+                todo: 'DUST deposu dolana kadar bekle.',
+                why: 'Her NIGHT için en fazla 5 DUST birikir ve bu yaklaşık yedi gün sürer. Depo dolunca birikme durur.',
               },
               {
-                todo: 'Bir ücret öde.',
-                why: 'NIGHT’ın değişmedi. Yalnızca DUST harcandı, o da yeniden dolar.',
+                todo: 'Bir işlem ücreti öde.',
+                why: 'NIGHT’ın hiç azalmadı. Yalnızca DUST harcandı ve o da zamanla yeniden dolacak.',
               },
               {
-                todo: 'NIGHT’ını gönder ve bekle.',
-                why: 'NIGHT gidince DUST, dolduğu hızda erir.',
+                todo: 'Bütün NIGHT’ını gönder ve birkaç gün bekle.',
+                why: 'Onu üreten NIGHT gidince DUST da biriktiği hızla azalmaya başladı.',
               },
             ],
           },
         ],
-        prompt: 'İşlem ücretleri hangisini tüketir?',
-        options: ['DUST', 'NIGHT', 'İkisini de', 'Hiçbirini'],
-        explain: 'NIGHT sende kalır ve üretmeye devam eder.',
+        prompt: 'İşlem ücreti ödediğinde hangisi azalır?',
+        options: ['DUST', 'NIGHT', 'İkisini de', 'Hiçbiri'],
+        explain: 'NIGHT sende kalır ve yeni DUST üretmeye devam eder.',
       },
       {
-        prompt: 'NIGHT’ını ikiye katla. DUST daha mı hızlı dolar?',
+        prompt: 'Elindeki NIGHT’ı iki katına çıkardın. DUST deposu daha kısa sürede mi dolar?',
         options: [
-          'Hayır, yine yaklaşık bir hafta sürer',
+          'Hayır, dolması yine yaklaşık bir hafta sürer',
           'Evet, iki kat hızlı',
-          'Evet, anında',
-          'Hiç dolmaz',
+          'Evet, anında dolar',
+          'Depo artık hiç dolmaz',
         ],
-        explain: 'Üretim hızı ve sınır birlikte büyür.',
+        explain:
+          'DUST iki kat hızlı birikir ama deponun üst sınırı da iki katına çıkar. Bu yüzden dolma süresi değişmez.',
       },
       {
-        prompt: 'NIGHT mı, DUST mı?',
+        prompt: 'Bu cümle hangisi için doğru?',
         labels: ['NIGHT', 'DUST'],
-        items: ['Açık (unshielded)', 'Aktarılamaz', 'Diğerini üretir', 'Zamanla azalabilir'],
-        explain: 'Dayandığı NIGHT artık onu desteklemiyorsa DUST azalır.',
+        items: [
+          'Herkese açıktır (unshielded)',
+          'Başkasına gönderilemez',
+          'Diğerini üretir',
+          'Zamanla azalıp yok olabilir',
+        ],
+        explain: 'DUST, onu üreten NIGHT harcandığında azalmaya başlar.',
       },
       {
-        prompt: 'Bir sponsor, öğrencinin kayıt ücretini karşılıyor. Sponsora ne gerekir?',
+        prompt:
+          'Bir sponsor, öğrencilerin kayıt ücretini ödemek istiyor. Neyi önceden belirlemesi gerekir?',
         options: [
-          'Neyi karşılayacağının sınırlarını koyan bir politika',
-          'Öğrencinin gizli anahtarı',
-          'Öğrenciden NIGHT',
-          'Hiçbir şey',
+          'Hangi ücretleri, hangi sınıra kadar ödeyeceğini',
+          'Öğrencilerin gizli anahtarlarını',
+          'Öğrencilerden ne kadar NIGHT alacağını',
+          'Hiçbir şeyi',
         ],
-        explain: 'Öğrencinin NIGHT’a ihtiyacı yok, ama sponsorun DUST’ı sınırlı.',
+        explain:
+          'Öğrencinin NIGHT’a ihtiyacı yoktur ama sponsorun DUST’ı da sınırsız değildir. Sınır koymazsa DUST’ı kısa sürede bitebilir.',
       },
     ],
   },
   23: {
-    title: 'Zswap: ya hep ya hiç takaslar',
-    summary: 'İki taraf birlikte tamamlanır ya da hiçbiri olmaz.',
+    title: 'Zswap: Ya Hepsi Ya Hiçbiri',
+    summary: 'Bir takasta ya iki taraf da alacağını alır ya da hiçbir şey olmaz.',
     steps: [
       {
-        heading: 'Yarım takas yok',
+        learn: [
+          {
+            heading: 'Önce kim verecek?',
+            body: [
+              'Birbirini tanımayan iki kişi takas yapmak istiyor. Elindekini ilk veren, karşısındakinin sözünü tutacağını ummak zorundadır. Bu yüzden çoğu zaman araya, iki tarafın malını da tutan ve bunun için ücret alan biri girer.',
+              'İki aktarım tam aynı anda gerçekleşse ya da hiç gerçekleşmese daha güzel olurdu. O zaman kimse ilk adımı atmak zorunda kalmazdı.',
+              'Midnight’ta bunu Zswap sağlar, üstelik ayrıntıları gizli de tutabilir. Bu, ana derslerin sonuncusu ve önceki derslerde öğrendiğin birçok şey burada bir araya geliyor.',
+            ],
+          },
+        ],
+        heading: 'Yarım kalan takas olmaz',
         body: [
-          'Radyo ekibi, 2 atölye kredisi karşılığında 3 ekipman kredisi veriyor. Atomik demek, iki ayağın da tamamlanması ya da hiçbirinin olmaması demek.',
+          'Radyo ekibi 3 ekipman kredisi veriyor, karşılığında 2 atölye kredisi istiyor. Takasın atomik olması, iki aktarımın birlikte gerçekleşmesi ya da ikisinin de gerçekleşmemesi demektir.',
         ],
         art: String.raw`
  RADYO EKİBİ           ARTFORCE
@@ -856,56 +1047,64 @@ export const lessons12to23: Record<number, LessonText> = {
       {
         learn: [
           {
-            heading: 'Anlaşmayı kapat',
-            body: ['Ana 4 SUN karşılığında 10 MOON veriyor. Ben’in teklifini sen yapıyorsun.'],
+            heading: 'İki teklifi birbirine uydur',
+            body: [
+              'Ana 10 MOON veriyor, karşılığında 4 SUN istiyor. Ben’in teklifini ise sen hazırlayacaksın.',
+            ],
             tasks: [
               {
-                todo: 'İki teklifi birleştir.',
-                why: 'Bir şey eksik ve hesabı tutmayan işlem kabul edilmez. Kimse yarım kalmış bir takasla baş başa kalmaz.',
+                todo: 'İki teklifi olduğu gibi birleştir.',
+                why: 'Verilenle istenen birbirini tutmadığı için işlem kabul edilmedi. Böylece kimse karşılığını almadan bir şey vermiş olmadı.',
               },
-              { todo: 'Hesabı denk getir.', why: 'Şimdi ikisi de aynı anda el değiştirdi.' },
+              {
+                todo: 'Ben’in teklifini değiştir ve iki tarafı eşitle.',
+                why: 'Bu kez iki aktarım da aynı anda gerçekleşti.',
+              },
             ],
           },
         ],
-        prompt: 'Takasın yalnızca bir ayağı var. Ne olmalı?',
+        prompt: 'Bir takasta yalnızca bir tarafın aktarımı hazır. Ne olmalı?',
         options: [
-          'Hiçbir şey tamamlanmaz',
-          'İlk ayak tamamlanır',
-          'Eksik ayak tahmin edilir',
-          'Ücret ikiye katlanır',
+          'Hiçbir aktarım gerçekleşmemeli',
+          'Hazır olan aktarım gerçekleşmeli',
+          'Eksik olan aktarım tahmin edilmeli',
+          'Ücret iki katına çıkmalı',
         ],
-        explain: 'Atomik olmak tam da budur.',
+        explain: 'Atomik takas tam olarak bu demektir: ya hepsi ya hiçbiri.',
       },
       {
-        prompt: 'Atomiklik mi, gizlilik mi?',
-        labels: ['Atomiklik', 'Gizlilik'],
+        prompt: 'Bu cümle atomik olmayı mı, gizliliği mi anlatıyor?',
+        labels: ['Atomik olma', 'Gizlilik'],
         items: [
-          'İki aktarım birlikte tamamlanır',
-          'Dışarıdakiler şartları göremez',
-          'Kimse yarı ödenmiş kalmaz',
+          'İki aktarım aynı anda gerçekleşir',
+          'Dışarıdakiler takasın şartlarını göremez',
+          'Kimse karşılığını alamadan vermiş olmaz',
         ],
-        explain: 'Biri olmadan diğeri olabilir.',
+        explain: 'Bunlar birbirinden bağımsızdır. Bir takas atomik olup gizli olmayabilir.',
       },
       {
         prompt:
-          'Bir eşleştirici teklifleri zincir dışında buluşturdu. Zincirdeki gizlilik onun gördüklerini siler mi?',
+          'Bir aracı, zincir dışında iki teklifi buluşturdu. Takas zincirde gizli kalırsa aracının gördükleri de silinir mi?',
         options: [
-          'Hayır. Şartları zaten gördü',
-          'Evet, takas tamamlanınca',
+          'Hayır, aracı takasın şartlarını çoktan gördü',
+          'Evet, takas gerçekleştiği anda',
           'Evet, bir hafta sonra',
           'Yalnızca iki taraf da isterse',
         ],
-        explain: 'O verileri nasıl sakladığı ayrı bir konu.',
+        explain:
+          'Zincirdeki gizlilik, aracının kendi kayıtlarını etkilemez. O bilgileri nasıl sakladığını ayrıca sormalısın.',
       },
       {
-        prompt: '2 atölye kredisine 3 ekipman. Neyin dengelenmesi gerekir?',
+        prompt:
+          '3 ekipman kredisi, 2 atölye kredisiyle takas ediliyor. Bu işlemde neyin denk olması gerekir?',
         options: [
-          'Her varlığın kendi içinde',
+          'Her kredi türünün kendi içinde verilen ve alınan miktarının',
           'Toplam kredi sayısının',
-          'Dolar karşılığının',
-          'Cüzdan sayısının',
+          'Kredilerin dolar karşılığının',
+          'İki taraftaki cüzdan sayısının',
         ],
-        explain: '3 çıkar 3 girer, 2 çıkar 2 girer. Birbirine eşit olmaları gerekmez.',
+        explain:
+          '3 ekipman verilir, 3 ekipman alınır. 2 atölye verilir, 2 atölye alınır. İki türün sayısının birbirine eşit olması gerekmez.',
         art: String.raw`
               ekip   artforce
  ekipman       -3      +3   = 0

@@ -57,6 +57,16 @@ export async function seatsLeft(
 }`,
   steps: [
     {
+      learn: [
+        {
+          heading: 'Where the two halves meet',
+          body: [
+            'The contract is finished, but so far only the lab can use it. For your guests there has to be an app, and between app and contract there are a few lines on which everything depends.',
+            'They’re short, and they look harmless. But if the address gets lost, nobody finds the show. If the key gets overwritten, a paid ticket is gone.',
+            'So before each line, think of the person in front of the screen: what do they need now, and what must not happen to them?',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'From contract to app',
       body: [

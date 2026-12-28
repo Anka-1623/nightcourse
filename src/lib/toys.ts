@@ -101,9 +101,9 @@ const hashToy = toy<HashState>({
     const two = (h: string, on: boolean) =>
       [h.slice(0, 32), h.slice(32)].map((half) => ` ${mark(groups(half), on)}`).join('\n');
     return {
-      controls: [text('text', say('Your text', 'Metnin'), s.text)],
+      controls: [text('text', say('Your text', 'Senin metnin'), s.text)],
       board: `
- ${say('letters going in', 'giren harf')}   ${s.text.length}
+ ${say('letters going in', 'yazdığın harf sayısı')}   ${s.text.length}
 
  ${say('the hash', 'hash')}
 ${two(s.hash, true)}
@@ -145,7 +145,7 @@ const chainToy = toy<ChainState>({
     return {
       controls: [
         ...s.texts.map((t, i) => text(String(i), say(`Block ${i + 1}`, `Blok ${i + 1}`), t)),
-        button('fix', say('Repair the next link', 'Sıradaki bağı onar'), !broken),
+        button('fix', say('Repair the next link', 'Sıradaki bağlantıyı onar'), !broken),
       ],
       board: `
 ${s.texts
@@ -204,7 +204,7 @@ const signToy = toy<SignState>({
  ${say('signature', 'imza')}
    ${s.signed ? groups(toHex(s.signed.bytes).slice(0, 24)) : '-'}
 
- ${say('everyone can check', 'herkes denetleyebilir')}
+ ${say('everyone can check', 'herkes kontrol edebilir')}
    ${s.signed ? mark(s.signed.valid ? say('it fits', 'uyuyor') : say('DOES NOT FIT', 'UYMUYOR')) : '-'}
 
  ${say('your secret key', 'gizli anahtarın')}
@@ -251,7 +251,7 @@ const wordsToy = toy<WordState>({
          v
  ${say('your address', 'adresin')}
  ${none ? '-' : `demo1${mark(s.address, s.address !== s.home)}`}
-${none || s.address === s.home ? '' : `\n ${say('a different, empty wallet', 'başka ve boş bir cüzdan')}`}`,
+${none || s.address === s.home ? '' : `\n ${say('a different, empty wallet', 'bambaşka, boş bir cüzdan')}`}`,
     };
   },
 });
@@ -302,18 +302,21 @@ ${line('Ben', s.had[1])}
 ${line(say('a stranger', 'tanımadığın biri'), s.had[2])}
 ${line(say('fees paid', 'ödenen ücret'), s.fees)}`,
       say: {
-        sent: say('It’s Ben’s now. The network took a fee of 1.', 'Artık Ben’in. Ağ 1 ücret aldı.'),
+        sent: say(
+          'It’s Ben’s now. The network took a fee of 1.',
+          'Coin’ler artık Ben’de. Ağ da 1 birim ücret aldı.',
+        ),
         short: say(
           'Refused. You need the amount and the fee.',
-          'Reddedildi. Tutarın yanında ücret de gerekiyor.',
+          'Reddedildi. Gönderdiğin tutarın yanında ücrete de yetecek kadar coin gerekir.',
         ),
         lost: say(
           'It went through. The network doesn’t know that you were tricked.',
-          'İşlem geçti. Ağ kandırıldığını bilmez.',
+          'İşlem kabul edildi. Ağ, kandırıldığını bilemez.',
         ),
         undo: say(
           'There’s no such button on a blockchain. Only the receiver can send it back.',
-          'Blokzincirde böyle bir düğme yok. Yalnızca alan kişi geri gönderebilir.',
+          'Blokzincirde “geri al” diye bir şey yoktur. Coin’leri ancak alan kişi isterse geri gönderir.',
         ),
         none: undefined,
       }[s.last ?? 'none'],
@@ -348,7 +351,7 @@ const coinToy = toy<CoinState>({
           choice(
             String(i),
             say(`Your piece of ${c}`, `${c} birimlik parçan`),
-            [say('Keep', 'Kalsın'), say('Use', 'Kullan')],
+            [say('Keep', 'Kullanma'), say('Use', 'Kullan')],
             s.used[i] ? 1 : 0,
           ),
         ),
@@ -370,7 +373,7 @@ ${row(2, say('change', 'para üstü'), rest < 0 ? '   ?' : mark(String(rest).pad
           : s.paid === 'short'
             ? say(
                 'Not enough: 60 for the shop and 1 for the fee.',
-                'Yetmiyor: dükkâna 60, ücrete 1 gerekiyor.',
+                'Yetmiyor. Dükkâna 60, ücrete 1 birim gerekiyor.',
               )
             : undefined,
     };
@@ -403,16 +406,16 @@ const forkToy = toy<ForkState>({
         |
         +${line('B', s.b)}
 
- ${say('the network follows', 'ağın izlediği')}  ${s.on}`,
+ ${say('the network follows', 'ağın takip ettiği')}  ${s.on}`,
       say: s.moved
         ? say(
             'The other side is longer now, so everyone switches. Payments that were only in the old blocks have to wait again.',
-            'Artık öteki taraf daha uzun, herkes oraya geçer. Yalnızca eski bloklarda duran ödemeler yeniden bekler.',
+            'Diğer taraf artık daha uzun, bu yüzden herkes ona geçti. Yalnızca bırakılan bloklarda yer alan ödemeler yeniden sıraya girer.',
           )
         : s.a === s.b
           ? say(
               'A tie. For now everyone stays with the one they saw first.',
-              'Berabere. Şimdilik herkes ilk gördüğünde kalır.',
+              'İki taraf eşit. Şimdilik herkes ilk gördüğü bloğu takip etmeye devam eder.',
             )
           : undefined,
     };
@@ -446,8 +449,12 @@ const dustToy = toy<DustState>({
       controls: [
         choice('night', say('Your NIGHT', 'NIGHT miktarın'), NIGHTS.map(String), s.night),
         button('day', say('One day later', 'Bir gün sonra')),
-        button('pay', say('Pay a fee of 1 DUST', '1 DUST ücret öde'), s.dust < 1),
-        button('move', say('Send all your NIGHT away', 'Bütün NIGHT’ı gönder'), s.gone || !s.dust),
+        button('pay', say('Pay a fee of 1 DUST', '1 DUST’lık ücret öde'), s.dust < 1),
+        button(
+          'move',
+          say('Send all your NIGHT away', 'Bütün NIGHT’ını gönder'),
+          s.gone || !s.dust,
+        ),
       ],
       board: `
  NIGHT   ${mark(s.gone ? '0' : String(NIGHTS[s.night]))}
@@ -460,11 +467,14 @@ const dustToy = toy<DustState>({
         ? s.dust
           ? say(
               'The NIGHT is gone, so its DUST fades day by day.',
-              'NIGHT gitti, DUST’ı da gün gün eriyor.',
+              'NIGHT artık sende değil. Ürettiği DUST da her gün biraz azalıyor.',
             )
-          : say('Empty. Your NIGHT is what fills it.', 'Boşaldı. Onu dolduran NIGHT’tı.')
+          : say(
+              'Empty. Your NIGHT is what fills it.',
+              'DUST bitti. Onu yeniden dolduracak NIGHT da artık yok.',
+            )
         : s.dust === cap
-          ? say('Full. It doesn’t grow any further.', 'Doldu. Bundan fazla artmaz.')
+          ? say('Full. It doesn’t grow any further.', 'Depo doldu. Bundan sonra artmaz.')
           : undefined,
     };
   },
@@ -534,7 +544,7 @@ const caveToy = toy<CaveState>({
         choice(
           'who',
           say('You', 'Sen'),
-          [say('know the code', 'şifreyi biliyorsun'), say('are bluffing', 'blöf yapıyorsun')],
+          [say('know the code', 'şifreyi biliyorsun'), say('are bluffing', 'şifreyi bilmiyorsun')],
           s.bluff ? 1 : 0,
         ),
         button('round', say('Another round', 'Bir tur daha')),
@@ -547,12 +557,12 @@ const caveToy = toy<CaveState>({
  ${say('rounds passed', 'geçilen tur')}  ${good}
  ${'[x]'.repeat(shown)}${s.caught ? mark('[!]') : ''}
 
- ${say('a bluffer gets this far', 'blöfçü buraya kadar gelir')}
+ ${say('a bluffer gets this far', 'bilmeyen biri bunu başarır')}
  ${mark(good ? say(`1 time in ${2 ** Math.min(good, 20)}`, `${2 ** Math.min(good, 20)} denemede 1`) : '-')}`,
       say: s.caught
         ? say(
             'Caught. You were told to come out of the other door, and without the code you can’t.',
-            'Yakalandın. Öteki kapıdan çıkman istendi, şifre olmadan çıkamazsın.',
+            'Yakalandın. Senden diğer kapıdan çıkman istendi ama şifreyi bilmeden oraya geçemezsin.',
           )
         : undefined,
     };
@@ -589,11 +599,11 @@ const swapToy = toy<SwapState>({
         : sun || moon
           ? say(
               'Refused. Something is missing, so nobody gives anything away.',
-              'Reddedildi. Eksik bir şey var, bu yüzden kimse bir şey vermiyor.',
+              'Reddedildi. Teklifler birbirini tutmuyor, bu yüzden kimse bir şey vermiyor.',
             )
           : say(
               'It balances. Both sides change hands in the same moment.',
-              'Denk geldi. İki taraf da aynı anda el değiştiriyor.',
+              'Teklifler birbirini tutuyor. İki aktarım da aynı anda gerçekleşti.',
             ),
     };
   },
@@ -621,12 +631,12 @@ const priceToy = toy<PriceState>({
     const worth = s.money + (s.coins * PRICES[s.day]) / 100;
     return {
       controls: [
-        button('buy', say('Buy coins with all of it', 'Hepsiyle coin al'), s.coins > 0),
+        button('buy', say('Buy coins with all of it', 'Bütün parayla coin al'), s.coins > 0),
         button('day', say('Next day', 'Ertesi gün'), s.day === PRICES.length - 1),
-        button('sell', say('Sell them', 'Hepsini sat'), s.coins === 0),
+        button('sell', say('Sell them', 'Bütün coin’leri sat'), s.coins === 0),
       ],
       board: `
- ${say('price of one coin', 'bir coinin fiyatı')}
+ ${say('price of one coin', 'bir coin’in fiyatı')}
 ${PRICES.slice(0, s.day + 1)
   .map((p, i) => ` ${i + 1}  ${(p / 100).toFixed(2)}  ${'#'.repeat(Math.round(p / 10))}`)
   .join('\n')}
@@ -691,16 +701,16 @@ const doorToy = toy<DoorState>({
 ${names.map((n, i) => ` ${n.padEnd(17)} ${s.shown[i] ? mark(values[i]) : '##########'}`).join('\n')}`,
       say:
         s.said === 'out'
-          ? say('Not today. Nothing shows your age.', 'Olmaz. Yaşını gösteren bir şey yok.')
+          ? say('Not today. Nothing shows your age.', 'Giremezsin. Yaşını gösteren bir şey yok.')
           : s.said === 'in'
             ? s.shown.slice(0, 3).some(Boolean)
               ? say(
                   'You’re in, but the door now knows more than it needs.',
-                  'İçeridesin, ama kapıdaki gerekenden fazlasını öğrendi.',
+                  'İçeri girdin ama kapıdaki kişi gerekenden fazlasını öğrendi.',
                 )
               : say(
                   'You’re in, and all the door learned is “yes”.',
-                  'İçeridesin, kapıdakinin öğrendiği tek şey “evet”.',
+                  'İçeri girdin. Kapıdaki kişinin öğrendiği tek şey “evet” oldu.',
                 )
             : undefined,
     };
@@ -732,16 +742,16 @@ const shopToy = toy<ShopState>({
       say('the circuit runs', 'devre çalışır'),
       say('the proof is made', 'kanıt üretilir'),
       say('the wallet adds the fee', 'cüzdan ücreti ekler'),
-      say('it’s sent', 'gönderilir'),
-      say('it’s final', 'kesinleşir'),
+      say('it’s sent', 'işlem gönderilir'),
+      say('it’s final', 'işlem kesinleşir'),
     ];
     const asks = s.at === 'ask' || s.at === 'pay';
     const step = s.at === 'pay' ? 2 : typeof s.at === 'number' ? s.at : 0;
     const wallet =
       s.at === 'ask'
-        ? mark(say('Let this page in?', 'Bu sayfaya izin?'))
+        ? mark(say('Let this page in?', 'İzin veriyor musun?'))
         : s.at === 'pay'
-          ? mark(say('Pay this fee?', 'Bu ücreti öde?'))
+          ? mark(say('Pay this fee?', 'Ücreti onaylıyor musun?'))
           : say('quiet', 'sessiz');
     return {
       controls: asks
@@ -763,7 +773,7 @@ ${steps.map((t, i) => ` ${i < step ? '[x]' : '[ ]'} ${mark(t, i === step - 1)}`)
         s.at === 5
           ? say(
               'Now, and only now, show “You have a ticket”.',
-              '“Biletin var” yazısını ancak şimdi göster.',
+              '“Biletin hazır” yazısını ancak şimdi gösterebilirsin.',
             )
           : undefined,
     };

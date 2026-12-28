@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Private inputs can justify a public change, if the shared state allows it.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'How can others check what they can’t see?',
+          body: [
+            'Normally everyone in the network runs the contract with the same data and compares the results. With secret data that’s impossible, because nobody else has it.',
+            'So the work is divided. The secret part runs on your device, and the network only gets the change you want and a proof that it follows the rules.',
+            'This division is the heart of Midnight. When you write contracts later, you’ll ask yourself for every value: which side is it on?',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Two states, one contract',
       body: [

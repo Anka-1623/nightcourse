@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/deploy-and-operate',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Going live isn’t the end',
+          body: [
+            'A normal website you repair whenever you like. A contract that others rely on is different: if you could change everything, nobody would have to trust the rules, only you.',
+            'But if nobody can change anything, a contract can also stop working one day, because the network around it goes on developing.',
+            'So there’s something to decide, best before the launch and not after it: who may repair, and how do people know about it?',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Someone holds the spare key',
       body: [

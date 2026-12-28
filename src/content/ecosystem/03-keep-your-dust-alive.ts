@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/manage-dust',
   steps: [
     {
+      learn: [
+        {
+          heading: '“I had DUST yesterday!”',
+          body: [
+            'You pay every fee with DUST. If it’s missing, nothing works, no matter how much NIGHT you have. And DUST doesn’t behave like the money you know: you can’t buy it, and you can’t save it up without limit.',
+            'Many questions in support channels come from exactly that. Someone sends their NIGHT away and is surprised that they can’t pay fees a week later.',
+            'Once you know how it grows and fades, you can plan for it.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'It grows, and it fades',
       body: [

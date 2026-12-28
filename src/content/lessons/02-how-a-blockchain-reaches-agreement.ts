@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Validation checks the rules. Chain selection picks between valid histories.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Who’s right when nobody’s in charge?',
+          body: [
+            'In the last lesson the bank disappeared, and thousands of computers took its place. That raises a new question: what if they don’t agree?',
+            'Messages arrive late, two blocks turn up at once, and some participants cheat. Without a boss, there’s nobody to ask.',
+            'So the network needs rules that lead everyone to the same result by themselves. You’ll meet two kinds: rules that say what’s allowed, and rules that choose between several allowed versions.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Agreeing without a boss',
       body: [

@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'A Merkle proof shows inclusion under a root, and nothing more.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'How does a phone check a huge list?',
+          body: [
+            'A blockchain keeps growing, and nobody wants to download all of it just to look up a single payment. But if you only ask someone, you have to believe them again.',
+            'What’s needed is a small piece of evidence: a few lines that show that an entry really is in the big list. That’s what a Merkle tree does.',
+            'Remember the picture. On Midnight it comes back when you prove that you’re on a list without saying who you are.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Many records, one root',
       body: [

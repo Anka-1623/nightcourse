@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Correct math over the wrong data is still wrong.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Proven, but is it true?',
+          body: [
+            '“Mathematically proven” sounds final. But a proof only says that a calculation was done correctly with certain numbers. Where the numbers come from is another matter.',
+            'If someone enters a wrong age, you get a flawless proof about a wrong age.',
+            'So before you build something with proofs, ask two things: what exactly do I need to know, and can a proof show that at all?',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Garbage in, proof out',
       body: [

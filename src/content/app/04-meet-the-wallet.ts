@@ -8,6 +8,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/browser-dapp',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Why not simply ask for the key?',
+          body: [
+            'Your page needs someone who signs and pays. The simplest idea would be a field where people type in their recovery phrase. That’s exactly what thieves build.',
+            'So the work is split. The keys stay in the wallet, a program people chose themselves. Your page only asks, and a person decides.',
+            'For you as a developer that’s a relief too: what your page never sees, it can’t lose.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Your page has no keys',
       body: [

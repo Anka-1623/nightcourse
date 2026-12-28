@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'The verifier learns that the statement holds, not why.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Convince me without telling me',
+          body: [
+            'Usually you prove something by showing it: your ID, your bank statement, your password. The other person then knows more than they needed to.',
+            'A zero-knowledge proof separates the two. The other person is sure that it’s true, and still doesn’t know the secret behind it.',
+            'That sounds impossible, so don’t just believe it. In this lesson there’s a cave where you can try it for yourself. All of Midnight rests on this idea.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Statement and witness',
       body: [

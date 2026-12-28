@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/networks-and-environments',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Same wallet, different world',
+          body: [
+            'Your wallet looks the same on every network. The buttons are the same, and the numbers look the same too. But on one of them, a mistake costs real money, and on the others it costs nothing.',
+            'The reverse causes trouble as well: people wait for tokens that they’ve sent on a different network.',
+            'So get used to one small look before every click. This lesson shows you where to look.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Three to practise, one for real',
       body: [

@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Submitted, included and succeeded are three different things.',
   steps: [
     {
+      learn: [
+        {
+          heading: '“Sent” isn’t “done”',
+          body: [
+            'You press a button, and a little wheel turns. What’s happening now? And when may you be sure that it has worked?',
+            'Many mistakes in apps come from celebrating too early: the page says “success” although the transaction has only been sent.',
+            'If you know the stations in between, you can read such messages properly. And later you can write better ones for your own users.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'The path of a transaction',
       body: [

@@ -7,6 +7,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/browser-dapp',
   steps: [
     {
+      learn: [
+        {
+          heading: 'What’s behind one press of a button?',
+          body: [
+            'For the visitor it’s one button: “Buy”. Behind it the secret has to be found, the ledger read, a proof made, a fee paid and the transaction sent.',
+            'If something goes wrong, you only see that “it doesn’t work”. Whoever knows which part does which job finds the mistake in a minute. Whoever doesn’t searches all evening.',
+            'So this lesson is mainly a map. You’ll be glad to have it the first time something gets stuck.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Who does what',
       body: [

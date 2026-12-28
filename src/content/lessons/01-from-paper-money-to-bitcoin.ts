@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Bitcoin replaces one record keeper with a shared history anyone can check.',
   steps: [
     {
+      learn: [
+        {
+          heading: 'What problem did Bitcoin want to solve?',
+          body: [
+            'When you pay by card, no money moves through the air. A bank changes two numbers in its books. That works well as long as you have a bank, and as long as it’s honest, open and lets you in.',
+            'For a long time nobody knew how digital money could work without someone like that in the middle. A file can be copied, so what stops you from spending the same coin twice?',
+            'Everything that comes later, Midnight included, builds on the answer to this question. So we start here.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Cash settles itself',
       body: [

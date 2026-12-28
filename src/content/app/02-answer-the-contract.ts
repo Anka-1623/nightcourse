@@ -8,6 +8,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/private-state-witnesses',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Where does the secret come from?',
+          body: [
+            'In the Compact lessons the contract asked for a secret key, and the lab simply had one. In your own app nobody hands it over. You have to write the part that answers.',
+            'It’s a short function, but a lot depends on it. If it gives a different key next time, the person loses their ticket. If the key is easy to guess, someone else can use it.',
+            'So here you learn both: how to answer, and how to make a key that’s worth something.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'The contract asks, your app answers',
       body: [
@@ -130,6 +140,13 @@ export default defineLesson({
    [ «201», «17», «94», «230» ]
 
  a key has 32 of them`,
+        },
+        {
+          heading: 'One line, 32 random numbers',
+          body: [
+            'The line has two parts. new Uint8Array(32) makes an empty list with 32 places, exactly as many as the contract’s Bytes<32> expects. getRandomValues fills it.',
+            'You call it once, on the first visit. After that the app keeps the key and always gives the same one.',
+          ],
         },
       ],
       kind: 'write',

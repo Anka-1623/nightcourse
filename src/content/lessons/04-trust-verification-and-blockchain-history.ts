@@ -6,6 +6,16 @@ export default defineLesson({
   summary: 'Trustless means you can check it yourself. It doesn’t mean nothing can fail.',
   steps: [
     {
+      learn: [
+        {
+          heading: '“Trustless” sounds better than it is',
+          body: [
+            'You’ll often read that blockchains need no trust. If you take that literally, you’ll be careless in the wrong places.',
+            'It’s true that you can check the record yourself. But you still rely on your wallet, on the server it asks, and on the people who wrote the software.',
+            'After this lesson you can take the big word apart: what can I really check here, and whom do I still have to believe?',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Ten servers can be one operator',
       body: [

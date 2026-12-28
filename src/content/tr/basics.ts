@@ -136,7 +136,7 @@ export const basics: Record<number, LessonText> = {
  [sayfa 1]-[sayfa 2]-[«sayfa 3»]
      ^         ^
      |         |
-     +- bağlı -+
+     +- hash --+
 
  Ana’nın kopyası   aynı
  Ben’in kopyası    aynı
@@ -714,8 +714,8 @@ export const basics: Record<number, LessonText> = {
  |                      |
  |  «[ SATIN AL ]»        |
  +----------------------+
-   ağdaki her bilgisayarda
-   çalışır`,
+   ağdaki bütün bilgisayarlarda
+   aynı şekilde çalışır`,
       },
       {
         learn: [

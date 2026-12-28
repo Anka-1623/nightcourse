@@ -8,6 +8,16 @@ export default defineLesson({
   docs: 'https://docs.midnight.network/guides/browser-dapp',
   steps: [
     {
+      learn: [
+        {
+          heading: 'Looking is free, changing isn’t',
+          body: [
+            'Most of the time people only want to look: is there still a seat? If they had to connect a wallet and pay for that, most would leave.',
+            'Changing something is different. A sold ticket concerns everyone, so it needs a proof, a fee and the network’s agreement.',
+            'If you keep these two ways apart, your page feels quick, and the wallet only opens when it’s really needed.',
+          ],
+        },
+      ],
       kind: 'read',
       heading: 'Two ways to the contract',
       body: [
@@ -62,6 +72,13 @@ export default defineLesson({
           notes: [
             ['queryContractState', 'Gets the contract’s state as it is now.'],
             ['read === null', 'There’s no contract at this address. A typo, or the wrong network.'],
+          ],
+        },
+        {
+          heading: 'The ledger knows two numbers',
+          body: [
+            'Nowhere on the ledger does it say how many seats are left. It says how many there are and how many have been sold. You work out the rest yourself.',
+            'That’s on purpose: what can be calculated doesn’t have to be stored. A third number could only disagree with the other two.',
           ],
         },
       ],
