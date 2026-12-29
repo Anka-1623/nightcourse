@@ -9,7 +9,6 @@ import { leagueOf } from '@/lib/league';
 import type { Progress } from '@/lib/progress';
 import { useProgress } from '@/lib/use-progress';
 import { Avatar } from './avatar';
-import { NewPassword } from './email-form';
 import { useDict, useLang } from './lang';
 import { MoonEditor } from './moon-editor';
 import { PillButton, PillLink } from './motion';
@@ -24,19 +23,19 @@ type Titles = Record<number, string>;
 
 export function AccountView({ titles }: { titles: Titles }) {
   const t = useDict().account;
-  const { status, recovering } = useAccount();
+  const { status } = useAccount();
   const p = useProgress();
   useEffect(() => {
     if (status === 'in' || new URLSearchParams(location.search).has('error')) returnToLanguage();
   }, [status]);
   if (status === 'loading') return <section className="panel" />;
-  if (status === 'in' && !recovering) return <SignedIn titles={titles} />;
+  if (status === 'in') return <SignedIn titles={titles} />;
   return (
     <>
       <section className="panel">
-        {recovering ? <NewPassword /> : <SignIn title={t.signIn} text={t.intro} />}
+        <SignIn title={t.signIn} text={t.intro} />
       </section>
-      {!recovering && p.done.length > 0 && (
+      {p.done.length > 0 && (
         <section className="course">
           <Record p={p} />
         </section>

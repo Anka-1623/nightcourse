@@ -562,29 +562,23 @@ export const tr: Dict = {
     savedNote: 'Kaydedildi.',
     nameRule: '3-20 karakter: İngilizce harfler, rakamlar veya alt çizgi.',
     email: 'E-posta',
-    password: 'Şifre',
-    newPassword: (n) => `Şifre, en az ${n} karakter`,
-    noReset: 'Unutulan şifreyi sıfırlayamıyoruz, güvenli bir yerde sakla.',
-    create: 'Hesap oluştur',
-    createButton: 'Hesap oluştur',
-    created:
-      'Sana bir e-posta gönderdik. İçindeki bağlantıyı aç, sonra buraya dönüp giriş yap. Gelmediyse spam klasörüne bak, belki de zaten hesabın var.',
-    forgot: 'Şifreni mi unuttun?',
-    forgotButton: 'Sıfırlama bağlantısı gönder',
-    forgotSent: 'Bu adresin hesabı varsa bağlantı yolda. Bu tarayıcıda aç.',
-    resetTitle: 'Yeni şifre',
-    resetLabel: (n) => `En az ${n} karakter`,
-    resetButton: 'Şifreyi kaydet',
+    codeNote:
+      'Sana giriş için bir kod göndereceğiz. Şifre gerekmiyor. Hesabın yoksa kendiliğinden açılır.',
+    sendCode: 'Bana kod gönder',
+    code: 'E-postadaki kod',
+    codeSent: (address) =>
+      `${address} adresine bir kod gönderdik. Gelmesi bir dakika sürebilir. Gelmezse spam klasörüne bak.`,
+    codeAgain: 'Yeni kod yolda. Yalnızca en son gelen kod geçerli.',
+    newCode: 'Yeni kod gönder',
+    otherEmail: 'Başka adres kullan',
   },
   errors: {
     failed: 'Olmadı. Yeniden dene.',
-    user_already_exists: 'Bu adresin zaten hesabı var. Giriş yap.',
-    invalid_credentials: 'E-posta ile şifre eşleşmiyor.',
-    email_not_confirmed: 'Önce e-postana gönderdiğimiz bağlantıyı aç, sonra giriş yap.',
+    otp_expired: 'Bu kod yanlış ya da süresi dolmuş. Kontrol et ya da yeni kod iste.',
     email_address_invalid: 'Bu, kullanabileceğimiz bir e-posta adresine benzemiyor.',
-    weak_password: 'Bu şifre çok kolay tahmin edilir. Daha uzun bir tane dene.',
-    same_password: 'Bu zaten şu anki şifren. Yeni bir tane seç.',
-    over_email_send_rate_limit: 'Şu an çok fazla e-posta gönderildi. Bir saat sonra dene.',
+    validation_failed: 'Bu, kullanabileceğimiz bir e-posta adresine benzemiyor.',
+    over_email_send_rate_limit:
+      'Şu an yeni e-posta gönderemiyoruz. Bir dakika bekleyip yeniden dene.',
     over_request_rate_limit: 'Çok fazla deneme oldu. Birkaç dakika bekle.',
     bad_name: '3-20 karakter kullan: İngilizce harfler, rakamlar veya alt çizgi.',
     reserved_name: 'Bu isim resmi bir hesapla karıştırılabilir. Başka bir tane seç.',
@@ -620,10 +614,9 @@ export const tr: Dict = {
     with: 'Hesap açınca',
     providers:
       'Google, Discord veya GitHub ile giriş yaparsın. Bize hesap kimliğini, adını, resmini ve e-posta adresini iletirler. Supabase’deki veritabanımız bunları giriş bilgisinin parçası olarak tutar. Kimseye göstermeyiz.',
-    password:
-      'E-posta adresi ve şifre de kullanabilirsin. Supabase şifreni yalnızca hash olarak saklar, biz okuyamayız.',
-    sends: 'Sana yalnızca adresini doğrulamak veya şifreni sıfırlamak için e-posta göndeririz.',
-    neverSends: 'Sana hiç e-posta göndermeyiz. Bu yüzden unutulan şifreyi de sıfırlayamayız.',
+    byEmail:
+      'İstersen e-posta adresine gönderdiğimiz bir kodla da giriş yaparsın. O zaman bizde yalnızca adresin olur. E-postayı ileten servis de adresini görür. Sana kod dışında bir şey göndermeyiz.',
+    neverSends: 'Sana hiç e-posta göndermeyiz.',
     progress:
       'İlerlemeni, yolunu ve seçtiğin lig ismini de saklarız. Bu isim, XP’n ve sıran herkese açıktır. İsim seçmezsen listede görünmezsin. Çizdiğin ay ligde isminin yanında durur. Profil sayfan, ayarlardan açana kadar kapalıdır. Açarsan rozetlerin, sınav notların, en uzun serin ve katıldığın ay da görünür.',
     deleting: 'Silmek',

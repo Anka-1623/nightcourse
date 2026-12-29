@@ -202,9 +202,9 @@ under the question of the day. Everything else works. To turn them on:
 2. In Supabase, enable Google, Discord or GitHub sign-in and add `<your site>/account` as a redirect URL.
 3. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_KEY` (the publishable key, never the
    secret one) and build again.
-4. For email and password, turn off "Confirm email" in Supabase. Nobody can reset a forgotten
-   password then. To allow resets, set up custom SMTP, keep "Confirm email" on and set
-   `NEXT_PUBLIC_EMAIL_SENDING=1`.
+4. To let people sign in with a code from an email, set up custom SMTP in Supabase, keep "Confirm
+   email" on, use [`supabase/templates/code.html`](supabase/templates/code.html) for both "Confirm
+   sign up" and "Magic link or OTP", and set `NEXT_PUBLIC_EMAIL_SENDING=1`.
 5. For the evening reminder, deploy [`supabase/functions/remind`](supabase/functions/remind) without
    JWT verification (it checks a token of its own), change `CONTACT` in it to your site, and run this in
    the SQL editor. The first call makes the keys.

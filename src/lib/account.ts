@@ -35,8 +35,6 @@ export type Account = Profile & {
   xp: number;
   /** The last save failed. It is tried again with the next change. */
   unsaved: boolean;
-  /** Came back from a password reset email and has to choose a new password. */
-  recovering: boolean;
 };
 export type BoardRow = {
   place: number;
@@ -58,7 +56,6 @@ const LOADING: Account = {
   name: null,
   xp: 0,
   unsaved: false,
-  recovering: false,
   look: null,
   pins: [],
   open: false,
@@ -202,7 +199,6 @@ async function connect() {
       saved = '';
       return set(OUT);
     }
-    if (event === 'PASSWORD_RECOVERY') set({ ...account, recovering: true });
     /* the client is locked inside this callback, so the calls wait until it returns */
     if (account.status !== 'in' && event !== 'TOKEN_REFRESHED') setTimeout(() => void enter(), 0);
   });
@@ -214,31 +210,22 @@ export async function getSignIn(): Promise<{ providers: Provider[]; email: boole
     headers: { apikey: SUPABASE_KEY },
   });
   if (!res.ok) throw new Error('settings');
-  const { external, mailer_autoconfirm } = (await res.json()) as {
-    external: Record<string, boolean>;
-    mailer_autoconfirm: boolean;
-  };
+  const { external } = (await res.json()) as { external: Record<string, boolean> };
   return {
     providers: (Object.keys(PROVIDERS) as Provider[]).filter((id) => external[id]),
-    /* without a mail server, email only works if Supabase doesn't ask to confirm the address */
-    email: external.email && (EMAIL_SENDING || mailer_autoconfirm),
+    email: external.email && EMAIL_SENDING,
   };
 }
 
 /* Supabase only sends people back to /account, so other languages remember where they came from */
 const BACK_KEY = 'nightcourse-back';
-const BACK_FOR_MS = 60 * 60_000;
 /* on the account page itself, the address can hold an old error */
 const here = () =>
   location.pathname.endsWith('/account') ? location.pathname : location.pathname + location.search;
 export function returnToLanguage() {
   try {
-    /* the link in an email opens a new tab, which only shares `localStorage` */
-    const [path, at] = (localStorage.getItem(BACK_KEY) ?? '').split(' ');
-    const mailed = Date.now() - Number(at) < BACK_FOR_MS ? path : null;
-    const back = sessionStorage.getItem(BACK_KEY) ?? mailed;
+    const back = sessionStorage.getItem(BACK_KEY);
     sessionStorage.removeItem(BACK_KEY);
-    localStorage.removeItem(BACK_KEY);
     if (back && back !== location.pathname) location.replace(back);
   } catch {}
 }
@@ -262,33 +249,37 @@ const explain = (code: string | undefined): ErrorKey =>
 const problem = (error: { code?: string } | null) => error && explain(error.code);
 const accountPage = () => `${location.origin}/account`;
 
-export async function signInWithEmail(email: string, password: string) {
-  await connect();
-  const { error } = await (await client()).auth.signInWithPassword({ email, password });
-  return problem(error);
-}
-
-export async function signUpWithEmail(email: string, password: string) {
+/* where the last code went, so that the page still asks for it after a reload */
+const CODE_KEY = 'nightcourse-code';
+const CODE_FOR_MS = 60 * 60_000;
+export function codeSentTo(): string | null {
   try {
-    if (EMAIL_SENDING) localStorage.setItem(BACK_KEY, `${here()} ${Date.now()}`);
+    const [email, at] = (sessionStorage.getItem(CODE_KEY) ?? '').split(' ');
+    return email && Date.now() - Number(at) < CODE_FOR_MS ? email : null;
+  } catch {
+    return null;
+  }
+}
+export function forgetCode() {
+  try {
+    sessionStorage.removeItem(CODE_KEY);
   } catch {}
+}
+
+/** Emails a code. An address without an account gets one once the code is entered. */
+export async function sendCode(email: string) {
+  const { error } = await (await client()).auth.signInWithOtp({ email });
+  if (error) return problem(error);
+  try {
+    sessionStorage.setItem(CODE_KEY, `${email} ${Date.now()}`);
+  } catch {}
+  return null;
+}
+
+export async function enterCode(email: string, token: string) {
   await connect();
-  const { error } = await (
-    await client()
-  ).auth.signUp({ email, password, options: { emailRedirectTo: accountPage() } });
-  return problem(error);
-}
-
-export async function sendReset(email: string) {
-  const { error } = await (
-    await client()
-  ).auth.resetPasswordForEmail(email, { redirectTo: accountPage() });
-  return problem(error);
-}
-
-export async function setPassword(password: string) {
-  const { error } = await (await client()).auth.updateUser({ password });
-  if (!error) set({ ...account, recovering: false });
+  const { error } = await (await client()).auth.verifyOtp({ email, token, type: 'email' });
+  if (!error) forgetCode();
   return problem(error);
 }
 

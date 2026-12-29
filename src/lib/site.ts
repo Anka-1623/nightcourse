@@ -8,5 +8,5 @@ export const SITE_URL = host ? `https://${host}` : 'http://localhost:3000';
 export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
 export const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_KEY ?? '';
 export const ACCOUNTS = Boolean(SUPABASE_URL && SUPABASE_KEY);
-/** Set once Supabase has a mail server: turns on address checks and password resets. */
+/** Set once Supabase has a mail server: turns on signing in with a code from an email. */
 export const EMAIL_SENDING = ACCOUNTS && process.env.NEXT_PUBLIC_EMAIL_SENDING === '1';

@@ -30,9 +30,7 @@ export default async function PrivacyPage({ params }: Props) {
             <>
               <h2>{t.with}</h2>
               <p>{t.providers}</p>
-              <p>
-                {t.password} {EMAIL_SENDING ? t.sends : t.neverSends}
-              </p>
+              <p>{EMAIL_SENDING ? t.byEmail : t.neverSends}</p>
               <p>{t.progress}</p>
               <h2>{t.deleting}</h2>
               <p>{t.deletingText}</p>
