@@ -17,7 +17,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <>
-      <Header page="lesson" path="/practice" lang={lang} />
+      <Header page="lesson" path="/practice" lang={lang} tabs />
       <main>
         <PracticeView pool={practicePool(lang)} />
       </main>

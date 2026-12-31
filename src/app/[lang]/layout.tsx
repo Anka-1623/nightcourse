@@ -28,7 +28,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: '#0a0a0a', colorScheme: 'dark' };
+export const viewport: Viewport = {
+  themeColor: '#0a0a0a',
+  colorScheme: 'dark',
+  viewportFit: 'cover',
+};
 
 export default async function RootLayout({ params, children }: Props) {
   const lang = asLang((await params).lang);

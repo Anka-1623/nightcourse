@@ -387,6 +387,8 @@ export function createScene({
   const steps = [...story.querySelectorAll('.step')],
     ease = (x: number) => x * x * (3 - 2 * x),
     clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
+  /* the same widths as in the styles: is there room for the shape next to the words? */
+  const beside = matchMedia('(min-width: 861px), (min-aspect-ratio: 3/2)');
   let T = 0,
     clock = 0,
     last = 0;
@@ -418,11 +420,11 @@ export function createScene({
       t = T - k,
       m = ease(clamp(t, 0, 1));
     const pose = POSE[k].map((v, i) => v + (POSE[k + 1][i] - v) * m),
-      wide = W > 860;
+      wide = beside.matches;
     const R =
       (wide
         ? Math.min(H * 0.42, W * 0.235)
-        : Math.min(H * (0.23 + 0.05 * Math.min(1, T)), W * (0.36 + 0.03 * Math.min(1, T)))) *
+        : Math.min(H * (0.22 + 0.06 * Math.min(1, T)), W * (0.36 + 0.03 * Math.min(1, T)))) *
       pose[2] *
       view.grow();
     const sway = still ? 0 : Math.sin(clock * 0.5) * 0.22 * Math.min(1, T);
@@ -448,7 +450,7 @@ export function createScene({
     gl.uniform1f(U.size, DY * R * 1.32 * dpr);
     gl.uniform2f(U.rot, pose[0] + view.tiltX(), pose[1] + sway + view.tiltY() + view.yaw());
     gl.uniform2f(U.scale, (2 * R) / W, (2 * R) / H);
-    gl.uniform2f(U.off, wide ? 0.47 : 0, wide ? 0 : 0.44 - 0.16 * Math.min(1, T));
+    gl.uniform2f(U.off, wide ? 0.47 : 0, wide ? 0 : 0.55 - 0.27 * Math.min(1, T));
     gl.uniform3f(U.sun, sx / sl, sy / sl, sz / sl);
     gl.uniform3f(U.edge, tops[1] * dpr, tops[2] * dpr, tops[3] * dpr);
     gl.uniform1f(U.H, h);

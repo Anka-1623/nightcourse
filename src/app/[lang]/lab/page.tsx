@@ -17,7 +17,7 @@ export default async function Page({ params }: Props) {
   const t = dict(lang);
   return (
     <>
-      <Header page="lesson" path="/lab" lang={lang} />
+      <Header page="lesson" path="/lab" lang={lang} tabs />
       <main>
         <section className="course">
           <div className="mod">

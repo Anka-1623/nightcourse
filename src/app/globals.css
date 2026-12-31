@@ -5,7 +5,11 @@
   --bl: #0000fe;
   --mut: #a3a3a3;
   --ln: #2b2b2b;
-  --pad: max(20px, 4vw);
+  /* the notch takes a side when a phone lies flat */
+  --left: env(safe-area-inset-left, 0px);
+  --right: env(safe-area-inset-right, 0px);
+  --pad: max(20px, 4vw, var(--left), var(--right));
+  --tabs: calc(52px + env(safe-area-inset-bottom, 0px));
   --mono: var(--font-mono), ui-monospace, Menlo, Consolas, monospace;
 }
 * {
@@ -27,6 +31,13 @@ body {
 }
 a {
   color: inherit;
+}
+a,
+button,
+summary,
+label {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 button {
   font: inherit;
@@ -60,7 +71,9 @@ pre {
   outline: 2px solid var(--wh);
   outline-offset: 3px;
 }
-.stage:focus {
+/* focus moves here by itself, nobody can act on it */
+.stage:focus,
+[tabindex='-1']:focus-visible {
   outline: 0;
 }
 ::selection {
@@ -102,11 +115,13 @@ pre {
   padding: 10px 0;
   white-space: nowrap;
 }
-.toplinks a:hover,
-.lang:hover,
-.acct:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+@media (hover: hover) {
+  .toplinks a:hover,
+  .lang:hover,
+  .acct:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
 }
 .mid svg {
   display: block;
@@ -141,9 +156,11 @@ pre {
     background 0.15s,
     color 0.15s;
 }
-.pill:hover {
-  background: var(--wh);
-  color: var(--bk);
+@media (hover: hover) {
+  .pill:hover {
+    background: var(--wh);
+    color: var(--bk);
+  }
 }
 .pill:disabled {
   background: #1d1d1d;
@@ -154,11 +171,35 @@ pre {
   background: none;
   box-shadow: inset 0 0 0 1px #555;
 }
-.pill.ghost:hover:not(:disabled) {
-  box-shadow: inset 0 0 0 1px #fff;
-  color: #fff;
+@media (hover: hover) {
+  .pill.ghost:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1px #fff;
+    color: #fff;
+  }
 }
 .pill[hidden] {
+  display: none;
+}
+
+/* a finger can't hover, so the thing it presses answers */
+@media (hover: none) {
+  .pill:active:not(:disabled) {
+    background: #fff;
+    color: var(--bk);
+  }
+  .row:active,
+  .opt:active:not(:disabled, .sel, .ok),
+  .tag:active:not(:disabled, .sel) {
+    background: #242424;
+  }
+  .row.at:active {
+    background: #3d3dff;
+  }
+}
+
+/* phones only: the main pages at the bottom, the parts of the course at the top */
+.tabs,
+.jump {
   display: none;
 }
 
@@ -238,8 +279,10 @@ pre {
   font-variant-numeric: tabular-nums;
   color: var(--mut);
 }
-.hr:hover {
-  color: #fff;
+@media (hover: hover) {
+  .hr:hover {
+    color: #fff;
+  }
 }
 .hr.done {
   color: #fff;
@@ -449,14 +492,21 @@ mark {
 .row i {
   font-size: 15px;
 }
-.row:hover {
-  background: #fff;
-  color: var(--bk);
-  padding-inline: 16px;
+.row i:empty {
+  display: none;
 }
-.row:hover time,
-.row:hover i {
-  color: #444;
+@media (hover: hover) {
+  .row:hover {
+    background: #fff;
+    color: var(--bk);
+    padding-inline: 16px;
+  }
+}
+@media (hover: hover) {
+  .row:hover time,
+  .row:hover i {
+    color: #444;
+  }
 }
 .row.at {
   background: var(--bl);
@@ -466,12 +516,16 @@ mark {
 .row.at i {
   color: #fff;
 }
-.row.at:hover {
-  background: #fff;
+@media (hover: hover) {
+  .row.at:hover {
+    background: #fff;
+  }
 }
-.row.at:hover time,
-.row.at:hover i {
-  color: #444;
+@media (hover: hover) {
+  .row.at:hover time,
+  .row.at:hover i {
+    color: #444;
+  }
 }
 .row.exam {
   font-weight: 600;
@@ -497,9 +551,11 @@ mark {
   background: #fff;
   color: var(--bk);
 }
-.midnight .pill:hover {
-  background: var(--bk);
-  color: #fff;
+@media (hover: hover) {
+  .midnight .pill:hover {
+    background: var(--bk);
+    color: #fff;
+  }
 }
 
 /* lesson */
@@ -511,6 +567,7 @@ mark {
 .side {
   background: var(--bl);
   padding: clamp(18px, 3vw, 44px);
+  padding-left: max(clamp(18px, 3vw, 44px), var(--left));
   display: grid;
   grid-template-rows: auto auto 1fr;
   gap: 16px;
@@ -539,7 +596,7 @@ mark {
 .work {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  padding: 0 clamp(20px, 4vw, 64px);
+  padding: 0 max(clamp(20px, 4vw, 64px), var(--right)) 0 clamp(20px, 4vw, 64px);
   overflow: auto;
 }
 .prog {
@@ -597,8 +654,10 @@ mark {
 .opt span {
   color: var(--mut);
 }
-.opt:hover:not(:disabled) {
-  background: #1a1a1a;
+@media (hover: hover) {
+  .opt:hover:not(:disabled) {
+    background: #1a1a1a;
+  }
 }
 .opt.sel,
 .opt.sel:hover {
@@ -627,13 +686,23 @@ mark {
   font-family: var(--mono);
   line-height: 1.9;
 }
-.opt.big:hover:not(:disabled),
 .opt.big:focus-visible {
   background: #fff;
   color: var(--bk);
 }
-.opt.big:is(:hover, :focus-visible) :is(span, small) {
+@media (hover: hover) {
+  .opt.big:hover:not(:disabled) {
+    background: #fff;
+    color: var(--bk);
+  }
+}
+.opt.big:focus-visible :is(span, small) {
   color: #444;
+}
+@media (hover: hover) {
+  .opt.big:hover :is(span, small) {
+    color: #444;
+  }
 }
 .opt.was {
   background: var(--bl);
@@ -699,8 +768,10 @@ button.leave {
   box-shadow: inset 0 0 0 1px #444;
   font-size: 16px;
 }
-.tag:hover:not(:disabled) {
-  box-shadow: inset 0 0 0 1px #fff;
+@media (hover: hover) {
+  .tag:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1px #fff;
+  }
 }
 .tag.sel {
   background: #fff;
@@ -886,9 +957,11 @@ button.leave {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.report button:hover,
-.report a:hover {
-  color: #fff;
+@media (hover: hover) {
+  .report button:hover,
+  .report a:hover {
+    color: #fff;
+  }
 }
 .votes {
   margin: 0 0 18px;
@@ -1315,6 +1388,17 @@ button.row {
 .steer .pill {
   flex: 1 1 auto;
 }
+@media (max-width: 860px) {
+  .steer {
+    top: 0;
+    gap: 8px;
+  }
+  .steer .pill:not(:first-child) {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+}
 .tables {
   margin: 0;
   padding: 0;
@@ -1367,6 +1451,12 @@ button.row {
   /* a phone is small, and the button that matters is inside the task */
   .workshop .act {
     position: static;
+  }
+  /* the team and the time that's left */
+  .workshop .side.slim {
+    position: sticky;
+    top: 0;
+    z-index: 4;
   }
 }
 .workshop .side {
@@ -2036,20 +2126,28 @@ p.prompt.prompt {
 .row.wide {
   grid-template-columns: 1fr auto;
 }
-.row.flat:not(.at):hover {
-  background: none;
-  color: inherit;
-  padding-inline: 0;
+@media (hover: hover) {
+  .row.flat:not(.at):hover {
+    background: none;
+    color: inherit;
+    padding-inline: 0;
+  }
 }
-.row.flat:not(.at):hover :is(time, i) {
-  color: var(--mut);
+@media (hover: hover) {
+  .row.flat:not(.at):hover :is(time, i) {
+    color: var(--mut);
+  }
 }
-.row.flat.at:hover {
-  background: var(--bl);
-  color: #fff;
+@media (hover: hover) {
+  .row.flat.at:hover {
+    background: var(--bl);
+    color: #fff;
+  }
 }
-.row.flat.at:hover :is(time, i) {
-  color: #fff;
+@media (hover: hover) {
+  .row.flat.at:hover :is(time, i) {
+    color: #fff;
+  }
 }
 .row small {
   white-space: nowrap;
@@ -2230,12 +2328,17 @@ p.prompt.prompt {
 .badges .got .face {
   color: #fff;
 }
-.badges button:hover,
 .badges [aria-pressed='true'],
-.badges button:hover .face,
 .badges [aria-pressed='true'] .face {
   background: #fff;
   color: var(--bl);
+}
+@media (hover: hover) {
+  .badges button:hover,
+  .badges button:hover .face {
+    background: #fff;
+    color: var(--bl);
+  }
 }
 .activity {
   font-size: min(18px, 3.4vw);
@@ -2254,8 +2357,10 @@ p.prompt.prompt {
   font-size: inherit;
   color: #fff;
 }
-.row.flat.feat:hover i {
-  color: #fff;
+@media (hover: hover) {
+  .row.flat.feat:hover i {
+    color: #fff;
+  }
 }
 .editor {
   display: grid;
@@ -2293,8 +2398,10 @@ p.prompt.prompt {
   outline: 3px solid #fff;
   outline-offset: 2px;
 }
-.swatches button:hover:not(:disabled) {
-  outline-color: #fff;
+@media (hover: hover) {
+  .swatches button:hover:not(:disabled) {
+    outline-color: #fff;
+  }
 }
 .swatches button:focus-visible {
   outline: 3px dashed #fff;
@@ -2362,6 +2469,18 @@ footer p {
   min-height: 44px;
 }
 
+@media (max-width: 1100px) {
+  .top[data-page='home'] {
+    gap: 18px;
+  }
+  .top[data-page='home'] .brand small {
+    max-width: 14em;
+  }
+  .toplinks {
+    flex: none;
+    gap: 16px;
+  }
+}
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -2408,7 +2527,11 @@ footer p {
     padding-bottom: 12svh;
   }
   .gl .hero {
-    padding-top: 44svh;
+    padding-block: 44svh calc(36px + var(--tabs));
+  }
+  /* some browsers clip a canvas at the wrong end when something covers a part of it */
+  .glwrap canvas {
+    height: calc(100svh - 64px - var(--tabs));
   }
   .gl .hero h1 {
     font-size: clamp(44px, 12.5vw, 84px);
@@ -2479,6 +2602,133 @@ footer p {
   }
   .stage {
     align-self: start;
+    padding: 14px 0 20px;
+  }
+
+  /* the header scrolls away, what a lesson needs stays: the way out, the progress, the button */
+  .top:not([data-page='home']) {
+    position: static;
+  }
+  .prog {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding: 4px 0;
+    background: var(--bk);
+  }
+  .leave {
+    padding: 10px 12px 10px 0;
+  }
+  .act {
+    padding: 10px 0 max(14px, env(safe-area-inset-bottom, 0px));
+  }
+  .act .fb {
+    min-height: 0;
+    max-height: 34svh;
+    padding: 0;
+    overflow: auto;
+  }
+  .act .fb:not(:empty) {
+    padding-bottom: 12px;
+  }
+  .opt.ok {
+    scroll-margin-block: 60px 240px;
+  }
+
+  /* in an exercise the ledger changes with every tap, so it stays in sight instead */
+  .side.live,
+  .lab .side {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    max-height: 42svh;
+    padding-block: 12px 14px;
+    overflow: auto;
+  }
+  .side.live h1,
+  .lab .side h1 {
+    margin-bottom: 6px;
+  }
+  .side.live .ledger,
+  .lab .ledger {
+    margin: 0;
+    font-size: min(14px, calc(100cqi / 26));
+    line-height: 1.35;
+  }
+  .side.live > div > h2,
+  .lab .side h2 {
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+  .side.live ~ .work .prog,
+  .lab .prog {
+    position: static;
+  }
+
+  .tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: flex;
+    height: var(--tabs);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--bk);
+    border-top: 1px solid var(--ln);
+  }
+  .tabs a {
+    flex: 1 1 auto;
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    padding: 0 4px;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .tabs a[aria-current] {
+    background: var(--bl);
+  }
+  .tabs a:active {
+    background: #242424;
+  }
+  body:has(.tabs) {
+    padding-bottom: var(--tabs);
+  }
+  /* practice turns into a lesson, which has its own buttons down there */
+  body:has(.player) {
+    padding-bottom: 0;
+  }
+  body:has(.player) .tabs {
+    display: none;
+  }
+  .toplinks {
+    display: none;
+  }
+
+  .jump {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    gap: 22px;
+    margin: 0 calc(-1 * var(--pad)) 28px;
+    padding: 0 var(--pad);
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--bk);
+    border-bottom: 1px solid var(--ln);
+  }
+  .jump a {
+    flex: none;
+    padding: 12px 0;
+    color: var(--mut);
+    text-decoration: none;
+  }
+  .jump a[aria-current] {
+    color: #fff;
+    box-shadow: inset 0 -3px var(--bl);
+  }
+  .course:has(.jump) {
+    padding-top: 28px;
   }
 }
 @media (max-width: 560px) {
@@ -2487,18 +2737,42 @@ footer p {
   }
   .lang,
   .acct {
-    font-size: 14px;
+    min-width: 44px;
+    padding: 0;
+    font-size: 15px;
+    line-height: 44px;
+    text-align: right;
+  }
+  .acct {
+    max-width: 40vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .brand {
-    font-size: 15px;
+    display: grid;
+    align-content: center;
+    min-height: 44px;
+    font-size: 16px;
   }
   .brand small {
-    font-size: 11px;
+    max-width: 14em;
+    font-size: 12px;
+    text-wrap: balance;
+  }
+  /* the way in has to be on the first screen, so the moon sets behind the words */
+  .gl .hero {
+    padding-block: 22svh calc(20px + var(--tabs));
+  }
+  .gl .hero .say p {
+    margin: 12px 0 16px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .top[data-page='home']:has(.acct) .mid {
+    display: none;
   }
   .top[data-page='lesson'] .mid,
-  .top[data-page='course'] .stats,
-  .top[data-page='home'] .acct,
-  .toplinks {
+  .top[data-page='course'] .stats {
     display: none;
   }
   .mid svg {
@@ -2513,6 +2787,16 @@ footer p {
   }
   .row {
     grid-template-columns: 3.6em 1fr;
+    padding-block: 14px;
+  }
+  .row.named {
+    grid-template-columns: 5em 1fr;
+  }
+  .opt.big {
+    grid-template-columns: 2em 1fr;
+  }
+  .report button {
+    min-height: 44px;
   }
   .row i {
     grid-column: 2;
@@ -2553,7 +2837,9 @@ footer p {
     flex-wrap: wrap;
   }
   .hr {
-    font-size: 13px;
+    min-width: 38px;
+    min-height: 38px;
+    font-size: 14px;
   }
   .pill {
     padding: 0 20px;
@@ -2668,5 +2954,57 @@ footer p {
   .top[data-page='course'] .mid,
   .stats .xp {
     display: none;
+  }
+}
+@media (max-width: 360px) {
+  .top {
+    gap: 6px;
+  }
+  .brand small {
+    font-size: 11px;
+    line-height: 1.1;
+  }
+  .acct {
+    flex: none;
+    font-size: 14px;
+  }
+  .lang {
+    min-width: 36px;
+  }
+  .tabs a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 560px) and (max-height: 600px) {
+  .gl .hero {
+    padding-top: 6svh;
+  }
+  .gl .hero h1 {
+    font-size: 38px;
+  }
+}
+/* a phone on its side: the shape moves next to the words, as on a wide screen */
+@media (max-width: 860px) and (min-aspect-ratio: 3/2) {
+  :root {
+    --tabs: calc(44px + env(safe-area-inset-bottom, 0px));
+  }
+  .gl .hero,
+  .gl .topic {
+    align-items: center;
+    padding-block: 16px calc(16px + var(--tabs));
+  }
+  .gl .hero .say,
+  .gl .topic .say {
+    max-width: 52%;
+    background: none;
+  }
+  .gl .hero h1,
+  .gl .topic h2 {
+    font-size: clamp(32px, 12svh, 56px);
+  }
+  .gl :is(.hero, .topic) .say p {
+    margin: 10px 0 14px;
+    font-size: 16px;
+    line-height: 1.4;
   }
 }

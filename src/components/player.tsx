@@ -96,6 +96,7 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
   });
 
   /* a new step starts at the top, with focus on it */
+  const root = useRef<HTMLDivElement>(null);
   const work = useRef<HTMLElement>(null);
   const [stage, animate] = useAnimate<HTMLDivElement>();
   const lastScreen = useRef(screen);
@@ -104,7 +105,8 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
     lastScreen.current = screen;
     stage.current.focus({ preventScroll: true });
     work.current!.scrollTop = 0;
-    scrollTo(0, 0);
+    /* once the header has scrolled away on a phone, it stays away */
+    scrollTo(0, Math.min(scrollY, root.current!.offsetTop));
   }, [screen, stage]);
 
   /* right answers pop, wrong ones shake */
@@ -113,7 +115,11 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
   useEffect(() => {
     const before = last.current;
     last.current = s;
-    if (still || before.index !== s.index || before.page !== s.page) return;
+    if (before.index !== s.index || before.page !== s.page) return;
+    /* the explanation takes room at the bottom, so it could cover the answer it is about */
+    if (s.solved && !before.solved)
+      stage.current.querySelector('.opt.ok')?.scrollIntoView({ block: 'nearest' });
+    if (still) return;
     if (s.solved && !before.solved) {
       const good = stage.current.querySelectorAll('.opt.ok, .done .tag.sel');
       if (good.length)
@@ -124,8 +130,8 @@ export function Player({ keyOf, title, time, moonShare, session: s, onChange, en
   }, [s, still, animate, stage, lead]);
 
   return (
-    <div className="player">
-      <section className={`side ${now && !now.art && !live ? 'slim' : ''}`}>
+    <div className="player" ref={root}>
+      <section className={`side ${live ? 'live' : now && !now.art ? 'slim' : ''}`}>
         <pre className="clock" aria-hidden="true">
           {bigTime(time)}
         </pre>

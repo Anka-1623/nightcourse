@@ -22,6 +22,7 @@ import { utcDay } from '@/lib/question';
 import { ACCOUNTS } from '@/lib/site';
 import { useProgress } from '@/lib/use-progress';
 import { Dial, type DialHour } from './dial';
+import { Jump } from './jump';
 import { LabRows } from './lab-rows';
 import { Link, useDict } from './lang';
 import { NextLink } from './next-link';
@@ -115,11 +116,26 @@ export function CourseView({ titles, labs }: Props) {
         <Dial hours={hours} current={started || p.path ? hour : null} />
       </section>
       <section className="course">
+        <Jump
+          sections={[
+            ['today', t.jump.today],
+            ['basics', t.jump.basics],
+            ['core', t.jump.core],
+            ...TRACK_IDS.filter((id) => id !== 'basics').flatMap((id): [string, string][] =>
+              id === 'compact'
+                ? [
+                    [id, t.jump[id]],
+                    ['lab', nav.lab],
+                  ]
+                : [[id, t.jump[id]]],
+            ),
+          ]}
+        />
         <PathPart titles={titles} />
-        <div className="mod">
+        <div className="mod" id="today">
           <h2>{t.today}</h2>
           <div className="rows">
-            <Link className="row" href="/daily">
+            <Link className="row named" href="/daily">
               <time>{nav.daily}</time>
               <span>{t.dailyRow}</span>
               <i>
@@ -130,25 +146,25 @@ export function CourseView({ titles, labs }: Props) {
                     : t.ready}
               </i>
             </Link>
-            <Link className="row" href="/question">
+            <Link className="row named" href="/question">
               <time>{nav.question}</time>
               <span>{t.questionRow}</span>
               <i>{p.asked?.day === utcDay(now) ? t.answered : t.ready}</i>
             </Link>
-            <Link className="row" href="/practice">
+            <Link className="row named" href="/practice">
               <time>{nav.practice}</time>
               <span>{t.practiceRow}</span>
               <i>{t.toPractise(p.missed.length)}</i>
             </Link>
             {ACCOUNTS && (
-              <Link className="row" href="/league">
+              <Link className="row named" href="/league">
                 <time>{nav.league}</time>
                 <span>{t.leagueRow}</span>
                 <i />
               </Link>
             )}
             {ACCOUNTS && (
-              <Link className="row" href="/workshop">
+              <Link className="row named" href="/workshop">
                 <time>{nav.workshop}</time>
                 <span>{t.workshopRow}</span>
                 <i />
@@ -158,7 +174,7 @@ export function CourseView({ titles, labs }: Props) {
         </div>
         {trackPart('basics')}
         {MODULES.map((m, i) => (
-          <div key={i} className="mod">
+          <div key={i} className="mod" id={i ? undefined : 'core'}>
             <h2>{names[i]}</h2>
             <div className="rows">
               {m.lessons.map(lessonRow)}

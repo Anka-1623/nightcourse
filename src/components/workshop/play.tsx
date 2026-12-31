@@ -230,7 +230,7 @@ function Room({ seat, themes }: { seat: Seat; themes: WorkshopTheme[] }) {
   return (
     <div className="player workshop">
       <section
-        className={`side ${live_ || waiting || stage?.kind === 'seats' ? '' : 'slim'} ${
+        className={`side ${live_ ? 'live' : waiting || stage?.kind === 'seats' ? '' : 'slim'} ${
           stage?.kind === 'seats' && called && !waiting ? 'lit' : ''
         }`}
       >
